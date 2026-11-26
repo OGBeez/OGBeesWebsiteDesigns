@@ -4,7 +4,19 @@ Redesign of the **Creators Management** section of the OG Bees admin portal (Cre
 
 **Figma file:** [Admin portal](https://www.figma.com/design/XwsU7CNAO0dBOVXWa0kruf/Admin-portal?node-id=0-1)
 
-Open [`index.html`](index.html) to browse every screen with a Light/Dark switch.
+**Live HTML prototype:** https://claude.ai/artifact/Ep3pfGWEyJABYYtNZ4Bp1B (private until shared from its Share menu). Source: [`live/app.html`](live/app.html); open [`live/index.html`](live/index.html) locally.
+
+Open [`index.html`](index.html) to browse the Figma exports with a Light/Dark switch.
+
+## Keeping HTML and Figma in sync
+
+The live prototype (`live/app.html`) and the Figma file share one token set (`OGB Admin · Theme` = the `--ogb-*` variables). The two don't sync automatically, so every change goes through Claude:
+
+1. **Change the HTML.** Edit `live/app.html`, or leave a comment on the live page and send it to Claude. Then ask Claude to "sync to Figma". Claude updates the matching Figma components and screens (light and dark), then republishes the live link and commits.
+2. **Change Figma.** Edit the components or screens in Figma, then ask Claude to "sync to HTML". Claude reads the changed nodes and updates `live/app.html` and `tokens.css`.
+3. **Change a colour.** Change the variable in Figma (`OGB Admin · Theme`) and the matching `--ogb-*` value in `app.html` and `tokens.css`. Both themes follow automatically.
+
+Mapping between the two: `.btn.pri/.sec/.ter` → **Button**, `.badge.b-*` → **Badge / Status**, `.tier.t1–t3` → **Badge / Tier**, `.nav` → **Sidebar / Nav Item**, `.seg button` → **Tab / Segment**, `.stat` → **Stat Card**, `.field` → **Input**, `.tcard` → **Settings / Tier Card**, `.rule` → **Settings / Payout Rule Card**, `.top` → **Layout / Topbar**, `.sb` → **Layout / Sidebar**.
 
 ## Screens
 
