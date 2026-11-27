@@ -2381,6 +2381,9 @@ html[dir="rtl"] .vs-tr{direction:ltr}
 .hup5 .hu:nth-child(even){margin-top:clamp(30px,4vw,60px)}
 .hup5 .hu-in{border-radius:clamp(16px,1.8vw,26px)!important;background:#ddd;box-shadow:0 0 0 clamp(4px,.45vw,7px) #fff,0 28px 50px -24px rgba(40,8,80,.6)!important}
 .hup5 .hu-in .ph{-webkit-mask-image:none!important;mask-image:none!important;background-size:cover}
+/* side stickers fill the empty violet either side of the centred hero text on wide screens */
+.hside{position:absolute;inset:0 0 auto;height:100svh;z-index:1;pointer-events:none}.hside .hs-st{pointer-events:auto}
+@media (max-width:1179px){.hside{display:none}}
 .hs-st{position:absolute;z-index:30;rotate:var(--r);pointer-events:auto;container-type:inline-size;animation:hsf 5s var(--d) ease-in-out infinite;transition:scale .45s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 10px 14px rgba(40,8,80,.3))}
 .hs-st .lt{width:100%;display:block}
 .hs-st:hover{scale:1.18}
@@ -2749,6 +2752,7 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 <div class="view" data-view="home">
   <div class="stack" id="stack">
   <section class="hero hv3" id="hero">
+    <div class="hside" aria-hidden="true"><span class="hs-st" style="left:7%;top:24svh;--r:-9deg;width:150px;--d:-1.3s"><svg class="lt t-exp" data-en="go|viral!" data-ar="ترند|فورًا!" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--pink)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span><span class="hs-st" style="left:12%;top:52svh;--r:7deg;width:130px;--d:-3.4s"><svg class="lt t-exp" data-en="made in|egypt" data-ar="صُنع في|مصر" data-x="" style="--f:var(--pink);--o:#fff;--c:var(--chartreuse)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span><span class="hs-st" style="right:8%;top:22svh;--r:8deg;width:140px;--d:-2.2s"><svg class="lt t-exp" data-en="real|reviews" data-ar="آراء|حقيقية" data-x="heart" style="--f:#fff;--o:var(--violet-deep);--c:var(--pink)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span><span class="hs-st" style="right:12%;top:50svh;--r:-6deg;width:128px;--d:-4.8s"><svg class="lt t-exp" data-en="ad-ready" data-ar="جاهز|للإعلان" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span></div>
     
     <div class="trail" aria-hidden="true"><div class="ccard" id="ccard"><div class="in"><i class="ph sp6 on"></i><i class="ph sp0"></i><i class="ph sp7"></i><i class="ph sp3"></i><i class="ph sp8"></i><i class="ph sp5"></i><i class="ph sp9"></i><i class="ph sp1"></i><i class="ph sp10"></i><i class="ph sp4"></i><i class="ph sp2"></i></div></div></div>
     <div class="hv3-grid">
