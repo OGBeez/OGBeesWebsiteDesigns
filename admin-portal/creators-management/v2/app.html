@@ -437,7 +437,7 @@ function vOverview(){
         <td><span class="pct ${pctTone(c.approval,85,70)}">${c.approval}%</span></td><td><span class="pct ${c.delivery<=2.2?'ok':c.delivery<=3.5?'warn':'err'}">${c.delivery} days</span></td>
         <td><span class="rate">${I('star')}${c.rating.toFixed(1)}</span></td><td class="earn">${short(c.earn)}</td></tr>`).join('')}</tbody></table></div>
       <a class="more" href="#creators">View all creators →</a></section>
-    <section class="panel"><div class="ph2" style="margin-bottom:12px"><h2>Needs your attention</h2><span class="cnt">${attention.length+2}</span></div>
+    <section class="panel"><div class="ph2" style="margin-bottom:12px"><h2>Needs your attention</h2><span class="cnt">${attention.length}</span></div>
       <div class="att">${attention.length?attention.map((a,i)=>{const c=creators.find(x=>x.id===a.id);return `<div class="it"><img src="${A('face-'+c.face)}" alt=""><div><b>${esc(c.name)}</b><small>${a.title} · ${a.age}</small></div>
         <button class="x" data-att="${i}" data-d="reject" aria-label="Reject ${esc(a.title)}">${I('x')}</button><button class="ok-b" data-att="${i}" data-d="approve" aria-label="Approve ${esc(a.title)}">${I('check')}</button></div>`}).join(''):'<p class="note" style="margin:4px 0 8px">All caught up. Nothing waiting on you.</p>'}
         <div class="pay"><div class="h">${I('wallet')}Next payout run<small>Dec 1</small></div><p>EGP 64,050 to 118 creators · 2 with bonus holds</p><button class="btn lime sm" style="width:max-content" data-toast="Opens payout review">Review Payouts</button></div></div></section>
