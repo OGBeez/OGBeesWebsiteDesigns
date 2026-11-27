@@ -2,6 +2,8 @@
 
 Redesign of the **Creators Management** section of the OG Bees admin portal (Creators, Status Requests, Tier Settings, Bonus & Deductions), in **Light and Dark mode**, built on the OGBees design system library *[Previous Space] OGBees ll R1 and R2*.
 
+> **Current direction: v2.** See [`v2/DESIGN-GUIDE.md`](v2/DESIGN-GUIDE.md). It has a content-first card grid, an overview dashboard and a profile drawer. Live: https://claude.ai/artifact/DZuPZrF9odAWSqNmtmzGhb. The v1 material below stays as the table/settings reference.
+
 **Figma file:** [Admin portal](https://www.figma.com/design/XwsU7CNAO0dBOVXWa0kruf/Admin-portal?node-id=0-1)
 
 **Live HTML prototype:** https://claude.ai/artifact/Ep3pfGWEyJABYYtNZ4Bp1B (private until shared from its Share menu). Source: [`live/app.html`](live/app.html); open [`live/index.html`](live/index.html) locally.
