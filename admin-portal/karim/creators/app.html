@@ -108,11 +108,12 @@ h1{margin:0;font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.5px
 .ac .h svg{color:var(--brand-text);width:18px;height:18px}
 .ac b{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.3px}
 .fl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);flex:1 1 320px;max-width:560px;color:var(--t3)}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);flex:1 1 320px;max-width:560px;color:var(--t3)}
 .search input{border:0;outline:0;background:transparent;flex:1;min-width:0;color:var(--t1)}.search input::placeholder{color:var(--t4)}
-.search:focus-within{border-color:var(--brand-text)}
+.search:focus-within{border-color:var(--brand-text);box-shadow:0 0 0 4px var(--brand-soft)}
 .dd{position:relative}
-.dd>button{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 18px;font-size:14px;box-shadow:var(--sh);border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:500;cursor:pointer;white-space:nowrap}
+.dd>button{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--t2);font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.dd>button:hover{border-color:var(--line-2);color:var(--t1)}
 .dd>button svg{width:16px;height:16px;color:var(--t3)}
 .dd>button.on{border-color:var(--brand-text);background:var(--brand-soft);color:var(--brand-text)}.dd>button.on svg{color:var(--brand-text)}
 .pop{position:absolute;top:44px;left:0;z-index:25;min-width:210px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-pop)}
@@ -242,9 +243,8 @@ tbody tr.sel td{background:var(--brand-soft)}
 .usr img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}.usr .l{flex:1;min-width:0;white-space:nowrap}.usr b{display:block;font-size:13px;font-weight:600}.usr small{display:block;color:var(--t3);font-size:12px;line-height:16px}.usr>svg{width:16px;height:16px;color:var(--t3)}
 .side.mini .usr{padding:4px;justify-content:center;background:none;border:0}.side.mini .usr .l,.side.mini .usr>svg{display:none}
 .fl2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.fl2 .dd>button,.fl2 .fb{height:38px;padding:0 10px 0 14px;font-size:13px;gap:6px}.fl2 .dd>button svg,.fl2 .fb svg{width:15px;height:15px}
 .frow{flex-wrap:wrap;justify-content:space-between}.frow .grp2,.frow .grp3{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.frow .grp3{flex:1 1 280px;justify-content:flex-end;min-width:0}.frow .search.sm{height:38px;font-size:13px;flex:1 1 150px;max-width:240px;min-width:130px}.frow .vt button{height:30px;width:34px}
-@media (max-width:1366px){.fl2 .seg.lg button{padding:0 10px;font-size:13px;height:38px;gap:6px}}
+
 @media (max-width:760px){.frow .grp2{flex-wrap:wrap}.frow .grp3{flex-basis:100%}.frow .search.sm{max-width:none}}
 .ctab{min-width:0}.ctab td{height:76px;white-space:nowrap}.ctab td:nth-child(2){white-space:normal}
 .ctab .who .nm .tier{margin-top:4px}
@@ -299,6 +299,35 @@ tbody tr.sel td{background:var(--brand-soft)}
 .pgc .pages{display:flex;gap:4px}.pgc .pages button{min-width:34px;height:34px;border-radius:999px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}.pgc .pages button.on{background:var(--surface);border-color:var(--line);color:var(--t1)}
 @media (max-width:1100px){.search.sm{flex:1 1 200px;max-width:none}}
 @media (max-width:560px){.cgrid{grid-template-columns:1fr}.fl2>.seg{width:100%}}
+/* DS controls, specs read from Figma 25:8725 */
+.fl2 .dd>button,.fl2 .fb{height:40px;padding:0 14px;font-size:14px;gap:8px}.fl2 .dd>button svg,.fl2 .fb svg{width:16px;height:16px}
+.fl2 .fb{background:var(--surface);border:1px solid var(--line);color:var(--t2);font-weight:500;box-shadow:none}.fl2 .fb:hover{border-color:var(--line-2);color:var(--t1)}
+.frow .search.sm{height:40px;font-size:14px}
+/* group tabs: white container r16 + 1px stroke, items r12 h36, active teal */
+.seg.tb2{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg.tb2 button{height:36px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;color:var(--t2)}
+.seg.tb2 button:hover{background:var(--head);color:var(--t1)}
+.seg.tb2 button[aria-selected=true]{background:var(--brand);color:#fff;font-weight:600}
+/* search mode: brand-soft container r16, white active item r12 */
+.seg.md{background:var(--brand-soft);border:0;border-radius:16px;padding:4px;gap:4px}
+.seg.md button{height:36px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;color:var(--brand-text)}
+.seg.md button[aria-selected=true]{background:var(--surface);color:var(--t1);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+/* view switcher: sliding thumb, radio semantics, tooltips */
+.vt{position:relative;display:inline-flex;padding:3px;gap:2px;border-radius:999px;border:1px solid var(--line);background:var(--surface);box-shadow:none;isolation:isolate;flex:none}
+.vt::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:36px;border-radius:999px;background:var(--brand);box-shadow:0 1px 3px rgba(0,74,67,.3);transition:transform .24s cubic-bezier(.3,.7,.3,1);z-index:-1}
+.vt[data-v=list]::before{transform:translateX(38px)}
+.vt button,.frow .vt button{position:relative;width:36px;height:34px;border-radius:999px;border:0;background:transparent;color:var(--t3);display:grid;place-items:center;cursor:pointer;transition:color .2s}
+.vt button:hover{color:var(--t1)}.vt button[aria-checked=true]{color:var(--accent)}
+.vt button svg{width:18px;height:18px}
+.vt button::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-2px);padding:5px 9px;border-radius:8px;background:var(--t1);color:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40}
+.vt button:hover::after,.vt:not(:hover) button:focus-visible::after{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){.vt::before{transition:none}}
+/* card + status badge per Figma */
+.cc{padding:10px 10px 14px;box-shadow:0 8px 24px -6px rgba(15,51,38,.06)}
+.cb2{gap:10px}
+.stp{height:22px;padding:2px 8px 2px 6px;border:1px solid var(--green-line);background:var(--green-soft);box-shadow:none}
+.stp.s-rev,.stp.s-inc{background:var(--amber-soft);border-color:var(--amber-line)}.stp.s-sus{background:var(--red-soft);border-color:var(--red-line)}
+@media (max-width:1366px){.fl2 .dd>button,.fl2 .fb,.frow .search.sm{height:38px;font-size:13px;padding:0 12px;gap:6px}.fl2 .seg.tb2 button,.fl2 .seg.md button{padding:0 10px;font-size:13px;height:34px}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -469,6 +498,7 @@ function creatorRows(){
   r.sort((a,b)=>k==="Newest"?d(b.joined)-d(a.joined):k==="Oldest"?d(a.joined)-d(b.joined):k==="Highest approval"?(b.approval??-1)-(a.approval??-1):k==="Most warnings"?(b.warn*2+b.sus*3)-(a.warn*2+a.sus*3):b.earn-a.earn);
   return r;
 }
+function viewSw(){ const v=ui.cview; return `<div class="vt" role="radiogroup" aria-label="Layout" data-v="${v}"><button role="radio" data-cview="grid" aria-checked="${v==="grid"}" tabindex="${v==="grid"?0:-1}" aria-label="Card view" data-tip="Cards">${I("grid")}</button><button role="radio" data-cview="list" aria-checked="${v==="list"}" tabindex="${v==="list"?0:-1}" aria-label="Table view" data-tip="Table">${I("list")}</button></div>`; }
 function ccard(c){
   const has=c.ugc.length, rt=RATE[c.id];
   return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${esc(c.name||"Unnamed creator")}">
@@ -511,18 +541,18 @@ function vCreators(){
     ${dd("platform","Platform",["Any","Instagram","TikTok"],0,"All platforms")}
     ${dd("cstatus","Status",["Any","Active","Needs review","Suspended","Incomplete"],0,"All statuses")}
     <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button>
-    <div class="vt" role="group" aria-label="View"><button data-cview="grid" aria-pressed="${ui.cview==="grid"}" aria-label="Card view" title="Card view">${I("grid")}</button><button data-cview="list" aria-pressed="${ui.cview==="list"}" aria-label="Table view" title="Table view">${I("list")}</button></div></div>
+    ${viewSw()}</div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Name, phone or ID"></label>
     ${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</div></div>`;
   const ai=`<div class="fl2"><label class="aibar">${I("magic")}<input id="aiq" placeholder="Describe the creators you need, e.g. Cairo beauty creators, Tier 2+, approval over 85%"><button class="btn pri sm" data-ai>Find creators</button></label>
-    <div class="vt" role="group" aria-label="View"><button data-cview="grid" aria-pressed="${ui.cview==="grid"}" aria-label="Card view">${I("grid")}</button><button data-cview="list" aria-pressed="${ui.cview==="list"}" aria-label="Table view">${I("list")}</button></div></div>
+    ${viewSw()}</div>
     <div class="aisug">${["Top food creators in Giza","Tier 1 creators close to Tier 2","Creators with 2+ warnings","Fashion creators in the UAE"].map(x=>`<button data-aisug="${x}">${x}</button>`).join("")}</div>`;
   return `
   <div class="ph"><h1 class="greet">Creators<small>Add, vet and manage every creator producing UGC for OGBees brands.</small></h1>
     <button class="btn sec" data-toast="Upload a CSV with name, phone and niche">${I("download")}<span class="lbl">Import</span></button>
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add creator</span></button></div>
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${c}</span></button>`).join("")}</div><span class="sp"></span>
-    <div class="seg lg" role="tablist" aria-label="Search mode"><button role="tab" data-cmode="filters" aria-selected="${ui.cmode==="filters"}">${I("filter")}Filters</button><button role="tab" data-cmode="ai" aria-selected="${ui.cmode==="ai"}">${I("magic")}AI search</button></div></div>
+    <div class="seg md" role="tablist" aria-label="Search mode"><button role="tab" data-cmode="filters" aria-selected="${ui.cmode==="filters"}">${I("filter")}Filters</button><button role="tab" data-cmode="ai" aria-selected="${ui.cmode==="ai"}">${I("magic")}AI search</button></div></div>
   ${ui.cmode==="ai"?ai:filters}
   ${ui.cview==="grid"?grid:list}
   <div class="pgc"><span class="info">Showing ${rows.length} sample creators of 351</span><div class="pages"><button aria-label="Previous">‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>36</button><button aria-label="Next">›</button></div></div>
@@ -758,7 +788,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-cview],[data-cmode],[data-ai],[data-aisug],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
-  if(d.cview){ ui.cview=d.cview; ui.pop=null; try{localStorage.setItem("ogb-karim-cview",d.cview)}catch(err){} render(); }
+  if(d.cview){ if(ui.cview===d.cview) return; const g=t.closest(".vt"); ui.cview=d.cview; ui.pop=null; try{localStorage.setItem("ogb-karim-cview",d.cview)}catch(err){} if(g){ g.dataset.v=d.cview; $$("button",g).forEach(b=>b.setAttribute("aria-checked",b===t)); setTimeout(()=>{ render(); $(`.vt [data-cview="${d.cview}"]`)?.focus(); },200); } else render(); }
   else if(d.cmode){ ui.cmode=d.cmode; render(); if(d.cmode==="ai") $("#aiq")?.focus(); }
   else if(d.aisug){ $("#aiq").value=d.aisug; $("#aiq").focus(); }
   else if(d.ai!==undefined){ e.preventDefault(); const q=$("#aiq").value.trim(); toast(q?`AI search: “${q}” (connects to the creator index)`:"Describe the creators you need"); }
@@ -804,6 +834,7 @@ document.addEventListener("input",e=>{
   else if(t.dataset.tier!==undefined){ const v=parseInt(t.value,10); if(!isNaN(v)){ tiers[+t.dataset.tier][t.dataset.k]=v; ui.tDirty=true; render(true);} }
   else if(t.dataset.rule){ const v=parseInt(t.value,10); if(!isNaN(v)){ rules[t.dataset.rule]=v; ui.bDirty=true; render(true);} }
 });
+document.addEventListener("keydown",e=>{ const b=e.target.closest&&e.target.closest(".vt [role=radio]"); if(b&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){ e.preventDefault(); const o=b.parentNode.querySelector(`[role=radio]:not([data-cview="${b.dataset.cview}"])`); o.click(); } });
 document.addEventListener("change",e=>{ const t=e.target; if(t.id==="selAll"){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); ids.forEach(id=>t.checked?ui.sel.add(id):ui.sel.delete(id)); render(); return; } if(t.dataset.sel){ t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel); render(); return; } if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
 
