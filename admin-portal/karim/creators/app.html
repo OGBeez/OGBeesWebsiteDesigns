@@ -219,7 +219,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .att2{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
 .qi{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--head);border:1px solid var(--line)}
 .qi .tx{flex:1;min-width:0}.qi .tx b{display:block;font-weight:600;font-size:14px}.qi .tx small{display:block;color:var(--t3);font-size:12px;line-height:18px}
-.qi .when{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:var(--amber)}.qi .when.u{color:var(--red)}.qi .when svg{width:13px;height:13px}
+.qi .tx small.when{white-space:nowrap;display:flex;align-items:center;gap:4px;color:var(--amber);line-height:18px}.qi .when.u{color:var(--red)}.qi .when svg{width:14px;height:14px;flex:none;display:block}
 .ib{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--red);cursor:pointer;flex:none}
 .ib.ok{background:var(--green-soft);border-color:var(--green-line);color:var(--green-text)}.ib svg{width:16px;height:16px;stroke-width:2}
 .ib.no:hover{border-color:var(--red-line);background:var(--red-soft)}.qi .ib.ok{margin-left:-4px}.ib.ok:hover{background:var(--green-line)}
@@ -383,6 +383,56 @@ tbody tr.sel td{background:var(--brand-soft)}
 @media (max-width:1100px){.fl2 .seg.md{flex:none}}
 @media (max-width:1366px){.kpi .sp2{width:56px;height:22px;right:18px}.kpi b{font-size:30px}}
 @media (max-width:1279px){.ov .side2{align-items:start}}
+/* Creator side sheet (Figma 25:9863) */
+aside.drawer{position:fixed;z-index:51;top:16px;right:16px;bottom:16px;left:auto;width:min(468px,calc(100vw - 32px));padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(16,24,40,.28)}
+.dscroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
+.dcov{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;height:200px;background:var(--head)}
+.dcov img{width:100%;height:100%;object-fit:cover;display:block}
+.dcov-empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--t3);font-size:13px}.dcov-empty svg{width:18px;height:18px}
+.dx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--t1);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.18)}
+.dx:hover{background:var(--head)}.dx svg{width:18px;height:18px}
+.dav{position:absolute;left:24px;bottom:-48px;width:104px;height:104px;border-radius:50%;border:4px solid var(--surface);background:var(--head);overflow:hidden;display:grid;place-items:center;font-size:32px;font-weight:700;color:var(--brand-text);box-shadow:0 4px 12px rgba(16,24,40,.12)}
+.dav img{width:100%;height:100%;object-fit:cover}
+.dc{padding:60px 24px 0;display:flex;flex-direction:column;gap:16px}
+.dhd{display:flex;align-items:flex-start;gap:12px}.dnm{flex:1;min-width:0}
+.dnm h2{margin:0;display:flex;align-items:center;gap:6px;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.3px}
+.dnm h2>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnm h2 .vf{display:flex;color:var(--brand-text);flex:none}.dnm h2 .vf svg{width:20px;height:20px}
+.dmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--t2)}
+.dmeta .rt{display:inline-flex;align-items:center;gap:4px}.dmeta .rt svg{width:16px;height:16px;color:var(--star)}
+.dmeta .stp,.dthumbs .stp{position:static}
+.dbtns{display:flex;gap:6px;flex:none}
+.sq{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--t3);display:grid;place-items:center;cursor:pointer}
+.sq:hover,.sq[aria-expanded=true]{color:var(--t1);border-color:var(--line-2)}.sq svg{width:18px;height:18px}
+.dpop{top:46px;z-index:60}
+.drec{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:16px;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber);font-size:13px}
+.drec.red{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.drec svg{width:18px;height:18px;flex:none}.drec span{flex:1;min-width:0}.drec b{font-weight:600}
+.drec button{border:0;background:transparent;color:inherit;font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dst div{padding:12px 4px;border-radius:18px;background:var(--canvas);text-align:center}
+.dst b{display:block;font-size:18px;line-height:26px;font-weight:600}.dst small{font-size:12px;color:var(--t3)}
+.dnt{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t3);margin-top:-4px}.dnt b{color:var(--t1);font-weight:600}.dnt .prog .b{width:120px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchips span{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);font-size:12px;font-weight:500}
+.dsec{border:1px solid var(--line);border-radius:20px}
+.dsh{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px 16px;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--t1);cursor:pointer;border-radius:20px}
+.dsh svg{width:18px;height:18px;color:var(--t3);transition:transform .2s}.dsec.open .dsh svg{transform:rotate(180deg)}
+.dsb{padding:0 16px 16px}
+.dkv{display:flex;flex-direction:column;gap:12px}
+.dkv>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+.dkv>div>span{color:var(--t3)}.dkv>div>b{font-weight:400;color:var(--t1);text-align:right}
+.dkv .chip svg{width:12px;height:12px}
+.drh{display:flex;align-items:center;justify-content:space-between;margin-bottom:-4px}.drh h3{margin:0;font-size:14px;font-weight:600}
+.drh button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--brand-text);font-size:13px;cursor:pointer}.drh button svg{width:14px;height:14px}
+.dthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dthumbs div{position:relative;aspect-ratio:99/140;border-radius:16px;overflow:hidden;background:var(--head)}
+.dthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dthumbs .stp{position:absolute;top:6px;left:6px;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap}
+.dempty{display:flex;align-items:center;justify-content:center;gap:8px;height:96px;border-radius:16px;background:var(--head);color:var(--t3);font-size:13px}.dempty svg{width:18px;height:18px}
+.dsb .tl div{padding-bottom:14px}.dsb .tl div:last-child{padding-bottom:0}
+.dsb .mini th{background:transparent;border-bottom:1px solid var(--line)}
+@media (max-width:560px){aside.drawer{top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:20px}.dcov{height:160px}.dav{width:88px;height:88px;bottom:-40px;left:20px}.dc{padding:52px 20px 0}.dst{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -529,7 +579,7 @@ const R=[
  {id:44,c:"mariam",type:"Activation",reason:"Returned from leave",by:"Super Admin",at:"Nov 12, 2026",left:"Nov 16, 21:15",status:"Approved"},
  {id:43,c:"lina",type:"Suspension",reason:"Repeated late deliveries",by:"Ops Team",at:"Nov 12, 2026",left:"Nov 16, 21:14",status:"Approved"},
  {id:42,c:"mona",type:"Activation",reason:"Payout details missing",by:"Super Admin",at:"Oct 13, 2026",left:"Oct 15, 17:25",status:"Rejected"}];
-const ui={orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"grid",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
+const ui={dsec:{},orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"grid",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id);
 const verb=r=>r.type==="Suspension"?"Suspend":"Activate";
 const tierB=t=>`<span class="tier t${t}"><i><u></u><u></u><u></u></i>Tier ${t}</span>`;
@@ -539,9 +589,11 @@ function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.mi
 function dd(key,label,options,right,anyText){ const v=ui[key],on=v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?(anyText||"All"):esc(o)}</button>`).join("")}</div>`:""}</div>`; }
 
 /* ---------- Creators ---------- */
+const isTop=c=>c.approval>=88&&!c.late&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="Needs review"||c.status==="Incomplete";
+function tabCount(k){ return k==="All"?C.length:k==="Needs review"?C.filter(isReview).length:k==="Top performers"?C.filter(isTop).length:k==="Inactive"?C.filter(isInactive).length:C.filter(c=>c.status==="Suspended").length; }
 function creatorRows(){
   let r=C.slice();
-  if(ui.tab==="Needs review") r=r.filter(c=>c.status==="Needs review"||c.status==="Incomplete"); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(c=>c.approval>=88&&!c.late&&c.concepts>=5); else if(ui.tab==="Inactive") r=r.filter(c=>c.concepts<=1);
+  if(ui.tab==="Needs review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
   if(ui.cstatus!=="Any") r=r.filter(c=>c.status===ui.cstatus);
   if(ui.att==="late") r=r.filter(c=>c.late>0); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="Needs review"||c.status==="Incomplete");
   if(ui.tier!=="Any") r=r.filter(c=>"Tier "+c.tier===ui.tier);
@@ -571,7 +623,7 @@ function ccard(c){
     </div></article>`;
 }
 function vCreators(){
-  const tabs=[["All","All creators",351],["Needs review","Needs review",3],["Top performers","Top performers",22],["Inactive","Inactive",24],["Suspended","Suspended",21]];
+  const tabs=[["All","All creators"],["Needs review","Needs review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
   const rows=creatorRows(), n=ui.sel.size;
   const bulk=`<b>${n} selected</b><button class="btn sec sm" data-bulk="message">${I("message-circle")}Message</button><button class="btn sec sm" data-bulk="tier">${I("crown")}Change tier</button><button class="btn sec sm" data-bulk="warn">${I("triangle-alert")}Issue warning</button><button class="btn dan-o sm" data-bulk="suspend">${I("ban")}Suspend</button><button class="btn ghost sm" data-bulk="clear" style="margin-left:auto">Clear</button>`;
   const empty=`<div class="empty card"><b>No creators found</b>Try another tab, or clear the search and filters.</div>`;
@@ -606,15 +658,15 @@ function vCreators(){
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${c}</span></button>`).join("")}</div><span class="sp"></span>
     <div class="seg md" role="tablist" aria-label="Search mode"><button role="tab" data-cmode="filters" aria-selected="${ui.cmode==="filters"}">${I("filter")}Filters</button><button role="tab" data-cmode="ai" aria-selected="${ui.cmode==="ai"}">${I("magic")}AI search</button></div></div>
   ${ui.cmode==="ai"?ai:filters}
-  <div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator":"creators"}<span class="m"> · sample of 351</span></span><span class="sp"></span>
+  <div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator":"creators"}<span class="m"> · sample data</span></span><span class="sp"></span>
     <span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</span>${viewSw()}</div>
   ${ui.cview==="grid"?grid:list}
   ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
     if(pages<=1||!rows.length) return "";
     return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${total} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
-  <p class="note">Sample data for design review. Tab counts come from the dev admin.</p>`;
+  <p class="note">Sample data for design review: counts match the creators shown.</p>`;
 }
-function rowMenu(c){ return `<div class="pop r fx" id="rowPop" role="menu" style="text-align:left">
+function rowMenu(c,inl){ return `<div class="pop r${inl?" dpop":" fx"}" ${inl?"":"id=\"rowPop\""} role="menu" style="text-align:left">
   <button data-open="${c.id}">${I("user")}View profile</button><button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
   <button data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button data-act="warn" data-id="${c.id}">${I("triangle-alert")}Issue warning</button><button data-toast="Password instructions sent by SMS">${I("key-round")}Send password instructions</button><hr>
   ${c.status==="Suspended"?`<button data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="d" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>`; }
@@ -622,30 +674,45 @@ function rowMenu(c){ return `<div class="pop r fx" id="rowPop" role="menu" style
 /* ---------- Drawer ---------- */
 function drawer(){
   const c=cOf(ui.open); if(!c) return "";
-  const nt=nextTier(c), t=ui.dtab;
-  const tabs=["Overview","Content","Projects","Payouts","Activity"];
-  let body="";
-  if(t==="Overview") body=`
-    ${c.ugc.length?`<div class="sec-t">Recent content</div><div class="strip">${c.ugc.map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="chip ${i===3?"amber":"green"}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="empty"><b>No content yet</b>This creator hasn’t delivered a concept.</div>`}
-    <div class="sec-t">Details</div>
-    <dl class="kv"><dt>Phone</dt><dd>${c.phone}</dd><dt>Location</dt><dd>${esc(c.city||"Not set")}</dd><dt>Gender</dt><dd>${c.gender||"—"}</dd><dt>Niche</dt><dd>${c.niche||"—"}</dd><dt>Platform</dt><dd>${c.pf==="IG"?"Instagram":c.pf==="TT"?"TikTok":"—"}</dd><dt>Payout method</dt><dd>${esc(c.payout)}</dd><dt>Tags</dt><dd>${c.tags.length?c.tags.map(x=>`<span class="chip grey" style="height:24px;font-size:12px;margin-right:4px">${x}</span>`).join(""):"—"}</dd><dt>Joined</dt><dd>${c.joined}</dd></dl>`;
-  else if(t==="Content") body=c.ugc.length?`<div class="strip">${[...c.ugc,...c.ugc].slice(0,8).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="chip ${i%5===3?"amber":i%7===6?"red":"green"}">${i%5===3?"In review":i%7===6?"Revision":"Approved"}</span></div>`).join("")}</div>`:`<div class="empty"><b>No content yet</b></div>`;
-  else if(t==="Projects") body=`<table class="mini"><thead><tr><th>Project</th><th>Brand</th><th>Status</th><th>Due</th></tr></thead><tbody>
-    ${[["Autumn skincare drop","Glowly","Approved","Nov 20"],["Ramadan iftar set","Bean & Co.","In review","Nov 28"],["Holiday unboxing","Nova Tech","Applied","—"]].slice(0,c.concepts?3:0).map(([p,b,s,d])=>`<tr><td><b>${p}</b></td><td>${b}</td><td><span class="chip ${s==="Approved"?"green":s==="In review"?"amber":"grey"}" style="height:24px;font-size:12px">${s}</span></td><td>${d}</td></tr>`).join("")||`<tr><td colspan="4"><div class="empty">No projects yet</div></td></tr>`}</tbody></table>`;
-  else if(t==="Payouts") { const base=tiers[c.tier-1].price; body=`<table class="mini"><thead><tr><th>Concept</th><th>Tier price</th><th>Adjustment</th><th>Paid</th><th>Status</th></tr></thead><tbody>
-    ${c.concepts?[["Day 2 delivery",base,rules.bonus,"Paid"],["Day 4 delivery",base,0,"Paid"],["Day 6 delivery",base,-rules.ded,"Due Dec 1"]].map(([n,b,a,s])=>`<tr><td>${n}</td><td>${fmt(b)}</td><td style="color:${a>0?"var(--green-text)":a<0?"var(--red)":"var(--t3)"}">${a>0?"+":a<0?"−":"±"}${fmt(Math.abs(a))}</td><td><b>${fmt(b+a)}</b></td><td><span class="chip ${s==="Paid"?"green":"amber"}" style="height:24px;font-size:12px">${s}</span></td></tr>`).join(""):`<tr><td colspan="5"><div class="empty">No payouts yet</div></td></tr>`}</tbody></table><p class="note" style="margin-top:10px">Amounts in EGP. Adjustments follow Bonus &amp; deductions rules.</p>`; }
-  else body=`<div class="tl">${(c.log||[]).map(x=>`<div style="--c:var(--amber)"><span><b>Warning issued</b><small>${x.at} · ${esc(x.why)}</small></span></div>`).join("")}${Array.from({length:Math.max(0,c.warn-(c.log||[]).length)},(_,i)=>`<div style="--c:var(--amber)"><span><b>Warning issued</b><small>Oct ${20-i*6}, 2026 · Late delivery on a brand project</small></span></div>`).join("")}${R.filter(r=>r.c===c.id).map(r=>`<div style="--c:var(--${r.status==="Approved"?"green":r.status==="Rejected"?"red":"amber"})"><span><b>${r.type} ${r.status.toLowerCase()}</b><small>${r.at} · ${r.by} · “${esc(r.reason)}”</small></span></div>`).join("")}<div style="--c:var(--brand-text)"><span><b>Account created</b><small>${c.joined}</small></span></div></div>`;
+  const nt=nextTier(c), rt=RATE[c.id], dl=DEL[c.id], ds=ui.dsec, nm=esc(c.name||"Unnamed creator");
+  const EMO={Beauty:"💄",Food:"🍔",Fashion:"👗",Lifestyle:"✨",Tech:"💻",Pets:"🐾",Home:"🏠",Skincare:"🧴","Cafés":"☕",Travel:"✈️",Unboxing:"📦",Gaming:"🎮"};
+  const chips=[...new Set([c.niche,...c.tags].filter(Boolean))].map(x=>`${EMO[x]||"•"} ${x}`);
+  if(c.name) chips.push("🗣 Arabic + English");
+  if(c.pf) chips.push(c.pf==="IG"?"📸 Instagram":"🎵 TikTok");
+  const sec=(k,title,body,def)=>{ const open=ds[k]??def; return `<section class="dsec${open?" open":""}"><button class="dsh" data-dsec="${k}" aria-expanded="${open}">${title}${I("chevron-down")}</button>${open?`<div class="dsb">${body}</div>`:""}</section>`; };
+  const info=`<div class="dkv"><div><span>Location</span><b>${esc(c.city||"Not set")}</b></div><div><span>Phone</span><b>${c.phone}</b></div><div><span>Joined</span><b>${c.joined}</b></div><div><span>Payout method</span><b>${esc(c.payout)}</b></div><div><span>Warnings</span><b>${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:"None"}</b></div><div><span>Suspensions</span><b>${c.sus?`<span class="chip red">${I("ban")}${c.sus}</span>`:"None"}</b></div></div>`;
+  const acts=[...(c.log||[]).map(x=>["var(--amber)","Warning issued",`${x.at} · ${esc(x.why)}`]),
+    ...R.filter(r=>r.c===c.id).map(r=>[`var(--${r.status==="Approved"?"green":r.status==="Rejected"?"red-solid":"amber-dot"})`,`${verb(r)} ${r.status==="Pending"?"requested":r.status.toLowerCase()}`,`${r.at} · by ${r.by}`]),
+    ...(c.tier>1?[["var(--brand-text)",`Upgraded to Tier ${c.tier}`,"Nov 24 · by Super Admin"]]:[]),
+    ...(c.concepts?[["var(--brand-text)","Concept approved by brand Glowly","Nov 18"]]:[]),
+    ["var(--line-2)","Account created",c.joined]];
+  const activity=`<div class="tl">${acts.map(([col,b,sm])=>`<div style="--c:${col}"><span><b>${b}</b><small>${sm}</small></span></div>`).join("")}</div>`;
+  const base=tiers[c.tier-1].price;
+  const payouts=c.concepts?`<table class="mini"><thead><tr><th>Concept</th><th>Adj.</th><th>Paid</th><th>Status</th></tr></thead><tbody>${[["Day 2 delivery",rules.bonus,"Paid"],["Day 4 delivery",0,"Paid"],["Day 6 delivery",-rules.ded,"Due Dec 1"]].map(([n,a,st])=>`<tr><td>${n}</td><td style="color:${a>0?"var(--green-text)":a<0?"var(--red)":"var(--t3)"}">${a>0?"+":a<0?"−":"±"}${fmt(Math.abs(a))}</td><td><b>${fmt(base+a)}</b></td><td><span class="chip ${st==="Paid"?"green":"amber"}">${st}</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty" style="padding:16px 0">No payouts yet</div>`;
+  const projects=c.concepts?`<div class="dkv">${[["Autumn skincare drop","Glowly","Approved"],["Ramadan iftar set","Bean & Co.","In review"],["Holiday unboxing","Nova Tech","Applied"]].map(([pj,b,st])=>`<div><span style="color:var(--t1)">${pj}<small style="display:block;color:var(--t3)">${b}</small></span><b><span class="chip ${st==="Approved"?"green":st==="In review"?"amber":"grey"}">${st}</span></b></div>`).join("")}</div>`:`<div class="empty" style="padding:16px 0">No projects yet</div>`;
   return `<div class="scrim" data-close></div>
-  <aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(c.name||"Unnamed creator")}">
-    <div class="dh">${c.face?`<img class="big" src="${A("face-"+c.face)}" alt="">`:`<span class="big">?</span>`}
-      <div style="min-width:0"><h2>${esc(c.name||"Unnamed creator")}${c.v?I("badge-check"):""}</h2><p>${c.niche?`${c.niche} · ${esc(c.city)} · `:""}Joined ${c.joined}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${tierB(c.tier)}<span class="stat ${stCls(c.status)}">${c.status}</span></div></div>
-      <button class="dots x" data-close aria-label="Close profile">${I("x")}</button></div>
-    <div class="dact"><button class="btn sec sm" data-toast="WhatsApp template sent to ${esc(c.phone)}">${I("message-circle")}Message</button><button class="btn sec sm" data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button><button class="btn sec sm" data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button class="btn sec sm" data-act="warn" data-id="${c.id}">${I("triangle-alert")}Warn</button>
-      ${c.status==="Suspended"?`<button class="btn sec sm" data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="btn dan-o sm" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>
-    <div class="kp"><div><span>Concepts</span><b>${c.concepts}</b></div><div><span>Approval</span><b>${c.approval==null?"—":c.approval+"%"}</b></div><div><span>Earned</span><b>${c.earn?egp(c.earn):"—"}</b></div><div><span>Warnings</span><b style="color:${c.warn?"var(--amber)":"inherit"}">${c.warn}</b></div><div><span>Suspensions</span><b style="color:${c.sus?"var(--red)":"inherit"}">${c.sus}</b></div></div>
-    ${nt?`<div style="padding:14px 24px 0"><span class="prog"><span class="b" style="width:120px"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need} concepts to Tier ${c.tier+1}</em></span></span></div>`:""}
-    <div class="dtabs"><div class="tabs" role="tablist" style="gap:22px">${tabs.map(x=>`<button role="tab" data-dtab="${x}" aria-selected="${t===x}" style="font-size:13px">${x}</button>`).join("")}</div></div>
-    <div class="dbody">${body}</div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="${nm}">
+   <div class="dscroll">
+    <div class="dcov">${c.ugc.length?c.ugc.slice(0,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
+      <button class="dx" data-close aria-label="Close profile">${I("x")}</button>
+      <span class="dav">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:"?"}</span></div>
+    <div class="dc">
+      <div class="dhd"><div class="dnm"><h2><span>${nm}</span>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}</h2>
+          <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
+        <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" title="Message">${I("sms")}</button>
+          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" title="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
+      ${c.warn||c.sus?`<div class="drec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${c.warn} warning${c.warn===1?"":"s"} · ${c.sus} suspension${c.sus===1?"":"s"}</b> on record</span><button data-dsec-open="activity">View history</button></div>`:""}
+      <div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>
+      ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
+      ${chips.length?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+      ${sec("info","Creator info",info,true)}
+      <div class="drh"><h3>Recent content</h3>${c.ugc.length?`<button data-toast="Opens ${nm}’s content in the library">View all ${c.concepts} ${I("arrow-right")}</button>`:""}</div>
+      ${c.ugc.length?`<div class="dthumbs">${c.ugc.slice(0,4).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${i===3?"s-rev":""}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`}
+      ${sec("activity","Recent activity",activity,true)}
+      ${sec("projects","Projects",projects,false)}
+      ${sec("payouts","Payouts",payouts,false)}
+    </div>
+   </div>
   </aside>`;
 }
 
@@ -674,7 +741,7 @@ function vOverview(){
   <div class="ov">
     <section class="pc">
       <div class="panel-h"><h2>Creator performance</h2>
-        <div class="seg" role="tablist" aria-label="Filter creators">${[["All active",0,""],["Top performing",22,""],["Underperforming",7,"r"]].map(([t,n,c])=>`<button role="tab" data-oseg="${t}" aria-selected="${seg===t}">${t}${n?`<span class="n ${c}">${n}</span>`:""}</button>`).join("")}</div></div>
+        <div class="seg" role="tablist" aria-label="Filter creators">${[["All active",0,""],["Top performing",top.length,""],["Underperforming",under.length,"r"]].map(([t,n,c])=>`<button role="tab" data-oseg="${t}" aria-selected="${seg===t}">${t}${n?`<span class="n ${c}">${n}</span>`:""}</button>`).join("")}</div></div>
       <div class="ptw"><table class="ptab"><thead><tr><th>Creator</th><th class="c">Concepts</th><th class="c">Approval</th><th class="c h-del">Avg. delivery</th><th class="h-rate">Rating</th><th class="c h-war">Warnings</th><th>Earnings</th></tr></thead>
       <tbody>${rows.map(c=>{const dl=DEL[c.id]||2;return `<tr data-open="${c.id}"><td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b>${tierB(c.tier)}</div></div></td><td class="c">${c.concepts}</td>
         <td class="c"><span class="chip ${c.approval>=85?"green":c.approval>=70?"amber":"red"}">${c.approval}%</span></td>
@@ -825,7 +892,8 @@ function render(keep){
   $("#view").innerHTML=routes[r]();
   $$(".ri[data-r]").forEach(n=>n.dataset.r===r?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending").length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
-  $("#drawerRoot").innerHTML=drawer(); document.body.style.overflow=open?"hidden":"";
+  const dsc=$(".dscroll"), keepTop=dsc&&render.lastOpen===open?dsc.scrollTop:0; render.lastOpen=open; if(!open) ui.dsec={};
+  $("#drawerRoot").innerHTML=drawer(); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open?"hidden":"";
   const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
   const rp=$("#rowPop"); if(rp){ const btn=$(`[data-rowmenu="${ui.pop.slice(4)}"]`); const r=btn.getBoundingClientRect(); const h=rp.offsetHeight; const below=innerHeight-r.bottom>h+12; rp.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+"px"; rp.style.right=Math.max(8,innerWidth-r.right)+"px"; }
@@ -841,9 +909,12 @@ document.addEventListener("click",e=>{
   const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
     if(k==="clear"){ui.sel.clear();render();} else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") confirmModal(`Suspend ${list.length} creators?`,"They won’t be able to apply to projects until reactivated.","Suspend creators","dan",()=>{list.forEach(c=>{c.status="Suspended";c.sus++});ui.sel.clear();render();toast(`${list.length} creators suspended`);}); return; }
   if(e.target.closest(".cs")&&!e.target.matches(".ck")){ const k=e.target.closest(".cs").querySelector(".ck"); k.click(); return; }
-  const t=e.target.closest("[data-cview],[data-cmode],[data-ai],[data-aisug],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
+  const t=e.target.closest("[data-dmore],[data-dsec],[data-dsec-open],[data-cview],[data-cmode],[data-ai],[data-aisug],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
+  if(d.dmore!==undefined){ e.stopPropagation(); ui.pop=ui.pop==="dmore"?null:"dmore"; render(); return; }
+  if(d.dsec){ const def=d.dsec==="info"||d.dsec==="activity"; ui.dsec[d.dsec]=!(ui.dsec[d.dsec]??def); render(); return; }
+  if(d.dsecOpen){ ui.dsec[d.dsecOpen]=true; render(); const el=$(`[data-dsec="${d.dsecOpen}"]`); el&&el.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   if(d.cview){ if(ui.cview===d.cview) return; const g=t.closest(".vt2"); ui.cview=d.cview; ui.pop=null; try{localStorage.setItem("ogb-karim-cview",d.cview)}catch(err){} if(g){ g.dataset.v=d.cview; $$("button",g).forEach(b=>b.setAttribute("aria-checked",b===t)); setTimeout(()=>{ render(); $(`.vt2 [data-cview="${d.cview}"]`)?.focus(); },200); } else render(); }
   else if(d.cmode){ ui.cmode=d.cmode; render(); if(d.cmode==="ai") $("#aiq")?.focus(); }
   else if(d.aisug){ $("#aiq").value=d.aisug; $("#aiq").focus(); }
