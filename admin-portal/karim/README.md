@@ -1,4 +1,4 @@
-# Karim · Admin portal: Creators (Insense direction)
+# Karim · Admin portal: Creators (Insense UX + OGBees design system)
 
 Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creators management tabs**, using **Insense** as the main UI/UX reference. Once Karim approves the HTML, it goes into Figma.
 
@@ -8,7 +8,7 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 ## Screens
 | Route | Screen |
 |---|---|
-| `#overview` (home) | Overview: greeting with date-range / brand filters and Export, 4 KPI cards (hero: active creators), creator performance table with All / Top / Underperforming tabs, Needs your attention queue with inline approve/reject, Next payout run, Creators by tier |
+| `#overview` (home) | Overview, built from Gamal's draft and extended: greeting with date-range / brand filters and Export report; dark-teal hero card (Active creators, lime number, active/total bar) plus 3 KPI cards with sparklines; Creator performance with a segmented All / Top / Underperforming control, tier badge under each name, approval and delivery chips, rating, warnings and earnings; Needs your attention with round approve/reject buttons and auto-approve countdown; Next payout run card; Creators by tier |
 | `#creators` | Creators list: checkboxes + bulk bar (message, change tier, warn, suspend), warnings and suspensions columns, Active / Needs review / Suspended / All tabs, 3 attention cards, search + pill filters, table with next-tier progress, delivery chips, status dots and a row menu |
 | `#creator-<id>` | Creator profile side panel: stats, next-tier progress, tabs for Overview / Content / Projects / Payouts / Activity, and Message / Edit / Change tier / Suspend |
 | `#status-requests` | Pending / Approved / Rejected / All, auto-decision countdown chips, inline Approve and Reject (with reason) |
@@ -17,12 +17,19 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 | Dialogs | Add / Edit creator, Change tier (with reason), Suspend confirm, Delete (type DELETE), Reject reason |
 
 ## What we took from Insense
-- White top bar (logo, balance, Help, avatar) and a 64px **icon rail**. The rail expands with the chevron and shows a tooltip on each icon.
+- Collapsible navigation with tooltips when collapsed.
 - Large page title with a primary action on the right, and **text tabs with counts** underlined in the brand colour.
 - **Attention cards** with a chevron (“Profiles awaiting review 3 ›”). They're clickable and filter the table.
 - Wide search plus **pill dropdown filters**.
 - Table with a grey header, avatar with platform badge, two-line names, **mini progress bars** (“7 / 11”), soft **red / amber chips** (“2 late”, “1 due today”), a dot + label status, and “⋯” actions.
-- Icons: Lucide outline (1.75 stroke), the same rounded outline style as Insense.
+
+## OGBees Figma design system (applied Nov 28)
+- **Icons**: vuesax/linear (Iconsax) exported as SVG from the OGBees library and inlined as a sprite (`<symbol id="i-…">`, 1.5 stroke, `currentColor`). Lucide has been removed.
+- **Shell**: a floating white sidebar card (radius 24) holding the logo + Admin pill, *Creators* and *Brands* groups, and the active item as a solid teal pill with a lime icon. It collapses to a 76px rail, and the setting is remembered. The top row has a pill search (⌘K) and round 48px Messages, Notifications and Theme buttons, then the avatar.
+- **Buttons**: DS pills (radius 999, h40 / sm 34). Primary is teal `#004A43` with lime `#D6FF61` text (in dark mode, lime with dark text). Secondary is grey outline. `.btn.out` is the teal outline style.
+- **Badges**: soft fill plus a 1px border (success `#ABEFC6`, warning `#FEDF89`, error `#FECDCA`). Tier badges have signal bars.
+- **Cards** radius 20–24, inputs h44 radius 12, and the toast is DS `#00665C`, radius 24, with a lime tick.
+- Font: GT America (the DS font) has no web licence, so Inter stands in.
 
 ## What's OGBees
 - Colours come from the Figma v2 dashboard (frame 25:9139), which uses the **OGB Admin · Theme** tokens: canvas `#F2F4F7`, surface `#FFFFFF`, text `#101828` / `#475467` / `#667085`, borders `#EAECF0` / `#D0D5DD`, brand `#004A43` (dark `#008680`), lime `#D6FF61`, and success / warning / error pairs `#ECFDF3`·`#067647`, `#FFFAEB`·`#B54708`, `#FEF3F2`·`#B42318`. Dark mode uses the same token set.
