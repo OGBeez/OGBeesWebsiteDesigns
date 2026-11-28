@@ -242,7 +242,16 @@ tbody tr.sel td{background:var(--brand-soft)}
 .usr img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}.usr .l{flex:1;min-width:0;white-space:nowrap}.usr b{display:block;font-size:13px;font-weight:600}.usr small{display:block;color:var(--t3);font-size:12px;line-height:16px}.usr>svg{width:16px;height:16px;color:var(--t3)}
 .side.mini .usr{padding:4px;justify-content:center;background:none;border:0}.side.mini .usr .l,.side.mini .usr>svg{display:none}
 .fl2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.fl2 .dd>button,.fl2>.btn{padding:0 12px 0 16px}.fl2 .dd>button svg{width:15px;height:15px}.fl2 .sp{flex:1}
+.fl2 .dd>button,.fl2 .fb{height:38px;padding:0 10px 0 14px;font-size:13px;gap:6px}.fl2 .dd>button svg,.fl2 .fb svg{width:15px;height:15px}
+.frow{flex-wrap:wrap;justify-content:space-between}.frow .grp2,.frow .grp3{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.frow .grp3{flex:1 1 280px;justify-content:flex-end;min-width:0}.frow .search.sm{height:38px;font-size:13px;flex:1 1 150px;max-width:240px;min-width:130px}.frow .vt button{height:30px;width:34px}
+@media (max-width:1366px){.fl2 .seg.lg button{padding:0 10px;font-size:13px;height:38px;gap:6px}}
+@media (max-width:760px){.frow .grp2{flex-wrap:wrap}.frow .grp3{flex-basis:100%}.frow .search.sm{max-width:none}}
+.ctab{min-width:0}.ctab td{height:76px;white-space:nowrap}.ctab td:nth-child(2){white-space:normal}
+.ctab .who .nm .tier{margin-top:4px}
+@media (max-width:1366px){.ctab th:nth-child(3),.ctab td:nth-child(3){display:none}}
+@media (max-width:1100px){.ctab th:nth-child(6),.ctab td:nth-child(6),.ctab th:nth-child(9),.ctab td:nth-child(9){display:none}}
+@media (max-width:900px){.ctab{min-width:760px}}
+.fl2 .sp{flex:1}
 .seg.lg{padding:4px}.seg.lg button{height:40px;padding:0 16px;font-size:14px}
 .seg.tb2 button[aria-selected=true]{background:var(--brand);color:#fff;box-shadow:none}
 .seg.tb2 .n{background:var(--surface);color:var(--t3);border:1px solid var(--line)}.seg.tb2 button[aria-selected=true] .n{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -274,7 +283,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .cb2{padding:4px 4px 2px;display:flex;flex-direction:column;gap:9px;flex:1}
 .cn{display:flex;align-items:center;gap:6px;min-width:0}
 .cn b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn b.muted{color:var(--t3)}
-.cn .vf{display:flex;color:var(--brand-text);flex:none}.cn .vf svg{width:16px;height:16px}.cn .sp{flex:1}
+.cb2 .ctr{margin-top:-5px}.cn .vf{display:flex;color:var(--brand-text);flex:none}.cn .vf svg{width:16px;height:16px}.cn .sp{flex:1}
 .cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--t3);min-width:0}
 .cmeta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
 .cmeta svg{width:15px;height:15px;flex:none}.cmeta .rt svg{color:var(--star)}.cmeta .rt b{color:var(--t1);font-weight:600}
@@ -469,7 +478,7 @@ function ccard(c){
       ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" title="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn} warning${c.warn>1?"s":""}</span>`:""}${c.sus?`<span class="chip red" title="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus} suspension${c.sus>1?"s":""}</span>`:""}</span>`:""}
       <span class="cav">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:"?"}</span></div>
     <div class="cb2">
-      <div class="cn"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}<span class="sp"></span>${tierB(c.tier)}</div>
+      <div class="cn"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}</div><div class="ctr">${tierB(c.tier)}</div>
       <div class="cmeta"><span>${I("loc")}${esc(c.city||"Location not set")}</span><span class="rt">${I("star")}${rt?`<b>${rt.toFixed(1)}</b>`:"—"}${c.niche?` · ${c.niche}`:""}</span></div>
       <div class="cst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${egp(c.earn)}</b><small>Earnings</small></div></div>
       <div class="cact"><button class="btn out sm" data-open="${c.id}">View profile</button><button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${esc(c.name||"creator")}" title="Change tier">${I("crown")}</button><div class="rmw"><button class="ib2" data-rowmenu="${c.id}" aria-label="More actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div>
@@ -482,32 +491,29 @@ function vCreators(){
   const bulk=`<b>${n} selected</b><button class="btn sec sm" data-bulk="message">${I("message-circle")}Message</button><button class="btn sec sm" data-bulk="tier">${I("crown")}Change tier</button><button class="btn sec sm" data-bulk="warn">${I("triangle-alert")}Issue warning</button><button class="btn dan-o sm" data-bulk="suspend">${I("ban")}Suspend</button><button class="btn ghost sm" data-bulk="clear" style="margin-left:auto">Clear</button>`;
   const empty=`<div class="empty card"><b>No creators found</b>Try another tab, or clear the search and filters.</div>`;
   const grid=`${n?`<div class="bulkc">${bulk}</div>`:""}<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}`;
-  const list=`<section class="tcard">${n?`<div class="bulk">${bulk}</div>`:""}<div class="tw"><table>
-    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Tier</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th class="sort" id="sortJoined">Joined ${I(ui.csort==="Oldest"?"chevron-up":"chevron-down")}</th><th>Status</th><th class="c">Actions</th></tr></thead>
+  const list=`<section class="tcard">${n?`<div class="bulk">${bulk}</div>`:""}<div class="tw"><table class="ctab">
+    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="c">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
       <td class="cb"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></td>
-      <td><div class="who">${avatar(c)}<div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
-      <td>${tierB(c.tier)}</td>
+      <td><div class="who">${avatar(c)}<div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small>${tierB(c.tier)}</div></div></td>
       <td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>
       <td class="c">${c.approval==null?"—":c.approval+"%"}</td>
       <td class="c">${c.late?`<span class="chip red">${c.late} late</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
       <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.sus?`<span class="chip red">${I("ban")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):"—"}</td>
-      <td style="white-space:nowrap">${c.joined}</td>
       <td><span class="stat ${stCls(c.status)}">${c.status}</span></td>
-      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="12"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div></section>`;
-  const filters=`<div class="fl2">
+      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="10"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div></section>`;
+  const filters=`<div class="fl2 frow"><div class="grp2">
     ${dd("tier","Tier",["Any","Tier 1","Tier 2","Tier 3"],0,"All tiers")}
     ${dd("country","Country",["Any","Egypt","UAE","KSA"],0,"All countries")}
     ${dd("niche","Niche",["Any","Beauty","Food","Fashion","Lifestyle","Tech","Pets","Home"],0,"All niches")}
     ${dd("platform","Platform",["Any","Instagram","TikTok"],0,"All platforms")}
     ${dd("cstatus","Status",["Any","Active","Needs review","Suspended","Incomplete"],0,"All statuses")}
-    <button class="btn sec" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button>
-    <span class="sp"></span>
-    <label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Name, phone or ID"></label>
-    ${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}
-    <div class="vt" role="group" aria-label="View"><button data-cview="grid" aria-pressed="${ui.cview==="grid"}" aria-label="Card view">${I("grid")}</button><button data-cview="list" aria-pressed="${ui.cview==="list"}" aria-label="Table view">${I("list")}</button></div></div>`;
+    <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button>
+    <div class="vt" role="group" aria-label="View"><button data-cview="grid" aria-pressed="${ui.cview==="grid"}" aria-label="Card view" title="Card view">${I("grid")}</button><button data-cview="list" aria-pressed="${ui.cview==="list"}" aria-label="Table view" title="Table view">${I("list")}</button></div></div>
+    <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Name, phone or ID"></label>
+    ${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</div></div>`;
   const ai=`<div class="fl2"><label class="aibar">${I("magic")}<input id="aiq" placeholder="Describe the creators you need, e.g. Cairo beauty creators, Tier 2+, approval over 85%"><button class="btn pri sm" data-ai>Find creators</button></label>
     <div class="vt" role="group" aria-label="View"><button data-cview="grid" aria-pressed="${ui.cview==="grid"}" aria-label="Card view">${I("grid")}</button><button data-cview="list" aria-pressed="${ui.cview==="list"}" aria-label="Table view">${I("list")}</button></div></div>
     <div class="aisug">${["Top food creators in Giza","Tier 1 creators close to Tier 2","Creators with 2+ warnings","Fashion creators in the UAE"].map(x=>`<button data-aisug="${x}">${x}</button>`).join("")}</div>`;
