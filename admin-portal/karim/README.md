@@ -25,6 +25,6 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - Icons: Lucide outline (1.75 stroke), the same rounded outline style as Insense.
 
 ## What's OGBees
-- OGBees teal (`#004A43` light / `#008680` dark) replaces Insense magenta. Lime `#D6FF61` marks Tier 3 and the logo pill. Semantic red, amber and green are used for chips.
+- Colours come from the Figma v2 dashboard (frame 25:9139), which uses the **OGB Admin · Theme** tokens: canvas `#F2F4F7`, surface `#FFFFFF`, text `#101828` / `#475467` / `#667085`, borders `#EAECF0` / `#D0D5DD`, brand `#004A43` (dark `#008680`), lime `#D6FF61`, and success / warning / error pairs `#ECFDF3`·`#067647`, `#FFFAEB`·`#B54708`, `#FEF3F2`·`#B42318`. Dark mode uses the same token set.
 - Light **and** Dark mode, via the theme toggle in the top bar or the system setting. Works at phone width.
 - All data is **sample**. Tab and card counts come from the dev admin.
