@@ -198,7 +198,8 @@ tbody tr.sel td{background:var(--brand-soft)}
 .kpi.hero b{font-size:44px;line-height:50px;color:var(--accent)}
 .kpi.hero .chip{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .kpi.hero .hb{height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}.kpi.hero .hb i{display:block;height:100%;border-radius:3px;background:var(--accent)}
-.ov{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch}
+.ov>.pc{display:flex;flex-direction:column}.ov>.pc>.ptw{flex:1}
 .ov .side2{display:flex;flex-direction:column;gap:20px}
 .pc{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);min-width:0}
 .panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 22px 14px}
@@ -908,7 +909,7 @@ function warnModal(list){
 }
 /* ---------- Router ---------- */
 const routes={overview:vOverview,creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
-function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:"creators",open:m[1]}; return {r:routes[h]?h:"overview",open:null}; }
+function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:(typeof lastList!=="undefined"&&lastList)||"creators",open:m[1]}; return {r:routes[h]?h:"overview",open:null}; }
 function render(keep){
   const {r,open}=parse(); if(ui.open!==open) ui.dtab="Overview"; ui.open=open;
   const a=document.activeElement, fid=a&&(a.id||(a.dataset&&a.dataset.tier!==undefined?`t-${a.dataset.tier}-${a.dataset.k}`:a.dataset&&a.dataset.rule?"r-"+a.dataset.rule:"")), pos=a&&a.selectionStart;
