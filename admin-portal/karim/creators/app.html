@@ -182,21 +182,21 @@ tbody tr.sel td{background:var(--brand-soft)}
 .empty b{display:block;color:var(--t1);font-size:16px;margin-bottom:4px}
 .note{font-size:12px;color:var(--t4)}
 /* Overview */
-.kpis{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .kpi{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;min-width:0}
 .kpi .h{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--t2);font-size:14px;font-weight:500}
 .kpi .h span.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--head);border:1px solid var(--line);color:var(--brand-text);flex:none}
 .kpi .h span.ic svg{width:20px;height:20px}
 .kpi b{font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.8px}
 .kpi .d{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);flex-wrap:wrap}
-.kpi .sp2{position:absolute;right:20px;bottom:22px;width:72px;height:26px;color:var(--green)}.kpi .sp2.dn{color:var(--red-solid)}
+.kpi .sp2{position:absolute;right:20px;top:72px;width:72px;height:26px;color:var(--green)}.kpi .sp2.dn{color:var(--red-solid)}
 .kpi.hero{background:var(--hero);border-color:var(--hero);color:#fff}
 .kpi.hero .h{color:rgba(255,255,255,.85)}.kpi.hero .d{color:rgba(255,255,255,.85)}
 .kpi.hero .h span.ic{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .kpi.hero b{font-size:44px;line-height:50px;color:var(--accent)}
 .kpi.hero .chip{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .kpi.hero .hb{height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}.kpi.hero .hb i{display:block;height:100%;border-radius:3px;background:var(--accent)}
-.ov{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
 .ov .side2{display:flex;flex-direction:column;gap:20px}
 .pc{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);min-width:0}
 .panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 22px 14px}
@@ -207,7 +207,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .seg button[aria-selected=true]{background:var(--surface);color:var(--t1);box-shadow:0 1px 3px rgba(16,24,40,.1)}
 .seg .n{min-width:22px;height:20px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:600;display:grid;place-items:center;background:var(--brand);color:var(--accent)}.seg .n.r{background:var(--red-solid);color:#fff}
 .ptw{padding:0 14px 8px;overflow-x:auto}
-.ptab{min-width:720px}
+.ptab{min-width:680px}.ptab td.e,.ptab th:last-child{padding-right:16px;white-space:nowrap}
 .ptab th{height:40px;background:var(--head);border:0;font-size:12px;color:var(--t3)}
 .ptab th:first-child{border-radius:12px 0 0 12px}.ptab th:last-child{border-radius:0 12px 12px 0}
 .ptab td{height:72px}
@@ -230,7 +230,8 @@ tbody tr.sel td{background:var(--brand-soft)}
 .tdist .r{display:grid;grid-template-columns:76px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:13px}
 .tdist .bar2{height:8px;border-radius:4px;background:var(--head);overflow:hidden}.tdist .bar2 i{display:block;height:100%;border-radius:4px}
 .greet small{display:block;color:var(--t3);font-size:14px;font-weight:400;letter-spacing:0;margin-top:4px}
-@media (max-width:1280px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ov{grid-template-columns:minmax(0,1fr)}.ov .side2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1380px){.ov{grid-template-columns:minmax(0,1fr)}.ov .side2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
 @media (max-width:560px){.kpis{grid-template-columns:1fr}.kpi.hero b{font-size:38px}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
@@ -485,9 +486,7 @@ function vOverview(){
     ${dd("obrand","All brands",["Any","Glowly","Bean & Co.","Nova Tech"],1,"All brands")}
     <button class="btn sec" data-toast="Report exported as CSV">${I("download")}<span class="lbl">Export report</span></button></div>
   <div class="kpis">
-    <a class="kpi hero" href="#creators"><span class="h">Active creators<span class="ic">${I("users")}</span></span><b>318</b>
-      <span class="hb" title="318 of 351 creators active"><i style="width:${318/351*100}%"></i></span>
-      <span class="d"><span class="chip">+12</span>new this month · 351 total</span></a>
+    <div class="kpi"><span class="h">Active creators<span class="ic">${I("users")}</span></span><b>318</b><span class="d"><span class="chip green">+12</span>new · 351 total</span>${spark([290,294,297,301,305,309,313,318])}</div>
     <div class="kpi"><span class="h">Concepts delivered<span class="ic">${I("square-play")}</span></span><b>1,284</b><span class="d"><span class="chip green">+18%</span>vs last month</span>${spark([40,46,44,52,58,55,64,70])}</div>
     <div class="kpi"><span class="h">First-pass approval<span class="ic">${I("badge-check")}</span></span><b>87%</b><span class="d"><span class="chip green">+3 pts</span>vs last month</span>${spark([80,82,81,84,83,85,86,87])}</div>
     <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><b>EGP 64K</b><span class="d"><span class="chip red">+9%</span>vs last month</span>${spark([50,52,51,55,57,58,60,64],1)}</div>
