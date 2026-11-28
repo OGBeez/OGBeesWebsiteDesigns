@@ -28,18 +28,18 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{min-height:100%}
-body{background:var(--canvas);color:var(--t1);font:14px/20px var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{background:var(--canvas);color:var(--t1);font:13px/20px var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
-svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
 /* Top bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:64px;display:flex;align-items:center;gap:20px;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--surface)}
 .logo{color:var(--brand-text);display:flex;align-items:center}
 .logo svg{display:block}
 .top .sp{flex:1}
-.tb{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;background:transparent;border-radius:10px;color:var(--t2);font-weight:500;cursor:pointer;white-space:nowrap}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;background:transparent;border-radius:10px;color:var(--t2);font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap}
 .tb:hover{background:var(--hover)}.tb svg{color:var(--t2)}
 .tb b{font-weight:600;color:var(--t1)}
 .me{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
@@ -55,44 +55,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ri[aria-current=page]{background:var(--head);color:var(--brand-text)}
 .ri[aria-current=page] svg{color:var(--brand-text)}
 .ri span.l{opacity:0;transition:opacity .12s;font-weight:500}.rail.wide .ri span.l{opacity:1}
-.ri .bd{position:absolute;top:5px;left:24px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--badge);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid var(--surface)}
+.ri .bd{position:absolute;top:6px;left:25px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--badge);color:#fff;font-size:10px;line-height:12px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
+.ri.dim .bd{background:var(--t4)}
 .rail.wide .ri .bd{position:static;margin-left:auto;border:0}
-.ri.dim{opacity:.45}
+.ri.dim{color:var(--t4)}
 .rsep{height:1px;background:var(--line);margin:8px 6px}
 .rail .grow{flex:1}
 .ri .tip{position:absolute;left:52px;opacity:0;pointer-events:none}
-.rail:not(.wide) .ri:hover::after{content:attr(data-label);position:fixed;left:72px;transform:translateY(0);padding:6px 10px;border-radius:8px;background:var(--t1);color:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;z-index:40}
+.rail:not(.wide) .ri:hover::after{content:attr(data-label);position:absolute;left:54px;top:50%;transform:translateY(-50%);padding:5px 9px;border-radius:7px;background:var(--t1);color:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;z-index:40;pointer-events:none}
+.ri{overflow:visible}.ri span.l{overflow:hidden}
 /* Page */
-main{min-width:0;padding:28px max(24px,env(safe-area-inset-right,0px)) 48px 32px;display:flex;flex-direction:column;gap:20px}
+main{min-width:0;padding:24px max(24px,env(safe-area-inset-right,0px)) 48px 28px;display:flex;flex-direction:column;gap:16px}
 .ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.5px;flex:1;min-width:200px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn svg{width:18px;height:18px}
+h1{margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.4px;flex:1;min-width:200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;font-size:13px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn svg{width:16px;height:16px}
 .btn.pri{background:var(--brand);color:var(--on-brand)}.btn.pri:hover{background:var(--brand-hover)}
 .btn.sec{background:var(--surface);border-color:var(--line-2);color:var(--t1)}.btn.sec:hover{background:var(--hover)}
 .btn.ghost{background:transparent;color:var(--t2)}.btn.ghost:hover{background:var(--hover)}
 .btn.dan{background:var(--red);color:#fff}
 .btn.dan-o{background:var(--surface);color:var(--red);border-color:var(--line-2)}
-.btn.sm{height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);overflow-x:auto;margin-top:-4px}
-.tabs button{border:0;background:none;padding:10px 0 12px;font-size:16px;font-weight:500;color:var(--t3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button{border:0;background:none;padding:8px 0 10px;font-size:14px;font-weight:500;color:var(--t3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--brand-text);border-bottom-color:var(--brand-text);font-weight:600}
-.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;max-width:1120px}
-.ac{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:left;cursor:pointer;box-shadow:var(--sh)}
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:960px}
+.ac{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:left;cursor:pointer;box-shadow:var(--sh)}
 .ac:hover{border-color:var(--line-2)}.ac.on{border-color:var(--brand-text);box-shadow:0 0 0 1px var(--brand-text)}
-.ac .h{display:flex;justify-content:space-between;align-items:center;color:var(--t2);font-size:15px}
+.ac .h{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--t3);font-size:13px}
 .ac .h svg{color:var(--brand-text);width:18px;height:18px}
-.ac b{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.4px}
+.ac b{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.3px}
 .fl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);flex:1 1 320px;max-width:560px;color:var(--t3)}
+.search{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);flex:1 1 320px;max-width:560px;color:var(--t3)}
 .search input{border:0;outline:0;background:transparent;flex:1;min-width:0;color:var(--t1)}.search input::placeholder{color:var(--t4)}
 .search:focus-within{border-color:var(--brand-text)}
 .dd{position:relative}
-.dd>button{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:500;cursor:pointer;white-space:nowrap}
-.dd>button svg{width:18px;height:18px;color:var(--t2)}
+.dd>button{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 14px;font-size:13px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:500;cursor:pointer;white-space:nowrap}
+.dd>button svg{width:16px;height:16px;color:var(--t3)}
 .dd>button.on{border-color:var(--brand-text);background:var(--brand-soft);color:var(--brand-text)}.dd>button.on svg{color:var(--brand-text)}
-.pop{position:absolute;top:50px;left:0;z-index:25;min-width:210px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-pop)}
+.pop{position:absolute;top:44px;left:0;z-index:25;min-width:210px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-pop)}
 .pop.r{left:auto;right:0}
 .pop button{display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:var(--t1)}
 .pop button:hover{background:var(--hover)}
@@ -100,54 +102,67 @@ h1{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.5px
 .pop button.d{color:var(--red)}
 .pop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 /* Table */
-.tcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1040px}
-th{height:52px;padding:0 16px;text-align:left;font-size:14px;font-weight:500;color:var(--t2);background:var(--head);white-space:nowrap;border-bottom:1px solid var(--line)}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.tw{overflow:visible}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th:first-child{border-top-left-radius:12px}th:last-child{border-top-right-radius:12px}
+@media (max-width:1180px){.tw{overflow-x:auto}table{min-width:1060px}}
+th{height:44px;padding:0 12px;text-align:left;font-size:12px;font-weight:500;color:var(--t2);background:var(--head);white-space:nowrap;border-bottom:1px solid var(--line)}
 th.c,td.c{text-align:center}
 th.sort{cursor:pointer;user-select:none}th.sort svg{width:16px;height:16px;vertical-align:-3px;margin-left:4px}
-td{height:76px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--t1);font-size:15px;vertical-align:middle}
+td{height:62px;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--t1);font-size:13px;vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
+th.cb,td.cb{width:40px;padding-right:0}
+.ck{appearance:none;width:16px;height:16px;border:1.5px solid var(--line-2);border-radius:4px;background:var(--surface);display:grid;place-items:center;cursor:pointer;margin:0}
+.ck:checked,.ck:indeterminate{background:var(--brand);border-color:var(--brand)}
+.ck:checked::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ck:indeterminate::after{content:"";width:8px;height:2px;background:#fff;border-radius:1px}
+.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--brand-soft);border-radius:12px 12px 0 0}
+.bulk b{font-weight:600;color:var(--brand-text);margin-right:6px}
+.rec{display:flex;gap:4px;flex-wrap:wrap}
+.rec .none{color:var(--t4)}
+.pop.fx{position:fixed;top:auto;left:auto;right:auto}
 tbody tr{cursor:pointer}tbody tr:hover td{background:var(--hover)}
 tbody tr.sel td{background:var(--brand-soft)}
-.who{display:flex;align-items:center;gap:14px;min-width:0}
-.av{position:relative;width:44px;height:44px;flex:none}
-.av img,.av .q{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--head);color:var(--t3);font-weight:600}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av{position:relative;width:36px;height:36px;flex:none}
+.av img,.av .q{width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--head);color:var(--t3);font-weight:600}
 .av .pf{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--t1);color:var(--surface);display:grid;place-items:center;border:2px solid var(--surface);font-size:9px;font-weight:700}
 .who .nm{min-width:0}
-.who .nm b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:15px;line-height:22px}
+.who .nm b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:13px;line-height:18px}
 .who .nm b.muted{color:var(--t3)}
-.who .nm small{display:block;color:var(--t3);font-size:14px;line-height:20px}
-.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.who .nm small{display:block;color:var(--t3);font-size:12px;line-height:16px;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
 .chip.red{background:var(--red-soft);color:var(--red)}.chip.amber{background:var(--amber-soft);color:var(--amber)}
 .chip.green{background:var(--green-soft);color:var(--green-text)}.chip.brand{background:var(--brand-soft);color:var(--brand-text)}.chip.grey{background:var(--head);color:var(--t2)}.chip.blue{background:var(--blue-soft);color:var(--blue)}
-.tier{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--line-2);color:var(--t2);background:var(--surface);white-space:nowrap}
+.tier{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--line-2);color:var(--t2);background:var(--surface);white-space:nowrap}
 .tier i{display:inline-flex;align-items:flex-end;gap:2px;height:11px}.tier i u{width:3px;border-radius:1px;background:currentColor}
 .tier i u:nth-child(1){height:5px}.tier i u:nth-child(2){height:8px}.tier i u:nth-child(3){height:11px}
 .tier.t1 i u:nth-child(n+2){opacity:.3}.tier.t2{color:var(--brand-text);border-color:var(--brand-text)}.tier.t2 i u:nth-child(3){opacity:.3}
 .tier.t3{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .prog{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.prog .b{width:52px;height:4px;border-radius:2px;background:var(--bar-rest);overflow:hidden}.prog .b i{display:block;height:100%;background:var(--bar);border-radius:2px}
-.prog span{font-size:15px}.prog span em{font-style:normal;color:var(--t4)}
+.prog .b{width:44px;height:4px;border-radius:2px;background:var(--bar-rest);overflow:hidden}.prog .b i{display:block;height:100%;background:var(--bar);border-radius:2px}
+.prog span{font-size:13px}.prog span em{font-style:normal;color:var(--t4)}
 .stat{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--d,var(--green))}
 .stat.s-sus{--d:var(--red)}.stat.s-rev{--d:var(--amber)}.stat.s-inc{--d:var(--t4)}
 .stat svg{width:16px;height:16px;color:var(--t3)}
-.dots{display:inline-grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--t2);cursor:pointer}
+.dots{display:inline-grid;place-items:center;width:30px;height:30px;border:0;border-radius:10px;background:transparent;color:var(--t2);cursor:pointer}
 .dots:hover{background:var(--head)}
 .rmw{position:relative;display:inline-block}
 .rmw .pop{top:42px}
-.pg{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pg{display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:13px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pg .info{flex:1;color:var(--t3)}
 .pg .pages{display:flex;gap:4px}
-.pg .pages button{min-width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}
+.pg .pages button{min-width:30px;height:30px;font-size:13px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}
 .pg .pages button.on{background:var(--head);color:var(--t1);border-color:var(--line)}
 .empty{padding:56px 16px;text-align:center;color:var(--t3)}
 .empty b{display:block;color:var(--t1);font-size:16px;margin-bottom:4px}
 .note{font-size:12px;color:var(--t4)}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--sh)}
-.card h2{margin:0;font-size:18px;line-height:26px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
+.card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
 .ch{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}.ch>div{flex:1;min-width:220px}
 .ladder{display:flex;gap:4px}
 .ladder>div{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-radius:10px;min-width:0;overflow:hidden;white-space:nowrap;transition:flex-grow .25s}
@@ -173,25 +188,25 @@ tbody tr.sel td{background:var(--brand-soft)}
 .drawer{position:fixed;z-index:51;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);display:flex;flex-direction:column;box-shadow:var(--sh-pop);padding-top:env(safe-area-inset-top,0px)}
 .dh{display:flex;gap:16px;align-items:flex-start;padding:24px 24px 0}
 .dh .big{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--head);display:grid;place-items:center;font-size:24px;color:var(--t3)}
-.dh h2{margin:0;font-size:22px;line-height:30px;font-weight:600;display:flex;align-items:center;gap:6px}
+.dh h2{margin:0;font-size:18px;line-height:26px;font-weight:600;display:flex;align-items:center;gap:6px}
 .dh h2 svg{color:var(--brand-text);width:20px;height:20px}
 .dh p{margin:2px 0 8px;color:var(--t3)}
 .dh .x{margin-left:auto}
 .dact{display:flex;gap:8px;flex-wrap:wrap;padding:16px 24px 0}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px 24px 0}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:16px 24px 0}
 .kp div{padding:12px;border-radius:12px;border:1px solid var(--line)}
-.kp span{display:block;font-size:13px;color:var(--t3)}.kp b{font-size:20px;line-height:28px;font-weight:700}
+.kp div{padding:10px 12px}.kp span{display:block;font-size:12px;color:var(--t3)}.kp b{font-size:16px;line-height:24px;font-weight:700}
 .dtabs{padding:0 24px;margin-top:18px}
 .dbody{flex:1;overflow:auto;padding:20px 24px 28px}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .strip div{position:relative}.strip img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:10px;display:block}
 .strip .chip{position:absolute;top:6px;left:6px;height:22px;padding:0 8px;font-size:12px}
 dl.kv{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0}
-dl.kv dt,dl.kv dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}dl.kv dt{color:var(--t3)}dl.kv dd{font-weight:500;overflow-wrap:anywhere}
+dl.kv dt,dl.kv dd{margin:0;padding:10px 0;font-size:13px;border-bottom:1px solid var(--line)}dl.kv dt{color:var(--t3)}dl.kv dd{font-weight:500;overflow-wrap:anywhere}
 .sec-t{font-size:15px;font-weight:600;margin:22px 0 10px}
 .sec-t:first-child{margin-top:0}
 .mini{width:100%;border-collapse:collapse;min-width:0}
-.mini th{height:40px;font-size:13px;padding:0 10px}.mini td{height:52px;font-size:14px;padding:6px 10px;cursor:default}
+.mini th{height:36px;font-size:12px;padding:0 10px}.mini td{height:46px;font-size:13px;padding:6px 10px;cursor:default}
 .tl{display:flex;flex-direction:column}
 .tl div{display:grid;grid-template-columns:12px 1fr;gap:12px;padding-bottom:16px;position:relative}
 .tl div::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--c,var(--line-2))}
@@ -243,7 +258,7 @@ textarea{width:100%;min-height:84px;border:1px solid var(--line-2);border-radius
     <a class="ri" data-r="creators" data-label="Creators" href="#creators"><i data-lucide="users"></i><span class="l">Creators</span></a>
     <a class="ri" data-r="status-requests" data-label="Status requests" href="#status-requests"><i data-lucide="clipboard-check"></i><span class="l">Status requests</span><span class="bd" id="bdReq">3</span></a>
     <a class="ri" data-r="tier-settings" data-label="Tier settings" href="#tier-settings"><i data-lucide="crown"></i><span class="l">Tier settings</span></a>
-    <a class="ri" data-r="bonus-deductions" data-label="Bonus &amp; deductions" href="#bonus-deductions"><i data-lucide="hand-coins"></i><span class="l">Bonus &amp; deductions</span></a>
+    <a class="ri" data-r="bonus-deductions" data-label="Bonus &amp; deductions" href="#bonus-deductions"><i data-lucide="scale"></i><span class="l">Bonus &amp; deductions</span></a>
     <div class="rsep"></div>
     <a class="ri dim" data-label="Campaigns" href="#creators"><i data-lucide="megaphone"></i><span class="l">Campaigns</span></a>
     <a class="ri dim" data-label="Messages" href="#creators"><i data-lucide="message-circle"></i><span class="l">Messages</span><span class="bd">5</span></a>
@@ -273,14 +288,14 @@ function icons(){ if(window.lucide) lucide.createIcons({attrs:{"stroke-width":1.
 const tiers=[{min:0,max:10,price:1000,count:214},{min:11,max:20,price:2000,count:96},{min:21,max:30,price:3000,count:41}];
 const rules={bF:1,bT:2,bonus:500,nF:3,nT:4,dF:5,dT:6,ded:500};
 const C=[
- {id:"mariam",name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 295 5637",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
- {id:"yara",name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 104 456 7293",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
- {id:"nour",name:"Nour Hassan",niche:"Fashion",city:"Dubai, UAE",pf:"IG",tier:2,status:"Needs review",concepts:9,apps:14,approval:90,late:1,due:0,earn:9600,joined:"Aug 30, 2026",phone:"+971 50 118 3302",payout:"Bank transfer · verified",ugc:["jeans","handbag","suitcase","perfume"],face:"nour",gender:"Female",tags:["Fashion","Travel"]},
- {id:"salma",name:"Salma Fathy",niche:"Lifestyle",city:"Riyadh, KSA",pf:"TT",tier:1,status:"Active",concepts:7,apps:12,approval:81,late:2,due:0,earn:7900,joined:"Oct 2, 2026",phone:"+966 55 210 4471",payout:"Not added",ugc:["plant","candle","acai","yoga"],face:"salma",gender:"Female",tags:["Lifestyle"]},
- {id:"mona",name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 114 627 2790",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
- {id:"lina",name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 155 033 3731",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
- {id:"hany",name:"Hany Mostafa",niche:"Home",city:"Mansoura, Egypt",pf:"IG",tier:1,status:"Needs review",concepts:1,apps:2,approval:100,late:0,due:0,earn:650,joined:"Nov 22, 2026",phone:"+20 100 771 2290",payout:"Not added",ugc:["gamepad","yoga","running","plant"],face:"hany",gender:"Male",tags:["Home","Gaming"]},
- {id:"c348",name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 101 942 6886",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
+ {id:"mariam",warn:0,sus:0,name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 295 5637",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
+ {id:"yara",warn:1,sus:0,name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 104 456 7293",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
+ {id:"nour",warn:1,sus:0,name:"Nour Hassan",niche:"Fashion",city:"Dubai, UAE",pf:"IG",tier:2,status:"Needs review",concepts:9,apps:14,approval:90,late:1,due:0,earn:9600,joined:"Aug 30, 2026",phone:"+971 50 118 3302",payout:"Bank transfer · verified",ugc:["jeans","handbag","suitcase","perfume"],face:"nour",gender:"Female",tags:["Fashion","Travel"]},
+ {id:"salma",warn:2,sus:1,name:"Salma Fathy",niche:"Lifestyle",city:"Riyadh, KSA",pf:"TT",tier:1,status:"Active",concepts:7,apps:12,approval:81,late:2,due:0,earn:7900,joined:"Oct 2, 2026",phone:"+966 55 210 4471",payout:"Not added",ugc:["plant","candle","acai","yoga"],face:"salma",gender:"Female",tags:["Lifestyle"]},
+ {id:"mona",warn:0,sus:0,name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 114 627 2790",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
+ {id:"lina",warn:3,sus:2,name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 155 033 3731",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
+ {id:"hany",warn:0,sus:0,name:"Hany Mostafa",niche:"Home",city:"Mansoura, Egypt",pf:"IG",tier:1,status:"Needs review",concepts:1,apps:2,approval:100,late:0,due:0,earn:650,joined:"Nov 22, 2026",phone:"+20 100 771 2290",payout:"Not added",ugc:["gamepad","yoga","running","plant"],face:"hany",gender:"Male",tags:["Home","Gaming"]},
+ {id:"c348",warn:0,sus:0,name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 101 942 6886",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
 const R=[
  {id:47,c:"nour",type:"Activation",reason:"Profile complete, documents verified",by:"Super Admin",at:"Nov 25, 2026",left:"in 20h",urgent:1,status:"Pending"},
  {id:46,c:"salma",type:"Suspension",reason:"Missed 3 delivery deadlines in a row",by:"Ops Team",at:"Nov 24, 2026",left:"in 2d 19h",status:"Pending"},
@@ -288,11 +303,11 @@ const R=[
  {id:44,c:"mariam",type:"Activation",reason:"Returned from leave",by:"Super Admin",at:"Nov 12, 2026",left:"Nov 16, 21:15",status:"Approved"},
  {id:43,c:"lina",type:"Suspension",reason:"Repeated late deliveries",by:"Ops Team",at:"Nov 12, 2026",left:"Nov 16, 21:14",status:"Approved"},
  {id:42,c:"mona",type:"Activation",reason:"Payout details missing",by:"Super Admin",at:"Oct 13, 2026",left:"Oct 15, 17:25",status:"Rejected"}];
-const ui={tab:"Active",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
+const ui={sel:new Set(),tab:"Active",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id);
 const tierB=t=>`<span class="tier t${t}"><i><u></u><u></u><u></u></i>Tier ${t}</span>`;
 const stCls=s=>s==="Suspended"?"s-sus":s==="Needs review"?"s-rev":s==="Incomplete"?"s-inc":"";
-const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q">?</span>`}${c.pf?`<span class="pf" title="${c.pf==="IG"?"Instagram":"TikTok"}">${c.pf==="IG"?"IG":"TT"}</span>`:""}</span>`;
+const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q">?</span>`}</span>`;
 function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.min}:null; }
 function dd(key,label,options,right){ const v=ui[key],on=v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?"All":esc(o)}</button>`).join("")}</div>`:""}</div>`; }
 
@@ -318,7 +333,7 @@ function vCreators(){
     <button class="btn sec" data-toast="Upload a CSV with name, phone and niche">${I("upload")}<span class="lbl">Import</span></button>
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add creator</span></button></div>
   <div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-tab="${t}" aria-selected="${ui.tab===t}">${t} (${n})</button>`).join("")}</div>
-  <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.att===k?"on":""}" data-att="${k}"><span class="h">${l}${I("chevron-right")}</span><b>${n}</b></button>`).join("")}</div>
+  <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.att===k?"on":""}" data-att="${k}" aria-pressed="${ui.att===k}"><span class="h">${l}</span><b>${n}</b></button>`).join("")}</div>
   <div class="fl">
     <label class="search">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label>
     ${dd("tier","All tiers",["Any","Tier 1","Tier 2","Tier 3"])}
@@ -326,26 +341,28 @@ function vCreators(){
     ${dd("country","Country",["Any","Egypt","UAE","KSA"])}
     ${dd("platform","Platform",["Any","Instagram","TikTok"],1)}
   </div>
-  <section class="tcard"><div class="tw"><table>
-    <thead><tr><th>Creator</th><th>Tier</th><th>Next tier</th><th class="c">Applications</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Earnings</th><th class="sort" id="sortJoined">Joined ${I(ui.sort==="desc"?"chevron-down":"chevron-up")}</th><th>Status</th><th class="c">Actions</th></tr></thead>
-    <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id?"sel":""}">
+  <section class="tcard">${ui.sel.size?`<div class="bulk"><b>${ui.sel.size} selected</b><button class="btn sec sm" data-bulk="message">${I("message-circle")}Message</button><button class="btn sec sm" data-bulk="tier">${I("crown")}Change tier</button><button class="btn sec sm" data-bulk="warn">${I("triangle-alert")}Issue warning</button><button class="btn dan-o sm" data-bulk="suspend">${I("ban")}Suspend</button><button class="btn ghost sm" data-bulk="clear" style="margin-left:auto">Clear selection</button></div>`:""}<div class="tw"><table>
+    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Tier</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th class="sort" id="sortJoined">Joined ${I(ui.sort==="desc"?"chevron-down":"chevron-up")}</th><th>Status</th><th class="c">Actions</th></tr></thead>
+    <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
+      <td class="cb"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></td>
       <td><div class="who">${avatar(c)}<div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
       <td>${tierB(c.tier)}</td>
       <td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>
-      <td class="c">${c.apps}</td>
       <td class="c">${c.approval==null?"—":c.approval+"%"}</td>
       <td class="c">${c.late?`<span class="chip red">${c.late} late</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
+      <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
+      <td class="c">${c.sus?`<span class="chip red">${I("ban")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):"—"}</td>
-      <td>${c.joined}</td>
+      <td style="white-space:nowrap">${c.joined}</td>
       <td><span class="stat ${stCls(c.status)}">${c.status}</span></td>
-      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="10"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div>
+      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="12"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div>
     <div class="pg"><span class="info">Showing ${rows.length} sample creators of 351</span><div class="pages"><button aria-label="Previous">‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>36</button><button aria-label="Next">›</button></div></div>
   </section>
   <p class="note">Sample data for design review. Counts in tabs and cards come from the dev admin.</p>`;
 }
-function rowMenu(c){ return `<div class="pop r" role="menu" style="text-align:left">
+function rowMenu(c){ return `<div class="pop r fx" id="rowPop" role="menu" style="text-align:left">
   <button data-open="${c.id}">${I("user")}View profile</button><button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
-  <button data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button data-toast="Password instructions sent by SMS">${I("key-round")}Send password instructions</button><hr>
+  <button data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button data-act="warn" data-id="${c.id}">${I("triangle-alert")}Issue warning</button><button data-toast="Password instructions sent by SMS">${I("key-round")}Send password instructions</button><hr>
   ${c.status==="Suspended"?`<button data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="d" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>`; }
 
 /* ---------- Drawer ---------- */
@@ -363,17 +380,17 @@ function drawer(){
     ${[["Autumn skincare drop","Glowly","Approved","Nov 20"],["Ramadan iftar set","Bean & Co.","In review","Nov 28"],["Holiday unboxing","Nova Tech","Applied","—"]].slice(0,c.concepts?3:0).map(([p,b,s,d])=>`<tr><td><b>${p}</b></td><td>${b}</td><td><span class="chip ${s==="Approved"?"green":s==="In review"?"amber":"grey"}" style="height:24px;font-size:12px">${s}</span></td><td>${d}</td></tr>`).join("")||`<tr><td colspan="4"><div class="empty">No projects yet</div></td></tr>`}</tbody></table>`;
   else if(t==="Payouts") { const base=tiers[c.tier-1].price; body=`<table class="mini"><thead><tr><th>Concept</th><th>Tier price</th><th>Adjustment</th><th>Paid</th><th>Status</th></tr></thead><tbody>
     ${c.concepts?[["Day 2 delivery",base,rules.bonus,"Paid"],["Day 4 delivery",base,0,"Paid"],["Day 6 delivery",base,-rules.ded,"Due Dec 1"]].map(([n,b,a,s])=>`<tr><td>${n}</td><td>${fmt(b)}</td><td style="color:${a>0?"var(--green-text)":a<0?"var(--red)":"var(--t3)"}">${a>0?"+":a<0?"−":"±"}${fmt(Math.abs(a))}</td><td><b>${fmt(b+a)}</b></td><td><span class="chip ${s==="Paid"?"green":"amber"}" style="height:24px;font-size:12px">${s}</span></td></tr>`).join(""):`<tr><td colspan="5"><div class="empty">No payouts yet</div></td></tr>`}</tbody></table><p class="note" style="margin-top:10px">Amounts in EGP. Adjustments follow Bonus &amp; deductions rules.</p>`; }
-  else body=`<div class="tl">${R.filter(r=>r.c===c.id).map(r=>`<div style="--c:var(--${r.status==="Approved"?"green":r.status==="Rejected"?"red":"amber"})"><span><b>${r.type} ${r.status.toLowerCase()}</b><small>${r.at} · ${r.by} · “${esc(r.reason)}”</small></span></div>`).join("")}<div style="--c:var(--brand-text)"><span><b>Account created</b><small>${c.joined}</small></span></div></div>`;
+  else body=`<div class="tl">${(c.log||[]).map(x=>`<div style="--c:var(--amber)"><span><b>Warning issued</b><small>${x.at} · ${esc(x.why)}</small></span></div>`).join("")}${Array.from({length:Math.max(0,c.warn-(c.log||[]).length)},(_,i)=>`<div style="--c:var(--amber)"><span><b>Warning issued</b><small>Oct ${20-i*6}, 2026 · Late delivery on a brand project</small></span></div>`).join("")}${R.filter(r=>r.c===c.id).map(r=>`<div style="--c:var(--${r.status==="Approved"?"green":r.status==="Rejected"?"red":"amber"})"><span><b>${r.type} ${r.status.toLowerCase()}</b><small>${r.at} · ${r.by} · “${esc(r.reason)}”</small></span></div>`).join("")}<div style="--c:var(--brand-text)"><span><b>Account created</b><small>${c.joined}</small></span></div></div>`;
   return `<div class="scrim" data-close></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(c.name||"Unnamed creator")}">
     <div class="dh">${c.face?`<img class="big" src="${A("face-"+c.face)}" alt="">`:`<span class="big">?</span>`}
       <div style="min-width:0"><h2>${esc(c.name||"Unnamed creator")}${c.v?I("badge-check"):""}</h2><p>${c.niche?`${c.niche} · ${esc(c.city)} · `:""}Joined ${c.joined}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${tierB(c.tier)}<span class="stat ${stCls(c.status)}">${c.status}</span></div></div>
       <button class="dots x" data-close aria-label="Close profile">${I("x")}</button></div>
-    <div class="dact"><button class="btn sec sm" data-toast="WhatsApp template sent to ${esc(c.phone)}">${I("message-circle")}Message</button><button class="btn sec sm" data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button><button class="btn sec sm" data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button>
+    <div class="dact"><button class="btn sec sm" data-toast="WhatsApp template sent to ${esc(c.phone)}">${I("message-circle")}Message</button><button class="btn sec sm" data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button><button class="btn sec sm" data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button class="btn sec sm" data-act="warn" data-id="${c.id}">${I("triangle-alert")}Warn</button>
       ${c.status==="Suspended"?`<button class="btn sec sm" data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="btn dan-o sm" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>
-    <div class="kp"><div><span>Concepts</span><b>${c.concepts}</b></div><div><span>Approval</span><b>${c.approval==null?"—":c.approval+"%"}</b></div><div><span>Late</span><b style="color:${c.late?"var(--red)":"inherit"}">${c.late}</b></div><div><span>Earned</span><b>${c.earn?egp(c.earn):"—"}</b></div></div>
+    <div class="kp"><div><span>Concepts</span><b>${c.concepts}</b></div><div><span>Approval</span><b>${c.approval==null?"—":c.approval+"%"}</b></div><div><span>Earned</span><b>${c.earn?egp(c.earn):"—"}</b></div><div><span>Warnings</span><b style="color:${c.warn?"var(--amber)":"inherit"}">${c.warn}</b></div><div><span>Suspensions</span><b style="color:${c.sus?"var(--red)":"inherit"}">${c.sus}</b></div></div>
     ${nt?`<div style="padding:14px 24px 0"><span class="prog"><span class="b" style="width:120px"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need} concepts to Tier ${c.tier+1}</em></span></span></div>`:""}
-    <div class="dtabs"><div class="tabs" role="tablist" style="gap:22px">${tabs.map(x=>`<button role="tab" data-dtab="${x}" aria-selected="${t===x}" style="font-size:15px">${x}</button>`).join("")}</div></div>
+    <div class="dtabs"><div class="tabs" role="tablist" style="gap:22px">${tabs.map(x=>`<button role="tab" data-dtab="${x}" aria-selected="${t===x}" style="font-size:13px">${x}</button>`).join("")}</div></div>
     <div class="dbody">${body}</div>
   </aside>`;
 }
@@ -390,7 +407,7 @@ function vRequests(){
   return `
   <div class="ph"><h1>Status requests</h1><button class="btn pri" data-toast="New request form">${I("plus")}<span class="lbl">New request</span></button></div>
   <div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-rtab="${t}" aria-selected="${ui.rtab===t}">${t} (${n})</button>`).join("")}</div>
-  <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.ratt===k?"on":""}" data-ratt="${k}"><span class="h">${l}${I("chevron-right")}</span><b>${n}</b></button>`).join("")}</div>
+  <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.ratt===k?"on":""}" data-ratt="${k}" aria-pressed="${ui.ratt===k}"><span class="h">${l}</span><b>${n}</b></button>`).join("")}</div>
   <div class="fl"><label class="search">${I("search")}<input id="rq" value="${esc(ui.rq)}" placeholder="Search creator or reason"></label>${dd("rtype","Request type",["Any","Activation","Suspension"])}</div>
   <section class="tcard"><div class="tw"><table>
     <thead><tr><th>Creator</th><th>Type</th><th>Reason</th><th>Requested by</th><th class="sort">Requested ${I("chevron-down")}</th><th>Auto-decision</th><th>Status</th><th class="c">Actions</th></tr></thead>
@@ -488,6 +505,17 @@ function tierModal(c){
   $("#tf").onsubmit=e=>{ if(e.submitter.value!=="ok") return; if(!new FormData(e.target).get("reason").trim()){e.preventDefault();toast("Add a reason for the change");return;} c.tier=pick; render(); toast(`${c.name||"Creator"} moved to Tier ${pick}`); };
 }
 
+function warnModal(list){
+  const one=list.length===1, c=list[0];
+  openModal(`<form method="dialog" id="wf"><div class="mh"><h3>Issue warning${one?` · ${esc(c.name||"Unnamed creator")}`:` · ${list.length} creators`}</h3><button class="dots" value="cancel" aria-label="Close">${I("x")}</button></div>
+  <div class="mb">${one?`<p style="margin:0;color:var(--t2)">Current record: <b>${c.warn}</b> warning${c.warn===1?"":"s"} and <b>${c.sus}</b> suspension${c.sus===1?"":"s"}.</p>${c.warn>=2?`<span class="chip amber" style="justify-self:start">${I("triangle-alert")}A third warning usually leads to suspension</span>`:""}`:""}
+  <div class="opts">${["Late delivery","Brief not followed","Unprofessional communication","Missed revision"].map(x=>`<button type="button" aria-pressed="false" data-why="${x}">${x}</button>`).join("")}</div>
+  <label class="fld"><span>Note to creator</span><textarea name="note" placeholder="Optional details, sent on WhatsApp"></textarea></label></div>
+  <div class="mf"><button class="btn ghost" value="cancel">Cancel</button><button class="btn pri" value="ok">Issue warning</button></div></form>`);
+  let why=""; $$("[data-why]",M).forEach(b=>b.onclick=()=>{why=b.dataset.why;$$("[data-why]",M).forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#wf").onsubmit=e=>{ if(e.submitter.value!=="ok") return; const note=new FormData(e.target).get("note").trim(); if(!why&&!note){e.preventDefault();toast("Choose a reason or write a note");return;}
+    list.forEach(x=>{x.warn++;(x.log=x.log||[]).unshift({at:"Nov 28, 2026",why:why||note});}); ui.sel.clear(); render(); toast(one?`Warning issued to ${c.name||"creator"}`:`Warning issued to ${list.length} creators`); };
+}
 /* ---------- Router ---------- */
 const routes={creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
 function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:"creators",open:m[1]}; return {r:routes[h]?h:"creators",open:null}; }
@@ -498,14 +526,20 @@ function render(keep){
   $$(".ri[data-r]").forEach(n=>n.dataset.r===r?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending").length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
   $("#drawerRoot").innerHTML=drawer(); document.body.style.overflow=open?"hidden":"";
+  const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
+  const rp=$("#rowPop"); if(rp){ const btn=$(`[data-rowmenu="${ui.pop.slice(4)}"]`); const r=btn.getBoundingClientRect(); const h=rp.offsetHeight; const below=innerHeight-r.bottom>h+12; rp.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+"px"; rp.style.right=Math.max(8,innerWidth-r.right)+"px"; }
   if(keep&&fid){ let el=document.getElementById(fid); if(!el&&fid.startsWith("t-")){const [,i,k]=fid.split("-");el=$(`[data-tier="${i}"][data-k="${k}"]`);} if(!el&&fid.startsWith("r-")) el=$(`[data-rule="${fid.slice(2)}"]`); if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}} }
 }
 let lastList="creators";
+addEventListener("scroll",()=>{ if(ui.pop&&ui.pop.startsWith("row-")){ ui.pop=null; render(); } },{passive:true});
 addEventListener("hashchange",()=>{ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open) lastList=r; render(); if(!open) scrollTo(0,0); });
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
+  if(e.target.matches(".ck")) { e.stopPropagation(); return; }
+  const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
+    if(k==="clear"){ui.sel.clear();render();} else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") confirmModal(`Suspend ${list.length} creators?`,"They won’t be able to apply to projects until reactivated.","Suspend creators","dan",()=>{list.forEach(c=>{c.status="Suspended";c.sus++});ui.sel.clear();render();toast(`${list.length} creators suspended`);}); return; }
   const t=e.target.closest("[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
@@ -534,7 +568,8 @@ function act(a,id){
   if(a==="new") creatorForm(null);
   else if(a==="edit") creatorForm(c);
   else if(a==="tier") tierModal(c);
-  else if(a==="suspend") confirmModal(`Suspend ${esc(c.name||"this creator")}?`,"They won’t be able to apply to projects until reactivated. Projects in progress stay open.","Suspend creator","dan",()=>{ c.status="Suspended"; render(); toast(`${c.name||"Creator"} suspended`); });
+  else if(a==="suspend") confirmModal(`Suspend ${esc(c.name||"this creator")}?`,`They won’t be able to apply to projects until reactivated. This will be suspension #${c.sus+1} on their record.`,"Suspend creator","dan",()=>{ c.status="Suspended"; c.sus++; render(); toast(`${c.name||"Creator"} suspended`); });
+  else if(a==="warn") warnModal([c]);
   else if(a==="activate"){ c.status="Active"; render(); toast(`${c.name||"Creator"} reactivated`); }
   else if(a==="delete"){ M.close(); confirmModal("Delete creator permanently?",`Type <b>DELETE</b> to remove ${esc(c.name||"this creator")}, their applications and payout history.`,"Delete forever","dan",ev=>{ if(new FormData(ev.target).get("confirm")!=="DELETE"){toast("Type DELETE to confirm");return false;} C.splice(C.indexOf(c),1); location.hash="creators"; toast("Creator deleted"); },`<label class="inp"><input name="confirm" placeholder="DELETE" autocomplete="off"></label>`); }
   else if(a==="save-tiers"){ ui.tDirty=false; render(); toast("Tier settings saved"); }
@@ -548,7 +583,7 @@ document.addEventListener("input",e=>{
   else if(t.dataset.tier!==undefined){ const v=parseInt(t.value,10); if(!isNaN(v)){ tiers[+t.dataset.tier][t.dataset.k]=v; ui.tDirty=true; render(true);} }
   else if(t.dataset.rule){ const v=parseInt(t.value,10); if(!isNaN(v)){ rules[t.dataset.rule]=v; ui.bDirty=true; render(true);} }
 });
-document.addEventListener("change",e=>{ if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
+document.addEventListener("change",e=>{ const t=e.target; if(t.id==="selAll"){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); ids.forEach(id=>t.checked?ui.sel.add(id):ui.sel.delete(id)); render(); return; } if(t.dataset.sel){ t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel); render(); return; } if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();($("#q")||$("#rq"))?.focus();} });
 
 /* ---------- Theme ---------- */
