@@ -156,7 +156,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .chip svg{width:13px;height:13px}
 .chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
 .chip.red{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}.chip.amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
-.chip.green{background:var(--green-soft);color:var(--green-text);border-color:var(--green-line)}.chip.brand{background:var(--brand-soft);color:var(--brand-text)}.chip.grey{background:var(--head);color:var(--t2)}.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.chip.green{background:var(--green-soft);color:var(--green-text);border-color:var(--green-line)}.chip.brand{background:var(--brand-soft);color:var(--brand-text)}.chip.grey{background:var(--head);color:var(--t2);border-color:var(--line)}.chip.blue{background:var(--blue-soft);color:var(--blue)}
 .tier{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid var(--line-2);color:var(--t2);background:var(--surface);white-space:nowrap}
 .tier i{display:inline-flex;align-items:flex-end;gap:2px;height:11px}.tier i u{width:3px;border-radius:1px;background:currentColor}
 .tier i u:nth-child(1){height:5px}.tier i u:nth-child(2){height:8px}.tier i u:nth-child(3){height:11px}
@@ -189,7 +189,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .kpi .h span.ic svg{width:20px;height:20px}
 .kpi b{font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.8px}
 .kpi .d{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);flex-wrap:wrap}
-.kpi .sp2{position:absolute;right:20px;top:72px;width:72px;height:26px;color:var(--green)}.kpi .sp2.dn{color:var(--red-solid)}
+.kpi .sp2{position:absolute;right:20px;top:72px;width:72px;height:26px;color:var(--green)}.kpi .sp2.dn{color:var(--red-solid)}.kpi .sp2.nt{color:var(--brand-text)}
 .kpi.hero{background:var(--hero);border-color:var(--hero);color:#fff}
 .kpi.hero .h{color:rgba(255,255,255,.85)}.kpi.hero .d{color:rgba(255,255,255,.85)}
 .kpi.hero .h span.ic{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -206,8 +206,8 @@ tbody tr.sel td{background:var(--brand-soft)}
 .seg button{height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--t2);font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
 .seg button[aria-selected=true]{background:var(--surface);color:var(--t1);box-shadow:0 1px 3px rgba(16,24,40,.1)}
 .seg .n{min-width:22px;height:20px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:600;display:grid;place-items:center;background:var(--brand);color:var(--accent)}.seg .n.r{background:var(--red-solid);color:#fff}
-.ptw{padding:0 14px 8px;overflow-x:auto}
-.ptab{min-width:680px}.ptab td.e,.ptab th:last-child{padding-right:16px;white-space:nowrap}
+.ptw{padding:0 14px 8px}
+.ptab{min-width:0;table-layout:auto}.ptab td,.ptab th{white-space:nowrap}.ptab td:first-child{white-space:normal}.ptab td.e,.ptab th:last-child{padding-right:16px;white-space:nowrap}
 .ptab th{height:40px;background:var(--head);border:0;font-size:12px;color:var(--t3)}
 .ptab th:first-child{border-radius:12px 0 0 12px}.ptab th:last-child{border-radius:0 12px 12px 0}
 .ptab td{height:72px}
@@ -229,8 +229,12 @@ tbody tr.sel td{background:var(--brand-soft)}
 .tdist{display:flex;flex-direction:column;gap:14px;padding:0 22px 22px}
 .tdist .r{display:grid;grid-template-columns:76px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:13px}
 .tdist .bar2{height:8px;border-radius:4px;background:var(--head);overflow:hidden}.tdist .bar2 i{display:block;height:100%;border-radius:4px}
-.greet small{display:block;color:var(--t3);font-size:14px;font-weight:400;letter-spacing:0;margin-top:4px}
+.greet small{display:block;line-height:20px;color:var(--t3);font-size:14px;font-weight:400;letter-spacing:0;margin-top:4px}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.ptab .h-war{display:none}}
+@media (max-width:700px){.ptab .h-rate{display:none}}
+@media (max-width:600px){.ptab .h-del{display:none}}
+@media (max-width:480px){.ptab th:nth-child(2),.ptab td:nth-child(2){display:none}.ptw{padding:0 6px 8px}}
 @media (max-width:1380px){.ov{grid-template-columns:minmax(0,1fr)}.ov .side2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
 @media (max-width:560px){.kpis{grid-template-columns:1fr}.kpi.hero b{font-size:38px}}
 /* Cards / settings */
@@ -470,7 +474,7 @@ function drawer(){
 }
 
 /* ---------- Overview ---------- */
-function spark(pts,dn){ const mx=Math.max(...pts),mn=Math.min(...pts); const d=pts.map((v,i)=>`${(i/(pts.length-1)*72).toFixed(1)},${(24-(v-mn)/(mx-mn||1)*20).toFixed(1)}`).join(" "); return `<svg class="sp2${dn?" dn":""}" viewBox="0 0 72 26" aria-hidden="true"><polyline points="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+function spark(pts,dn){ const mx=Math.max(...pts),mn=Math.min(...pts); const d=pts.map((v,i)=>`${(i/(pts.length-1)*72).toFixed(1)},${(24-(v-mn)/(mx-mn||1)*20).toFixed(1)}`).join(" "); return `<svg class="sp2${dn?" "+dn:""}" viewBox="0 0 72 26" aria-hidden="true"><polyline points="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, DEL={mariam:1.8,yara:2.1,nour:2.3,salma:2.9,mona:3.1,lina:4.2,hany:1.5};
 function vOverview(){
   const pend=R.filter(r=>r.status==="Pending");
@@ -489,18 +493,18 @@ function vOverview(){
     <div class="kpi"><span class="h">Active creators<span class="ic">${I("users")}</span></span><b>318</b><span class="d"><span class="chip green">+12</span>new · 351 total</span>${spark([290,294,297,301,305,309,313,318])}</div>
     <div class="kpi"><span class="h">Concepts delivered<span class="ic">${I("square-play")}</span></span><b>1,284</b><span class="d"><span class="chip green">+18%</span>vs last month</span>${spark([40,46,44,52,58,55,64,70])}</div>
     <div class="kpi"><span class="h">First-pass approval<span class="ic">${I("badge-check")}</span></span><b>87%</b><span class="d"><span class="chip green">+3 pts</span>vs last month</span>${spark([80,82,81,84,83,85,86,87])}</div>
-    <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><b>EGP 64K</b><span class="d"><span class="chip red">+9%</span>vs last month</span>${spark([50,52,51,55,57,58,60,64],1)}</div>
+    <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><b>EGP 64K</b><span class="d"><span class="chip grey">↑ 9%</span>vs last month</span>${spark([50,52,51,55,57,58,60,64],"nt")}</div>
   </div>
   <div class="ov">
     <section class="pc">
       <div class="panel-h"><h2>Creator performance</h2>
         <div class="seg" role="tablist" aria-label="Filter creators">${[["All active",0,""],["Top performing",22,""],["Underperforming",7,"r"]].map(([t,n,c])=>`<button role="tab" data-oseg="${t}" aria-selected="${seg===t}">${t}${n?`<span class="n ${c}">${n}</span>`:""}</button>`).join("")}</div></div>
-      <div class="ptw"><table class="ptab"><thead><tr><th>Creator</th><th class="c">Concepts</th><th class="c">Approval</th><th class="c">Avg. delivery</th><th>Rating</th><th class="c">Warnings</th><th>Earnings</th></tr></thead>
+      <div class="ptw"><table class="ptab"><thead><tr><th>Creator</th><th class="c">Concepts</th><th class="c">Approval</th><th class="c h-del">Avg. delivery</th><th class="h-rate">Rating</th><th class="c h-war">Warnings</th><th>Earnings</th></tr></thead>
       <tbody>${rows.map(c=>{const dl=DEL[c.id]||2;return `<tr data-open="${c.id}"><td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b>${tierB(c.tier)}</div></div></td><td class="c">${c.concepts}</td>
         <td class="c"><span class="chip ${c.approval>=85?"green":c.approval>=70?"amber":"red"}">${c.approval}%</span></td>
-        <td class="c"><span class="chip ${dl<2.2?"green":dl<3.5?"amber":"red"}">${dl.toFixed(1)} days</span></td>
-        <td><span class="rate">${I("star")}${(RATE[c.id]||4.5).toFixed(1)}</span></td>
-        <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">—</span>`}</td>
+        <td class="c h-del"><span class="chip ${dl<2.2?"green":dl<3.5?"amber":"red"}">${dl.toFixed(1)} days</span></td>
+        <td class="h-rate"><span class="rate">${I("star")}${(RATE[c.id]||4.5).toFixed(1)}</span></td>
+        <td class="c h-war">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">—</span>`}</td>
         <td class="e">${(c.earn/1000).toFixed(1).replace(/\.0$/,"")}K</td></tr>`}).join("")||`<tr><td colspan="7"><div class="empty">No creators in this view</div></td></tr>`}</tbody></table></div>
       <div style="padding:4px 16px 16px"><a class="allq" href="#creators">View all creators ${I("arrow-right")}</a></div>
     </section>
