@@ -8,10 +8,10 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 ## Screens
 | Route | Screen |
 |---|---|
-| `#overview` (home) | Overview, built from Gamal's draft and extended: greeting with date-range / brand filters and Export report; 4 identical KPI cards (Active creators, Concepts, Approval, Payouts), each with a trend sparkline; Creator performance with a segmented All / Top / Underperforming control, tier badge under each name, approval and delivery chips, rating, warnings and earnings; Needs your attention with round approve/reject buttons and auto-approve countdown; Next payout run card; Creators by tier |
+| `#overview` (home) | Overview, built from Gamal's draft and extended: greeting with date-range / brand filters and Export report; 4 identical KPI cards (Active creators, Concepts, Approval, Payouts), each with a trend sparkline; Creator performance with a segmented All / Top / Underperforming control, tier badge under each name, approval and delivery chips, rating, warnings and earnings; Needs your approval: admin-raised status changes ("Suspend Salma Fathy · Raised by Ops Team") with round approve/reject buttons and an auto-approve countdown; Next payout run card; Creators by tier |
 | `#creators` | Creators list: checkboxes + bulk bar (message, change tier, warn, suspend), warnings and suspensions columns, Active / Needs review / Suspended / All tabs, 3 attention cards, search + pill filters, table with next-tier progress, delivery chips, status dots and a row menu |
 | `#creator-<id>` | Creator profile side panel: stats, next-tier progress, tabs for Overview / Content / Projects / Payouts / Activity, and Message / Edit / Change tier / Suspend |
-| `#status-requests` | Pending / Approved / Rejected / All, auto-decision countdown chips, inline Approve and Reject (with reason) |
+| `#status-requests` | Admin-raised activations and suspensions (creators can never request a suspension; a second admin approves). Pending / Approved / Rejected / All, auto-decision countdown chips, inline Approve and Reject (with reason) |
 | `#tier-settings` | Tier ladder with live validation, plus an editable table of ranges and prices |
 | `#bonus-deductions` | Summary cards, delivery-day timeline, rules table, payout preview |
 | Dialogs | Add / Edit creator, Change tier (with reason), Suspend confirm, Delete (type DELETE), Reject reason |

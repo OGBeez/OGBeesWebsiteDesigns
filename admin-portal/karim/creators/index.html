@@ -383,6 +383,7 @@ const R=[
  {id:42,c:"mona",type:"Activation",reason:"Payout details missing",by:"Super Admin",at:"Oct 13, 2026",left:"Oct 15, 17:25",status:"Rejected"}];
 const ui={orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"Active",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id);
+const verb=r=>r.type==="Suspension"?"Suspend":"Activate";
 const tierB=t=>`<span class="tier t${t}"><i><u></u><u></u><u></u></i>Tier ${t}</span>`;
 const stCls=s=>s==="Suspended"?"s-sus":s==="Needs review"?"s-rev":s==="Incomplete"?"s-inc":"";
 const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q">?</span>`}</span>`;
@@ -509,8 +510,8 @@ function vOverview(){
       <div style="padding:4px 16px 16px"><a class="allq" href="#creators">View all creators ${I("arrow-right")}</a></div>
     </section>
     <div class="side2">
-      <section class="pc"><div class="panel-h"><h2>Needs your attention</h2><span class="chip amber">${pend.length}</span></div>
-        <div class="att2">${pend.map(r=>{const c=cOf(r.c);return `<div class="qi">${avatar(c)}<div class="tx"><b>${esc(c.name)}</b><small>${r.type} request · #${r.id}</small><small class="when${r.urgent?" u":""}">${I("clock")}Auto-approves ${r.left}</small></div><button class="ib no" data-reject="${r.id}" aria-label="Reject ${r.type} for ${esc(c.name)}">${I("x")}</button><button class="ib ok" data-approve="${r.id}" aria-label="Approve ${r.type} for ${esc(c.name)}">${I("check")}</button></div>`}).join("")||`<div class="empty" style="padding:24px 0"><b>All caught up</b>No requests waiting on you.</div>`}
+      <section class="pc"><div class="panel-h"><h2>Needs your approval</h2><span class="chip amber">${pend.length}</span></div>
+        <div class="att2">${pend.map(r=>{const c=cOf(r.c);return `<div class="qi">${avatar(c)}<div class="tx"><b>${verb(r)} ${esc(c.name)}</b><small>Raised by ${r.by}</small><small class="when${r.urgent?" u":""}">${I("clock")}Auto-approves ${r.left}</small></div><button class="ib no" data-reject="${r.id}" aria-label="Reject: ${verb(r)} ${esc(c.name)}">${I("x")}</button><button class="ib ok" data-approve="${r.id}" aria-label="Approve: ${verb(r)} ${esc(c.name)}">${I("check")}</button></div>`}).join("")||`<div class="empty" style="padding:24px 0"><b>All caught up</b>No requests waiting on you.</div>`}
         <a href="#status-requests" class="allq">Open status requests ${I("arrow-right")}</a></div>
         <div class="pay"><div class="t">${I("wallet")}Next payout run<span>Dec 1</span></div><div class="amt">EGP 64,050</div><p>118 creators · 2 with bonus holds · 12 missing payout details</p><button class="btn pri" data-toast="Payout review opens here">Review payouts</button></div></section>
       <section class="pc"><div class="panel-h"><h2>Creators by tier</h2><a href="#tier-settings">Tier settings</a></div>
@@ -527,24 +528,24 @@ function vRequests(){
   if(ui.ratt==="urgent") rows=rows.filter(r=>r.urgent&&r.status==="Pending"); if(ui.ratt==="act") rows=rows.filter(r=>r.type==="Activation"); if(ui.ratt==="sus") rows=rows.filter(r=>r.type==="Suspension");
   if(ui.rtype!=="Any") rows=rows.filter(r=>r.type===ui.rtype);
   const q=ui.rq.trim().toLowerCase(); if(q) rows=rows.filter(r=>(cOf(r.c).name+" "+r.reason).toLowerCase().includes(q));
-  const cards=[["urgent","Auto-decide in under 24h",pend.filter(r=>r.urgent).length],["act","Activation requests",pend.filter(r=>r.type==="Activation").length],["sus","Suspension requests",pend.filter(r=>r.type==="Suspension").length]];
+  const cards=[["urgent","Auto-decide in under 24h",pend.filter(r=>r.urgent).length],["act","Activations to approve",pend.filter(r=>r.type==="Activation").length],["sus","Suspensions to approve",pend.filter(r=>r.type==="Suspension").length]];
   return `
-  <div class="ph"><h1>Status requests</h1><button class="btn pri" data-toast="New request form">${I("plus")}<span class="lbl">New request</span></button></div>
+  <div class="ph"><h1 class="greet">Status requests<small>Activations and suspensions raised by admins. A second admin approves or rejects them.</small></h1><button class="btn pri" data-toast="Raise a status change for a creator">${I("plus")}<span class="lbl">Raise request</span></button></div>
   <div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-rtab="${t}" aria-selected="${ui.rtab===t}">${t} (${n})</button>`).join("")}</div>
   <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.ratt===k?"on":""}" data-ratt="${k}" aria-pressed="${ui.ratt===k}"><span class="h">${l}</span><b>${n}</b></button>`).join("")}</div>
-  <div class="fl"><label class="search">${I("search")}<input id="rq" value="${esc(ui.rq)}" placeholder="Search creator or reason"></label>${dd("rtype","Request type",["Any","Activation","Suspension"])}</div>
+  <div class="fl"><label class="search">${I("search")}<input id="rq" value="${esc(ui.rq)}" placeholder="Search creator or reason"></label>${dd("rtype","Change",["Any","Activation","Suspension"])}</div>
   <section class="tcard"><div class="tw"><table>
-    <thead><tr><th>Creator</th><th>Type</th><th>Reason</th><th>Requested by</th><th class="sort">Requested ${I("chevron-down")}</th><th>Auto-decision</th><th>Status</th><th class="c">Actions</th></tr></thead>
+    <thead><tr><th>Creator</th><th>Change</th><th>Reason</th><th>Raised by</th><th class="sort">Raised ${I("chevron-down")}</th><th>Auto-decision</th><th>Status</th><th class="c">Actions</th></tr></thead>
     <tbody>${rows.map(r=>{const c=cOf(r.c);return `<tr>
       <td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b><small>Request #${r.id}</small></div></div></td>
-      <td><span class="chip ${r.type==="Activation"?"brand":"amber"}">${r.type}</span></td>
+      <td><span class="chip ${r.type==="Activation"?"green":"red"}">${verb(r)}</span></td>
       <td style="max-width:240px"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--t2)" title="${esc(r.reason)}" dir="auto">${esc(r.reason)}</span></td>
       <td style="color:var(--t2)">${r.by}</td><td>${r.at}</td>
       <td>${r.status==="Pending"?`<span class="chip ${r.urgent?"red":"amber"}">${I("clock")}${r.left}</span>`:`<span style="color:var(--t3)">${r.left}</span>`}</td>
       <td><span class="stat ${r.status==="Pending"?"s-rev":r.status==="Rejected"?"s-sus":""}">${r.status}</span></td>
       <td class="c" style="white-space:nowrap">${r.status==="Pending"?`<button class="btn sec sm" data-reject="${r.id}">Reject</button> <button class="btn pri sm" data-approve="${r.id}">Approve</button>`:`<button class="dots" data-toast="View request #${r.id}" aria-label="More">${I("ellipsis")}</button>`}</td></tr>`}).join("")||`<tr><td colspan="8"><div class="empty"><b>Nothing here</b>All caught up.</div></td></tr>`}</tbody></table></div>
     <div class="pg"><span class="info">${rows.length} requests</span></div></section>
-  <p class="note">Pending requests are approved automatically 4 days after they’re created unless an admin decides first.</p>`;
+  <p class="note">Creators can’t raise these: only admins can. A pending request is approved automatically 4 days after it’s raised unless another admin decides first.</p>`;
 }
 
 /* ---------- Tier settings ---------- */
@@ -680,8 +681,8 @@ document.addEventListener("click",e=>{
   else if(d.dtab){ ui.dtab=d.dtab; render(); }
   else if(d.rtab){ ui.rtab=d.rtab; ui.ratt=null; render(); }
   else if(d.ratt){ ui.ratt=ui.ratt===d.ratt?null:d.ratt; ui.rtab="Pending"; render(); }
-  else if(d.approve){ const r=R.find(x=>x.id==d.approve); r.status="Approved"; r.left="Today"; const c=cOf(r.c); if(r.type==="Activation") c.status="Active"; else c.status="Suspended"; render(); toast(`Request #${r.id} approved`); }
-  else if(d.reject){ const r=R.find(x=>x.id==d.reject); confirmModal(`Reject request #${r.id}`,`${esc(cOf(r.c).name)} · ${r.type}. The creator will see the reason.`,"Reject request","dan",ev=>{ const why=new FormData(ev.target).get("why")||($(".opts [aria-pressed=true]",M)||{}).textContent; if(!why||!String(why).trim()){toast("Choose or write a reason");return false;} r.status="Rejected"; r.left="Today"; render(); toast(`Request #${r.id} rejected`); },
+  else if(d.approve){ const r=R.find(x=>x.id==d.approve); r.status="Approved"; r.left="Today"; const c=cOf(r.c); if(r.type==="Activation") c.status="Active"; else c.status="Suspended"; render(); toast(`${verb(r)==="Suspend"?"Suspended":"Activated"} ${cOf(r.c).name} · request #${r.id} approved`); }
+  else if(d.reject){ const r=R.find(x=>x.id==d.reject); confirmModal(`Reject request #${r.id}`,`${verb(r)} ${esc(cOf(r.c).name)} · raised by ${r.by}. ${r.by} will see your reason.`,"Reject request","dan",ev=>{ const why=new FormData(ev.target).get("why")||($(".opts [aria-pressed=true]",M)||{}).textContent; if(!why||!String(why).trim()){toast("Choose or write a reason");return false;} r.status="Rejected"; r.left="Today"; render(); toast(`Request #${r.id} rejected`); },
       `<div class="opts">${["Missing documents","Payout details missing","Quality below standard"].map(x=>`<button type="button" aria-pressed="false" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${x}</button>`).join("")}</div><textarea name="why" placeholder="Or write a reason"></textarea>`); }
   else if(t.id==="sortJoined"){ ui.sort=ui.sort==="desc"?"asc":"desc"; render(); }
   else if(t.id==="menuBtn"){ $("#rail").classList.toggle("open"); }
@@ -722,7 +723,7 @@ function gRender(){
   gItems=[...cs.map(c=>({href:"#creator-"+c.id})),...rs.map(r=>({href:"#status-requests"}))]; gIdx=Math.min(gIdx,Math.max(0,gItems.length-1));
   let k=-1;
   pop.innerHTML=(cs.length?`<div class="gh">Creators</div>`+cs.map(c=>{k++;return `<a role="option" href="#creator-${c.id}" aria-selected="${k===gIdx}">${avatar(c)}<span class="tx"><b>${hl(c.name||"Unnamed creator",q)}</b><small>${c.niche?esc(c.niche)+" · ":""}${hl(c.phone,qd.length>=3?"":q)}</small></span>${tierB(c.tier)}</a>`}).join(""):"")
-    +(rs.length?`<div class="gh">Status requests</div>`+rs.map(r=>{k++;return `<a role="option" href="#status-requests" data-rtab-go="${r.status}" aria-selected="${k===gIdx}"><span class="ic2">${I("clipboard-check")}</span><span class="tx"><b>${r.type} · ${esc(cOf(r.c).name)}</b><small>#${r.id} · ${r.status}${r.status==="Pending"?" · auto "+r.left:""}</small></span></a>`}).join(""):"")
+    +(rs.length?`<div class="gh">Status requests</div>`+rs.map(r=>{k++;return `<a role="option" href="#status-requests" data-rtab-go="${r.status}" aria-selected="${k===gIdx}"><span class="ic2">${I("clipboard-check")}</span><span class="tx"><b>${verb(r)} ${esc(cOf(r.c).name)}</b><small>#${r.id} · ${r.status}${r.status==="Pending"?" · auto "+r.left:""}</small></span></a>`}).join(""):"")
     +(!cs.length&&!rs.length?`<div class="none">No results for “${esc(q)}”</div>`:"");
   pop.hidden=false; $("#gq").setAttribute("aria-expanded","true"); icons();
 }
