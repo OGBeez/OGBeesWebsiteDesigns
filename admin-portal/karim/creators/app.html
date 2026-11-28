@@ -328,6 +328,23 @@ tbody tr.sel td{background:var(--brand-soft)}
 .stp{height:22px;padding:2px 8px 2px 6px;border:1px solid var(--green-line);background:var(--green-soft);box-shadow:none}
 .stp.s-rev,.stp.s-inc{background:var(--amber-soft);border-color:var(--amber-line)}.stp.s-sus{background:var(--red-soft);border-color:var(--red-line)}
 @media (max-width:1366px){.fl2 .dd>button,.fl2 .fb,.frow .search.sm{height:38px;font-size:13px;padding:0 12px;gap:6px}.fl2 .seg.tb2 button,.fl2 .seg.md button{padding:0 10px;font-size:13px;height:34px}}
+/* results bar + view switcher (Cards / Table) */
+.rbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 -6px}
+.rbar .cnt{font-size:14px;color:var(--t2)}.rbar .cnt b{color:var(--t1);font-weight:600}.rbar .cnt .m{color:var(--t4)}
+.rbar .sp{flex:1}
+.rbar .srt{display:inline-flex;align-items:center;gap:8px}.rbar .srt .lb{font-size:13px;color:var(--t3)}
+.rbar .dd>button{height:36px;padding:0 12px;font-size:13px;border-color:transparent;background:transparent;color:var(--t1);font-weight:600}
+.rbar .dd>button:hover{background:var(--surface);border-color:var(--line)}
+.vt2{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--head);border:1px solid var(--line);isolation:isolate;flex:none}
+.vt2::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgba(16,24,40,.12),0 1px 2px rgba(16,24,40,.06);transition:transform .26s cubic-bezier(.3,.7,.3,1);z-index:-1}
+.vt2[data-v=list]::before{transform:translateX(100%)}
+.vt2 button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;min-width:92px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:13px;font-weight:500;color:var(--t3);cursor:pointer;transition:color .2s}
+.vt2 button svg{width:17px;height:17px}
+.vt2 button:hover{color:var(--t1)}
+.vt2 button[aria-checked=true]{color:var(--t1);font-weight:600}.vt2 button[aria-checked=true] svg{color:var(--brand-text)}
+@media (prefers-reduced-motion:reduce){.vt2::before{transition:none}}
+@media (max-width:560px){.rbar .srt .lb,.rbar .cnt .m{display:none}.vt2 button{min-width:0;padding:0 12px}}
+.frow .search.sm{max-width:340px}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -498,7 +515,7 @@ function creatorRows(){
   r.sort((a,b)=>k==="Newest"?d(b.joined)-d(a.joined):k==="Oldest"?d(a.joined)-d(b.joined):k==="Highest approval"?(b.approval??-1)-(a.approval??-1):k==="Most warnings"?(b.warn*2+b.sus*3)-(a.warn*2+a.sus*3):b.earn-a.earn);
   return r;
 }
-function viewSw(){ const v=ui.cview; return `<div class="vt" role="radiogroup" aria-label="Layout" data-v="${v}"><button role="radio" data-cview="grid" aria-checked="${v==="grid"}" tabindex="${v==="grid"?0:-1}" aria-label="Card view" data-tip="Cards">${I("grid")}</button><button role="radio" data-cview="list" aria-checked="${v==="list"}" tabindex="${v==="list"?0:-1}" aria-label="Table view" data-tip="Table">${I("list")}</button></div>`; }
+function viewSw(){ const v=ui.cview; return `<div class="vt2" role="radiogroup" aria-label="Layout" data-v="${v}"><button role="radio" data-cview="grid" aria-checked="${v==="grid"}" tabindex="${v==="grid"?0:-1}">${I("grid")}<span>Cards</span></button><button role="radio" data-cview="list" aria-checked="${v==="list"}" tabindex="${v==="list"?0:-1}">${I("list")}<span>Table</span></button></div>`; }
 function ccard(c){
   const has=c.ugc.length, rt=RATE[c.id];
   return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${esc(c.name||"Unnamed creator")}">
@@ -540,12 +557,9 @@ function vCreators(){
     ${dd("niche","Niche",["Any","Beauty","Food","Fashion","Lifestyle","Tech","Pets","Home"],0,"All niches")}
     ${dd("platform","Platform",["Any","Instagram","TikTok"],0,"All platforms")}
     ${dd("cstatus","Status",["Any","Active","Needs review","Suspended","Incomplete"],0,"All statuses")}
-    <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button>
-    ${viewSw()}</div>
-    <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Name, phone or ID"></label>
-    ${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</div></div>`;
-  const ai=`<div class="fl2"><label class="aibar">${I("magic")}<input id="aiq" placeholder="Describe the creators you need, e.g. Cairo beauty creators, Tier 2+, approval over 85%"><button class="btn pri sm" data-ai>Find creators</button></label>
-    ${viewSw()}</div>
+    <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button></div>
+    <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
+  const ai=`<div class="fl2"><label class="aibar">${I("magic")}<input id="aiq" placeholder="Describe the creators you need, e.g. Cairo beauty creators, Tier 2+, approval over 85%"><button class="btn pri sm" data-ai>Find creators</button></label></div>
     <div class="aisug">${["Top food creators in Giza","Tier 1 creators close to Tier 2","Creators with 2+ warnings","Fashion creators in the UAE"].map(x=>`<button data-aisug="${x}">${x}</button>`).join("")}</div>`;
   return `
   <div class="ph"><h1 class="greet">Creators<small>Add, vet and manage every creator producing UGC for OGBees brands.</small></h1>
@@ -554,6 +568,8 @@ function vCreators(){
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${c}</span></button>`).join("")}</div><span class="sp"></span>
     <div class="seg md" role="tablist" aria-label="Search mode"><button role="tab" data-cmode="filters" aria-selected="${ui.cmode==="filters"}">${I("filter")}Filters</button><button role="tab" data-cmode="ai" aria-selected="${ui.cmode==="ai"}">${I("magic")}AI search</button></div></div>
   ${ui.cmode==="ai"?ai:filters}
+  <div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator":"creators"}<span class="m"> · sample of 351</span></span><span class="sp"></span>
+    <span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</span>${viewSw()}</div>
   ${ui.cview==="grid"?grid:list}
   <div class="pgc"><span class="info">Showing ${rows.length} sample creators of 351</span><div class="pages"><button aria-label="Previous">‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>36</button><button aria-label="Next">›</button></div></div>
   <p class="note">Sample data for design review. Tab counts come from the dev admin.</p>`;
@@ -788,7 +804,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-cview],[data-cmode],[data-ai],[data-aisug],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
-  if(d.cview){ if(ui.cview===d.cview) return; const g=t.closest(".vt"); ui.cview=d.cview; ui.pop=null; try{localStorage.setItem("ogb-karim-cview",d.cview)}catch(err){} if(g){ g.dataset.v=d.cview; $$("button",g).forEach(b=>b.setAttribute("aria-checked",b===t)); setTimeout(()=>{ render(); $(`.vt [data-cview="${d.cview}"]`)?.focus(); },200); } else render(); }
+  if(d.cview){ if(ui.cview===d.cview) return; const g=t.closest(".vt2"); ui.cview=d.cview; ui.pop=null; try{localStorage.setItem("ogb-karim-cview",d.cview)}catch(err){} if(g){ g.dataset.v=d.cview; $$("button",g).forEach(b=>b.setAttribute("aria-checked",b===t)); setTimeout(()=>{ render(); $(`.vt2 [data-cview="${d.cview}"]`)?.focus(); },200); } else render(); }
   else if(d.cmode){ ui.cmode=d.cmode; render(); if(d.cmode==="ai") $("#aiq")?.focus(); }
   else if(d.aisug){ $("#aiq").value=d.aisug; $("#aiq").focus(); }
   else if(d.ai!==undefined){ e.preventDefault(); const q=$("#aiq").value.trim(); toast(q?`AI search: “${q}” (connects to the creator index)`:"Describe the creators you need"); }
@@ -834,7 +850,7 @@ document.addEventListener("input",e=>{
   else if(t.dataset.tier!==undefined){ const v=parseInt(t.value,10); if(!isNaN(v)){ tiers[+t.dataset.tier][t.dataset.k]=v; ui.tDirty=true; render(true);} }
   else if(t.dataset.rule){ const v=parseInt(t.value,10); if(!isNaN(v)){ rules[t.dataset.rule]=v; ui.bDirty=true; render(true);} }
 });
-document.addEventListener("keydown",e=>{ const b=e.target.closest&&e.target.closest(".vt [role=radio]"); if(b&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){ e.preventDefault(); const o=b.parentNode.querySelector(`[role=radio]:not([data-cview="${b.dataset.cview}"])`); o.click(); } });
+document.addEventListener("keydown",e=>{ const b=e.target.closest&&e.target.closest(".vt2 [role=radio]"); if(b&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){ e.preventDefault(); const o=b.parentNode.querySelector(`[role=radio]:not([data-cview="${b.dataset.cview}"])`); o.click(); } });
 document.addEventListener("change",e=>{ const t=e.target; if(t.id==="selAll"){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); ids.forEach(id=>t.checked?ui.sel.add(id):ui.sel.delete(id)); render(); return; } if(t.dataset.sel){ t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel); render(); return; } if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
 
