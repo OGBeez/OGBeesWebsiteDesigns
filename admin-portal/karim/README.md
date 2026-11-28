@@ -25,7 +25,7 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 
 ## OGBees Figma design system (applied Nov 28)
 - **Icons**: vuesax/linear (Iconsax) exported as SVG from the OGBees library and inlined as a sprite (`<symbol id="i-…">`, 1.5 stroke, `currentColor`). Lucide has been removed.
-- **Shell**: a floating white sidebar card (radius 24) holding the logo + Admin pill, *Creators* and *Brands* groups, and the active item as a solid teal pill with a lime icon. It collapses to a 76px rail, and the setting is remembered. The top row has a pill search (⌘K) and round 48px Messages, Notifications and Theme buttons, then the avatar. The sidebar footer has Settings, Help center and an account card (Gamal Admin · Super admin).
+- **Shell**: a floating white sidebar card (radius 24) holding the logo + Admin pill, *Creators* and *Brands* groups, and the active item as a light grey pill with dark text and a teal icon. It collapses to a 76px rail, and the setting is remembered. The top row has a pill search (⌘K) and round 48px Messages, Notifications and Theme buttons, then the avatar. The sidebar footer has Settings, Help center and an account card (Gamal Admin · Super admin).
 - **Buttons**: DS pills (radius 999, h40 / sm 34). Primary is teal `#004A43` with lime `#D6FF61` text (in dark mode, lime with dark text). Secondary is grey outline. `.btn.out` is the teal outline style.
 - **Badges**: soft fill plus a 1px border (success `#ABEFC6`, warning `#FEDF89`, error `#FECDCA`). Tier badges have signal bars.
 - **Cards** radius 20–24, inputs h44 radius 12, and the toast is DS `#00665C`, radius 24, with a lime tick.
