@@ -296,7 +296,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .bulkc{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px 6px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--brand-text);box-shadow:var(--sh-pop)}
 .bulkc b{color:var(--brand-text);margin-right:4px}
 .pgc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}.pgc .info{flex:1;color:var(--t3)}
-.pgc .pages{display:flex;gap:4px}.pgc .pages button{min-width:34px;height:34px;border-radius:999px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}.pgc .pages button.on{background:var(--surface);border-color:var(--line);color:var(--t1)}
+.pgc .pages{display:flex;gap:4px}.pgc .pages button{min-width:34px;height:34px;border-radius:999px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}.pgc .pages button:disabled{opacity:.4;cursor:default}.pgc .pages button.on{background:var(--surface);border-color:var(--line);color:var(--t1)}
 @media (max-width:1100px){.search.sm{flex:1 1 200px;max-width:none}}
 @media (max-width:560px){.cgrid{grid-template-columns:1fr}.fl2>.seg{width:100%}}
 /* DS controls, specs read from Figma 25:8725 */
@@ -581,7 +581,9 @@ function vCreators(){
   <div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator":"creators"}<span class="m"> · sample of 351</span></span><span class="sp"></span>
     <span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</span>${viewSw()}</div>
   ${ui.cview==="grid"?grid:list}
-  <div class="pgc"><span class="info">Showing ${rows.length} sample creators of 351</span><div class="pages"><button aria-label="Previous">‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>36</button><button aria-label="Next">›</button></div></div>
+  ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
+    if(pages<=1||!rows.length) return "";
+    return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${total} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
   <p class="note">Sample data for design review. Tab counts come from the dev admin.</p>`;
 }
 function rowMenu(c){ return `<div class="pop r fx" id="rowPop" role="menu" style="text-align:left">
