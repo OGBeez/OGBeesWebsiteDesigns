@@ -329,7 +329,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .stp.s-rev,.stp.s-inc{background:var(--amber-soft);border-color:var(--amber-line)}.stp.s-sus{background:var(--red-soft);border-color:var(--red-line)}
 @media (max-width:1366px){.fl2 .dd>button,.fl2 .fb,.frow .search.sm{height:38px;font-size:13px;padding:0 12px;gap:6px}.fl2 .seg.tb2 button,.fl2 .seg.md button{padding:0 10px;font-size:13px;height:34px}}
 /* results bar + view switcher (Cards / Table) */
-.rbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 -6px}
+.rbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:40px;margin:0 0 -6px}
 .rbar .cnt{font-size:14px;color:var(--t2)}.rbar .cnt b{color:var(--t1);font-weight:600}.rbar .cnt .m{color:var(--t4)}
 .rbar .sp{flex:1}
 .rbar .srt{display:inline-flex;align-items:center;gap:8px}.rbar .srt .lb{font-size:13px;color:var(--t3)}
@@ -345,6 +345,16 @@ tbody tr.sel td{background:var(--brand-soft)}
 @media (prefers-reduced-motion:reduce){.vt2::before{transition:none}}
 @media (max-width:560px){.rbar .srt .lb,.rbar .cnt .m{display:none}.vt2 button{min-width:0;padding:0 12px}}
 .frow .search.sm{max-width:340px}
+/* spacing rhythm: header 20 · tabs 12 filters · 20 results bar 14 content */
+.frow,.ai2{margin-top:-8px}.aisug{margin-top:-8px}
+.ctab th,.ctab td{padding-left:12px;padding-right:12px}
+.ctab th:first-child,.ctab td:first-child{padding-left:20px;padding-right:4px;width:40px}
+.ctab th:last-child,.ctab td:last-child{padding-right:20px;text-align:right}
+.ctab th{height:48px}
+.ctab .who{gap:12px}
+.tcard .bulk{padding:10px 20px}
+.cgrid+.empty,.tcard+.pgc,.cgrid~.pgc{margin-top:4px}
+.pgc{padding:0 4px}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -559,7 +569,7 @@ function vCreators(){
     ${dd("cstatus","Status",["Any","Active","Needs review","Suspended","Incomplete"],0,"All statuses")}
     <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button></div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
-  const ai=`<div class="fl2"><label class="aibar">${I("magic")}<input id="aiq" placeholder="Describe the creators you need, e.g. Cairo beauty creators, Tier 2+, approval over 85%"><button class="btn pri sm" data-ai>Find creators</button></label></div>
+  const ai=`<div class="fl2 ai2"><label class="aibar">${I("magic")}<input id="aiq" placeholder="Describe the creators you need, e.g. Cairo beauty creators, Tier 2+, approval over 85%"><button class="btn pri sm" data-ai>Find creators</button></label></div>
     <div class="aisug">${["Top food creators in Giza","Tier 1 creators close to Tier 2","Creators with 2+ warnings","Fashion creators in the UAE"].map(x=>`<button data-aisug="${x}">${x}</button>`).join("")}</div>`;
   return `
   <div class="ph"><h1 class="greet">Creators<small>Add, vet and manage every creator producing UGC for OGBees brands.</small></h1>
