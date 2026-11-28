@@ -5,22 +5,22 @@
 <style>
 /* Insense-style admin shell: white top bar, 64px icon rail, grey canvas, white cards. OGBees teal/lime replace Insense magenta. */
 :root{
-  --canvas:#F7F7F8;--surface:#FFFFFF;--head:#F7F7F8;--hover:#FAFAFB;--line:#E7E7EA;--line-2:#D9D9DE;
+  --canvas:#EFF1F4;--surface:#FFFFFF;--head:#F6F7F9;--hover:#FAFAFB;--line:#E7E7EA;--line-2:#D9D9DE;
   --t1:#18181B;--t2:#3F3F46;--t3:#71717A;--t4:#A1A1AA;
   --brand:#004A43;--brand-hover:#00332E;--brand-soft:#EBF1F0;--brand-text:#004A43;--accent:#D6FF61;--on-accent:#030F17;--on-brand:#FFFFFF;
   --red:#D92D20;--red-soft:#FDECEC;--amber:#B54708;--amber-soft:#FEF4E4;--green:#12B76A;--green-text:#067647;--green-soft:#ECFDF3;--blue-soft:#EEF4FF;--blue:#3538CD;
   --badge:#E5484D;--bar:#18181B;--bar-rest:#E4E4E7;
-  --sh:0 1px 2px rgba(16,24,40,.04);--sh-pop:0 12px 32px -8px rgba(16,24,40,.18);--scrim:rgba(24,24,27,.4);
+  --sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);--sh-pop:0 12px 32px -8px rgba(16,24,40,.18);--scrim:rgba(24,24,27,.4);
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --canvas:#0E1116;--surface:#161A21;--head:#1B2029;--hover:#1B2029;--line:#262C36;--line-2:#333B47;
+  --canvas:#090C10;--surface:#171C24;--head:#1E242E;--hover:#1B2029;--line:#262C36;--line-2:#333B47;
   --t1:#F4F4F5;--t2:#D4D4D8;--t3:#A1A1AA;--t4:#71717A;
   --brand:#008680;--brand-hover:#00998A;--brand-soft:#0B2A27;--brand-text:#2ED3C1;--on-brand:#FFFFFF;
   --red:#F97066;--red-soft:#3A1614;--amber:#FDB022;--amber-soft:#3A2508;--green:#32D583;--green-text:#47CD89;--green-soft:#0B2E1E;--blue-soft:#1A2246;--blue:#A4BCFD;
   --bar:#F4F4F5;--bar-rest:#333B47;--sh:none;--sh-pop:0 12px 32px -8px rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --canvas:#0E1116;--surface:#161A21;--head:#1B2029;--hover:#1B2029;--line:#262C36;--line-2:#333B47;
+  --canvas:#090C10;--surface:#171C24;--head:#1E242E;--hover:#1B2029;--line:#262C36;--line-2:#333B47;
   --t1:#F4F4F5;--t2:#D4D4D8;--t3:#A1A1AA;--t4:#71717A;
   --brand:#008680;--brand-hover:#00998A;--brand-soft:#0B2A27;--brand-text:#2ED3C1;--on-brand:#FFFFFF;
   --red:#F97066;--red-soft:#3A1614;--amber:#FDB022;--amber-soft:#3A2508;--green:#32D583;--green-text:#47CD89;--green-soft:#0B2E1E;--blue-soft:#1A2246;--blue:#A4BCFD;
@@ -163,7 +163,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kpi{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
 .kpi .h{display:flex;align-items:center;justify-content:space-between;color:var(--t3);font-size:13px}
-.kpi .h span.ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--head);color:var(--t2)}
+.kpi .h span.ic{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--brand-soft);color:var(--brand-text)}
 .kpi .h span.ic svg{width:16px;height:16px}
 .kpi b{font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.4px}
 .kpi .d{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
@@ -435,7 +435,7 @@ function vOverview(){
     ${dd("obrand","All brands",["Any","Glowly","Bean & Co.","Nova Tech"],1,"All brands")}
     <button class="btn sec" data-toast="Report exported as CSV">${I("download")}<span class="lbl">Export</span></button></div>
   <div class="kpis">
-    <div class="kpi hero"><span class="h">Active creators<span class="ic">${I("users")}</span></span><b>318</b><span class="d"><span class="chip">+12</span>new this month · 351 total</span></div>
+    <div class="kpi"><span class="h">Active creators<span class="ic">${I("users")}</span></span><b>318</b><span class="d"><span class="chip green">+12</span>new this month · 351 total</span></div>
     <div class="kpi"><span class="h">Concepts delivered<span class="ic">${I("square-play")}</span></span><b>1,284</b><span class="d"><span class="chip green">+18%</span>vs last month</span></div>
     <div class="kpi"><span class="h">First-pass approval<span class="ic">${I("circle-check")}</span></span><b>87%</b><span class="d"><span class="chip green">+3 pts</span>vs last month</span></div>
     <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><b>EGP 64K</b><span class="d"><span class="chip red">+9%</span>vs last month</span></div>
