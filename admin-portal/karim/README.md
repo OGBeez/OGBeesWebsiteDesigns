@@ -31,6 +31,12 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - **Cards** radius 20–24, inputs h44 radius 12, and the toast is DS `#00665C`, radius 24, with a lime tick.
 - Font: GT America (the DS font) has no web licence, so Inter stands in.
 
+## iPad / tablet (checked at 768×1024, 820×1180, 1024×768, 1180×820, 1024×1366, 1366×1024)
+- 901–1279px: the sidebar opens as the 76px icon rail (tooltips on hover), so content gets the width. The expand button still works and the choice is remembered.
+- ≤900px (portrait): the sidebar becomes a slide-in drawer from the menu button.
+- Tables fit without sideways scrolling: low-priority columns hide step by step (Creators: Next tier → Deliveries/Status → Approval; Status requests: Raised date → Raised by (moved under the creator) → Status; Tier settings: Last updated; Bonus: Effect).
+- Creators filter row: the search fills the remaining space, or goes full width when it wraps.
+
 ## What's OGBees
 - Colours come from the Figma v2 dashboard (frame 25:9139), which uses the **OGB Admin · Theme** tokens: canvas `#F2F4F7`, surface `#FFFFFF`, text `#101828` / `#475467` / `#667085`, borders `#EAECF0` / `#D0D5DD`, brand `#004A43` (dark `#008680`), lime `#D6FF61`, and success / warning / error pairs `#ECFDF3`·`#067647`, `#FFFAEB`·`#B54708`, `#FEF3F2`·`#B42318`. Dark mode uses the same token set.
 - Light **and** Dark mode, via the theme toggle in the top bar or the system setting. Works at phone width.

@@ -37,7 +37,8 @@ a{color:inherit;text-decoration:none}
 svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* Shell (OGBees DS): floating sidebar card, labelled groups, top row with pill search */
 .layout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:16px max(20px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));min-height:100vh}
-.side{position:sticky;top:16px;align-self:start;height:calc(100vh - 32px);width:244px;display:flex;flex-direction:column;gap:2px;padding:18px 14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);transition:width .18s;z-index:40}
+.side{position:sticky;top:16px;align-self:start;height:calc(100vh - 32px);width:244px;display:flex;flex-direction:column;gap:2px;padding:18px 14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);z-index:40}
+.side.anim{transition:width .18s}
 .side.mini{width:76px}
 .sh{display:flex;align-items:center;gap:8px;padding:0 4px 18px 8px;min-height:52px}
 .logo{color:var(--brand-text);display:flex;align-items:center;min-width:0}
@@ -249,8 +250,9 @@ tbody tr.sel td{background:var(--brand-soft)}
 .ctab{min-width:0;table-layout:fixed;width:100%}.ctab th:nth-child(2){width:auto}.ctab th:nth-child(3){width:130px}.ctab th:nth-child(4){width:84px}.ctab th:nth-child(5){width:112px}.ctab th:nth-child(6){width:90px}.ctab th:nth-child(7){width:104px}.ctab th:nth-child(8){width:96px}.ctab th:nth-child(9){width:124px}.ctab th:nth-child(10){width:72px}.ctab td{overflow:hidden;text-overflow:ellipsis}.ctab td{height:76px;white-space:nowrap}.ctab td:nth-child(2){white-space:normal}
 .ctab .who .nm .tier{margin-top:4px}.ctab .who .nm small{white-space:normal}.ctab .who .nm{min-width:0}
 @media (max-width:1366px){.ctab th:nth-child(3),.ctab td:nth-child(3){display:none}}
-@media (max-width:1100px){.ctab th:nth-child(6),.ctab td:nth-child(6),.ctab th:nth-child(9),.ctab td:nth-child(9){display:none}}
-@media (max-width:900px){.ctab{min-width:760px}}
+@media (max-width:1100px){.ctab th:nth-child(5),.ctab td:nth-child(5),.ctab th:nth-child(9),.ctab td:nth-child(9){display:none}}
+@media (max-width:900px){.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}}
+@media (max-width:640px){.ctab{min-width:600px}}
 .fl2 .sp{flex:1}
 .seg.lg{padding:4px}.seg.lg button{height:40px;padding:0 16px;font-size:14px}
 .seg.tb2 button[aria-selected=true]{background:var(--brand);color:#fff;box-shadow:none}
@@ -355,6 +357,32 @@ tbody tr.sel td{background:var(--brand-soft)}
 .tcard .bulk{padding:10px 20px}
 .cgrid+.empty,.tcard+.pgc,.cgrid~.pgc{margin-top:4px}
 .pgc{padding:0 4px}
+/* tablet fit (iPad) */
+.rqt,.tst,.bnt{min-width:0}
+.rqt .byl{display:none}
+.rqt td:nth-child(3),.bnt td:nth-child(5){white-space:normal}
+.tst .inp,.bnt .inp{min-width:0}
+@media (max-width:1279px){
+  .rqt th:nth-child(5),.rqt td:nth-child(5){display:none}
+  .tst th:nth-child(5),.tst td:nth-child(5){display:none}
+  .ladder small{display:none}
+  .ladder>div{padding:0 12px}
+}
+@media (max-width:1100px){
+  .rqt th:nth-child(4),.rqt td:nth-child(4){display:none}.rqt .byl{display:inline}
+  .bnt th:nth-child(5),.bnt td:nth-child(5){display:none}
+}
+@media (max-width:900px){
+  .rqt th:nth-child(7),.rqt td:nth-child(7){display:none}
+  .range .inp{width:72px}
+}
+@media (max-width:640px){.rqt,.tst,.bnt{min-width:640px}}
+/* creators filter row: search fills what is left, full width when it wraps */
+.frow .grp3{flex:1 1 220px}
+.frow .search.sm{flex:1 1 auto;max-width:none;min-width:180px}
+@media (max-width:1100px){.fl2 .seg.md{flex:none}}
+@media (max-width:1366px){.kpi .sp2{width:56px;height:22px;right:18px}.kpi b{font-size:30px}}
+@media (max-width:1279px){.ov .side2{align-items:start}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -681,10 +709,10 @@ function vRequests(){
   <div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-rtab="${t}" aria-selected="${ui.rtab===t}">${t} (${n})</button>`).join("")}</div>
   <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.ratt===k?"on":""}" data-ratt="${k}" aria-pressed="${ui.ratt===k}"><span class="h">${l}</span><b>${n}</b></button>`).join("")}</div>
   <div class="fl"><label class="search">${I("search")}<input id="rq" value="${esc(ui.rq)}" placeholder="Search creator or reason"></label>${dd("rtype","Change",["Any","Activation","Suspension"])}</div>
-  <section class="tcard"><div class="tw"><table>
+  <section class="tcard"><div class="tw"><table class="rqt">
     <thead><tr><th>Creator</th><th>Change</th><th>Reason</th><th>Raised by</th><th class="sort">Raised ${I("chevron-down")}</th><th>Auto-decision</th><th>Status</th><th class="c">Actions</th></tr></thead>
     <tbody>${rows.map(r=>{const c=cOf(r.c);return `<tr>
-      <td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b><small>Request #${r.id}</small></div></div></td>
+      <td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b><small>Request #${r.id}<span class="byl"> · ${r.by}</span></small></div></div></td>
       <td><span class="chip ${r.type==="Activation"?"green":"red"}">${verb(r)}</span></td>
       <td style="max-width:240px"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--t2)" title="${esc(r.reason)}" dir="auto">${esc(r.reason)}</span></td>
       <td style="color:var(--t2)">${r.by}</td><td>${r.at}</td>
@@ -705,7 +733,7 @@ function vTiers(){
     ${err.length?`<span class="chip red">${I("triangle-alert")}${esc(err[0])}</span>`:`<span class="chip green">${I("circle-check")}Ranges cover 0–${top} with no gaps</span>`}</div>
     <div class="ladder">${tiers.map((t,i)=>`<div class="l${i+1}" style="flex-grow:${Math.max(1,t.max-t.min+1)}"><b>Tier ${i+1}</b><small>${t.min}–${t.max} concepts</small><em>${fmt(t.price)} EGP</em></div>`).join("")}</div>
     <div class="scale">${[0,.2,.4,.6,.8,1].map(f=>`<span>${Math.round(f*top)}${f===1?"+":""}</span>`).join("")}</div></section>
-  <section class="tcard"><div class="tw"><table style="min-width:760px">
+  <section class="tcard"><div class="tw"><table class="tst">
     <thead><tr><th>Tier</th><th>Completed concepts</th><th>Price per concept</th><th class="c">Creators</th><th>Last updated</th></tr></thead>
     <tbody>${tiers.map((t,i)=>`<tr style="cursor:default"><td>${tierB(i+1)}</td>
       <td><div class="range"><label class="inp ${err.some(e=>e.includes("Tier "+(i+1)))?"bad":""}"><input type="number" min="0" data-tier="${i}" data-k="min" value="${t.min}" aria-label="Tier ${i+1} minimum"></label><span style="color:var(--t4)">to</span><label class="inp ${err.some(e=>e.includes("Tier "+(i+1)))?"bad":""}"><input type="number" min="0" data-tier="${i}" data-k="max" value="${t.max}" aria-label="Tier ${i+1} maximum"></label></div></td>
@@ -728,7 +756,7 @@ function vBonus(){
     <div class="ac" style="cursor:default"><span class="h">Deduction · late <span class="chip red" style="height:22px;font-size:12px">Days ${rules.dF}–${rules.dT}</span></span><b style="color:var(--red)">− ${fmt(rules.ded)} EGP</b></div></div>
   <section class="card"><div class="ch"><div><h2>Delivery timeline</h2><p class="sub">Days are counted from when the brief is sent to the creator.</p></div></div>
     <div class="days">${[1,2,3,4,5,6,7].map(d=>{const zz=zone(d);return `<div class="d-${zz}"><b>${d===7?"Day 7+":"Day "+d}</b><small>${lab[zz]}</small></div>`}).join("")}</div></section>
-  <section class="tcard"><div class="tw"><table style="min-width:760px">
+  <section class="tcard"><div class="tw"><table class="bnt">
     <thead><tr><th>Window</th><th>From day</th><th>To day</th><th>Amount</th><th>Effect</th></tr></thead>
     <tbody>
       <tr style="cursor:default"><td><span class="chip green">Bonus</span></td><td>${num("bF",rules.bF,"Bonus from day")}</td><td>${num("bT",rules.bT,"Bonus to day")}</td><td><label class="inp" style="width:170px"><span class="pre">EGP</span><input type="number" min="0" data-rule="bonus" value="${rules.bonus}" aria-label="Bonus amount"></label></td><td style="color:var(--t3)">Added to the tier price</td></tr>
@@ -838,7 +866,7 @@ document.addEventListener("click",e=>{
       `<div class="opts">${["Missing documents","Payout details missing","Quality below standard"].map(x=>`<button type="button" aria-pressed="false" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${x}</button>`).join("")}</div><textarea name="why" placeholder="Or write a reason"></textarea>`); }
   else if(t.id==="sortJoined"){ ui.csort=ui.csort==="Newest"?"Oldest":"Newest"; render(); }
   else if(t.id==="menuBtn"){ $("#rail").classList.toggle("open"); }
-  else if(t.id==="collapse"){ const m=$("#rail").classList.toggle("mini"); t.setAttribute("aria-label",m?"Expand navigation":"Collapse navigation"); try{localStorage.setItem("ogb-karim-nav",m?"mini":"")}catch(e){} }
+  else if(t.id==="collapse"){ $("#rail").classList.add("anim"); const m=!$("#rail").classList.contains("mini"); navPref=m?"mini":"wide"; try{localStorage.setItem("ogb-karim-nav",navPref)}catch(e){} applyNav(); }
   else if(t.id==="themeBtn"){ setTheme(isDark()?"light":"dark"); }
 });
 function act(a,id){
@@ -890,11 +918,15 @@ $("#gq").addEventListener("keydown",e=>{
 });
 $("#gsPop").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; if(a.dataset.rtabGo){ ui.rtab=a.dataset.rtabGo; ui.ratt=null; } setTimeout(gClose,0); if(location.hash===a.getAttribute("href")) { e.preventDefault(); render(); } });
 document.addEventListener("click",e=>{ if(!e.target.closest("#gsWrap")) $("#gsPop").hidden=true; if($("#rail").classList.contains("open")&&!e.target.closest("#rail,#menuBtn")) $("#rail").classList.remove("open"); });
+/* ---------- Navigation width: rail by default on tablets ---------- */
+var navPref=null; const mqTab=matchMedia("(min-width:901px) and (max-width:1279px)");
+function applyNav(){ const m=navPref?navPref==="mini":mqTab.matches; $("#rail").classList.toggle("mini",m); $("#collapse").setAttribute("aria-label",m?"Expand navigation":"Collapse navigation"); }
 /* ---------- Theme ---------- */
 const isDark=()=>{ const m=document.documentElement.dataset.theme; return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches; };
 function paintTheme(){ const b=$("#themeBtn"); b.innerHTML=I(isDark()?"sun":"moon"); b.setAttribute("aria-label",isDark()?"Switch to light mode":"Switch to dark mode"); icons(); }
 function setTheme(m){ document.documentElement.dataset.theme=m; try{localStorage.setItem("ogb-karim-theme",m)}catch(e){} paintTheme(); }
-try{ const s=localStorage.getItem("ogb-karim-theme"); if(s) document.documentElement.dataset.theme=s; const cv=localStorage.getItem("ogb-karim-cview"); if(cv==="list"||cv==="grid") ui.cview=cv; if(localStorage.getItem("ogb-karim-nav")==="mini"){ $("#rail").classList.add("mini"); $("#collapse").setAttribute("aria-label","Expand navigation"); } }catch(e){}
+try{ const s=localStorage.getItem("ogb-karim-theme"); if(s) document.documentElement.dataset.theme=s; const cv=localStorage.getItem("ogb-karim-cview"); if(cv==="list"||cv==="grid") ui.cview=cv; navPref=localStorage.getItem("ogb-karim-nav")||null; }catch(e){}
+applyNav(); mqTab.addEventListener("change",()=>{ navPref=null; applyNav(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintTheme);
 fetch("assets/logo-admin.svg").then(r=>r.text()).then(s=>{ $("#logo").innerHTML=s; }).catch(()=>{ $("#logo").textContent="OGBees Admin"; });
 if(!location.hash) history.replaceState(null,"","#overview");
