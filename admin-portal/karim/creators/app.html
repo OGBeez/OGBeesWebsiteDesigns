@@ -433,6 +433,20 @@ aside.drawer{position:fixed;z-index:51;top:16px;right:16px;bottom:16px;left:auto
 .dsb .tl div{padding-bottom:14px}.dsb .tl div:last-child{padding-bottom:0}
 .dsb .mini th{background:transparent;border-bottom:1px solid var(--line)}
 @media (max-width:560px){aside.drawer{top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:20px}.dcov{height:160px}.dav{width:88px;height:88px;bottom:-40px;left:20px}.dc{padding:52px 20px 0}.dst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dtabs2{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:12px;margin:0 -24px;padding:6px 24px 0;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.dtabs2::-webkit-scrollbar{display:none}
+.dtabs2 button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:10px 0 12px;font-size:13.5px;font-weight:500;color:var(--t3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.dtabs2 button:hover{color:var(--t1)}
+.dtabs2 button[aria-selected=true]{color:var(--brand-text);border-bottom-color:var(--brand-text);font-weight:600}
+.dtabs2 .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--head);border:1px solid var(--line);color:var(--t3);font-size:11px;font-weight:600;display:grid;place-items:center}
+.dtabs2 button[aria-selected=true] .n{background:var(--brand-soft);border-color:transparent;color:var(--brand-text)}
+.dpanel{display:flex;flex-direction:column;gap:16px;margin-top:-2px}
+.dcard{border:1px solid var(--line);border-radius:20px;padding:14px 16px 16px}
+.dcard h3{margin:0 0 12px;font-size:14px;font-weight:600}
+.dcard .tl div{padding-bottom:14px}.dcard .tl div:last-child{padding-bottom:0}
+.dcard .mini th{background:transparent;border-bottom:1px solid var(--line)}
+.dthumbs.d3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.dtabs2{margin:0 -20px;padding:6px 20px 0;gap:18px}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -701,16 +715,19 @@ function drawer(){
           <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
         <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" title="Message">${I("sms")}</button>
           <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" title="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
-      ${c.warn||c.sus?`<div class="drec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${[c.warn?`${c.warn} warning${c.warn===1?"":"s"}`:"",c.sus?`${c.sus} suspension${c.sus===1?"":"s"}`:""].filter(Boolean).join(" · ")}</b> on record</span><button data-dsec-open="activity">View history</button></div>`:""}
+      ${c.warn||c.sus?`<div class="drec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${[c.warn?`${c.warn} warning${c.warn===1?"":"s"}`:"",c.sus?`${c.sus} suspension${c.sus===1?"":"s"}`:""].filter(Boolean).join(" · ")}</b> on record</span><button data-dtab="Activity">View history</button></div>`:""}
       <div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>
       ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
       ${chips.length?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
-      ${sec("info","Creator info",info,true)}
-      <div class="drh"><h3>Recent content</h3>${c.ugc.length?`<button data-toast="Opens ${nm}’s content in the library">View all ${c.concepts} ${I("arrow-right")}</button>`:""}</div>
-      ${c.ugc.length?`<div class="dthumbs">${c.ugc.slice(0,4).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${i===3?"s-rev":""}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`}
-      ${sec("activity","Recent activity",activity,true)}
-      ${sec("projects","Projects",projects,false)}
-      ${sec("payouts","Payouts",payouts,false)}
+      <div class="dtabs2" role="tablist" aria-label="Profile sections">${[["Overview",""],["Content",c.concepts],["Projects",""],["Payouts",""],["Activity",""]].map(([t,n])=>`<button role="tab" data-dtab="${t}" aria-selected="${ui.dtab===t}">${t}${n!==""?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>
+      <div class="dpanel">${ui.dtab==="Overview"?`
+        <div class="dcard"><h3>Creator info</h3>${info}</div>
+        <div class="drh"><h3>Recent content</h3>${c.ugc.length?`<button data-dtab="Content">View all ${c.concepts} ${I("arrow-right")}</button>`:""}</div>
+        ${c.ugc.length?`<div class="dthumbs">${c.ugc.slice(0,4).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${i===3?"s-rev":""}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`}`
+      :ui.dtab==="Content"?(c.ugc.length?`<div class="dthumbs d3">${[...c.ugc,...c.ugc].slice(0,Math.min(9,Math.max(4,c.concepts))).map((u,i)=>{const st=i%5===3?["s-rev","In review"]:i%7===6?["s-sus","Revision"]:["","Approved"];return `<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${st[0]}">${st[1]}</span></div>`}).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`)
+      :ui.dtab==="Projects"?`<div class="dcard">${projects}</div>`
+      :ui.dtab==="Payouts"?`<div class="dcard">${payouts}<p class="note" style="margin:12px 0 0">Amounts in EGP. Adjustments follow Bonus &amp; deductions rules.</p></div>`
+      :`<div class="dcard">${activity}</div>`}</div>
     </div>
    </div>
   </aside>`;
