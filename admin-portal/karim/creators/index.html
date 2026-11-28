@@ -445,6 +445,12 @@ aside.drawer{position:fixed;z-index:51;top:16px;right:16px;bottom:16px;left:auto
 .dcard h3{margin:0 0 12px;font-size:14px;font-weight:600}
 .dcard .tl div{padding-bottom:14px}.dcard .tl div:last-child{padding-bottom:0}
 .dcard .mini th{background:transparent;border-bottom:1px solid var(--line)}
+.dcard .mini{table-layout:fixed;width:100%}
+.dcard .mini th,.dcard .mini td{padding-left:8px;padding-right:8px}
+.dcard .mini th:first-child,.dcard .mini td:first-child{padding-left:0;width:38%}
+.dcard .mini th:nth-child(2),.dcard .mini td:nth-child(2),.dcard .mini th:nth-child(3),.dcard .mini td:nth-child(3){text-align:right}
+.dcard .mini th:last-child,.dcard .mini td:last-child{padding-right:0;text-align:right;width:30%}
+.dcard .mini tr:last-child td{border-bottom:0}
 .dthumbs.d3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:560px){.dtabs2{margin:0 -20px;padding:6px 20px 0;gap:18px}}
 /* Cards / settings */
