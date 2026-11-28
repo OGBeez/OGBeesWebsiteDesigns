@@ -611,7 +611,8 @@ function dd(key,label,options,right,anyText){ const v=ui[key],on=v!=="Any"; retu
 
 /* ---------- Creators ---------- */
 const isTop=c=>c.approval>=88&&!c.late&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="Needs review"||c.status==="Incomplete";
-function tabCount(k){ return k==="All"?C.length:k==="Needs review"?C.filter(isReview).length:k==="Top performers"?C.filter(isTop).length:k==="Inactive"?C.filter(isInactive).length:C.filter(c=>c.status==="Suspended").length; }
+const ALL_TOTAL=1220;
+function tabCount(k){ return k==="All"?ALL_TOTAL:k==="Needs review"?C.filter(isReview).length:k==="Top performers"?C.filter(isTop).length:k==="Inactive"?C.filter(isInactive).length:C.filter(c=>c.status==="Suspended").length; }
 function creatorRows(){
   let r=C.slice();
   if(ui.tab==="Needs review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
@@ -676,16 +677,16 @@ function vCreators(){
   <div class="ph"><h1 class="greet">Creators<small>Add, vet and manage every creator producing UGC for OGBees brands.</small></h1>
     <button class="btn sec" data-toast="Upload a CSV with name, phone and niche">${I("download")}<span class="lbl">Import</span></button>
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add creator</span></button></div>
-  <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${c}</span></button>`).join("")}</div><span class="sp"></span>
+  <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><span class="sp"></span>
     <div class="seg md" role="tablist" aria-label="Search mode"><button role="tab" data-cmode="filters" aria-selected="${ui.cmode==="filters"}">${I("filter")}Filters</button><button role="tab" data-cmode="ai" aria-selected="${ui.cmode==="ai"}">${I("magic")}AI search</button></div></div>
   ${ui.cmode==="ai"?ai:filters}
-  <div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator":"creators"}<span class="m"> · sample data</span></span><span class="sp"></span>
+  <div class="rbar"><span class="cnt">${(()=>{const f=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any"; return ui.tab==="All"&&!f?`Showing <b>1–${rows.length}</b> of <b>${fmt(ALL_TOTAL)}</b> creators`:`<b>${rows.length}</b> ${rows.length===1?"creator":"creators"}`})()}</span><span class="sp"></span>
     <span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</span>${viewSw()}</div>
   ${ui.cview==="grid"?grid:list}
   ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
     if(pages<=1||!rows.length) return "";
-    return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${total} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
-  <p class="note">Sample data for design review: counts match the creators shown.</p>`;
+    return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${fmt(total)} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
+  <p class="note">Sample data for design review: 8 sample creators stand in for page 1 of 1,220.</p>`;
 }
 function rowMenu(c,inl){ return `<div class="pop r${inl?" dpop":" fx"}" ${inl?"":"id=\"rowPop\""} role="menu" style="text-align:left">
   ${inl?"":`<button data-open="${c.id}">${I("user")}View profile</button>`}<button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
