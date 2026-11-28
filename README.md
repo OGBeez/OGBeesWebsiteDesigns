@@ -9,6 +9,7 @@
 | Website | `website/karim/` | `website/karim-work` | Karim |
 | Website | `website/gamal/` | `website/gamal-work` | Gamal |
 | Admin portal | `admin-portal/` | `admin-portal/design` | — |
+| Admin portal (Creators, Insense direction) | `admin-portal/karim/` | `admin-portal/karim-work` | Karim |
 
 - Open `website/index.html` to compare Karim's and Gamal's website designs side by side.
 - Each branch edits only its own folder, so merging a branch into `main` doesn't conflict with the others.

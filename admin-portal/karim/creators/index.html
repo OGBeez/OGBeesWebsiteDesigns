@@ -1,0 +1,565 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>OGBees Creators Admin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+/* Insense-style admin shell: white top bar, 64px icon rail, grey canvas, white cards. OGBees teal/lime replace Insense magenta. */
+:root{
+  --canvas:#F7F7F8;--surface:#FFFFFF;--head:#F7F7F8;--hover:#FAFAFB;--line:#E7E7EA;--line-2:#D9D9DE;
+  --t1:#18181B;--t2:#3F3F46;--t3:#71717A;--t4:#A1A1AA;
+  --brand:#004A43;--brand-hover:#00332E;--brand-soft:#EBF1F0;--brand-text:#004A43;--accent:#D6FF61;--on-accent:#030F17;--on-brand:#FFFFFF;
+  --red:#D92D20;--red-soft:#FDECEC;--amber:#B54708;--amber-soft:#FEF4E4;--green:#12B76A;--green-text:#067647;--green-soft:#ECFDF3;--blue-soft:#EEF4FF;--blue:#3538CD;
+  --badge:#E5484D;--bar:#18181B;--bar-rest:#E4E4E7;
+  --sh:0 1px 2px rgba(16,24,40,.04);--sh-pop:0 12px 32px -8px rgba(16,24,40,.18);--scrim:rgba(24,24,27,.4);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#0E1116;--surface:#161A21;--head:#1B2029;--hover:#1B2029;--line:#262C36;--line-2:#333B47;
+  --t1:#F4F4F5;--t2:#D4D4D8;--t3:#A1A1AA;--t4:#71717A;
+  --brand:#008680;--brand-hover:#00998A;--brand-soft:#0B2A27;--brand-text:#2ED3C1;--on-brand:#FFFFFF;
+  --red:#F97066;--red-soft:#3A1614;--amber:#FDB022;--amber-soft:#3A2508;--green:#32D583;--green-text:#47CD89;--green-soft:#0B2E1E;--blue-soft:#1A2246;--blue:#A4BCFD;
+  --bar:#F4F4F5;--bar-rest:#333B47;--sh:none;--sh-pop:0 12px 32px -8px rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --canvas:#0E1116;--surface:#161A21;--head:#1B2029;--hover:#1B2029;--line:#262C36;--line-2:#333B47;
+  --t1:#F4F4F5;--t2:#D4D4D8;--t3:#A1A1AA;--t4:#71717A;
+  --brand:#008680;--brand-hover:#00998A;--brand-soft:#0B2A27;--brand-text:#2ED3C1;--on-brand:#FFFFFF;
+  --red:#F97066;--red-soft:#3A1614;--amber:#FDB022;--amber-soft:#3A2508;--green:#32D583;--green-text:#47CD89;--green-soft:#0B2E1E;--blue-soft:#1A2246;--blue:#A4BCFD;
+  --bar:#F4F4F5;--bar-rest:#333B47;--sh:none;--sh-pop:0 12px 32px -8px rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--canvas);color:var(--t1);font:14px/20px var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+/* Top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:64px;display:flex;align-items:center;gap:20px;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--surface)}
+.logo{color:var(--brand-text);display:flex;align-items:center}
+.logo svg{display:block}
+.top .sp{flex:1}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;background:transparent;border-radius:10px;color:var(--t2);font-weight:500;cursor:pointer;white-space:nowrap}
+.tb:hover{background:var(--hover)}.tb svg{color:var(--t2)}
+.tb b{font-weight:600;color:var(--t1)}
+.me{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.menu-btn{display:none}
+/* Rail */
+.layout{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:calc(100vh - 64px)}
+.rail{position:sticky;top:64px;height:calc(100vh - 64px);width:64px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:28px 10px 14px;transition:width .18s}
+.rail.wide{width:236px}
+.collapse{position:absolute;top:10px;right:-11px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--t3);z-index:2}
+.collapse svg{width:14px;height:14px;transition:transform .18s}.rail.wide .collapse svg{transform:rotate(180deg)}
+.ri{position:relative;display:flex;align-items:center;gap:12px;height:44px;padding:0 10px;border-radius:12px;color:var(--t2);white-space:nowrap;overflow:hidden}
+.ri:hover{background:var(--hover)}
+.ri[aria-current=page]{background:var(--head);color:var(--brand-text)}
+.ri[aria-current=page] svg{color:var(--brand-text)}
+.ri span.l{opacity:0;transition:opacity .12s;font-weight:500}.rail.wide .ri span.l{opacity:1}
+.ri .bd{position:absolute;top:5px;left:24px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--badge);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid var(--surface)}
+.rail.wide .ri .bd{position:static;margin-left:auto;border:0}
+.ri.dim{opacity:.45}
+.rsep{height:1px;background:var(--line);margin:8px 6px}
+.rail .grow{flex:1}
+.ri .tip{position:absolute;left:52px;opacity:0;pointer-events:none}
+.rail:not(.wide) .ri:hover::after{content:attr(data-label);position:fixed;left:72px;transform:translateY(0);padding:6px 10px;border-radius:8px;background:var(--t1);color:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;z-index:40}
+/* Page */
+main{min-width:0;padding:28px max(24px,env(safe-area-inset-right,0px)) 48px 32px;display:flex;flex-direction:column;gap:20px}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.5px;flex:1;min-width:200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--brand);color:var(--on-brand)}.btn.pri:hover{background:var(--brand-hover)}
+.btn.sec{background:var(--surface);border-color:var(--line-2);color:var(--t1)}.btn.sec:hover{background:var(--hover)}
+.btn.ghost{background:transparent;color:var(--t2)}.btn.ghost:hover{background:var(--hover)}
+.btn.dan{background:var(--red);color:#fff}
+.btn.dan-o{background:var(--surface);color:var(--red);border-color:var(--line-2)}
+.btn.sm{height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);overflow-x:auto;margin-top:-4px}
+.tabs button{border:0;background:none;padding:10px 0 12px;font-size:16px;font-weight:500;color:var(--t3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--brand-text);border-bottom-color:var(--brand-text);font-weight:600}
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;max-width:1120px}
+.ac{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:left;cursor:pointer;box-shadow:var(--sh)}
+.ac:hover{border-color:var(--line-2)}.ac.on{border-color:var(--brand-text);box-shadow:0 0 0 1px var(--brand-text)}
+.ac .h{display:flex;justify-content:space-between;align-items:center;color:var(--t2);font-size:15px}
+.ac .h svg{color:var(--brand-text);width:18px;height:18px}
+.ac b{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.4px}
+.fl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);flex:1 1 320px;max-width:560px;color:var(--t3)}
+.search input{border:0;outline:0;background:transparent;flex:1;min-width:0;color:var(--t1)}.search input::placeholder{color:var(--t4)}
+.search:focus-within{border-color:var(--brand-text)}
+.dd{position:relative}
+.dd>button{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:500;cursor:pointer;white-space:nowrap}
+.dd>button svg{width:18px;height:18px;color:var(--t2)}
+.dd>button.on{border-color:var(--brand-text);background:var(--brand-soft);color:var(--brand-text)}.dd>button.on svg{color:var(--brand-text)}
+.pop{position:absolute;top:50px;left:0;z-index:25;min-width:210px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-pop)}
+.pop.r{left:auto;right:0}
+.pop button{display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:var(--t1)}
+.pop button:hover{background:var(--hover)}
+.pop button[aria-checked=true]{font-weight:600;color:var(--brand-text)}.pop button[aria-checked=true]::after{content:"✓";margin-left:auto}
+.pop button.d{color:var(--red)}
+.pop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+/* Table */
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1040px}
+th{height:52px;padding:0 16px;text-align:left;font-size:14px;font-weight:500;color:var(--t2);background:var(--head);white-space:nowrap;border-bottom:1px solid var(--line)}
+th.c,td.c{text-align:center}
+th.sort{cursor:pointer;user-select:none}th.sort svg{width:16px;height:16px;vertical-align:-3px;margin-left:4px}
+td{height:76px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--t1);font-size:15px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--hover)}
+tbody tr.sel td{background:var(--brand-soft)}
+.who{display:flex;align-items:center;gap:14px;min-width:0}
+.av{position:relative;width:44px;height:44px;flex:none}
+.av img,.av .q{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--head);color:var(--t3);font-weight:600}
+.av .pf{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--t1);color:var(--surface);display:grid;place-items:center;border:2px solid var(--surface);font-size:9px;font-weight:700}
+.who .nm{min-width:0}
+.who .nm b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:15px;line-height:22px}
+.who .nm b.muted{color:var(--t3)}
+.who .nm small{display:block;color:var(--t3);font-size:14px;line-height:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.red{background:var(--red-soft);color:var(--red)}.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.green{background:var(--green-soft);color:var(--green-text)}.chip.brand{background:var(--brand-soft);color:var(--brand-text)}.chip.grey{background:var(--head);color:var(--t2)}.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.tier{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--line-2);color:var(--t2);background:var(--surface);white-space:nowrap}
+.tier i{display:inline-flex;align-items:flex-end;gap:2px;height:11px}.tier i u{width:3px;border-radius:1px;background:currentColor}
+.tier i u:nth-child(1){height:5px}.tier i u:nth-child(2){height:8px}.tier i u:nth-child(3){height:11px}
+.tier.t1 i u:nth-child(n+2){opacity:.3}.tier.t2{color:var(--brand-text);border-color:var(--brand-text)}.tier.t2 i u:nth-child(3){opacity:.3}
+.tier.t3{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.prog{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.prog .b{width:52px;height:4px;border-radius:2px;background:var(--bar-rest);overflow:hidden}.prog .b i{display:block;height:100%;background:var(--bar);border-radius:2px}
+.prog span{font-size:15px}.prog span em{font-style:normal;color:var(--t4)}
+.stat{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--d,var(--green))}
+.stat.s-sus{--d:var(--red)}.stat.s-rev{--d:var(--amber)}.stat.s-inc{--d:var(--t4)}
+.stat svg{width:16px;height:16px;color:var(--t3)}
+.dots{display:inline-grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--t2);cursor:pointer}
+.dots:hover{background:var(--head)}
+.rmw{position:relative;display:inline-block}
+.rmw .pop{top:42px}
+.pg{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pg .info{flex:1;color:var(--t3)}
+.pg .pages{display:flex;gap:4px}
+.pg .pages button{min-width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}
+.pg .pages button.on{background:var(--head);color:var(--t1);border-color:var(--line)}
+.empty{padding:56px 16px;text-align:center;color:var(--t3)}
+.empty b{display:block;color:var(--t1);font-size:16px;margin-bottom:4px}
+.note{font-size:12px;color:var(--t4)}
+/* Cards / settings */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--sh)}
+.card h2{margin:0;font-size:18px;line-height:26px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
+.ch{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}.ch>div{flex:1;min-width:220px}
+.ladder{display:flex;gap:4px}
+.ladder>div{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-radius:10px;min-width:0;overflow:hidden;white-space:nowrap;transition:flex-grow .25s}
+.ladder b{font-weight:600}.ladder small{opacity:.75;font-size:13px}.ladder em{margin-left:auto;font-style:normal;font-weight:600}
+.l1{background:var(--head);color:var(--t2)}.l2{background:var(--brand);color:var(--on-brand)}.l3{background:var(--accent);color:var(--on-accent)}
+.scale{display:flex;justify-content:space-between;color:var(--t4);font-size:12px;margin-top:8px}
+.inp{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);min-width:0}
+.inp:focus-within{border-color:var(--brand-text)}
+.inp input,.inp select{border:0;outline:0;background:transparent;width:100%;min-width:0}
+.inp .pre{color:var(--t3);font-weight:500}
+.inp.bad{border-color:var(--red)}
+.range{display:flex;align-items:center;gap:8px}.range .inp{width:84px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days div{padding:12px 6px;border-radius:10px;text-align:center}
+.days b{display:block;font-weight:600}.days small{font-size:12px}
+.d-b{background:var(--green-soft);color:var(--green-text)}.d-n{background:var(--head);color:var(--t2)}.d-d{background:var(--red-soft);color:var(--red)}.d-x{background:var(--head);color:var(--t4)}
+.preview{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:12px;background:var(--brand-soft)}
+.preview .t{flex:1;min-width:240px}.preview b{color:var(--brand-text)}
+.preview select{border:1px solid var(--line-2);border-radius:8px;padding:2px 6px;background:var(--surface)}
+.eq{display:flex;gap:10px;align-items:baseline;font-size:20px;font-weight:700}.eq .op{color:var(--t4)}
+/* Drawer */
+.scrim{position:fixed;inset:0;z-index:50;background:var(--scrim)}
+.drawer{position:fixed;z-index:51;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);display:flex;flex-direction:column;box-shadow:var(--sh-pop);padding-top:env(safe-area-inset-top,0px)}
+.dh{display:flex;gap:16px;align-items:flex-start;padding:24px 24px 0}
+.dh .big{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--head);display:grid;place-items:center;font-size:24px;color:var(--t3)}
+.dh h2{margin:0;font-size:22px;line-height:30px;font-weight:600;display:flex;align-items:center;gap:6px}
+.dh h2 svg{color:var(--brand-text);width:20px;height:20px}
+.dh p{margin:2px 0 8px;color:var(--t3)}
+.dh .x{margin-left:auto}
+.dact{display:flex;gap:8px;flex-wrap:wrap;padding:16px 24px 0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px 24px 0}
+.kp div{padding:12px;border-radius:12px;border:1px solid var(--line)}
+.kp span{display:block;font-size:13px;color:var(--t3)}.kp b{font-size:20px;line-height:28px;font-weight:700}
+.dtabs{padding:0 24px;margin-top:18px}
+.dbody{flex:1;overflow:auto;padding:20px 24px 28px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.strip div{position:relative}.strip img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:10px;display:block}
+.strip .chip{position:absolute;top:6px;left:6px;height:22px;padding:0 8px;font-size:12px}
+dl.kv{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0}
+dl.kv dt,dl.kv dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}dl.kv dt{color:var(--t3)}dl.kv dd{font-weight:500;overflow-wrap:anywhere}
+.sec-t{font-size:15px;font-weight:600;margin:22px 0 10px}
+.sec-t:first-child{margin-top:0}
+.mini{width:100%;border-collapse:collapse;min-width:0}
+.mini th{height:40px;font-size:13px;padding:0 10px}.mini td{height:52px;font-size:14px;padding:6px 10px;cursor:default}
+.tl{display:flex;flex-direction:column}
+.tl div{display:grid;grid-template-columns:12px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.tl div::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--c,var(--line-2))}
+.tl div:not(:last-child)::after{content:"";position:absolute;left:4.5px;top:18px;bottom:0;width:1px;background:var(--line)}
+.tl b{font-weight:500}.tl small{display:block;color:var(--t3)}
+/* Modal */
+dialog.m{border:0;padding:0;border-radius:16px;background:var(--surface);color:var(--t1);width:min(560px,calc(100vw - 32px));box-shadow:var(--sh-pop)}
+dialog.m::backdrop{background:var(--scrim)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:18px;font-weight:600}
+.mb{padding:20px 24px;display:grid;gap:16px;max-height:70vh;overflow:auto}
+.mb .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}.fld>span{font-size:13px;font-weight:500;color:var(--t2)}.fld>span i{color:var(--red);font-style:normal}
+.fld .err{font-size:12px;color:var(--red)}.fld .hint{font-size:12px;color:var(--t3)}
+.mf{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.opts button[aria-pressed=true]{border-color:var(--brand-text);background:var(--brand-soft);color:var(--brand-text);font-weight:600}
+textarea{width:100%;min-height:84px;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;background:var(--surface);resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;padding:10px 16px;border-radius:10px;background:var(--t1);color:var(--surface);font-weight:500;box-shadow:var(--sh-pop)}
+@media (max-width:900px){
+  .rail{position:fixed;z-index:45;top:64px;left:0;width:236px;transform:translateX(-100%);transition:transform .2s}
+  .rail.open{transform:none;box-shadow:0 0 0 100vmax var(--scrim)}
+  .rail .ri span.l{opacity:1}.rail .ri .bd{position:static;margin-left:auto;border:0}.collapse{display:none}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:inline-flex}.tb .tl-hide{display:none}
+  main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));gap:8px}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:560px){.top .tb[data-toast^="Payouts"]{display:none}.me{width:34px;height:34px}h1{font-size:24px;line-height:32px}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,1fr)}.mb .row2{grid-template-columns:1fr}.ladder small{display:none}.logo svg{width:104px}.ph .btn span.lbl{display:none}dl.kv{grid-template-columns:120px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <button class="tb menu-btn" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+  <a class="logo" href="#creators" aria-label="OGBees Admin" id="logo"></a>
+  <div class="sp"></div>
+  <button class="tb" data-toast="Payouts due this cycle: EGP 64,050 to 118 creators"><i data-lucide="wallet"></i><b>EGP 64K</b><span class="tl-hide">due</span></button>
+  <button class="tb" data-toast="Help center opens here"><i data-lucide="message-square-text"></i><span class="tl-hide">Help</span></button>
+  <button class="tb" id="themeBtn" aria-label="Switch theme"><i data-lucide="moon"></i></button>
+  <img class="me" src="assets/face-gamal.jpg" alt="Gamal Admin">
+</header>
+
+<div class="layout">
+  <nav class="rail" id="rail" aria-label="Main navigation">
+    <button class="collapse" id="collapse" aria-label="Expand navigation"><i data-lucide="chevron-right"></i></button>
+    <a class="ri dim" data-label="Overview" href="#creators"><i data-lucide="house"></i><span class="l">Overview</span></a>
+    <a class="ri" data-r="creators" data-label="Creators" href="#creators"><i data-lucide="users"></i><span class="l">Creators</span></a>
+    <a class="ri" data-r="status-requests" data-label="Status requests" href="#status-requests"><i data-lucide="clipboard-check"></i><span class="l">Status requests</span><span class="bd" id="bdReq">3</span></a>
+    <a class="ri" data-r="tier-settings" data-label="Tier settings" href="#tier-settings"><i data-lucide="crown"></i><span class="l">Tier settings</span></a>
+    <a class="ri" data-r="bonus-deductions" data-label="Bonus &amp; deductions" href="#bonus-deductions"><i data-lucide="hand-coins"></i><span class="l">Bonus &amp; deductions</span></a>
+    <div class="rsep"></div>
+    <a class="ri dim" data-label="Campaigns" href="#creators"><i data-lucide="megaphone"></i><span class="l">Campaigns</span></a>
+    <a class="ri dim" data-label="Messages" href="#creators"><i data-lucide="message-circle"></i><span class="l">Messages</span><span class="bd">5</span></a>
+    <a class="ri dim" data-label="Brands" href="#creators"><i data-lucide="store"></i><span class="l">Brands</span></a>
+    <a class="ri dim" data-label="Content library" href="#creators"><i data-lucide="square-play"></i><span class="l">Content library</span></a>
+    <div class="grow"></div>
+    <a class="ri dim" data-label="Settings" href="#creators"><i data-lucide="settings"></i><span class="l">Settings</span></a>
+    <a class="ri dim" data-label="Help" href="#creators"><i data-lucide="circle-help"></i><span class="l">Help</span></a>
+  </nav>
+  <main id="view"></main>
+</div>
+<div id="drawerRoot"></div>
+<dialog class="m" id="modal"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const I=n=>`<i data-lucide="${n}"></i>`;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const A=n=>`assets/${n}.jpg`;
+const fmt=n=>Number(n).toLocaleString("en-US");
+const egp=n=>n>=1000?`EGP ${(n/1000).toFixed(1).replace(/\.0$/,"")}K`:`EGP ${n}`;
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
+function icons(){ if(window.lucide) lucide.createIcons({attrs:{"stroke-width":1.75}}); }
+
+/* ---------- Sample data (marked as sample) ---------- */
+const tiers=[{min:0,max:10,price:1000,count:214},{min:11,max:20,price:2000,count:96},{min:21,max:30,price:3000,count:41}];
+const rules={bF:1,bT:2,bonus:500,nF:3,nT:4,dF:5,dT:6,ded:500};
+const C=[
+ {id:"mariam",name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 295 5637",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
+ {id:"yara",name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 104 456 7293",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
+ {id:"nour",name:"Nour Hassan",niche:"Fashion",city:"Dubai, UAE",pf:"IG",tier:2,status:"Needs review",concepts:9,apps:14,approval:90,late:1,due:0,earn:9600,joined:"Aug 30, 2026",phone:"+971 50 118 3302",payout:"Bank transfer · verified",ugc:["jeans","handbag","suitcase","perfume"],face:"nour",gender:"Female",tags:["Fashion","Travel"]},
+ {id:"salma",name:"Salma Fathy",niche:"Lifestyle",city:"Riyadh, KSA",pf:"TT",tier:1,status:"Active",concepts:7,apps:12,approval:81,late:2,due:0,earn:7900,joined:"Oct 2, 2026",phone:"+966 55 210 4471",payout:"Not added",ugc:["plant","candle","acai","yoga"],face:"salma",gender:"Female",tags:["Lifestyle"]},
+ {id:"mona",name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 114 627 2790",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
+ {id:"lina",name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 155 033 3731",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
+ {id:"hany",name:"Hany Mostafa",niche:"Home",city:"Mansoura, Egypt",pf:"IG",tier:1,status:"Needs review",concepts:1,apps:2,approval:100,late:0,due:0,earn:650,joined:"Nov 22, 2026",phone:"+20 100 771 2290",payout:"Not added",ugc:["gamepad","yoga","running","plant"],face:"hany",gender:"Male",tags:["Home","Gaming"]},
+ {id:"c348",name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 101 942 6886",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
+const R=[
+ {id:47,c:"nour",type:"Activation",reason:"Profile complete, documents verified",by:"Super Admin",at:"Nov 25, 2026",left:"in 20h",urgent:1,status:"Pending"},
+ {id:46,c:"salma",type:"Suspension",reason:"Missed 3 delivery deadlines in a row",by:"Ops Team",at:"Nov 24, 2026",left:"in 2d 19h",status:"Pending"},
+ {id:45,c:"hany",type:"Activation",reason:"New creator, first concept approved",by:"Super Admin",at:"Nov 23, 2026",left:"in 3d 22h",status:"Pending"},
+ {id:44,c:"mariam",type:"Activation",reason:"Returned from leave",by:"Super Admin",at:"Nov 12, 2026",left:"Nov 16, 21:15",status:"Approved"},
+ {id:43,c:"lina",type:"Suspension",reason:"Repeated late deliveries",by:"Ops Team",at:"Nov 12, 2026",left:"Nov 16, 21:14",status:"Approved"},
+ {id:42,c:"mona",type:"Activation",reason:"Payout details missing",by:"Super Admin",at:"Oct 13, 2026",left:"Oct 15, 17:25",status:"Rejected"}];
+const ui={tab:"Active",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
+const cOf=id=>C.find(c=>c.id===id);
+const tierB=t=>`<span class="tier t${t}"><i><u></u><u></u><u></u></i>Tier ${t}</span>`;
+const stCls=s=>s==="Suspended"?"s-sus":s==="Needs review"?"s-rev":s==="Incomplete"?"s-inc":"";
+const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q">?</span>`}${c.pf?`<span class="pf" title="${c.pf==="IG"?"Instagram":"TikTok"}">${c.pf==="IG"?"IG":"TT"}</span>`:""}</span>`;
+function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.min}:null; }
+function dd(key,label,options,right){ const v=ui[key],on=v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?"All":esc(o)}</button>`).join("")}</div>`:""}</div>`; }
+
+/* ---------- Creators ---------- */
+function creatorRows(){
+  let r=C.slice();
+  if(ui.tab==="Active") r=r.filter(c=>c.status==="Active"); else if(ui.tab==="Needs review") r=r.filter(c=>c.status==="Needs review"||c.status==="Incomplete"); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended");
+  if(ui.att==="late") r=r.filter(c=>c.late>0); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="Needs review"||c.status==="Incomplete");
+  if(ui.tier!=="Any") r=r.filter(c=>"Tier "+c.tier===ui.tier);
+  if(ui.niche!=="Any") r=r.filter(c=>c.niche===ui.niche);
+  if(ui.country!=="Any") r=r.filter(c=>c.city.endsWith(ui.country));
+  if(ui.platform!=="Any") r=r.filter(c=>(ui.platform==="Instagram"?"IG":"TT")===c.pf);
+  const q=ui.q.trim().toLowerCase().replace(/\s/g,""); if(q) r=r.filter(c=>(c.name+c.phone+c.id+c.niche+c.city).toLowerCase().replace(/\s/g,"").includes(q));
+  const d=s=>Date.parse(s); r.sort((a,b)=>ui.sort==="desc"?d(b.joined)-d(a.joined):d(a.joined)-d(b.joined));
+  return r;
+}
+function vCreators(){
+  const tabs=[["Active",318],["Needs review",3],["Suspended",21],["All",351]];
+  const rows=creatorRows();
+  const cards=[["review","Profiles awaiting review",3],["late","Creators with late deliveries",5],["payout","Payout details missing",12]];
+  return `
+  <div class="ph"><h1>Creators</h1>
+    <button class="btn sec" data-toast="Upload a CSV with name, phone and niche">${I("upload")}<span class="lbl">Import</span></button>
+    <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add creator</span></button></div>
+  <div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-tab="${t}" aria-selected="${ui.tab===t}">${t} (${n})</button>`).join("")}</div>
+  <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.att===k?"on":""}" data-att="${k}"><span class="h">${l}${I("chevron-right")}</span><b>${n}</b></button>`).join("")}</div>
+  <div class="fl">
+    <label class="search">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label>
+    ${dd("tier","All tiers",["Any","Tier 1","Tier 2","Tier 3"])}
+    ${dd("niche","Niche",["Any","Beauty","Food","Fashion","Lifestyle","Tech","Pets","Home"])}
+    ${dd("country","Country",["Any","Egypt","UAE","KSA"])}
+    ${dd("platform","Platform",["Any","Instagram","TikTok"],1)}
+  </div>
+  <section class="tcard"><div class="tw"><table>
+    <thead><tr><th>Creator</th><th>Tier</th><th>Next tier</th><th class="c">Applications</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Earnings</th><th class="sort" id="sortJoined">Joined ${I(ui.sort==="desc"?"chevron-down":"chevron-up")}</th><th>Status</th><th class="c">Actions</th></tr></thead>
+    <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id?"sel":""}">
+      <td><div class="who">${avatar(c)}<div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
+      <td>${tierB(c.tier)}</td>
+      <td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>
+      <td class="c">${c.apps}</td>
+      <td class="c">${c.approval==null?"—":c.approval+"%"}</td>
+      <td class="c">${c.late?`<span class="chip red">${c.late} late</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
+      <td class="c">${c.earn?egp(c.earn):"—"}</td>
+      <td>${c.joined}</td>
+      <td><span class="stat ${stCls(c.status)}">${c.status}</span></td>
+      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="10"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div>
+    <div class="pg"><span class="info">Showing ${rows.length} sample creators of 351</span><div class="pages"><button aria-label="Previous">‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>36</button><button aria-label="Next">›</button></div></div>
+  </section>
+  <p class="note">Sample data for design review. Counts in tabs and cards come from the dev admin.</p>`;
+}
+function rowMenu(c){ return `<div class="pop r" role="menu" style="text-align:left">
+  <button data-open="${c.id}">${I("user")}View profile</button><button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
+  <button data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button data-toast="Password instructions sent by SMS">${I("key-round")}Send password instructions</button><hr>
+  ${c.status==="Suspended"?`<button data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="d" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>`; }
+
+/* ---------- Drawer ---------- */
+function drawer(){
+  const c=cOf(ui.open); if(!c) return "";
+  const nt=nextTier(c), t=ui.dtab;
+  const tabs=["Overview","Content","Projects","Payouts","Activity"];
+  let body="";
+  if(t==="Overview") body=`
+    ${c.ugc.length?`<div class="sec-t">Recent content</div><div class="strip">${c.ugc.map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="chip ${i===3?"amber":"green"}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="empty"><b>No content yet</b>This creator hasn’t delivered a concept.</div>`}
+    <div class="sec-t">Details</div>
+    <dl class="kv"><dt>Phone</dt><dd>${c.phone}</dd><dt>Location</dt><dd>${esc(c.city||"Not set")}</dd><dt>Gender</dt><dd>${c.gender||"—"}</dd><dt>Niche</dt><dd>${c.niche||"—"}</dd><dt>Platform</dt><dd>${c.pf==="IG"?"Instagram":c.pf==="TT"?"TikTok":"—"}</dd><dt>Payout method</dt><dd>${esc(c.payout)}</dd><dt>Tags</dt><dd>${c.tags.length?c.tags.map(x=>`<span class="chip grey" style="height:24px;font-size:12px;margin-right:4px">${x}</span>`).join(""):"—"}</dd><dt>Joined</dt><dd>${c.joined}</dd></dl>`;
+  else if(t==="Content") body=c.ugc.length?`<div class="strip">${[...c.ugc,...c.ugc].slice(0,8).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="chip ${i%5===3?"amber":i%7===6?"red":"green"}">${i%5===3?"In review":i%7===6?"Revision":"Approved"}</span></div>`).join("")}</div>`:`<div class="empty"><b>No content yet</b></div>`;
+  else if(t==="Projects") body=`<table class="mini"><thead><tr><th>Project</th><th>Brand</th><th>Status</th><th>Due</th></tr></thead><tbody>
+    ${[["Autumn skincare drop","Glowly","Approved","Nov 20"],["Ramadan iftar set","Bean & Co.","In review","Nov 28"],["Holiday unboxing","Nova Tech","Applied","—"]].slice(0,c.concepts?3:0).map(([p,b,s,d])=>`<tr><td><b>${p}</b></td><td>${b}</td><td><span class="chip ${s==="Approved"?"green":s==="In review"?"amber":"grey"}" style="height:24px;font-size:12px">${s}</span></td><td>${d}</td></tr>`).join("")||`<tr><td colspan="4"><div class="empty">No projects yet</div></td></tr>`}</tbody></table>`;
+  else if(t==="Payouts") { const base=tiers[c.tier-1].price; body=`<table class="mini"><thead><tr><th>Concept</th><th>Tier price</th><th>Adjustment</th><th>Paid</th><th>Status</th></tr></thead><tbody>
+    ${c.concepts?[["Day 2 delivery",base,rules.bonus,"Paid"],["Day 4 delivery",base,0,"Paid"],["Day 6 delivery",base,-rules.ded,"Due Dec 1"]].map(([n,b,a,s])=>`<tr><td>${n}</td><td>${fmt(b)}</td><td style="color:${a>0?"var(--green-text)":a<0?"var(--red)":"var(--t3)"}">${a>0?"+":a<0?"−":"±"}${fmt(Math.abs(a))}</td><td><b>${fmt(b+a)}</b></td><td><span class="chip ${s==="Paid"?"green":"amber"}" style="height:24px;font-size:12px">${s}</span></td></tr>`).join(""):`<tr><td colspan="5"><div class="empty">No payouts yet</div></td></tr>`}</tbody></table><p class="note" style="margin-top:10px">Amounts in EGP. Adjustments follow Bonus &amp; deductions rules.</p>`; }
+  else body=`<div class="tl">${R.filter(r=>r.c===c.id).map(r=>`<div style="--c:var(--${r.status==="Approved"?"green":r.status==="Rejected"?"red":"amber"})"><span><b>${r.type} ${r.status.toLowerCase()}</b><small>${r.at} · ${r.by} · “${esc(r.reason)}”</small></span></div>`).join("")}<div style="--c:var(--brand-text)"><span><b>Account created</b><small>${c.joined}</small></span></div></div>`;
+  return `<div class="scrim" data-close></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(c.name||"Unnamed creator")}">
+    <div class="dh">${c.face?`<img class="big" src="${A("face-"+c.face)}" alt="">`:`<span class="big">?</span>`}
+      <div style="min-width:0"><h2>${esc(c.name||"Unnamed creator")}${c.v?I("badge-check"):""}</h2><p>${c.niche?`${c.niche} · ${esc(c.city)} · `:""}Joined ${c.joined}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${tierB(c.tier)}<span class="stat ${stCls(c.status)}">${c.status}</span></div></div>
+      <button class="dots x" data-close aria-label="Close profile">${I("x")}</button></div>
+    <div class="dact"><button class="btn sec sm" data-toast="WhatsApp template sent to ${esc(c.phone)}">${I("message-circle")}Message</button><button class="btn sec sm" data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button><button class="btn sec sm" data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button>
+      ${c.status==="Suspended"?`<button class="btn sec sm" data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="btn dan-o sm" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>
+    <div class="kp"><div><span>Concepts</span><b>${c.concepts}</b></div><div><span>Approval</span><b>${c.approval==null?"—":c.approval+"%"}</b></div><div><span>Late</span><b style="color:${c.late?"var(--red)":"inherit"}">${c.late}</b></div><div><span>Earned</span><b>${c.earn?egp(c.earn):"—"}</b></div></div>
+    ${nt?`<div style="padding:14px 24px 0"><span class="prog"><span class="b" style="width:120px"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need} concepts to Tier ${c.tier+1}</em></span></span></div>`:""}
+    <div class="dtabs"><div class="tabs" role="tablist" style="gap:22px">${tabs.map(x=>`<button role="tab" data-dtab="${x}" aria-selected="${t===x}" style="font-size:15px">${x}</button>`).join("")}</div></div>
+    <div class="dbody">${body}</div>
+  </aside>`;
+}
+
+/* ---------- Status requests ---------- */
+function vRequests(){
+  const pend=R.filter(r=>r.status==="Pending");
+  const tabs=[["Pending",pend.length],["Approved",R.filter(r=>r.status==="Approved").length+35],["Rejected",R.filter(r=>r.status==="Rejected").length+2],["All",R.length+37]];
+  let rows=R.filter(r=>ui.rtab==="All"||r.status===ui.rtab);
+  if(ui.ratt==="urgent") rows=rows.filter(r=>r.urgent&&r.status==="Pending"); if(ui.ratt==="act") rows=rows.filter(r=>r.type==="Activation"); if(ui.ratt==="sus") rows=rows.filter(r=>r.type==="Suspension");
+  if(ui.rtype!=="Any") rows=rows.filter(r=>r.type===ui.rtype);
+  const q=ui.rq.trim().toLowerCase(); if(q) rows=rows.filter(r=>(cOf(r.c).name+" "+r.reason).toLowerCase().includes(q));
+  const cards=[["urgent","Auto-decide in under 24h",pend.filter(r=>r.urgent).length],["act","Activation requests",pend.filter(r=>r.type==="Activation").length],["sus","Suspension requests",pend.filter(r=>r.type==="Suspension").length]];
+  return `
+  <div class="ph"><h1>Status requests</h1><button class="btn pri" data-toast="New request form">${I("plus")}<span class="lbl">New request</span></button></div>
+  <div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-rtab="${t}" aria-selected="${ui.rtab===t}">${t} (${n})</button>`).join("")}</div>
+  <div class="att">${cards.map(([k,l,n])=>`<button class="ac ${ui.ratt===k?"on":""}" data-ratt="${k}"><span class="h">${l}${I("chevron-right")}</span><b>${n}</b></button>`).join("")}</div>
+  <div class="fl"><label class="search">${I("search")}<input id="rq" value="${esc(ui.rq)}" placeholder="Search creator or reason"></label>${dd("rtype","Request type",["Any","Activation","Suspension"])}</div>
+  <section class="tcard"><div class="tw"><table>
+    <thead><tr><th>Creator</th><th>Type</th><th>Reason</th><th>Requested by</th><th class="sort">Requested ${I("chevron-down")}</th><th>Auto-decision</th><th>Status</th><th class="c">Actions</th></tr></thead>
+    <tbody>${rows.map(r=>{const c=cOf(r.c);return `<tr>
+      <td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b><small>Request #${r.id}</small></div></div></td>
+      <td><span class="chip ${r.type==="Activation"?"brand":"amber"}">${r.type}</span></td>
+      <td style="max-width:240px"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--t2)" title="${esc(r.reason)}" dir="auto">${esc(r.reason)}</span></td>
+      <td style="color:var(--t2)">${r.by}</td><td>${r.at}</td>
+      <td>${r.status==="Pending"?`<span class="chip ${r.urgent?"red":"amber"}">${I("clock")}${r.left}</span>`:`<span style="color:var(--t3)">${r.left}</span>`}</td>
+      <td><span class="stat ${r.status==="Pending"?"s-rev":r.status==="Rejected"?"s-sus":""}">${r.status}</span></td>
+      <td class="c" style="white-space:nowrap">${r.status==="Pending"?`<button class="btn sec sm" data-reject="${r.id}">Reject</button> <button class="btn pri sm" data-approve="${r.id}">Approve</button>`:`<button class="dots" data-toast="View request #${r.id}" aria-label="More">${I("ellipsis")}</button>`}</td></tr>`}).join("")||`<tr><td colspan="8"><div class="empty"><b>Nothing here</b>All caught up.</div></td></tr>`}</tbody></table></div>
+    <div class="pg"><span class="info">${rows.length} requests</span></div></section>
+  <p class="note">Pending requests are approved automatically 4 days after they’re created unless an admin decides first.</p>`;
+}
+
+/* ---------- Tier settings ---------- */
+function tierErrors(){ const e=[]; if(tiers[0].min!==0) e.push("Tier 1 must start at 0"); tiers.forEach((t,i)=>{ if(t.max<t.min) e.push(`Tier ${i+1}: max is below min`); if(i&&t.min!==tiers[i-1].max+1) e.push(`Tier ${i+1} should start at ${tiers[i-1].max+1}`); }); return e; }
+function vTiers(){
+  const err=tierErrors(), top=Math.max(30,tiers[2].max);
+  return `
+  <div class="ph"><h1>Tier settings</h1><button class="btn ghost" data-act="discard" ${ui.tDirty?"":"disabled"}>Discard</button><button class="btn pri" data-act="save-tiers" ${ui.tDirty&&!err.length?"":"disabled"}>Save changes</button></div>
+  <section class="card"><div class="ch"><div><h2>Tier ladder</h2><p class="sub">Creators move up a tier as they complete concepts. Each tier sets the price paid per concept.</p></div>
+    ${err.length?`<span class="chip red">${I("triangle-alert")}${esc(err[0])}</span>`:`<span class="chip green">${I("circle-check")}Ranges cover 0–${top} with no gaps</span>`}</div>
+    <div class="ladder">${tiers.map((t,i)=>`<div class="l${i+1}" style="flex-grow:${Math.max(1,t.max-t.min+1)}"><b>Tier ${i+1}</b><small>${t.min}–${t.max} concepts</small><em>${fmt(t.price)} EGP</em></div>`).join("")}</div>
+    <div class="scale">${[0,.2,.4,.6,.8,1].map(f=>`<span>${Math.round(f*top)}${f===1?"+":""}</span>`).join("")}</div></section>
+  <section class="tcard"><div class="tw"><table style="min-width:760px">
+    <thead><tr><th>Tier</th><th>Completed concepts</th><th>Price per concept</th><th class="c">Creators</th><th>Last updated</th></tr></thead>
+    <tbody>${tiers.map((t,i)=>`<tr style="cursor:default"><td>${tierB(i+1)}</td>
+      <td><div class="range"><label class="inp ${err.some(e=>e.includes("Tier "+(i+1)))?"bad":""}"><input type="number" min="0" data-tier="${i}" data-k="min" value="${t.min}" aria-label="Tier ${i+1} minimum"></label><span style="color:var(--t4)">to</span><label class="inp ${err.some(e=>e.includes("Tier "+(i+1)))?"bad":""}"><input type="number" min="0" data-tier="${i}" data-k="max" value="${t.max}" aria-label="Tier ${i+1} maximum"></label></div></td>
+      <td><label class="inp" style="width:170px"><span class="pre">EGP</span><input type="number" min="0" data-tier="${i}" data-k="price" value="${t.price}" aria-label="Tier ${i+1} price"></label></td>
+      <td class="c">${fmt(t.count)}</td><td style="color:var(--t3)">Nov 2, 2026 · Super Admin</td></tr>`).join("")}</tbody></table></div></section>
+  <p class="note">Changes apply to concepts completed after you save. Creators are re-tiered automatically each night.</p>`;
+}
+
+/* ---------- Bonus & deductions ---------- */
+function vBonus(){
+  const zone=d=>d>=rules.bF&&d<=rules.bT?"b":d>=rules.nF&&d<=rules.nT?"n":d>=rules.dF&&d<=rules.dT?"d":"x";
+  const lab={b:"+"+fmt(rules.bonus),n:"±0",d:"−"+fmt(rules.ded),x:"Escalate"};
+  const base=tiers[ui.pT].price,z=zone(ui.pD),adj=z==="b"?rules.bonus:z==="d"?-rules.ded:0;
+  const num=(k,v,lbl)=>`<label class="inp" style="width:90px"><input type="number" min="0" data-rule="${k}" value="${v}" aria-label="${lbl}"></label>`;
+  return `
+  <div class="ph"><h1>Bonus &amp; deductions</h1><button class="btn ghost" data-act="discard" ${ui.bDirty?"":"disabled"}>Discard</button><button class="btn pri" data-act="save-rules" ${ui.bDirty?"":"disabled"}>Save changes</button></div>
+  <div class="att">
+    <div class="ac" style="cursor:default"><span class="h">Bonus · delivered early <span class="chip green" style="height:22px;font-size:12px">Days ${rules.bF}–${rules.bT}</span></span><b style="color:var(--green-text)">+ ${fmt(rules.bonus)} EGP</b></div>
+    <div class="ac" style="cursor:default"><span class="h">Neutral · on time <span class="chip grey" style="height:22px;font-size:12px">Days ${rules.nF}–${rules.nT}</span></span><b>Tier price</b></div>
+    <div class="ac" style="cursor:default"><span class="h">Deduction · late <span class="chip red" style="height:22px;font-size:12px">Days ${rules.dF}–${rules.dT}</span></span><b style="color:var(--red)">− ${fmt(rules.ded)} EGP</b></div></div>
+  <section class="card"><div class="ch"><div><h2>Delivery timeline</h2><p class="sub">Days are counted from when the brief is sent to the creator.</p></div></div>
+    <div class="days">${[1,2,3,4,5,6,7].map(d=>{const zz=zone(d);return `<div class="d-${zz}"><b>${d===7?"Day 7+":"Day "+d}</b><small>${lab[zz]}</small></div>`}).join("")}</div></section>
+  <section class="tcard"><div class="tw"><table style="min-width:760px">
+    <thead><tr><th>Window</th><th>From day</th><th>To day</th><th>Amount</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr style="cursor:default"><td><span class="chip green">Bonus</span></td><td>${num("bF",rules.bF,"Bonus from day")}</td><td>${num("bT",rules.bT,"Bonus to day")}</td><td><label class="inp" style="width:170px"><span class="pre">EGP</span><input type="number" min="0" data-rule="bonus" value="${rules.bonus}" aria-label="Bonus amount"></label></td><td style="color:var(--t3)">Added to the tier price</td></tr>
+      <tr style="cursor:default"><td><span class="chip grey">Neutral</span></td><td>${num("nF",rules.nF,"Neutral from day")}</td><td>${num("nT",rules.nT,"Neutral to day")}</td><td style="color:var(--t3)">Tier price, no change</td><td style="color:var(--t3)">Creator receives their tier price</td></tr>
+      <tr style="cursor:default"><td><span class="chip red">Deduction</span></td><td>${num("dF",rules.dF,"Deduction from day")}</td><td>${num("dT",rules.dT,"Deduction to day")}</td><td><label class="inp" style="width:170px"><span class="pre">EGP</span><input type="number" min="0" data-rule="ded" value="${rules.ded}" aria-label="Deduction amount"></label></td><td style="color:var(--t3)">Subtracted from the tier price</td></tr>
+    </tbody></table></div></section>
+  <div class="preview"><div class="t"><b>Payout preview</b><div style="color:var(--t2)">A Tier <select id="pT" aria-label="Preview tier">${tiers.map((t,i)=>`<option value="${i}" ${i===ui.pT?"selected":""}>${i+1}</option>`).join("")}</select> creator delivering on day <select id="pD" aria-label="Preview day">${[1,2,3,4,5,6,7].map(d=>`<option ${d===ui.pD?"selected":""}>${d}</option>`).join("")}</select></div></div>
+    <div class="eq"><span>${fmt(base)}</span><span class="op">${adj<0?"−":"+"}</span><span style="color:${adj>0?"var(--green-text)":adj<0?"var(--red)":"var(--t3)"}">${fmt(Math.abs(adj))}</span><span class="op">=</span><span style="color:var(--brand-text)">${fmt(base+adj)} EGP</span></div></div>`;
+}
+
+/* ---------- Modals ---------- */
+const M=$("#modal");
+function openModal(html){ M.innerHTML=html; icons(); M.showModal(); }
+function creatorForm(c){
+  const isNew=!c; c=c||{name:"",phone:"",gender:"",niche:"",city:"",tags:[]};
+  const [f,...l]=(c.name||"").split(" ");
+  openModal(`<form method="dialog" id="cform" novalidate><div class="mh"><h3>${isNew?"Add creator":"Edit creator"}</h3><button class="dots" value="cancel" aria-label="Close">${I("x")}</button></div>
+  <div class="mb">
+    <div class="row2"><label class="fld"><span>First name<i>*</i></span><span class="inp"><input name="first" value="${esc(f||"")}" required></span></label><label class="fld"><span>Last name<i>*</i></span><span class="inp"><input name="last" value="${esc(l.join(" "))}" required></span></label></div>
+    <label class="fld"><span>Phone<i>*</i></span><span class="inp"><select name="code" style="width:auto;border-right:1px solid var(--line);padding-right:6px"><option>+20</option><option>+966</option><option>+971</option></select><input name="phone" inputmode="numeric" placeholder="1018486769" value="${esc((c.phone||"").replace(/^\+\d+\s?/,"").replace(/\s/g,""))}"></span><span class="hint">Used for login and WhatsApp updates.</span></label>
+    <div class="row2"><label class="fld"><span>Niche</span><span class="inp"><select name="niche">${["","Beauty","Food","Fashion","Lifestyle","Tech","Pets","Home"].map(n=>`<option ${n===c.niche?"selected":""} value="${n}">${n||"Choose niche"}</option>`).join("")}</select></span></label>
+      <label class="fld"><span>City</span><span class="inp"><input name="city" value="${esc(c.city)}" placeholder="Cairo, Egypt"></span></label></div>
+    <div class="fld"><span>Gender</span><div class="opts">${["Female","Male"].map(g=>`<button type="button" data-gender="${g}" aria-pressed="${c.gender===g}">${g}</button>`).join("")}</div></div>
+    ${isNew?"":`<div class="card" style="padding:16px;border-color:var(--line)"><b style="color:var(--red)">Delete creator</b><p class="sub" style="margin:4px 0 10px">Removes the profile, applications and payout history. This can’t be undone.</p><button type="button" class="btn dan-o sm" data-act="delete" data-id="${c.id}">Delete creator…</button></div>`}
+  </div>
+  <div class="mf"><button class="btn ghost" value="cancel">Cancel</button><button class="btn pri" value="save" data-id="${c.id||""}">${isNew?"Add creator":"Save changes"}</button></div></form>`);
+  $$("[data-gender]",M).forEach(b=>b.onclick=()=>$$("[data-gender]",M).forEach(x=>x.setAttribute("aria-pressed",x===b)));
+  $("#cform").onsubmit=e=>{ const sv=e.submitter&&e.submitter.value; if(sv!=="save") return; const fd=new FormData(e.target);
+    if(!fd.get("first").trim()||!fd.get("last").trim()||!/^1\d{9}$/.test(fd.get("phone"))){ e.preventDefault(); toast("Add a first name, last name and a 10-digit mobile number"); return; }
+    const g=($("[data-gender][aria-pressed=true]",M)||{}).dataset?.gender||"";
+    const p=fd.get("phone"), phone=`${fd.get("code")} ${p.slice(0,3)} ${p.slice(3,6)} ${p.slice(6)}`;
+    if(isNew){ C.unshift({id:"n"+Date.now(),name:`${fd.get("first")} ${fd.get("last")}`,niche:fd.get("niche"),city:fd.get("city"),pf:"",tier:1,status:"Needs review",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 28, 2026",phone,payout:"Not added",ugc:[],face:null,gender:g,tags:[]}); ui.tab="Needs review"; toast("Creator added to Needs review"); }
+    else { Object.assign(cOf(c.id),{name:`${fd.get("first")} ${fd.get("last")}`,niche:fd.get("niche"),city:fd.get("city"),phone,gender:g}); toast("Changes saved"); }
+    render(); };
+}
+function confirmModal(title,text,btn,cls,onOk,extra=""){
+  openModal(`<form method="dialog" id="cf"><div class="mh"><h3>${title}</h3><button class="dots" value="cancel" aria-label="Close">${I("x")}</button></div><div class="mb"><p style="margin:0;color:var(--t2)">${text}</p>${extra}</div><div class="mf"><button class="btn ghost" value="cancel">Cancel</button><button class="btn ${cls}" value="ok">${btn}</button></div></form>`);
+  $("#cf").onsubmit=e=>{ if(e.submitter&&e.submitter.value==="ok"){ if(onOk(e)===false) e.preventDefault(); } };
+}
+function tierModal(c){
+  openModal(`<form method="dialog" id="tf"><div class="mh"><h3>Change tier · ${esc(c.name||"Unnamed creator")}</h3><button class="dots" value="cancel" aria-label="Close">${I("x")}</button></div>
+  <div class="mb"><div class="opts">${[1,2,3].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===c.tier}">Tier ${t} · ${fmt(tiers[t-1].price)} EGP</button>`).join("")}</div>
+  <label class="fld"><span>Reason<i>*</i></span><textarea name="reason" placeholder="e.g. Consistent quality on 3 brand projects"></textarea><span class="hint">Saved to the activity log. The creator is notified on WhatsApp.</span></label></div>
+  <div class="mf"><button class="btn ghost" value="cancel">Cancel</button><button class="btn pri" value="ok">Change tier</button></div></form>`);
+  let pick=c.tier; $$("[data-t]",M).forEach(b=>b.onclick=()=>{pick=+b.dataset.t;$$("[data-t]",M).forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#tf").onsubmit=e=>{ if(e.submitter.value!=="ok") return; if(!new FormData(e.target).get("reason").trim()){e.preventDefault();toast("Add a reason for the change");return;} c.tier=pick; render(); toast(`${c.name||"Creator"} moved to Tier ${pick}`); };
+}
+
+/* ---------- Router ---------- */
+const routes={creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
+function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:"creators",open:m[1]}; return {r:routes[h]?h:"creators",open:null}; }
+function render(keep){
+  const {r,open}=parse(); if(ui.open!==open) ui.dtab="Overview"; ui.open=open;
+  const a=document.activeElement, fid=a&&(a.id||(a.dataset&&a.dataset.tier!==undefined?`t-${a.dataset.tier}-${a.dataset.k}`:a.dataset&&a.dataset.rule?"r-"+a.dataset.rule:"")), pos=a&&a.selectionStart;
+  $("#view").innerHTML=routes[r]();
+  $$(".ri[data-r]").forEach(n=>n.dataset.r===r?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
+  const pend=R.filter(x=>x.status==="Pending").length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
+  $("#drawerRoot").innerHTML=drawer(); document.body.style.overflow=open?"hidden":"";
+  icons();
+  if(keep&&fid){ let el=document.getElementById(fid); if(!el&&fid.startsWith("t-")){const [,i,k]=fid.split("-");el=$(`[data-tier="${i}"][data-k="${k}"]`);} if(!el&&fid.startsWith("r-")) el=$(`[data-rule="${fid.slice(2)}"]`); if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}} }
+}
+let lastList="creators";
+addEventListener("hashchange",()=>{ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open) lastList=r; render(); if(!open) scrollTo(0,0); });
+
+/* ---------- Events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
+  if(!t){ if(ui.pop){ui.pop=null;render();} return; }
+  const d=t.dataset;
+  if(d.tab){ ui.tab=d.tab; ui.att=null; render(); }
+  else if(d.att){ ui.att=ui.att===d.att?null:d.att; if(ui.att==="review") ui.tab="Needs review"; else if(ui.att) ui.tab="All"; render(); }
+  else if(d.pop){ e.stopPropagation(); ui.pop=ui.pop===d.pop?null:d.pop; render(); }
+  else if(d.set){ ui[d.set]=d.v; ui.pop=null; render(); }
+  else if(d.rowmenu){ e.stopPropagation(); ui.pop=ui.pop==="row-"+d.rowmenu?null:"row-"+d.rowmenu; render(); }
+  else if(d.toast!==undefined){ e.stopPropagation(); ui.pop=null; toast(d.toast); render(); }
+  else if(d.act){ e.stopPropagation(); ui.pop=null; act(d.act,d.id); }
+  else if(d.open){ ui.pop=null; location.hash="creator-"+d.open; }
+  else if(d.close!==undefined){ location.hash=lastList; }
+  else if(d.dtab){ ui.dtab=d.dtab; render(); }
+  else if(d.rtab){ ui.rtab=d.rtab; ui.ratt=null; render(); }
+  else if(d.ratt){ ui.ratt=ui.ratt===d.ratt?null:d.ratt; ui.rtab="Pending"; render(); }
+  else if(d.approve){ const r=R.find(x=>x.id==d.approve); r.status="Approved"; r.left="Today"; const c=cOf(r.c); if(r.type==="Activation") c.status="Active"; else c.status="Suspended"; render(); toast(`Request #${r.id} approved`); }
+  else if(d.reject){ const r=R.find(x=>x.id==d.reject); confirmModal(`Reject request #${r.id}`,`${esc(cOf(r.c).name)} · ${r.type}. The creator will see the reason.`,"Reject request","dan",ev=>{ const why=new FormData(ev.target).get("why")||($(".opts [aria-pressed=true]",M)||{}).textContent; if(!why||!String(why).trim()){toast("Choose or write a reason");return false;} r.status="Rejected"; r.left="Today"; render(); toast(`Request #${r.id} rejected`); },
+      `<div class="opts">${["Missing documents","Payout details missing","Quality below standard"].map(x=>`<button type="button" aria-pressed="false" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${x}</button>`).join("")}</div><textarea name="why" placeholder="Or write a reason"></textarea>`); }
+  else if(t.id==="sortJoined"){ ui.sort=ui.sort==="desc"?"asc":"desc"; render(); }
+  else if(t.id==="menuBtn"){ $("#rail").classList.toggle("open"); }
+  else if(t.id==="collapse"){ $("#rail").classList.toggle("wide"); t.setAttribute("aria-label",$("#rail").classList.contains("wide")?"Collapse navigation":"Expand navigation"); }
+  else if(t.id==="themeBtn"){ setTheme(isDark()?"light":"dark"); }
+});
+function act(a,id){
+  const c=id?cOf(id):null;
+  if(a==="new") creatorForm(null);
+  else if(a==="edit") creatorForm(c);
+  else if(a==="tier") tierModal(c);
+  else if(a==="suspend") confirmModal(`Suspend ${esc(c.name||"this creator")}?`,"They won’t be able to apply to projects until reactivated. Projects in progress stay open.","Suspend creator","dan",()=>{ c.status="Suspended"; render(); toast(`${c.name||"Creator"} suspended`); });
+  else if(a==="activate"){ c.status="Active"; render(); toast(`${c.name||"Creator"} reactivated`); }
+  else if(a==="delete"){ M.close(); confirmModal("Delete creator permanently?",`Type <b>DELETE</b> to remove ${esc(c.name||"this creator")}, their applications and payout history.`,"Delete forever","dan",ev=>{ if(new FormData(ev.target).get("confirm")!=="DELETE"){toast("Type DELETE to confirm");return false;} C.splice(C.indexOf(c),1); location.hash="creators"; toast("Creator deleted"); },`<label class="inp"><input name="confirm" placeholder="DELETE" autocomplete="off"></label>`); }
+  else if(a==="save-tiers"){ ui.tDirty=false; render(); toast("Tier settings saved"); }
+  else if(a==="save-rules"){ ui.bDirty=false; render(); toast("Bonus & deduction rules saved"); }
+  else if(a==="discard"){ location.reload(); }
+}
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="q"){ ui.q=t.value; render(true); }
+  else if(t.id==="rq"){ ui.rq=t.value; render(true); }
+  else if(t.dataset.tier!==undefined){ const v=parseInt(t.value,10); if(!isNaN(v)){ tiers[+t.dataset.tier][t.dataset.k]=v; ui.tDirty=true; render(true);} }
+  else if(t.dataset.rule){ const v=parseInt(t.value,10); if(!isNaN(v)){ rules[t.dataset.rule]=v; ui.bDirty=true; render(true);} }
+});
+document.addEventListener("change",e=>{ if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();($("#q")||$("#rq"))?.focus();} });
+
+/* ---------- Theme ---------- */
+const isDark=()=>{ const m=document.documentElement.dataset.theme; return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches; };
+function paintTheme(){ const b=$("#themeBtn"); b.innerHTML=I(isDark()?"sun":"moon"); b.setAttribute("aria-label",isDark()?"Switch to light mode":"Switch to dark mode"); icons(); }
+function setTheme(m){ document.documentElement.dataset.theme=m; try{localStorage.setItem("ogb-karim-theme",m)}catch(e){} paintTheme(); }
+try{ const s=localStorage.getItem("ogb-karim-theme"); if(s) document.documentElement.dataset.theme=s; }catch(e){}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintTheme);
+fetch("assets/logo-admin.svg").then(r=>r.text()).then(s=>{ $("#logo").innerHTML=s; }).catch(()=>{ $("#logo").textContent="OGBees Admin"; });
+if(!location.hash) history.replaceState(null,"","#creators");
+render(); paintTheme();
+</script>
+</body></html>
