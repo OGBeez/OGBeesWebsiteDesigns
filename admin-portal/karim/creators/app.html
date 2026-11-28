@@ -160,6 +160,33 @@ tbody tr.sel td{background:var(--brand-soft)}
 .empty{padding:56px 16px;text-align:center;color:var(--t3)}
 .empty b{display:block;color:var(--t1);font-size:16px;margin-bottom:4px}
 .note{font-size:12px;color:var(--t4)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
+.kpi .h{display:flex;align-items:center;justify-content:space-between;color:var(--t3);font-size:13px}
+.kpi .h span.ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--head);color:var(--t2)}
+.kpi .h span.ic svg{width:16px;height:16px}
+.kpi b{font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.4px}
+.kpi .d{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.kpi.hero{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.kpi.hero .h,.kpi.hero .d{color:rgba(255,255,255,.8)}.kpi.hero .h span.ic{background:var(--accent);color:var(--on-accent)}
+.kpi.hero .chip{background:var(--accent);color:var(--on-accent)}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.ov .side{display:flex;flex-direction:column;gap:16px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px 0}
+.panel-h h2{margin:0;font-size:15px;line-height:22px;font-weight:600}
+.panel-h a{font-size:13px;font-weight:600;color:var(--brand-text)}
+.qi{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qi:last-child{border-bottom:0}
+.qi .tx{flex:1;min-width:0}.qi .tx b{display:block;font-weight:600;font-size:13px}.qi .tx small{display:block;color:var(--t3);font-size:12px}
+.ib{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--t2);cursor:pointer;flex:none}
+.ib.ok{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.ib svg{width:15px;height:15px}
+.ib.no:hover{color:var(--red);border-color:var(--red)}
+.tdist{display:flex;flex-direction:column;gap:12px}
+.tdist .r{display:grid;grid-template-columns:70px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.tdist .bar2{height:8px;border-radius:4px;background:var(--head);overflow:hidden}.tdist .bar2 i{display:block;height:100%;border-radius:4px}
+.greet small{display:block;color:var(--t3);font-size:13px;font-weight:400;letter-spacing:0;margin-top:2px}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ov{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.kpis{grid-template-columns:1fr}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -243,7 +270,7 @@ textarea{width:100%;min-height:84px;border:1px solid var(--line-2);border-radius
 
 <header class="top">
   <button class="tb menu-btn" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
-  <a class="logo" href="#creators" aria-label="OGBees Admin" id="logo"></a>
+  <a class="logo" href="#overview" aria-label="OGBees Admin" id="logo"></a>
   <div class="sp"></div>
   <button class="tb" data-toast="Payouts due this cycle: EGP 64,050 to 118 creators"><i data-lucide="wallet"></i><b>EGP 64K</b><span class="tl-hide">due</span></button>
   <button class="tb" data-toast="Help center opens here"><i data-lucide="message-square-text"></i><span class="tl-hide">Help</span></button>
@@ -254,7 +281,7 @@ textarea{width:100%;min-height:84px;border:1px solid var(--line-2);border-radius
 <div class="layout">
   <nav class="rail" id="rail" aria-label="Main navigation">
     <button class="collapse" id="collapse" aria-label="Expand navigation"><i data-lucide="chevron-right"></i></button>
-    <a class="ri dim" data-label="Overview" href="#creators"><i data-lucide="house"></i><span class="l">Overview</span></a>
+    <a class="ri" data-r="overview" data-label="Overview" href="#overview"><i data-lucide="house"></i><span class="l">Overview</span></a>
     <a class="ri" data-r="creators" data-label="Creators" href="#creators"><i data-lucide="users"></i><span class="l">Creators</span></a>
     <a class="ri" data-r="status-requests" data-label="Status requests" href="#status-requests"><i data-lucide="clipboard-check"></i><span class="l">Status requests</span><span class="bd" id="bdReq">3</span></a>
     <a class="ri" data-r="tier-settings" data-label="Tier settings" href="#tier-settings"><i data-lucide="crown"></i><span class="l">Tier settings</span></a>
@@ -303,13 +330,13 @@ const R=[
  {id:44,c:"mariam",type:"Activation",reason:"Returned from leave",by:"Super Admin",at:"Nov 12, 2026",left:"Nov 16, 21:15",status:"Approved"},
  {id:43,c:"lina",type:"Suspension",reason:"Repeated late deliveries",by:"Ops Team",at:"Nov 12, 2026",left:"Nov 16, 21:14",status:"Approved"},
  {id:42,c:"mona",type:"Activation",reason:"Payout details missing",by:"Super Admin",at:"Oct 13, 2026",left:"Oct 15, 17:25",status:"Rejected"}];
-const ui={sel:new Set(),tab:"Active",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
+const ui={orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"Active",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id);
 const tierB=t=>`<span class="tier t${t}"><i><u></u><u></u><u></u></i>Tier ${t}</span>`;
 const stCls=s=>s==="Suspended"?"s-sus":s==="Needs review"?"s-rev":s==="Incomplete"?"s-inc":"";
 const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q">?</span>`}</span>`;
 function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.min}:null; }
-function dd(key,label,options,right){ const v=ui[key],on=v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?"All":esc(o)}</button>`).join("")}</div>`:""}</div>`; }
+function dd(key,label,options,right,anyText){ const v=ui[key],on=v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?(anyText||"All"):esc(o)}</button>`).join("")}</div>`:""}</div>`; }
 
 /* ---------- Creators ---------- */
 function creatorRows(){
@@ -395,6 +422,48 @@ function drawer(){
   </aside>`;
 }
 
+/* ---------- Overview ---------- */
+function vOverview(){
+  const pend=R.filter(r=>r.status==="Pending");
+  const perf=C.filter(c=>c.name&&c.status!=="Incomplete").sort((a,b)=>b.earn-a.earn);
+  const seg=ui.oseg||"All active";
+  const rows=seg==="Top performing"?perf.filter(c=>c.approval>=88):seg==="Underperforming"?perf.filter(c=>c.approval<80||c.late>0):perf.filter(c=>c.status!=="Suspended");
+  const total=tiers.reduce((a,t)=>a+t.count,0);
+  return `
+  <div class="ph"><h1 class="greet">Good morning, Gamal<small>Here’s how your creators are doing this month.</small></h1>
+    ${dd("orange","Last 30 days",["Any","Last 7 days","This quarter","This year"],0,"Last 30 days")}
+    ${dd("obrand","All brands",["Any","Glowly","Bean & Co.","Nova Tech"],1,"All brands")}
+    <button class="btn sec" data-toast="Report exported as CSV">${I("download")}<span class="lbl">Export</span></button></div>
+  <div class="kpis">
+    <div class="kpi hero"><span class="h">Active creators<span class="ic">${I("users")}</span></span><b>318</b><span class="d"><span class="chip">+12</span>new this month · 351 total</span></div>
+    <div class="kpi"><span class="h">Concepts delivered<span class="ic">${I("square-play")}</span></span><b>1,284</b><span class="d"><span class="chip green">+18%</span>vs last month</span></div>
+    <div class="kpi"><span class="h">First-pass approval<span class="ic">${I("circle-check")}</span></span><b>87%</b><span class="d"><span class="chip green">+3 pts</span>vs last month</span></div>
+    <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><b>EGP 64K</b><span class="d"><span class="chip red">+9%</span>vs last month</span></div>
+  </div>
+  <div class="ov">
+    <section class="tcard">
+      <div class="panel-h"><h2>Creator performance</h2><a href="#creators">View all creators</a></div>
+      <div class="tabs" role="tablist" style="padding:0 16px;margin-top:6px;gap:22px">${[["All active",""],["Top performing",22],["Underperforming",7]].map(([t,n])=>`<button role="tab" data-oseg="${t}" aria-selected="${seg===t}" style="font-size:13px">${t}${n?` (${n})`:""}</button>`).join("")}</div>
+      <div class="tw"><table style="min-width:640px"><thead><tr><th>Creator</th><th>Tier</th><th class="c">Concepts</th><th class="c">Approval</th><th class="c">Avg. delivery</th><th class="c">Warnings</th><th class="c">Earnings</th></tr></thead>
+      <tbody>${rows.map(c=>`<tr data-open="${c.id}"><td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b><small>${c.niche} · ${esc(c.city)}</small></div></div></td><td>${tierB(c.tier)}</td><td class="c">${c.concepts}</td>
+        <td class="c"><span class="chip ${c.approval>=85?"green":c.approval>=70?"amber":"red"}">${c.approval}%</span></td>
+        <td class="c"><span class="chip ${c.late?"red":c.due?"amber":"green"}">${(c.late?4.1:c.due?2.8:1.9).toFixed(1)} days</span></td>
+        <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
+        <td class="c">${egp(c.earn)}</td></tr>`).join("")||`<tr><td colspan="7"><div class="empty">No creators in this view</div></td></tr>`}</tbody></table></div>
+    </section>
+    <div class="side">
+      <section class="tcard"><div class="panel-h"><h2>Needs your attention</h2><span class="chip red">${pend.length}</span></div>
+        <div style="padding:4px 16px 8px">${pend.map(r=>{const c=cOf(r.c);return `<div class="qi">${avatar(c)}<div class="tx"><b>${esc(c.name)}</b><small>${r.type} request</small><small style="color:var(--${r.urgent?"red":"amber"});white-space:nowrap">Auto-approves ${r.left}</small></div><button class="ib no" data-reject="${r.id}" aria-label="Reject ${r.type} for ${esc(c.name)}">${I("x")}</button><button class="ib ok" data-approve="${r.id}" aria-label="Approve ${r.type} for ${esc(c.name)}">${I("check")}</button></div>`}).join("")||`<div class="empty" style="padding:24px 0"><b>All caught up</b>No requests waiting on you.</div>`}
+        <a href="#status-requests" class="qi" style="justify-content:space-between;color:var(--brand-text);font-weight:600;font-size:13px">Open status requests ${I("arrow-right")}</a></div></section>
+      <section class="card" style="padding:16px"><div class="ch" style="margin-bottom:10px;flex-wrap:nowrap"><div style="min-width:0"><h2 style="font-size:15px">Next payout run</h2><p class="sub">Monday, Dec 1</p></div><span class="ic" style="display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand-soft);color:var(--brand-text)">${I("wallet")}</span></div>
+        <b style="font-size:22px;letter-spacing:-.3px">EGP 64,050</b><p class="sub" style="margin:2px 0 12px">118 creators · 2 with bonus holds · 12 missing payout details</p>
+        <button class="btn pri sm" data-toast="Payout review opens here">Review payouts</button></section>
+      <section class="card" style="padding:16px"><div class="ch" style="margin-bottom:12px;flex-wrap:nowrap"><div style="min-width:0"><h2 style="font-size:15px">Creators by tier</h2><p class="sub">${fmt(total)} creators</p></div><a href="#tier-settings" style="font-size:13px;font-weight:600;color:var(--brand-text);white-space:nowrap">Tier settings</a></div>
+        <div class="tdist">${tiers.map((t,i)=>`<div class="r">${tierB(i+1)}<span class="bar2"><i style="width:${t.count/total*100}%;background:${i===2?"var(--accent)":i===1?"var(--brand)":"var(--t4)"}"></i></span><span style="text-align:right;font-weight:600">${t.count}</span></div>`).join("")}</div></section>
+    </div>
+  </div>
+  <p class="note">Sample data for design review.</p>`;
+}
 /* ---------- Status requests ---------- */
 function vRequests(){
   const pend=R.filter(r=>r.status==="Pending");
@@ -517,8 +586,8 @@ function warnModal(list){
     list.forEach(x=>{x.warn++;(x.log=x.log||[]).unshift({at:"Nov 28, 2026",why:why||note});}); ui.sel.clear(); render(); toast(one?`Warning issued to ${c.name||"creator"}`:`Warning issued to ${list.length} creators`); };
 }
 /* ---------- Router ---------- */
-const routes={creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
-function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:"creators",open:m[1]}; return {r:routes[h]?h:"creators",open:null}; }
+const routes={overview:vOverview,creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
+function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:"creators",open:m[1]}; return {r:routes[h]?h:"overview",open:null}; }
 function render(keep){
   const {r,open}=parse(); if(ui.open!==open) ui.dtab="Overview"; ui.open=open;
   const a=document.activeElement, fid=a&&(a.id||(a.dataset&&a.dataset.tier!==undefined?`t-${a.dataset.tier}-${a.dataset.k}`:a.dataset&&a.dataset.rule?"r-"+a.dataset.rule:"")), pos=a&&a.selectionStart;
@@ -531,7 +600,7 @@ function render(keep){
   const rp=$("#rowPop"); if(rp){ const btn=$(`[data-rowmenu="${ui.pop.slice(4)}"]`); const r=btn.getBoundingClientRect(); const h=rp.offsetHeight; const below=innerHeight-r.bottom>h+12; rp.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+"px"; rp.style.right=Math.max(8,innerWidth-r.right)+"px"; }
   if(keep&&fid){ let el=document.getElementById(fid); if(!el&&fid.startsWith("t-")){const [,i,k]=fid.split("-");el=$(`[data-tier="${i}"][data-k="${k}"]`);} if(!el&&fid.startsWith("r-")) el=$(`[data-rule="${fid.slice(2)}"]`); if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}} }
 }
-let lastList="creators";
+let lastList=routes[location.hash.slice(1)]?location.hash.slice(1):"overview";
 addEventListener("scroll",()=>{ if(ui.pop&&ui.pop.startsWith("row-")){ ui.pop=null; render(); } },{passive:true});
 addEventListener("hashchange",()=>{ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open) lastList=r; render(); if(!open) scrollTo(0,0); });
 
@@ -540,7 +609,7 @@ document.addEventListener("click",e=>{
   if(e.target.matches(".ck")) { e.stopPropagation(); return; }
   const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
     if(k==="clear"){ui.sel.clear();render();} else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") confirmModal(`Suspend ${list.length} creators?`,"They won’t be able to apply to projects until reactivated.","Suspend creators","dan",()=>{list.forEach(c=>{c.status="Suspended";c.sus++});ui.sel.clear();render();toast(`${list.length} creators suspended`);}); return; }
-  const t=e.target.closest("[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
+  const t=e.target.closest("[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
   if(d.tab){ ui.tab=d.tab; ui.att=null; render(); }
@@ -552,6 +621,7 @@ document.addEventListener("click",e=>{
   else if(d.act){ e.stopPropagation(); ui.pop=null; act(d.act,d.id); }
   else if(d.open){ ui.pop=null; location.hash="creator-"+d.open; }
   else if(d.close!==undefined){ location.hash=lastList; }
+  else if(d.oseg){ ui.oseg=d.oseg; render(); }
   else if(d.dtab){ ui.dtab=d.dtab; render(); }
   else if(d.rtab){ ui.rtab=d.rtab; ui.ratt=null; render(); }
   else if(d.ratt){ ui.ratt=ui.ratt===d.ratt?null:d.ratt; ui.rtab="Pending"; render(); }
@@ -593,6 +663,6 @@ function setTheme(m){ document.documentElement.dataset.theme=m; try{localStorage
 try{ const s=localStorage.getItem("ogb-karim-theme"); if(s) document.documentElement.dataset.theme=s; }catch(e){}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintTheme);
 fetch("assets/logo-admin.svg").then(r=>r.text()).then(s=>{ $("#logo").innerHTML=s; }).catch(()=>{ $("#logo").textContent="OGBees Admin"; });
-if(!location.hash) history.replaceState(null,"","#creators");
+if(!location.hash) history.replaceState(null,"","#overview");
 render(); paintTheme();
 </script>

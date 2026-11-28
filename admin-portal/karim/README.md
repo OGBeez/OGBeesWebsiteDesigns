@@ -8,7 +8,8 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 ## Screens
 | Route | Screen |
 |---|---|
-| `#creators` | Creators list: Active / Needs review / Suspended / All tabs, 3 attention cards, search + pill filters, table with next-tier progress, delivery chips, status dots and a row menu |
+| `#overview` (home) | Overview: greeting with date-range / brand filters and Export, 4 KPI cards (hero: active creators), creator performance table with All / Top / Underperforming tabs, Needs your attention queue with inline approve/reject, Next payout run, Creators by tier |
+| `#creators` | Creators list: checkboxes + bulk bar (message, change tier, warn, suspend), warnings and suspensions columns, Active / Needs review / Suspended / All tabs, 3 attention cards, search + pill filters, table with next-tier progress, delivery chips, status dots and a row menu |
 | `#creator-<id>` | Creator profile side panel: stats, next-tier progress, tabs for Overview / Content / Projects / Payouts / Activity, and Message / Edit / Change tier / Suspend |
 | `#status-requests` | Pending / Approved / Rejected / All, auto-decision countdown chips, inline Approve and Reject (with reason) |
 | `#tier-settings` | Tier ladder with live validation, plus an editable table of ranges and prices |
