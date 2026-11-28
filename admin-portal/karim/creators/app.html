@@ -44,6 +44,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tb b{font-weight:600;color:var(--t1)}
 .me{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
 .menu-btn{display:none}
+.gs{position:relative;flex:0 1 420px;margin-left:28px;min-width:0}
+.gsi{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 12px;border-radius:10px;background:var(--canvas);border:1px solid transparent;color:var(--t3)}
+.gsi:focus-within{background:var(--surface);border-color:var(--brand-text)}
+.gsi input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--t1);font-size:13px}
+.gsi input::placeholder{color:var(--t4)}
+.gsi input::-webkit-search-cancel-button{display:none}
+kbd{font:500 11px var(--font);padding:2px 6px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--t3)}
+.gpop{position:absolute;top:44px;left:0;right:0;z-index:35;max-height:420px;overflow:auto;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-pop)}
+.gpop .gh{padding:8px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--t4)}
+.gpop a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--t1)}
+.gpop a[aria-selected=true],.gpop a:hover{background:var(--head)}
+.gpop a .tx{flex:1;min-width:0}.gpop a b{display:block;font-weight:600;font-size:13px}.gpop a small{display:block;font-size:12px;color:var(--t3)}
+.gpop a .av,.gpop a .av img,.gpop a .av .q{width:30px;height:30px}
+.gpop .ic2{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand-soft);color:var(--brand-text);flex:none}
+.gpop .none{padding:18px 10px;color:var(--t3);text-align:center}
+.gpop mark{background:var(--accent);color:var(--on-accent);border-radius:3px;padding:0 1px}
+@media (max-width:900px){.gs{margin-left:4px;flex:1}.gsi kbd{display:none}.logo svg{width:96px}}
+@media (max-width:560px){.gsi input::placeholder{color:transparent}}
 /* Rail */
 .layout{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:calc(100vh - 64px)}
 .rail{position:sticky;top:64px;height:calc(100vh - 64px);width:64px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:28px 10px 14px;transition:width .18s}
@@ -271,6 +289,7 @@ textarea{width:100%;min-height:84px;border:1px solid var(--line-2);border-radius
 <header class="top">
   <button class="tb menu-btn" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
   <a class="logo" href="#overview" aria-label="OGBees Admin" id="logo"></a>
+  <div class="gs" id="gsWrap"><label class="gsi"><i data-lucide="search"></i><input id="gq" type="search" placeholder="Search creators, phone, ID or requests" autocomplete="off" aria-label="Global search" aria-controls="gsPop" aria-expanded="false"><kbd>⌘K</kbd></label><div class="gpop" id="gsPop" role="listbox" hidden></div></div>
   <div class="sp"></div>
   <button class="tb" data-toast="Payouts due this cycle: EGP 64,050 to 118 creators"><i data-lucide="wallet"></i><b>EGP 64K</b><span class="tl-hide">due</span></button>
   <button class="tb" data-toast="Help center opens here"><i data-lucide="message-square-text"></i><span class="tl-hide">Help</span></button>
@@ -654,8 +673,32 @@ document.addEventListener("input",e=>{
   else if(t.dataset.rule){ const v=parseInt(t.value,10); if(!isNaN(v)){ rules[t.dataset.rule]=v; ui.bDirty=true; render(true);} }
 });
 document.addEventListener("change",e=>{ const t=e.target; if(t.id==="selAll"){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); ids.forEach(id=>t.checked?ui.sel.add(id):ui.sel.delete(id)); render(); return; } if(t.dataset.sel){ t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel); render(); return; } if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();($("#q")||$("#rq"))?.focus();} });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
 
+/* ---------- Global search ---------- */
+let gIdx=0,gItems=[];
+function hl(t,q){ if(!q) return esc(t); const i=t.toLowerCase().indexOf(q.toLowerCase()); return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length)); }
+function gRender(){
+  const q=$("#gq").value.trim(), pop=$("#gsPop"); if(!q){ pop.hidden=true; $("#gq").setAttribute("aria-expanded","false"); return; }
+  const ql=q.toLowerCase(), qd=q.replace(/\D/g,"");
+  const cs=C.filter(c=>(c.name||"unnamed creator").toLowerCase().includes(ql)||c.id.includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))||(c.niche||"").toLowerCase().includes(ql)||(c.city||"").toLowerCase().includes(ql)).slice(0,6);
+  const rs=R.filter(r=>String(r.id).includes(qd||"~")||(cOf(r.c).name||"").toLowerCase().includes(ql)||r.reason.toLowerCase().includes(ql)||r.type.toLowerCase().includes(ql)).slice(0,4);
+  gItems=[...cs.map(c=>({href:"#creator-"+c.id})),...rs.map(r=>({href:"#status-requests"}))]; gIdx=Math.min(gIdx,Math.max(0,gItems.length-1));
+  let k=-1;
+  pop.innerHTML=(cs.length?`<div class="gh">Creators</div>`+cs.map(c=>{k++;return `<a role="option" href="#creator-${c.id}" aria-selected="${k===gIdx}">${avatar(c)}<span class="tx"><b>${hl(c.name||"Unnamed creator",q)}</b><small>${c.niche?esc(c.niche)+" · ":""}${hl(c.phone,qd.length>=3?"":q)}</small></span>${tierB(c.tier)}</a>`}).join(""):"")
+    +(rs.length?`<div class="gh">Status requests</div>`+rs.map(r=>{k++;return `<a role="option" href="#status-requests" data-rtab-go="${r.status}" aria-selected="${k===gIdx}"><span class="ic2">${I("clipboard-check")}</span><span class="tx"><b>${r.type} · ${esc(cOf(r.c).name)}</b><small>#${r.id} · ${r.status}${r.status==="Pending"?" · auto "+r.left:""}</small></span></a>`}).join(""):"")
+    +(!cs.length&&!rs.length?`<div class="none">No results for “${esc(q)}”</div>`:"");
+  pop.hidden=false; $("#gq").setAttribute("aria-expanded","true"); icons();
+}
+function gClose(){ $("#gq").value=""; $("#gsPop").hidden=true; $("#gq").setAttribute("aria-expanded","false"); $("#gq").blur(); }
+$("#gq").addEventListener("input",()=>{ gIdx=0; gRender(); });
+$("#gq").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if(!gItems.length) return; gIdx=(gIdx+(e.key==="ArrowDown"?1:-1)+gItems.length)%gItems.length; gRender(); }
+  else if(e.key==="Enter"){ e.preventDefault(); const a=$$("#gsPop a")[gIdx]; if(a) a.click(); }
+  else if(e.key==="Escape"){ e.stopPropagation(); gClose(); }
+});
+$("#gsPop").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; if(a.dataset.rtabGo){ ui.rtab=a.dataset.rtabGo; ui.ratt=null; } setTimeout(gClose,0); if(location.hash===a.getAttribute("href")) { e.preventDefault(); render(); } });
+document.addEventListener("click",e=>{ if(!e.target.closest("#gsWrap")) $("#gsPop").hidden=true; });
 /* ---------- Theme ---------- */
 const isDark=()=>{ const m=document.documentElement.dataset.theme; return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches; };
 function paintTheme(){ const b=$("#themeBtn"); b.innerHTML=I(isDark()?"sun":"moon"); b.setAttribute("aria-label",isDark()?"Switch to light mode":"Switch to dark mode"); icons(); }
