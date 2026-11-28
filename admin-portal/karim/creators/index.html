@@ -667,7 +667,7 @@ function vCreators(){
   <p class="note">Sample data for design review: counts match the creators shown.</p>`;
 }
 function rowMenu(c,inl){ return `<div class="pop r${inl?" dpop":" fx"}" ${inl?"":"id=\"rowPop\""} role="menu" style="text-align:left">
-  <button data-open="${c.id}">${I("user")}View profile</button><button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
+  ${inl?"":`<button data-open="${c.id}">${I("user")}View profile</button>`}<button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
   <button data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button data-act="warn" data-id="${c.id}">${I("triangle-alert")}Issue warning</button><button data-toast="Password instructions sent by SMS">${I("key-round")}Send password instructions</button><hr>
   ${c.status==="Suspended"?`<button data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="d" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>`; }
 
@@ -701,7 +701,7 @@ function drawer(){
           <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
         <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" title="Message">${I("sms")}</button>
           <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" title="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
-      ${c.warn||c.sus?`<div class="drec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${c.warn} warning${c.warn===1?"":"s"} · ${c.sus} suspension${c.sus===1?"":"s"}</b> on record</span><button data-dsec-open="activity">View history</button></div>`:""}
+      ${c.warn||c.sus?`<div class="drec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${[c.warn?`${c.warn} warning${c.warn===1?"":"s"}`:"",c.sus?`${c.sus} suspension${c.sus===1?"":"s"}`:""].filter(Boolean).join(" · ")}</b> on record</span><button data-dsec-open="activity">View history</button></div>`:""}
       <div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>
       ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
       ${chips.length?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
@@ -925,7 +925,7 @@ document.addEventListener("click",e=>{
   else if(d.set){ ui[d.set]=d.v; ui.pop=null; render(); }
   else if(d.rowmenu){ e.stopPropagation(); ui.pop=ui.pop==="row-"+d.rowmenu?null:"row-"+d.rowmenu; render(); }
   else if(d.toast!==undefined){ e.stopPropagation(); ui.pop=null; toast(d.toast); render(); }
-  else if(d.act){ e.stopPropagation(); ui.pop=null; act(d.act,d.id); }
+  else if(d.act){ e.stopPropagation(); ui.pop=null; render(); act(d.act,d.id); }
   else if(d.open){ ui.pop=null; location.hash="creator-"+d.open; }
   else if(d.close!==undefined){ location.hash=lastList; }
   else if(d.oseg){ ui.oseg=d.oseg; render(); }
