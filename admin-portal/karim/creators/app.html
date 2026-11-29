@@ -766,7 +766,7 @@ const SOCN={ig:"Instagram",tt:"TikTok"}, SOCU={ig:h=>`https://www.instagram.com/
 const GLYPH={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>',
   tt:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
 function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" title="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
-const ui={dsec:{},orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"grid",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
+const ui={dsec:{},orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"grid",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id);
 const verb=r=>r.type==="Suspension"?"Suspend":"Activate";
 const MEDAL=n=>`<svg class="md" viewBox="0 0 20 25" aria-hidden="true"><path class="rbn" d="M5.4 15.6 3.6 23.6l3.8-1.9 2.1 2.5 1.1-8.2z"/><path class="rbn" d="M14.6 15.6l1.8 8-3.8-1.9-2.1 2.5-1.1-8.2z"/><circle cx="10" cy="9.6" r="8.4"/><circle class="in" cx="10" cy="9.6" r="6.3"/><text x="10" y="13.1" text-anchor="middle">${n}</text></svg>`;
@@ -788,7 +788,6 @@ function creatorRows(){
   if(ui.tier!=="Any") r=r.filter(c=>"Tier "+c.tier===ui.tier);
   if(ui.niche!=="Any") r=r.filter(c=>c.niche===ui.niche);
   if(ui.country!=="Any") r=r.filter(c=>c.city.endsWith(ui.country));
-  if(ui.platform!=="Any") r=r.filter(c=>(ui.platform==="Instagram"?"IG":"TT")===c.pf);
   const q=ui.q.trim().toLowerCase().replace(/\s/g,""); if(q) r=r.filter(c=>(c.name+c.phone+c.id+c.niche+c.city).toLowerCase().replace(/\s/g,"").includes(q));
   const d=s=>Date.parse(s), k=ui.csort;
   r.sort((a,b)=>k==="Newest"?d(b.joined)-d(a.joined):k==="Oldest"?d(a.joined)-d(b.joined):k==="Highest approval"?(b.approval??-1)-(a.approval??-1):k==="Most warnings"?(b.warn*2+b.sus*3)-(a.warn*2+a.sus*3):b.earn-a.earn);
@@ -837,7 +836,6 @@ function vCreators(){
     ${dd("tier","Tier",["Any","Tier 1","Tier 2","Tier 3"],0,"All tiers")}
     ${dd("country","Country",["Any","Egypt","UAE","KSA"],0,"All countries")}
     ${dd("niche","Niche",["Any","Beauty","Food","Fashion","Lifestyle","Tech","Pets","Home"],0,"All niches")}
-    ${dd("platform","Platform",["Any","Instagram","TikTok"],0,"All platforms")}
     ${dd("cstatus","Status",["Any","Active","Needs review","Suspended","Incomplete"],0,"All statuses")}
     <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button></div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
@@ -847,9 +845,9 @@ function vCreators(){
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add creator</span></button></div>
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</span>${viewSw()}</div></div>
   ${filters}
-  ${(()=>{const f=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any"; return f?`<div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator matches":"creators match"} your filters</span><button class="btn ghost sm" data-clearf>${I("x")}Clear all</button></div>`:""})()}
+  ${(()=>{const f=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"; return f?`<div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator matches":"creators match"} your filters</span><button class="btn ghost sm" data-clearf>${I("x")}Clear all</button></div>`:""})()}
   ${ui.cview==="grid"?grid:list}
-  ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
+  ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
     if(pages<=1||!rows.length) return "";
     return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${fmt(total)} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
   <p class="note">Sample data for design review: 8 sample creators stand in for page 1 of 1,220.</p>`;
@@ -1111,7 +1109,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-clearf],[data-dmore],[data-dsec],[data-dsec-open],[data-cview],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
-  if(d.clearf!==undefined){ Object.assign(ui,{q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",cstatus:"Any"}); ui.pop=null; render(); return; }
+  if(d.clearf!==undefined){ Object.assign(ui,{q:"",tier:"Any",niche:"Any",country:"Any",cstatus:"Any"}); ui.pop=null; render(); return; }
   if(d.dmore!==undefined){ e.stopPropagation(); ui.pop=ui.pop==="dmore"?null:"dmore"; render(); return; }
   if(d.dsec){ const def=d.dsec==="info"||d.dsec==="activity"; ui.dsec[d.dsec]=!(ui.dsec[d.dsec]??def); render(); return; }
   if(d.dsecOpen){ ui.dsec[d.dsecOpen]=true; render(); const el=$(`[data-dsec="${d.dsecOpen}"]`); el&&el.scrollIntoView({block:"start",behavior:"smooth"}); return; }
