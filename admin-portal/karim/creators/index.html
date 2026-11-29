@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>OGBees Creators Admin</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://unpkg.com/morphdom@2.7.4/dist/morphdom-umd.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Insense-style admin shell: white top bar, 64px icon rail, grey canvas, white cards. OGBees teal/lime replace Insense magenta. */
@@ -1077,14 +1078,20 @@ function warnModal(list){
 /* ---------- Router ---------- */
 const routes={overview:vOverview,creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
 function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:(typeof lastList!=="undefined"&&lastList)||"creators",open:m[1]}; return {r:routes[h]?h:"overview",open:null}; }
+/* update the DOM in place: unchanged cards, photos and inputs stay as they are, so nothing flashes */
+function patch(el,html){
+  if(!window.morphdom){ el.innerHTML=html; return; }
+  const t=document.createElement(el.tagName.toLowerCase()); t.id=el.id; t.innerHTML=html;
+  morphdom(el,t,{childrenOnly:true,onBeforeElUpdated:(a,b)=>{ if(a.isEqualNode(b)) return false; return true; }});
+}
 function render(keep){
   const {r,open}=parse(); if(ui.open!==open) ui.dtab="Overview"; ui.open=open;
   const a=document.activeElement, fid=a&&(a.id||(a.dataset&&a.dataset.tier!==undefined?`t-${a.dataset.tier}-${a.dataset.k}`:a.dataset&&a.dataset.rule?"r-"+a.dataset.rule:"")), pos=a&&a.selectionStart;
-  $("#view").innerHTML=routes[r]();
+  patch($("#view"),routes[r]());
   $$(".ri[data-r]").forEach(n=>n.dataset.r===r?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending").length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
   const dsc=$(".dscroll"), keepTop=dsc&&render.lastOpen===open?dsc.scrollTop:0; render.lastOpen=open; if(!open) ui.dsec={};
-  $("#drawerRoot").innerHTML=drawer(); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open?"hidden":"";
+  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open?"hidden":"";
   const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
   const rp=$("#rowPop"); if(rp){ const btn=$(`[data-rowmenu="${ui.pop.slice(4)}"]`); const r=btn.getBoundingClientRect(); const h=rp.offsetHeight; const below=innerHeight-r.bottom>h+12; rp.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+"px"; rp.style.right=Math.max(8,innerWidth-r.right)+"px"; }
