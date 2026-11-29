@@ -79,3 +79,9 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - **Top-right buttons** (Messages, Notifications, Theme): no fill, border or shadow at rest; a white pill with a thin border appears on hover or keyboard focus. Notifications use the library's **bell** (vuesax/linear/notification) with a red dot.
 - **⋯ menu placement:** always below the sticky top bar. It opens below the button if it fits, else above, else to the **side** of the button so the whole menu (down to Suspend) is visible; only in a very short window does it scroll inside.
 - **Spacing:** on mouse devices the three icons are 28px circles with exactly 8px between the icons themselves (hover circles touch but don't overlap); on touch screens they keep 40px targets so they stay easy to tap.
+
+## Review round (Gamal's Figma comments) and latest changes
+- **Removed:** the profile avatar in the top bar (the account card is in the sidebar) and the "All brands" filter on Overview. The notification icon is the library bell.
+- **Trend charts** in the four KPI cards: full-width row, smooth curve, soft area fill, faint grid, a pulsing end point, and a tooltip per week ("Week of Nov 2 · 1,070 concepts") on hover. Green for growth, teal for payouts (a rise there is not good or bad).
+- **Message is the main button, at the right:** in the bulk bar it reads "Message N creators" (filled teal) after Clear; on the full profile the order is Edit, Change tier, **Message**, ⋯.
+- **Checkbox:** pointer cursor over the whole 32px target, teal border + halo on hover, tooltip says Select / Deselect.
