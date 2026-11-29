@@ -70,3 +70,7 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - Only 8 face photos exist, so the 16 added creators show coloured initials avatars. Creators without a name show "?".
 - The Overview performance table shows the top 8; "Top performing" there and "Top performers" on Creators use the same rule (approval 88%+, no late deliveries, 5+ concepts).
 - The Sort by dropdown keeps the same look whichever option is picked; only the filters (Tier, Country, Niche, Status) turn teal when active.
+
+## Cards for creators with 1, 2 or 3 videos
+- A creator shows as many video tiles as they have delivered (max 3 on a card, 4 on the sheet and profile covers). One video fills the whole tile row with a larger play button; two split it in half. No tiles show "No content yet".
+- Initials avatars (creators without a photo) are centred in the circle; the tier medal overlaps its lower-right edge and may cover a little of the letters.
