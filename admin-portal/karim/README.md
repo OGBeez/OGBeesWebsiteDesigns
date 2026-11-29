@@ -74,3 +74,7 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 ## Cards for creators with 1, 2 or 3 videos
 - A creator shows as many video tiles as they have delivered (max 3 on a card, 4 on the sheet and profile covers). One video fills the whole tile row with a larger play button; two split it in half. No tiles show "No content yet".
 - Initials avatars (creators without a photo) are centred in the circle; the tier medal overlaps its lower-right edge and may cover a little of the letters.
+
+## Top bar buttons and menu placement
+- **Top-right buttons** (Messages, Notifications, Theme): no fill, border or shadow at rest; a white pill with a thin border appears on hover or keyboard focus. Notifications use the library's **bell** (vuesax/linear/notification) with a red dot.
+- **⋯ menu placement:** always below the sticky top bar. It opens below the button if it fits, else above, else to the **side** of the button so the whole menu (down to Suspend) is visible; only in a very short window does it scroll inside.
