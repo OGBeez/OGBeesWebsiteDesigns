@@ -78,3 +78,4 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 ## Top bar buttons and menu placement
 - **Top-right buttons** (Messages, Notifications, Theme): no fill, border or shadow at rest; a white pill with a thin border appears on hover or keyboard focus. Notifications use the library's **bell** (vuesax/linear/notification) with a red dot.
 - **⋯ menu placement:** always below the sticky top bar. It opens below the button if it fits, else above, else to the **side** of the button so the whole menu (down to Suspend) is visible; only in a very short window does it scroll inside.
+- **Spacing:** on mouse devices the three icons are 28px circles with exactly 8px between the icons themselves (hover circles touch but don't overlap); on touch screens they keep 40px targets so they stay easy to tap.
