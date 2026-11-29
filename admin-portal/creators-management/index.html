@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creators Management Redesign</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ogb-bg-canvas);color:var(--ogb-text-primary);font:14px/1.5 var(--ogb-font)}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;background:var(--ogb-bg-surface);border-bottom:1px solid var(--ogb-border-default)}
+h1{font-size:16px;margin:0 auto 0 0}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:var(--ogb-bg-subtle)}
+.seg button{font:inherit;font-weight:500;border:0;border-radius:6px;padding:6px 12px;background:transparent;color:var(--ogb-text-tertiary);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ogb-bg-surface);color:var(--ogb-text-primary);box-shadow:0 1px 2px rgba(16,24,40,.08)}
+a{color:var(--ogb-text-brand)}
+main{max-width:1480px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:32px}
+section h2{font-size:18px;margin:0 0 4px}
+section p{margin:0 0 12px;color:var(--ogb-text-tertiary)}
+img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--ogb-border-default)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>OG Bees · Creators Management redesign</h1>
+  <div class="seg" role="group" aria-label="Theme">
+    <button data-mode="light" aria-pressed="true">Light</button>
+    <button data-mode="dark" aria-pressed="false">Dark</button>
+  </div>
+  <a href="https://www.figma.com/design/XwsU7CNAO0dBOVXWa0kruf/Admin-portal?node-id=0-1" target="_blank" rel="noopener">Open in Figma ↗</a>
+</header>
+<main id="list"></main>
+<script>
+const screens=[
+ ['Creators','creators','12-2','18-931','KPI summary, tab filters with counts, bulk select, status and tier badges, row actions.'],
+ ['Status Requests','status-requests','13-328','18-1411','Pending-first queue with an auto-decision countdown and inline approve/reject.'],
+ ['Tier Settings','tier-settings','16-534','18-1774','Tier ladder overview, per-tier cards with range bar and inline validation.'],
+ ['Bonus & Deductions','bonus-deductions','17-760','18-2033','Rule summary, delivery-day timeline, editable windows and a payout preview.'],
+ ['Components','components',null,null,'Component library for this section, bound to OGB Admin · Theme variables.'],
+ ['Foundations','foundations',null,null,'Semantic colour tokens in Light and Dark, plus the type scale.']];
+const base='https://www.figma.com/design/XwsU7CNAO0dBOVXWa0kruf/Admin-portal?node-id=';
+const list=document.getElementById('list');
+for(const [t,slug,l,d,desc] of screens){
+  const s=document.createElement('section');
+  const themed=!!l;
+  s.innerHTML=`<h2>${t}</h2><p>${desc} ${themed?`<a class="fig" target="_blank" rel="noopener" href="${base}${l}">Figma ↗</a>`:''}</p>`+
+   (themed?`<img data-l="screens/${slug}-light.png" data-d="screens/${slug}-dark.png" data-fl="${l}" data-fd="${d}" src="screens/${slug}-light.png" alt="${t} screen" loading="lazy">`
+          :`<img src="screens/${slug}.png" alt="${t}" loading="lazy">`);
+  list.appendChild(s);
+}
+function setMode(m){
+  document.documentElement.dataset.theme=m;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  document.querySelectorAll('img[data-l]').forEach(i=>{i.src=m==='dark'?i.dataset.d:i.dataset.l; const a=i.parentElement.querySelector('a.fig'); if(a) a.href=base+(m==='dark'?i.dataset.fd:i.dataset.fl);});
+  try{localStorage.setItem('ogb-mode',m)}catch(e){}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+let saved=null; try{saved=localStorage.getItem('ogb-mode')}catch(e){}
+setMode(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+</script>
+</body>
+</html>
