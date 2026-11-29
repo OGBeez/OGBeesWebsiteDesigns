@@ -454,6 +454,42 @@ aside.drawer{position:fixed;z-index:51;top:16px;right:16px;bottom:16px;left:auto
 .dcard .mini tr:last-child td{border-bottom:0}
 .dthumbs.d3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:560px){.dtabs2{margin:0 -20px;padding:6px 20px 0;gap:18px}}
+/* Card refresh (Insense reference): video tiles, platform badges, even stats, strong primary action */
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px}
+.cc{padding:8px 8px 12px;border-radius:20px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.cc:hover{transform:translateY(-2px)}
+.cm{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;height:112px;margin-bottom:34px}
+.cm .tl3{position:relative;display:block;height:112px;border-radius:12px;overflow:hidden;background:var(--head)}
+.cm .tl3 img{width:100%;height:100%;border-radius:0!important;object-fit:cover;display:block;transition:transform .35s}
+.cc:hover .tl3 img{transform:scale(1.04)}
+.pbtn{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:rgba(16,24,40,.55);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35)}
+.pbtn .pl{width:12px;height:12px;margin-left:1px}
+.cavr{position:absolute;left:8px;bottom:-30px;display:flex;align-items:flex-end;gap:6px}
+.cavr .cav{position:static;width:50px;height:50px;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--brand-text)}
+.pfb{display:grid;place-items:center;height:20px;min-width:20px;padding:0 5px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.2px;color:#fff;margin-bottom:2px;border:2px solid var(--surface);box-sizing:content-box}
+.pfb.ig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF)}.pfb.tt{background:#101828}
+.stp{top:6px;left:6px}.cs{top:6px;right:6px}
+.flags{right:6px;bottom:6px;flex-direction:row;gap:3px}.flags .chip{height:20px;padding:0 6px;font-size:11px;gap:3px}
+.cb2{padding:2px 6px 0;gap:9px}
+.cnr{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.cnr .tier{flex:none}
+.cnr .cn{max-width:100%}
+.cb2 .ctr{display:none}
+.cn b{font-size:15px;letter-spacing:-.1px}
+.cmeta{font-size:12.5px}
+.cmeta .loc{overflow:hidden;text-overflow:ellipsis}
+.cmeta .fl{font-style:normal;font-size:14px;line-height:1}
+.cmeta .rt em{font-style:normal;color:var(--t3);margin-left:1px}
+.cst{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:2px 0}
+.cst>div{padding:9px 4px;text-align:center}
+.cst>div+div{border-left:1px solid var(--line)}
+.cst b{font-size:14px;line-height:20px;letter-spacing:-.1px}
+.cst small{font-size:11.5px;margin-top:1px}
+.cact{gap:6px}
+.cact .vp{flex:1;min-width:0;height:36px;padding:0 10px;font-size:13px;gap:6px}
+.cact .vp svg{width:16px;height:16px}
+.ib2{width:36px;height:36px;border-radius:12px}
+@media (max-width:560px){.cgrid{grid-template-columns:1fr}}
 /* Cards / settings */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
 .card h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.card .sub{margin:2px 0 0;color:var(--t3)}
@@ -628,20 +664,22 @@ function creatorRows(){
   return r;
 }
 function viewSw(){ const v=ui.cview; return `<div class="vt2" role="radiogroup" aria-label="Layout" data-v="${v}"><button role="radio" data-cview="grid" aria-checked="${v==="grid"}" tabindex="${v==="grid"?0:-1}">${I("grid")}<span>Cards</span></button><button role="radio" data-cview="list" aria-checked="${v==="list"}" tabindex="${v==="list"?0:-1}">${I("list")}<span>Table</span></button></div>`; }
+const FLAG={Egypt:"🇪🇬",UAE:"🇦🇪",KSA:"🇸🇦"};
+const PLAY='<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.9l9-5.8c.6-.4.6-1.3 0-1.7l-9-5.8C9.9 4.9 9 5.4 9 6.2z" fill="currentColor"/></svg>';
 function ccard(c){
-  const has=c.ugc.length, rt=RATE[c.id];
-  return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${esc(c.name||"Unnamed creator")}">
-    <div class="cm${has?"":" empty"}">${has?c.ugc.slice(0,3).map(u=>`<img src="${A("ugc-"+u)}" alt="" loading="lazy">`).join(""):`<span class="nm2">${I("square-play")}No content yet</span>`}
+  const has=c.ugc.length, rt=RATE[c.id], ctry=(c.city.split(", ")[1]||""), nm=esc(c.name||"Unnamed creator");
+  const pf=c.pf?`<span class="pfb ${c.pf==="IG"?"ig":"tt"}" title="${c.pf==="IG"?"Instagram":"TikTok"}">${c.pf}</span>`:"";
+  return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${nm}">
+    <div class="cm${has?"":" empty"}">${has?c.ugc.slice(0,3).map(u=>`<span class="tl3"><img src="${A("ugc-"+u)}" alt="" loading="lazy"><span class="pbtn">${PLAY}</span></span>`).join(""):`<span class="nm2">${I("square-play")}No content yet</span>`}
       <span class="stp ${stCls(c.status)}">${c.status}</span>
-      <span class="cs"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></span>
-      ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" title="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn} warning${c.warn>1?"s":""}</span>`:""}${c.sus?`<span class="chip red" title="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus} suspension${c.sus>1?"s":""}</span>`:""}</span>`:""}
-      <span class="cav">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:"?"}</span></div>
+      <span class="cs"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${nm}" ${ui.sel.has(c.id)?"checked":""}></span>
+      ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" title="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn}</span>`:""}${c.sus?`<span class="chip red" title="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus}</span>`:""}</span>`:""}
+      <span class="cavr"><span class="cav">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:"?"}</span>${pf}</span></div>
     <div class="cb2">
-      <div class="cn"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}</div><div class="ctr">${tierB(c.tier)}</div>
-      <div class="cmeta"><span>${I("loc")}${esc(c.city||"Location not set")}</span><span class="rt">${I("star")}${rt?`<b>${rt.toFixed(1)}</b>`:"—"}${c.niche?` · ${c.niche}`:""}</span></div>
+      <div class="cnr"><div class="cn"><b class="${c.name?"":"muted"}">${nm}</b>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}</div>${tierB(c.tier)}</div>
+      <div class="cmeta"><span class="loc">${ctry?`<i class="fl">${FLAG[ctry]||"🌍"}</i>`:I("loc")}${esc(c.city||"Location not set")}</span><span class="rt">${I("star")}${rt?`<b>${rt.toFixed(1)}</b><em>(${c.concepts})</em>`:"—"}</span></div>
       <div class="cst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${egp(c.earn)}</b><small>Earnings</small></div></div>
-      <div class="cact"><button class="btn out sm" data-open="${c.id}">View profile</button><button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${esc(c.name||"creator")}" title="Change tier">${I("crown")}</button><div class="rmw"><button class="ib2" data-rowmenu="${c.id}" aria-label="More actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div>
-</div>
+      <div class="cact"><button class="btn pri sm vp" data-open="${c.id}">${I("user")}View profile</button><button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${nm}" title="Change tier">${I("crown")}</button><div class="rmw"><button class="ib2" data-rowmenu="${c.id}" aria-label="More actions for ${nm}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div>
     </div></article>`;
 }
 function vCreators(){
