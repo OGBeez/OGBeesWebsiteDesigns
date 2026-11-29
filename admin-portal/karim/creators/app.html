@@ -81,9 +81,9 @@ kbd{font:500 11px var(--font);padding:3px 8px;border-radius:999px;border:1px sol
 .gpop .ic2{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand-text);flex:none}
 .gpop .none{padding:18px 10px;color:var(--t3);text-align:center}
 .gpop mark{background:var(--accent);color:var(--on-accent);border-radius:3px;padding:0 1px}
-.rb{position:relative;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--t2);cursor:pointer;box-shadow:var(--sh)}
-.rb:hover{color:var(--t1);border-color:var(--line-2)}.rb svg.ic{width:19px;height:19px}
-.rb .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red-solid);box-shadow:0 0 0 2px var(--surface)}
+.rb{position:relative;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid transparent;color:var(--t2);cursor:pointer;box-shadow:none;transition:background .15s,color .15s,border-color .15s}
+.rb:hover,.rb:focus-visible{background:var(--surface);color:var(--t1);border-color:var(--line)}.rb:active{background:var(--head)}.rb svg.ic{width:21px;height:21px}
+.rb .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red-solid);box-shadow:0 0 0 2px var(--canvas)}.rb:hover .dot,.rb:focus-visible .dot{box-shadow:0 0 0 2px var(--surface)}
 .me{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
 .menu-btn{display:none}
 /* Page */
@@ -213,7 +213,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--head);border:1px solid var(--line);gap:2px;max-width:100%;overflow-x:auto}
 .seg button{height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--t2);font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
 .seg button[aria-selected=true]{background:var(--surface);color:var(--t1);box-shadow:0 1px 3px rgba(16,24,40,.1)}
-.seg .n{min-width:22px;height:20px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:600;display:grid;place-items:center;background:var(--brand);color:var(--accent)}.seg .n.r{background:var(--red-solid);color:#fff}
+.seg .n{min-width:22px;height:22px;line-height:1;padding:1px 6px 0;box-sizing:border-box;border-radius:999px;font-size:11px;font-weight:600;display:grid;place-items:center;background:var(--brand);color:var(--accent)}.seg .n.r{background:var(--red-solid);color:#fff}
 .ptw{padding:0 14px 8px}
 .ptab{min-width:0;table-layout:fixed;width:100%}.ptab th:nth-child(1){width:30%}.ptab th:nth-child(2){width:11%}.ptab th:nth-child(3){width:11%}.ptab th:nth-child(4){width:14%}.ptab th:nth-child(5){width:11%}.ptab th:nth-child(6){width:12%}.ptab th:nth-child(7){width:11%}.ptab td{overflow:hidden;text-overflow:ellipsis}.ptab td,.ptab th{white-space:nowrap}.ptab td:first-child{white-space:normal}.ptab td.e,.ptab th:last-child{padding-right:16px;white-space:nowrap}
 .ptab th{height:40px;background:var(--head);border:0;font-size:12px;color:var(--t3)}
@@ -460,8 +460,8 @@ aside.drawer{position:fixed;z-index:51;top:16px;right:16px;bottom:16px;left:auto
 @media (max-width:560px){.dtabs2{margin:0 -20px;padding:6px 20px 0;gap:18px}}
 /* Card refresh (Insense reference): video tiles, platform badges, even stats, strong primary action */
 .cgrid{grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px}
-.cc{padding:8px 8px 12px;border-radius:20px;transition:transform .18s,box-shadow .18s,border-color .18s}
-.cc:hover{transform:translateY(-2px)}
+.cc{padding:8px 8px 12px;border-radius:20px;transition:box-shadow .18s,border-color .18s}
+.cc:hover{box-shadow:0 14px 30px -14px rgba(16,24,40,.28)} /* no transform here: it would become the containing block of the fixed action menu */
 .cm{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;height:112px;margin-bottom:34px}
 .cm .tl3{position:relative;display:block;height:112px;border-radius:12px;overflow:hidden;background:var(--head)}
 .cm .tl3 img{width:100%;height:100%;border-radius:0!important;object-fit:cover;display:block;transition:transform .35s}
@@ -694,9 +694,206 @@ tbody tr:hover .avt .tier,tbody tr.sel .avt .tier{filter:drop-shadow(1.4px 0 0 v
 @media (max-width:760px){.fl2 .srt .lb{display:none}}
 .tright{display:flex;align-items:center;gap:8px;margin-left:auto}
 @media (max-width:1366px){.fl2 .srt .lb{display:none}}
+/* tooltips */
+#tip{position:fixed;z-index:90;max-width:260px;padding:6px 10px;border-radius:8px;background:var(--t1);color:var(--surface);font-size:12px;line-height:16px;font-weight:500;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;box-shadow:0 4px 12px rgba(16,24,40,.25)}
+#tip.on{opacity:1;transform:none}
+#tip::after{content:"";position:absolute;left:var(--ax,50%);width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg);bottom:-3px}
+#tip.below::after{bottom:auto;top:-3px}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+
+/* creator action menu */
+.mnu{min-width:276px;padding:6px}
+.mnu .mg{padding:9px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--t4)}
+.mnu .mg:first-child{padding-top:5px}
+.mnu button{height:36px;padding:0 10px;gap:10px;font-size:13px;font-weight:500}
+.mnu button svg{width:17px;height:17px;color:var(--t3);flex:none}
+.mnu .mi{flex:1;min-width:0;white-space:nowrap}
+.mnu .mx{font-style:normal;font-size:12px;font-weight:400;color:var(--t3);margin-left:auto;white-space:nowrap}
+.mnu button.d,.mnu button.d svg{color:var(--red)}
+.mnu button.d:hover,.mnu button.d:focus-visible{background:var(--red-soft)}
+.mnu button:disabled{opacity:.45;cursor:not-allowed}.mnu button:disabled:hover{background:transparent}
+.mnu button:focus-visible{outline:0;background:var(--hover);box-shadow:inset 0 0 0 2px var(--brand-text)}
+.pop.fx.mnu{max-height:calc(100vh - 24px);overflow-y:auto}
+.dpop.mnu{max-height:calc(100vh - 150px);overflow-y:auto}
+/* icon-only Cards / Table switch, no stroke around the card photo */
+.vt2 button{min-width:0;width:42px;padding:0;gap:0}
+.vt2 button svg{width:18px;height:18px}
+.cavr .cav{box-shadow:none}
+/* ---------- Full profile page ---------- */
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t4);margin-bottom:-6px}
+.crumb button{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--t2);font-weight:500;font-size:13px;cursor:pointer;padding:6px 12px 6px 6px;border-radius:999px}
+.crumb button:hover{background:var(--surface);color:var(--t1)}.crumb button svg{width:16px;height:16px;transform:rotate(180deg)}
+.crumb b{color:var(--t1);font-weight:600}
+.pfh{overflow:hidden}
+.pfcov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4px;height:168px;overflow:hidden;background:var(--head)}
+.pfcov img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.pfcov .none{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--t3);font-size:13px}.pfcov .none svg{width:18px;height:18px}
+.pfrow{position:relative;display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;padding:18px 24px 22px 156px;min-height:96px}
+.pfav{position:absolute;left:24px;top:-56px;width:108px;height:108px}
+.pfav .big{width:108px;height:108px;border-radius:50%;border:4px solid var(--surface);background:var(--head);overflow:hidden;display:grid;place-items:center;font-size:32px;font-weight:700;color:var(--brand-text);box-shadow:0 4px 14px rgba(16,24,40,.12)}
+.pfav .big img{width:100%;height:100%;object-fit:cover}
+.pfav .tier{position:absolute;right:-10px;bottom:-4px;z-index:2;filter:drop-shadow(1.6px 0 0 var(--surface)) drop-shadow(-1.6px 0 0 var(--surface)) drop-shadow(0 1.6px 0 var(--surface)) drop-shadow(0 -1.6px 0 var(--surface))}
+.pfav .tier .md{width:32px;height:40px}
+.pfid{flex:1 1 300px;min-width:0}
+.pfid h1{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:24px;line-height:32px;letter-spacing:-.4px;min-width:0;flex:none}
+.pfid h1 .vf{display:flex;color:var(--brand-text)}.pfid h1 .vf svg{width:22px;height:22px}
+.pfsub{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--t2)}
+.pfsub .rt{display:inline-flex;align-items:center;gap:4px}.pfsub .rt svg{width:16px;height:16px;color:var(--star)}.pfsub .rt b{font-weight:600;color:var(--t1)}
+.pfsub .dot{width:3px;height:3px;border-radius:50%;background:var(--t4)}
+.pfsub .stp{position:static}
+.pfact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pfrec{margin:0}
+.pfk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.pfs{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);min-width:0}
+.pfs b{display:block;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}
+.pfs span{display:block;font-size:12.5px;color:var(--t3);margin-top:2px}
+.pfs.warn b{color:var(--amber)}.pfs.neg b,.pfs.neg{color:var(--red)}.pfs.neg span{color:var(--t3)}.pfs.pos b{color:var(--green-text)}
+.pfk3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pfk3 .pfs{box-shadow:none;background:var(--head)}
+.pfg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.pfmain{min-width:0}
+.ptabs{display:flex;gap:26px;padding:0 24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:16px 0 14px;font-size:14px;font-weight:500;color:var(--t3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ptabs button:hover{color:var(--t1)}.ptabs button[aria-selected=true]{color:var(--brand-text);border-bottom-color:var(--brand-text);font-weight:600}
+.ptabs .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--head);border:1px solid var(--line);color:var(--t3);font-size:11px;font-weight:600;display:grid;place-items:center;line-height:1}
+.ptabs button[aria-selected=true] .n{background:var(--brand-soft);border-color:transparent;color:var(--brand-text)}
+.pfpanel{padding:22px 24px 26px;display:flex;flex-direction:column;gap:26px}
+.pfsh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pfsh h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.pfsh button{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--brand-text);font-size:13px;font-weight:600;cursor:pointer}.pfsh button svg{width:14px;height:14px}
+.pfflt{display:flex}.pfflt .seg{max-width:100%}
+.pvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.pvc{display:flex;flex-direction:column;gap:10px;min-width:0;cursor:pointer}
+.pvt{position:relative;aspect-ratio:9/13;border-radius:16px;overflow:hidden;background:var(--head)}
+.pvt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.pvc:hover .pvt img{transform:scale(1.04)}
+.pvt .stp{top:8px;left:8px}
+.pvt .pbtn{top:50%}
+.pvd{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:999px;background:rgba(16,24,40,.65);color:#fff;font-size:11px;font-weight:600;line-height:16px}
+.pvm{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}
+.pvm b{font-size:14px;font-weight:600;line-height:20px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvm small{font-size:12px;color:var(--t3)}
+.pfmore{align-self:center}
+.pfempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 16px;border-radius:16px;background:var(--head);color:var(--t3);text-align:center;font-size:13px}
+.pfempty svg{width:22px;height:22px}.pfempty b{color:var(--t1);font-size:14px;font-weight:600}
+.pfd{display:flex;flex-direction:column;gap:10px}
+.pfd .r{display:grid;grid-template-columns:52px minmax(0,1fr) 30px;gap:12px;align-items:center;font-size:13px;color:var(--t2)}
+.pfd .r b{text-align:right;font-weight:600;color:var(--t1)}
+.pfd .bar{height:8px;border-radius:4px;background:var(--head);overflow:hidden}.pfd .bar i{display:block;height:100%;border-radius:4px}
+.pfd .z-b{background:var(--green)}.pfd .z-n{background:var(--brand)}.pfd .z-d,.pfd .z-x{background:var(--red-solid)}
+.pfd .lg{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--t3)}
+.pfd .lg span{display:inline-flex;align-items:center;gap:6px}.pfd .lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pfl{display:flex;flex-direction:column}
+.pfm{margin:14px 0 6px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--t4)}.pfm:first-child{margin-top:0}
+.pfe{position:relative;display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:6px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pfe:last-child{border-bottom:0}
+.pfdot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--line-2));margin-top:6px}
+.pft{min-width:0}.pft b{display:block;font-size:14px;font-weight:500;line-height:22px}.pft small{display:block;font-size:12.5px;color:var(--t3);line-height:18px}
+.pfty{height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--t2);font-size:11.5px;font-weight:500;line-height:20px}
+.pfe time{font-size:12.5px;color:var(--t3);white-space:nowrap;line-height:22px;min-width:92px;text-align:right}
+.pfa{display:flex;flex-direction:column;gap:20px;min-width:0}
+.pfi{padding:0 20px 20px}
+.pfa .dkv>div>b{max-width:62%;overflow-wrap:anywhere}
+.vpf{width:100%;margin-top:2px}
+.pfi .prog{display:flex;width:100%}.pfi .prog .b{flex:1;width:auto;height:6px;border-radius:3px}.pfi .prog .b i{border-radius:3px}
+.pfmain .mini{min-width:0}
+.pfmain .mini td{height:56px}
+@media (max-width:1280px){.pfk{grid-template-columns:repeat(3,minmax(0,1fr))}.pfg{grid-template-columns:minmax(0,1fr)}.pfa{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}}
+@media (max-width:760px){.pfrow{padding:60px 20px 20px}.pfav{left:20px;top:-52px}.pfk{grid-template-columns:repeat(2,minmax(0,1fr))}.pfk3{grid-template-columns:repeat(2,minmax(0,1fr))}.pfcov{height:130px}.pfpanel{padding:18px 16px 22px}.ptabs{padding:0 16px;gap:20px}.pfe{grid-template-columns:12px minmax(0,1fr)}.pfe .pfty,.pfe time{grid-column:2;justify-self:start;text-align:left;min-width:0}.pfact .btn{flex:1}}
+/* initials avatars (creators without a photo) */
+.cav,.dav,.pfav .big{letter-spacing:.2px}
+.cav.i0,.dav.i0,.pfav .big.i0,.av .q.i0{background:var(--brand-soft);color:var(--brand-text)}
+.cav.i1,.dav.i1,.pfav .big.i1,.av .q.i1{background:var(--amber-soft);color:var(--amber)}
+.cav.i2,.dav.i2,.pfav .big.i2,.av .q.i2{background:var(--blue-soft);color:var(--blue)}
+.cav.i3,.dav.i3,.pfav .big.i3,.av .q.i3{background:var(--green-soft);color:var(--green-text)}
+.cav.i4,.dav.i4,.pfav .big.i4,.av .q.i4{background:var(--red-soft);color:var(--red)}
+.av .q{font-size:13px}
+.dav,.pfav .big{font-size:30px}
+.cavr .cav[class*=" i"]{font-size:14px;padding-right:6px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.1)}
+.cavr .cav[class*=" i"]+.tier{margin-left:-15px}
+/* 1, 2 or 3 videos: tiles share the row (cards) / cover (sheet, profile) */
+.cm.n1,.cm.n2,.cm.n3{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.cm.n1{--n:1}.cm.n2{--n:2}.cm.n3{--n:3}
+.cm.n1 .pbtn{width:32px;height:32px}.cm.n1 .pbtn .pl{width:14px;height:14px}
+.dcov.n1,.pfcov.n1{grid-template-columns:minmax(0,1fr)}.dcov.n2,.pfcov.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.dcov.n3,.pfcov.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dthumbs:has(div:nth-child(1):nth-last-child(1)){grid-template-columns:minmax(0,160px)}
+.dthumbs:has(div:nth-child(2):nth-last-child(1)){grid-template-columns:repeat(2,minmax(0,160px))}
+/* initials: centred in the circle (the tier medal may cover a little of it) */
+.cavr .cav[class*=" i"]{font-size:15px;line-height:1;padding:0 0 .5px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.1)}
+.cavr .cav[class*=" i"]+.tier{margin-left:-17px}
+.dav[class*=" i"],.pfav .big[class*=" i"],.av .q[class*=" i"]{line-height:1;padding-bottom:.5px}
+/* cover rows are fixed so one or two photos crop instead of stretching */
+.dcov{grid-template-rows:minmax(0,1fr)}
+.dcov img{min-height:0}
+.dcov.n1{grid-template-columns:minmax(0,1fr)}
+/* the action menu floats above the sticky top bar */
+.pop.fx.mnu{z-index:36;overflow-y:auto;overscroll-behavior:contain}
+/* top-right icons: 8px between the icons themselves (mouse devices); roomy 40px targets on touch screens */
+@media (hover:hover) and (pointer:fine){
+  .top .rb{width:28px;height:28px}
+  .top .rb svg.ic{width:20px;height:20px}
+  .top .rb+.rb{margin-left:-10px}
+  .top .rb .dot{top:3px;right:3px;width:7px;height:7px}
+  .top .rb:last-of-type{margin-right:0}
+}
+@media (hover:none),(pointer:coarse){
+  .top .rb{width:40px;height:40px}
+  .top .rb+.rb{margin-left:-10px}
+}
+/* approval requests: flat rows with dividers, exactly like the Creator performance rows */
+.att2{gap:0;padding:0 20px 4px}
+.qi{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;gap:12px}
+.qi .tx b{font-size:14px;font-weight:500;line-height:20px}
+.qi .tx small{font-size:12px;line-height:18px;color:var(--t3)}
+.ov .side2>.pc:first-child .att2{column-gap:24px;row-gap:0}
+.att2>.allq{margin-top:8px}
+/* trend charts: smooth line, area fill, faint grid, live end point, per-week tooltips */
+.kpi .kn{display:contents}
+.kpi .d{order:1}.kpi .tc{order:2}
+.tc{position:relative;height:56px;margin:6px -4px -6px;color:var(--green)}
+.tc.nt{color:var(--brand-text)}.tc.dn{color:var(--red-solid)}
+.tc svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.tc .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.tc .ln{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tc .td{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;cursor:crosshair}
+.tc .td::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px var(--surface);opacity:0;transform:scale(.4);transition:opacity .12s,transform .12s}
+.tc .td:hover::after,.tc .td.end::after{opacity:1;transform:none}
+.tc .td.end::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:currentColor;opacity:.28;animation:tcp 2.4s ease-out infinite}
+@keyframes tcp{0%{transform:scale(1);opacity:.35}80%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tc .td.end::before{animation:none;display:none}}
+/* checkbox select state: pointer cursor on the whole target, highlighted border on hover */
+.cs,.cs .ck,.ck,td.cb,th.cb{cursor:pointer}
+.cs{width:32px;height:32px;border-radius:10px}
+.cs:hover{box-shadow:0 0 0 3px var(--brand-soft),0 1px 2px rgba(16,24,40,.12)}
+.ck{transition:border-color .12s,background .12s,box-shadow .12s}
+.ck:hover{border-color:var(--brand-text);background:var(--brand-soft)}
+.ck:checked:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.ck:focus-visible{outline:0;box-shadow:0 0 0 3px var(--brand-soft),0 0 0 1.5px var(--brand-text)}
+/* 1. profile header: the ⋯ menu may hang below the card (it was clipped) */
+.pfh{overflow:visible}
+.pfcov{border-radius:23px 23px 0 0;overflow:hidden}
+.pfh .dpop{z-index:60}
+
+/* 2. KPI cards: compact style again, small trend line beside the number */
+.kpi .kn{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.kpi .d{order:0}
+.kpi .tc{order:0;flex:1 1 auto;min-width:56px;max-width:104px;height:42px;margin:0 0 2px}
+
+/* 3. right-hand cards: same header height, so titles line up with the left cards, and the same count badge */
+.pc>.panel-h{min-height:80px}
+.cbd{min-width:22px;height:22px;line-height:1;padding:1px 6px 0;box-sizing:border-box;border-radius:999px;font-size:11px;font-weight:600;display:grid;place-items:center;background:var(--brand);color:var(--accent)}
+/* profile header without a cover: avatar sits in the row */
+.pfrow{padding:24px;min-height:0;align-items:center;gap:16px 20px}
+.pfav{position:relative;left:auto;top:auto;width:88px;height:88px;flex:none}
+.pfav .big{width:88px;height:88px;font-size:28px;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.pfav .tier .md{width:26px;height:32px}
+.pfav .tier{right:-8px;bottom:-6px}
+@media (max-width:760px){.pfrow{padding:20px}.pfav{left:auto;top:auto;width:72px;height:72px}.pfav .big{width:72px;height:72px;font-size:24px}}
+/* round icon buttons: no default button padding, so the glyph sits exactly in the centre */
+.rb{padding:0}
+.rb svg.ic{display:block;flex:none}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- vuesax/linear icons from the OGBees Figma library --><symbol id="i-house" viewBox="0 0 24 24"><path d="M12 18V15"/><path d="M10.0703 2.81985L3.14027 8.36985C2.36027 8.98985 1.86027 10.2998 2.03027 11.2798L3.36027 19.2398C3.60027 20.6598 4.96027 21.8098 6.40027 21.8098H17.6003C19.0303 21.8098 20.4003 20.6498 20.6403 19.2398L21.9703 11.2798C22.1303 10.2998 21.6303 8.98985 20.8603 8.36985L13.9303 2.82985C12.8603 1.96985 11.1303 1.96985 10.0703 2.81985Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9.15957 10.87C9.05957 10.86 8.93957 10.86 8.82957 10.87C6.44957 10.79 4.55957 8.84 4.55957 6.44C4.55957 3.99 6.53957 2 8.99957 2C11.4496 2 13.4396 3.99 13.4396 6.44C13.4296 8.84 11.5396 10.79 9.15957 10.87Z"/><path d="M16.4103 4C18.3503 4 19.9103 5.57 19.9103 7.5C19.9103 9.39 18.4103 10.93 16.5403 11C16.4603 10.99 16.3703 10.99 16.2803 11"/><path d="M4.15973 14.56C1.73973 16.18 1.73973 18.82 4.15973 20.43C6.90973 22.27 11.4197 22.27 14.1697 20.43C16.5897 18.81 16.5897 16.17 14.1697 14.56C11.4297 12.73 6.91973 12.73 4.15973 14.56Z"/><path d="M18.3398 20C19.0598 19.85 19.7398 19.56 20.2998 19.13C21.8598 17.96 21.8598 16.03 20.2998 14.86C19.7498 14.44 19.0798 14.16 18.3698 14"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><path d="M9.30957 14.7002L10.8096 16.2002L14.8096 12.2002"/><path d="M10 6H14C16 6 16 5 16 4C16 2 15 2 14 2H10C9 2 8 2 8 4C8 6 9 6 10 6Z"/><path d="M16 4.01953C19.33 4.19953 21 5.42953 21 9.99953V15.9995C21 19.9995 20 21.9995 15 21.9995H9C4 21.9995 3 19.9995 3 15.9995V9.99953C3 5.43953 4.67 4.19953 8 4.01953"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 15.2895V5.70953C2 4.37953 2.77 4.05953 3.71 4.99953L6.3 7.58953C6.69 7.97953 7.33 7.97953 7.71 7.58953L11.29 3.99953C11.68 3.60953 12.32 3.60953 12.7 3.99953L16.29 7.58953C16.68 7.97953 17.32 7.97953 17.7 7.58953L20.29 4.99953C21.23 4.05953 22 4.37953 22 5.70953V15.2995C22 18.2995 20 20.2995 17 20.2995H7C4.24 20.2895 2 18.0495 2 15.2895Z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M10.7516 16.8604V18.8904C10.7516 20.6104 9.15158 22.0004 7.18158 22.0004C5.21158 22.0004 3.60156 20.6104 3.60156 18.8904V16.8604C3.60156 18.5804 5.20158 19.8004 7.18158 19.8004C9.15158 19.8004 10.7516 18.5704 10.7516 16.8604Z"/><path d="M10.7498 14.1097C10.7498 14.6097 10.6098 15.0697 10.3698 15.4697C9.77981 16.4397 8.5698 17.0497 7.1698 17.0497C5.7698 17.0497 4.55979 16.4297 3.96979 15.4697C3.72979 15.0697 3.58984 14.6097 3.58984 14.1097C3.58984 13.2497 3.98982 12.4797 4.62982 11.9197C5.27982 11.3497 6.16979 11.0098 7.15979 11.0098C8.14979 11.0098 9.03982 11.3597 9.68982 11.9197C10.3498 12.4697 10.7498 13.2497 10.7498 14.1097Z"/><path d="M10.7516 14.11V16.86C10.7516 18.58 9.15158 19.8 7.18158 19.8C5.21158 19.8 3.60156 18.57 3.60156 16.86V14.11C3.60156 12.39 5.20158 11 7.18158 11C8.17158 11 9.06161 11.35 9.71161 11.91C10.3516 12.47 10.7516 13.25 10.7516 14.11Z"/><path d="M22.0002 10.9702V13.0302C22.0002 13.5802 21.5602 14.0302 21.0002 14.0502H19.0402C17.9602 14.0502 16.9702 13.2602 16.8802 12.1802C16.8202 11.5502 17.0602 10.9602 17.4802 10.5502C17.8502 10.1702 18.3602 9.9502 18.9202 9.9502H21.0002C21.5602 9.9702 22.0002 10.4202 22.0002 10.9702Z"/><path d="M2 10.5V8.5C2 5.78 3.64 3.88 6.19 3.56C6.45 3.52 6.72 3.5 7 3.5H16C16.26 3.5 16.51 3.50999 16.75 3.54999C19.33 3.84999 21 5.76 21 8.5V9.95001H18.92C18.36 9.95001 17.85 10.17 17.48 10.55C17.06 10.96 16.82 11.55 16.88 12.18C16.97 13.26 17.96 14.05 19.04 14.05H21V15.5C21 18.5 19 20.5 16 20.5H13.5"/></symbol><symbol id="i-square-play" viewBox="0 0 24 24"><path d="M22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15C20 22 22 20 22 15Z"/><path d="M2.51953 7.11035H21.4795"/><path d="M8.51953 2.11035V6.97035"/><path d="M15.4805 2.11035V6.52035"/><path d="M9.75 14.4501V13.2501C9.75 11.7101 10.84 11.0801 12.17 11.8501L13.21 12.4501L14.25 13.0501C15.58 13.8201 15.58 15.0801 14.25 15.8501L13.21 16.4501L12.17 17.0501C10.84 17.8201 9.75 17.1901 9.75 15.6501V14.4501V14.4501Z"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3.00977 11.2197V15.7097C3.00977 20.1997 4.80977 21.9997 9.29977 21.9997H14.6898C19.1798 21.9997 20.9798 20.1997 20.9798 15.7097V11.2197"/><path d="M12.0005 12C13.8305 12 15.1805 10.51 15.0005 8.68L14.3405 2H9.67048L9.00048 8.68C8.82048 10.51 10.1705 12 12.0005 12Z"/><path d="M18.3098 12C20.3298 12 21.8098 10.36 21.6098 8.35L21.3298 5.6C20.9698 3 19.9698 2 17.3498 2H14.2998L14.9998 9.01C15.1698 10.66 16.6598 12 18.3098 12Z"/><path d="M5.64037 12C7.29037 12 8.78037 10.66 8.94037 9.01L9.16037 6.8L9.64037 2H6.59037C3.97037 2 2.97037 3 2.61037 5.6L2.34037 8.35C2.14037 10.36 3.62037 12 5.64037 12Z"/><path d="M12 17C10.33 17 9.5 17.83 9.5 19.5V22H14.5V19.5C14.5 17.83 13.67 17 12 17Z"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"/><path d="M2 12.8804V11.1204C2 10.0804 2.85 9.22043 3.9 9.22043C5.71 9.22043 6.45 7.94042 5.54 6.37042C5.02 5.47042 5.33 4.30042 6.24 3.78042L7.97 2.79042C8.76 2.32042 9.78 2.60042 10.25 3.39042L10.36 3.58042C11.26 5.15042 12.74 5.15042 13.65 3.58042L13.76 3.39042C14.23 2.60042 15.25 2.32042 16.04 2.79042L17.77 3.78042C18.68 4.30042 18.99 5.47042 18.47 6.37042C17.56 7.94042 18.3 9.22043 20.11 9.22043C21.15 9.22043 22.01 10.0704 22.01 11.1204V12.8804C22.01 13.9204 21.16 14.7804 20.11 14.7804C18.3 14.7804 17.56 16.0604 18.47 17.6304C18.99 18.5404 18.68 19.7004 17.77 20.2204L16.04 21.2104C15.25 21.6804 14.23 21.4004 13.76 20.6104L13.65 20.4204C12.75 18.8504 11.27 18.8504 10.36 20.4204L10.25 20.6104C9.78 21.4004 8.76 21.6804 7.97 21.2104L6.24 20.2204C5.33 19.7004 5.02 18.5304 5.54 17.6304C6.45 16.0604 5.71 14.7804 3.9 14.7804C2.85 14.7804 2 13.9204 2 12.8804Z"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><path d="M17 18.4297H13L8.54999 21.3897C7.88999 21.8297 7 21.3598 7 20.5598V18.4297C4 18.4297 2 16.4297 2 13.4297V7.42969C2 4.42969 4 2.42969 7 2.42969H17C20 2.42969 22 4.42969 22 7.42969V13.4297C22 16.4297 20 18.4297 17 18.4297Z"/><path d="M11.9998 11.3604V11.1504C11.9998 10.4704 12.4198 10.1104 12.8398 9.82037C13.2498 9.54037 13.6598 9.18039 13.6598 8.52039C13.6598 7.60039 12.9198 6.86035 11.9998 6.86035C11.0798 6.86035 10.3398 7.60039 10.3398 8.52039"/><path d="M11.9955 13.75H12.0045"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M19.9201 15.0496L13.4001 8.52965C12.6301 7.75965 11.3701 7.75965 10.6001 8.52965L4.08008 15.0496"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.91016 19.9201L15.4302 13.4001C16.2002 12.6301 16.2002 11.3701 15.4302 10.6001L8.91016 4.08008"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M14.4302 5.92969L20.5002 11.9997L14.4302 18.0697"/><path d="M3.5 12H20.33"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M20 11C20 15.9706 15.9706 20 11 20C6.02944 20 2 15.9706 2 11C2 6.02944 6.02944 2 11 2C15.9706 2 20 6.02944 20 11Z"/><path d="M18.9304 20.6898C19.4604 22.2898 20.6704 22.4498 21.6004 21.0498C22.4504 19.7698 21.8904 18.7198 20.3504 18.7198C19.2104 18.7098 18.5704 19.5998 18.9304 20.6898Z"/></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><path d="M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10Z"/><path d="M19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10Z"/><path d="M12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M9.32031 11.6797L11.8803 14.2397L14.4403 11.6797"/><path d="M11.8799 4V14.17"/><path d="M20 12.1797C20 16.5997 17 20.1797 12 20.1797C7 20.1797 4 16.5997 4 12.1797"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M16.4405 8.9C20.0405 9.21 21.5105 11.06 21.5105 15.11V15.24C21.5105 19.71 19.7205 21.5 15.2505 21.5H8.74047C4.27047 21.5 2.48047 19.71 2.48047 15.24V15.11C2.48047 11.09 3.93047 9.24 7.47047 8.91"/><path d="M12 15V3.62"/><path d="M15.3504 5.85L12.0004 2.5L8.65039 5.85"/></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z"/><path d="M3.41016 22C3.41016 18.13 7.26015 15 12.0002 15C12.9602 15 13.8902 15.13 14.7602 15.37"/><path d="M22 18C22 18.32 21.96 18.63 21.88 18.93C21.79 19.33 21.63 19.72 21.42 20.06C20.73 21.22 19.46 22 18 22C16.97 22 16.04 21.61 15.34 20.97C15.04 20.71 14.78 20.4 14.58 20.06C14.21 19.46 14 18.75 14 18C14 16.92 14.43 15.93 15.13 15.21C15.86 14.46 16.88 14 18 14C19.18 14 20.25 14.51 20.97 15.33C21.61 16.04 22 16.98 22 18Z"/><path d="M19.4897 17.9795H16.5098"/><path d="M18 16.5195V19.5095"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="M12 7.75V13"/><path d="M21.0802 8.58003V15.42C21.0802 16.54 20.4802 17.58 19.5102 18.15L13.5702 21.58C12.6002 22.14 11.4002 22.14 10.4202 21.58L4.48016 18.15C3.51016 17.59 2.91016 16.55 2.91016 15.42V8.58003C2.91016 7.46003 3.51016 6.41999 4.48016 5.84999L10.4202 2.42C11.3902 1.86 12.5902 1.86 13.5702 2.42L19.5102 5.84999C20.4802 6.41999 21.0802 7.45003 21.0802 8.58003Z"/><path d="M12 16.2002V16.3002" stroke-width="2"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"/><path d="M18.9004 5L4.90039 19"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"/><path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5L9.6 17L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M17 17L7 7"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12H18"/><path d="M12 18V6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M13.2603 3.60022L5.05034 12.2902C4.74034 12.6202 4.44034 13.2702 4.38034 13.7202L4.01034 16.9602C3.88034 18.1302 4.72034 18.9302 5.88034 18.7302L9.10034 18.1802C9.55034 18.1002 10.1803 17.7702 10.4903 17.4302L18.7003 8.74022C20.1203 7.24022 20.7603 5.53022 18.5503 3.44022C16.3503 1.37022 14.6803 2.10022 13.2603 3.60022Z"/><path d="M11.8896 5.0498C12.3196 7.8098 14.5596 9.9198 17.3396 10.1998"/><path d="M3 22H21"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M19.7897 14.9303C17.7297 16.9803 14.7797 17.6103 12.1897 16.8003L7.47966 21.5003C7.13966 21.8503 6.46966 22.0603 5.98966 21.9903L3.80966 21.6903C3.08966 21.5903 2.41966 20.9103 2.30966 20.1903L2.00966 18.0103C1.93966 17.5303 2.16966 16.8603 2.49966 16.5203L7.19966 11.8203C6.39966 9.22031 7.01966 6.27031 9.07966 4.22031C12.0297 1.27031 16.8197 1.27031 19.7797 4.22031C22.7397 7.17031 22.7397 11.9803 19.7897 14.9303Z"/><path d="M6.88965 17.4902L9.18965 19.7902"/><path d="M16 9.5C16 10.3284 15.3284 11 14.5 11C13.6716 11 13 10.3284 13 9.5C13 8.67157 13.6716 8 14.5 8C15.3284 8 16 8.67157 16 9.5Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z"/><path d="M15.7099 15.1798L12.6099 13.3298C12.0699 13.0098 11.6299 12.2398 11.6299 11.6098V7.50977"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M2.03009 12.42C2.39009 17.57 6.76009 21.76 11.9901 21.99C15.6801 22.15 18.9801 20.43 20.9601 17.72C21.7801 16.61 21.3401 15.87 19.9701 16.12C19.3001 16.24 18.6101 16.29 17.8901 16.26C13.0001 16.06 9.00009 11.97 8.98009 7.13996C8.97009 5.83996 9.24009 4.60996 9.73009 3.48996C10.2701 2.24996 9.62009 1.65996 8.37009 2.18996C4.41009 3.85996 1.70009 7.84996 2.03009 12.42Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M18.5 12C18.5 15.5899 15.5899 18.5 12 18.5C8.41015 18.5 5.5 15.5899 5.5 12C5.5 8.41015 8.41015 5.5 12 5.5C15.5899 5.5 18.5 8.41015 18.5 12Z"/><path d="M19.14 19.14L19.01 19.01M19.01 4.99L19.14 4.86L19.01 4.99ZM4.86 19.14L4.99 19.01L4.86 19.14ZM12 2.08V2V2.08ZM12 22V21.92V22ZM2.08 12H2H2.08ZM22 12H21.92H22ZM4.99 4.99L4.86 4.86L4.99 4.99Z" stroke-width="2"/></symbol><symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M21.9697 12C21.9697 17.5228 17.4926 22 11.9697 22C6.44688 22 1.96973 17.5228 1.96973 12C1.96973 6.47715 6.44688 2 11.9697 2C17.4926 2 21.9697 6.47715 21.9697 12Z"/><path d="M8.74023 12.2296V10.5596C8.74023 8.47964 10.2102 7.62964 12.0102 8.66964L13.4602 9.50964L14.9102 10.3496C16.7102 11.3896 16.7102 13.0896 14.9102 14.1296L13.4602 14.9696L12.0102 15.8096C10.2102 16.8496 8.74023 15.9996 8.74023 13.9196V12.2296Z"/></symbol><symbol id="i-circle-pause" viewBox="0 0 24 24"><path d="M21.9697 12C21.9697 17.5228 17.4926 22 11.9697 22C6.44688 22 1.96973 17.5228 1.96973 12C1.96973 6.47715 6.44688 2 11.9697 2C17.4926 2 21.9697 6.47715 21.9697 12Z"/><path d="M10.72 14.5298V9.4698C10.72 8.9898 10.52 8.7998 10.01 8.7998H8.71C8.2 8.7998 8 8.9898 8 9.4698V14.5298C8 15.0098 8.2 15.1998 8.71 15.1998H10C10.52 15.1998 10.72 15.0098 10.72 14.5298Z"/><path d="M16 14.5298V9.4698C16 8.9898 15.8 8.7998 15.29 8.7998H14C13.49 8.7998 13.29 8.9898 13.29 9.4698V14.5298C13.29 15.0098 13.49 15.1998 14 15.1998H15.29C15.8 15.1998 16 15.0098 16 14.5298Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z"/><path d="M20.5901 22C20.5901 18.13 16.7402 15 12.0002 15C7.26015 15 3.41016 18.13 3.41016 22"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M8.5 19H8C4 19 2 18 2 13V8C2 4 4 2 8 2H16C20 2 22 4 22 8V13C22 17 20 19 16 19H15.5C15.19 19 14.89 19.15 14.7 19.4L13.2 21.4C12.54 22.28 11.46 22.28 10.8 21.4L9.3 19.4C9.14 19.18 8.77 19 8.5 19Z"/><path d="M15.9965 11H16.0054" stroke-width="2"/><path d="M11.9955 11H12.0045" stroke-width="2"/><path d="M7.99451 11H8.00349" stroke-width="2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M2 11V9C2 5.5 4 4 7 4H17C20 4 22 5.5 22 9V15C22 18.5 20 20 17 20H12"/><path d="M14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5C13.3807 9.5 14.5 10.6193 14.5 12Z"/><path d="M18.5 9.5V14.5"/><path d="M2 15.5H7.34003C7.98003 15.5 8.5 16.02 8.5 16.66V17.94"/><path d="M3.21997 14.2803L2 15.5002L3.21997 16.7202"/><path d="M8.5 20.7798H3.15997C2.51997 20.7798 2 20.2598 2 19.6198V18.3398"/><path d="M7.28125 22.0005L8.50122 20.7806L7.28125 19.5605"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7H21"/><path d="M3 12H21"/><path d="M3 17H21"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M8.37988 12.0001L10.7899 14.4201L15.6199 9.58008"/><path d="M10.7499 2.45031C11.4399 1.86031 12.5699 1.86031 13.2699 2.45031L14.8499 3.81031C15.1499 4.07031 15.7099 4.28031 16.1099 4.28031H17.8099C18.8699 4.28031 19.7399 5.15031 19.7399 6.21031V7.91031C19.7399 8.30031 19.9499 8.87031 20.2099 9.17031L21.5699 10.7503C22.1599 11.4403 22.1599 12.5703 21.5699 13.2703L20.2099 14.8503C19.9499 15.1503 19.7399 15.7103 19.7399 16.1103V17.8103C19.7399 18.8703 18.8699 19.7403 17.8099 19.7403H16.1099C15.7199 19.7403 15.1499 19.9503 14.8499 20.2103L13.2699 21.5703C12.5799 22.1603 11.4499 22.1603 10.7499 21.5703L9.16988 20.2103C8.86988 19.9503 8.30988 19.7403 7.90988 19.7403H6.17988C5.11988 19.7403 4.24988 18.8703 4.24988 17.8103V16.1003C4.24988 15.7103 4.03988 15.1503 3.78988 14.8503L2.43988 13.2603C1.85988 12.5703 1.85988 11.4503 2.43988 10.7603L3.78988 9.17031C4.03988 8.87031 4.24988 8.31031 4.24988 7.92031V6.20031C4.24988 5.14031 5.11988 4.27031 6.17988 4.27031H7.90988C8.29988 4.27031 8.86988 4.06031 9.16988 3.80031L10.7499 2.45031Z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M2 10V14C2 16 3 17 5 17H6.43C6.8 17 7.17 17.11 7.49 17.3L10.41 19.13C12.93 20.71 15 19.56 15 16.59V7.41C15 4.43 12.93 3.29 10.41 4.87L7.49 6.7C7.17 6.89 6.8 7 6.43 7H5C3 7 2 8 2 10Z"/><path d="M18 8C19.78 10.37 19.78 13.63 18 16"/><path d="M19.8301 5.5C22.7201 9.35 22.7201 14.65 19.8301 18.5"/></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M17 18.4297H13L8.54999 21.3897C7.88999 21.8297 7 21.3598 7 20.5598V18.4297C4 18.4297 2 16.4297 2 13.4297V7.42969C2 4.42969 4 2.42969 7 2.42969H17C20 2.42969 22 4.42969 22 7.42969V13.4297C22 16.4297 20 18.4297 17 18.4297Z"/><path d="M11.9998 11.3604V11.1504C11.9998 10.4704 12.4198 10.1104 12.8398 9.82037C13.2498 9.54037 13.6598 9.18039 13.6598 8.52039C13.6598 7.60039 12.9198 6.86035 11.9998 6.86035C11.0798 6.86035 10.3398 7.60039 10.3398 8.52039"/><path d="M11.9955 13.75H12.0045"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 6.5H16"/><path d="M6 6.5H2"/><path d="M13.5 6.5C13.5 8.433 11.933 10 10 10C8.067 10 6.5 8.433 6.5 6.5C6.5 4.567 8.067 3 10 3C11.933 3 13.5 4.567 13.5 6.5Z"/><path d="M22 17.5H18"/><path d="M8 17.5H2"/><path d="M17.5 17.5C17.5 19.433 15.933 21 14 21C12.067 21 10.5 19.433 10.5 17.5C10.5 15.567 12.067 14 14 14C15.933 14 17.5 15.567 17.5 17.5Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M22 5C22 6.65685 20.6569 8 19 8C17.3431 8 16 6.65685 16 5C16 3.34315 17.3431 2 19 2C20.6569 2 22 3.34315 22 5Z"/><path d="M14 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15C20 22 22 20 22 15V10"/></symbol><symbol id="i-sms" viewBox="0 0 24 24"><path d="M17 20.5H7C4 20.5 2 19 2 15.5V8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5Z"/><path d="M17 9L13.87 11.5C12.84 12.32 11.15 12.32 10.12 11.5L7 9"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M13.7299 3.50965L15.4899 7.02965C15.7299 7.51965 16.3699 7.98965 16.9099 8.07965L20.0999 8.60965C22.1399 8.94965 22.6199 10.4296 21.1499 11.8896L18.6699 14.3696C18.2499 14.7896 18.0199 15.5996 18.1499 16.1796L18.8599 19.2496C19.4199 21.6796 18.1299 22.6196 15.9799 21.3496L12.9899 19.5796C12.4499 19.2596 11.5599 19.2596 11.0099 19.5796L8.01991 21.3496C5.87991 22.6196 4.57991 21.6696 5.13991 19.2496L5.84991 16.1796C5.97991 15.5996 5.74991 14.7896 5.32991 14.3696L2.84991 11.8896C1.38991 10.4296 1.85991 8.94965 3.89991 8.60965L7.08991 8.07965C7.61991 7.98965 8.25991 7.51965 8.49991 7.02965L10.2599 3.50965C11.2199 1.59965 12.7799 1.59965 13.7299 3.50965Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M22 8.52V3.98C22 2.57 21.36 2 19.77 2H15.73C14.14 2 13.5 2.57 13.5 3.98V8.51C13.5 9.93 14.14 10.49 15.73 10.49H19.77C21.36 10.5 22 9.93 22 8.52Z"/><path d="M22 19.77V15.73C22 14.14 21.36 13.5 19.77 13.5H15.73C14.14 13.5 13.5 14.14 13.5 15.73V19.77C13.5 21.36 14.14 22 15.73 22H19.77C21.36 22 22 21.36 22 19.77Z"/><path d="M10.5 8.52V3.98C10.5 2.57 9.86 2 8.27 2H4.23C2.64 2 2 2.57 2 3.98V8.51C2 9.93 2.64 10.49 4.23 10.49H8.27C9.86 10.5 10.5 9.93 10.5 8.52Z"/><path d="M10.5 19.77V15.73C10.5 14.14 9.86 13.5 8.27 13.5H4.23C2.64 13.5 2 14.14 2 15.73V19.77C2 21.36 2.64 22 4.23 22H8.27C9.86 22 10.5 21.36 10.5 19.77Z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M19.9 13.5H4.1C2.6 13.5 2 14.14 2 15.73V19.77C2 21.36 2.6 22 4.1 22H19.9C21.4 22 22 21.36 22 19.77V15.73C22 14.14 21.4 13.5 19.9 13.5Z"/><path d="M19.9 2H4.1C2.6 2 2 2.64 2 4.23V8.27C2 9.86 2.6 10.5 4.1 10.5H19.9C21.4 10.5 22 9.86 22 8.27V4.23C22 2.64 21.4 2 19.9 2Z"/></symbol><symbol id="i-loc" viewBox="0 0 24 24"><path d="M15.1199 10.3104C15.1199 12.0336 13.723 13.4304 11.9999 13.4304C10.2768 13.4304 8.87988 12.0336 8.87988 10.3104C8.87988 8.5873 10.2768 7.19043 11.9999 7.19043C13.723 7.19043 15.1199 8.5873 15.1199 10.3104Z"/><path d="M3.61971 8.49C5.58971 -0.169998 18.4197 -0.159997 20.3797 8.5C21.5297 13.58 18.3697 17.88 15.5997 20.54C13.5897 22.48 10.4097 22.48 8.38971 20.54C5.62971 17.88 2.46971 13.57 3.61971 8.49Z"/></symbol><symbol id="i-magic" viewBox="0 0 24 24"><path d="M17.2902 4.13999L17.2202 7.92997C17.2102 8.44997 17.5403 9.13999 17.9603 9.44999L20.4403 11.33C22.0303 12.53 21.7703 14 19.8703 14.6L16.6403 15.61C16.1003 15.78 15.5303 16.37 15.3903 16.92L14.6203 19.86C14.0103 22.18 12.4902 22.41 11.2302 20.37L9.47024 17.52C9.15024 17 8.39024 16.61 7.79024 16.64L4.45028 16.81C2.06028 16.93 1.38027 15.55 2.94027 13.73L4.92025 11.43C5.29025 11 5.46024 10.2 5.29024 9.65998L4.28029 6.42997C3.69029 4.52997 4.75028 3.47999 6.64028 4.09999L9.59029 5.06999C10.0903 5.22999 10.8403 5.11998 11.2603 4.80998L14.3403 2.58998C16.0003 1.38998 17.3302 2.08999 17.2902 4.13999Z"/><path d="M21.9099 21.9997L18.8799 18.9697"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 7H21"/><path d="M6 12H18"/><path d="M10 17H14"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- vuesax/linear icons from the OGBees Figma library --><symbol id="i-house" viewBox="0 0 24 24"><path d="M12 18V15"/><path d="M10.0703 2.81985L3.14027 8.36985C2.36027 8.98985 1.86027 10.2998 2.03027 11.2798L3.36027 19.2398C3.60027 20.6598 4.96027 21.8098 6.40027 21.8098H17.6003C19.0303 21.8098 20.4003 20.6498 20.6403 19.2398L21.9703 11.2798C22.1303 10.2998 21.6303 8.98985 20.8603 8.36985L13.9303 2.82985C12.8603 1.96985 11.1303 1.96985 10.0703 2.81985Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9.15957 10.87C9.05957 10.86 8.93957 10.86 8.82957 10.87C6.44957 10.79 4.55957 8.84 4.55957 6.44C4.55957 3.99 6.53957 2 8.99957 2C11.4496 2 13.4396 3.99 13.4396 6.44C13.4296 8.84 11.5396 10.79 9.15957 10.87Z"/><path d="M16.4103 4C18.3503 4 19.9103 5.57 19.9103 7.5C19.9103 9.39 18.4103 10.93 16.5403 11C16.4603 10.99 16.3703 10.99 16.2803 11"/><path d="M4.15973 14.56C1.73973 16.18 1.73973 18.82 4.15973 20.43C6.90973 22.27 11.4197 22.27 14.1697 20.43C16.5897 18.81 16.5897 16.17 14.1697 14.56C11.4297 12.73 6.91973 12.73 4.15973 14.56Z"/><path d="M18.3398 20C19.0598 19.85 19.7398 19.56 20.2998 19.13C21.8598 17.96 21.8598 16.03 20.2998 14.86C19.7498 14.44 19.0798 14.16 18.3698 14"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><path d="M9.30957 14.7002L10.8096 16.2002L14.8096 12.2002"/><path d="M10 6H14C16 6 16 5 16 4C16 2 15 2 14 2H10C9 2 8 2 8 4C8 6 9 6 10 6Z"/><path d="M16 4.01953C19.33 4.19953 21 5.42953 21 9.99953V15.9995C21 19.9995 20 21.9995 15 21.9995H9C4 21.9995 3 19.9995 3 15.9995V9.99953C3 5.43953 4.67 4.19953 8 4.01953"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 15.2895V5.70953C2 4.37953 2.77 4.05953 3.71 4.99953L6.3 7.58953C6.69 7.97953 7.33 7.97953 7.71 7.58953L11.29 3.99953C11.68 3.60953 12.32 3.60953 12.7 3.99953L16.29 7.58953C16.68 7.97953 17.32 7.97953 17.7 7.58953L20.29 4.99953C21.23 4.05953 22 4.37953 22 5.70953V15.2995C22 18.2995 20 20.2995 17 20.2995H7C4.24 20.2895 2 18.0495 2 15.2895Z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M10.7516 16.8604V18.8904C10.7516 20.6104 9.15158 22.0004 7.18158 22.0004C5.21158 22.0004 3.60156 20.6104 3.60156 18.8904V16.8604C3.60156 18.5804 5.20158 19.8004 7.18158 19.8004C9.15158 19.8004 10.7516 18.5704 10.7516 16.8604Z"/><path d="M10.7498 14.1097C10.7498 14.6097 10.6098 15.0697 10.3698 15.4697C9.77981 16.4397 8.5698 17.0497 7.1698 17.0497C5.7698 17.0497 4.55979 16.4297 3.96979 15.4697C3.72979 15.0697 3.58984 14.6097 3.58984 14.1097C3.58984 13.2497 3.98982 12.4797 4.62982 11.9197C5.27982 11.3497 6.16979 11.0098 7.15979 11.0098C8.14979 11.0098 9.03982 11.3597 9.68982 11.9197C10.3498 12.4697 10.7498 13.2497 10.7498 14.1097Z"/><path d="M10.7516 14.11V16.86C10.7516 18.58 9.15158 19.8 7.18158 19.8C5.21158 19.8 3.60156 18.57 3.60156 16.86V14.11C3.60156 12.39 5.20158 11 7.18158 11C8.17158 11 9.06161 11.35 9.71161 11.91C10.3516 12.47 10.7516 13.25 10.7516 14.11Z"/><path d="M22.0002 10.9702V13.0302C22.0002 13.5802 21.5602 14.0302 21.0002 14.0502H19.0402C17.9602 14.0502 16.9702 13.2602 16.8802 12.1802C16.8202 11.5502 17.0602 10.9602 17.4802 10.5502C17.8502 10.1702 18.3602 9.9502 18.9202 9.9502H21.0002C21.5602 9.9702 22.0002 10.4202 22.0002 10.9702Z"/><path d="M2 10.5V8.5C2 5.78 3.64 3.88 6.19 3.56C6.45 3.52 6.72 3.5 7 3.5H16C16.26 3.5 16.51 3.50999 16.75 3.54999C19.33 3.84999 21 5.76 21 8.5V9.95001H18.92C18.36 9.95001 17.85 10.17 17.48 10.55C17.06 10.96 16.82 11.55 16.88 12.18C16.97 13.26 17.96 14.05 19.04 14.05H21V15.5C21 18.5 19 20.5 16 20.5H13.5"/></symbol><symbol id="i-square-play" viewBox="0 0 24 24"><path d="M22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15C20 22 22 20 22 15Z"/><path d="M2.51953 7.11035H21.4795"/><path d="M8.51953 2.11035V6.97035"/><path d="M15.4805 2.11035V6.52035"/><path d="M9.75 14.4501V13.2501C9.75 11.7101 10.84 11.0801 12.17 11.8501L13.21 12.4501L14.25 13.0501C15.58 13.8201 15.58 15.0801 14.25 15.8501L13.21 16.4501L12.17 17.0501C10.84 17.8201 9.75 17.1901 9.75 15.6501V14.4501V14.4501Z"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3.00977 11.2197V15.7097C3.00977 20.1997 4.80977 21.9997 9.29977 21.9997H14.6898C19.1798 21.9997 20.9798 20.1997 20.9798 15.7097V11.2197"/><path d="M12.0005 12C13.8305 12 15.1805 10.51 15.0005 8.68L14.3405 2H9.67048L9.00048 8.68C8.82048 10.51 10.1705 12 12.0005 12Z"/><path d="M18.3098 12C20.3298 12 21.8098 10.36 21.6098 8.35L21.3298 5.6C20.9698 3 19.9698 2 17.3498 2H14.2998L14.9998 9.01C15.1698 10.66 16.6598 12 18.3098 12Z"/><path d="M5.64037 12C7.29037 12 8.78037 10.66 8.94037 9.01L9.16037 6.8L9.64037 2H6.59037C3.97037 2 2.97037 3 2.61037 5.6L2.34037 8.35C2.14037 10.36 3.62037 12 5.64037 12Z"/><path d="M12 17C10.33 17 9.5 17.83 9.5 19.5V22H14.5V19.5C14.5 17.83 13.67 17 12 17Z"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"/><path d="M2 12.8804V11.1204C2 10.0804 2.85 9.22043 3.9 9.22043C5.71 9.22043 6.45 7.94042 5.54 6.37042C5.02 5.47042 5.33 4.30042 6.24 3.78042L7.97 2.79042C8.76 2.32042 9.78 2.60042 10.25 3.39042L10.36 3.58042C11.26 5.15042 12.74 5.15042 13.65 3.58042L13.76 3.39042C14.23 2.60042 15.25 2.32042 16.04 2.79042L17.77 3.78042C18.68 4.30042 18.99 5.47042 18.47 6.37042C17.56 7.94042 18.3 9.22043 20.11 9.22043C21.15 9.22043 22.01 10.0704 22.01 11.1204V12.8804C22.01 13.9204 21.16 14.7804 20.11 14.7804C18.3 14.7804 17.56 16.0604 18.47 17.6304C18.99 18.5404 18.68 19.7004 17.77 20.2204L16.04 21.2104C15.25 21.6804 14.23 21.4004 13.76 20.6104L13.65 20.4204C12.75 18.8504 11.27 18.8504 10.36 20.4204L10.25 20.6104C9.78 21.4004 8.76 21.6804 7.97 21.2104L6.24 20.2204C5.33 19.7004 5.02 18.5304 5.54 17.6304C6.45 16.0604 5.71 14.7804 3.9 14.7804C2.85 14.7804 2 13.9204 2 12.8804Z"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><path d="M17 18.4297H13L8.54999 21.3897C7.88999 21.8297 7 21.3598 7 20.5598V18.4297C4 18.4297 2 16.4297 2 13.4297V7.42969C2 4.42969 4 2.42969 7 2.42969H17C20 2.42969 22 4.42969 22 7.42969V13.4297C22 16.4297 20 18.4297 17 18.4297Z"/><path d="M11.9998 11.3604V11.1504C11.9998 10.4704 12.4198 10.1104 12.8398 9.82037C13.2498 9.54037 13.6598 9.18039 13.6598 8.52039C13.6598 7.60039 12.9198 6.86035 11.9998 6.86035C11.0798 6.86035 10.3398 7.60039 10.3398 8.52039"/><path d="M11.9955 13.75H12.0045"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M19.9201 15.0496L13.4001 8.52965C12.6301 7.75965 11.3701 7.75965 10.6001 8.52965L4.08008 15.0496"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.91016 19.9201L15.4302 13.4001C16.2002 12.6301 16.2002 11.3701 15.4302 10.6001L8.91016 4.08008"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M14.4302 5.92969L20.5002 11.9997L14.4302 18.0697"/><path d="M3.5 12H20.33"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M20 11C20 15.9706 15.9706 20 11 20C6.02944 20 2 15.9706 2 11C2 6.02944 6.02944 2 11 2C15.9706 2 20 6.02944 20 11Z"/><path d="M18.9304 20.6898C19.4604 22.2898 20.6704 22.4498 21.6004 21.0498C22.4504 19.7698 21.8904 18.7198 20.3504 18.7198C19.2104 18.7098 18.5704 19.5998 18.9304 20.6898Z"/></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><path d="M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10Z"/><path d="M19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10Z"/><path d="M12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M9.32031 11.6797L11.8803 14.2397L14.4403 11.6797"/><path d="M11.8799 4V14.17"/><path d="M20 12.1797C20 16.5997 17 20.1797 12 20.1797C7 20.1797 4 16.5997 4 12.1797"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M16.4405 8.9C20.0405 9.21 21.5105 11.06 21.5105 15.11V15.24C21.5105 19.71 19.7205 21.5 15.2505 21.5H8.74047C4.27047 21.5 2.48047 19.71 2.48047 15.24V15.11C2.48047 11.09 3.93047 9.24 7.47047 8.91"/><path d="M12 15V3.62"/><path d="M15.3504 5.85L12.0004 2.5L8.65039 5.85"/></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z"/><path d="M3.41016 22C3.41016 18.13 7.26015 15 12.0002 15C12.9602 15 13.8902 15.13 14.7602 15.37"/><path d="M22 18C22 18.32 21.96 18.63 21.88 18.93C21.79 19.33 21.63 19.72 21.42 20.06C20.73 21.22 19.46 22 18 22C16.97 22 16.04 21.61 15.34 20.97C15.04 20.71 14.78 20.4 14.58 20.06C14.21 19.46 14 18.75 14 18C14 16.92 14.43 15.93 15.13 15.21C15.86 14.46 16.88 14 18 14C19.18 14 20.25 14.51 20.97 15.33C21.61 16.04 22 16.98 22 18Z"/><path d="M19.4897 17.9795H16.5098"/><path d="M18 16.5195V19.5095"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="M12 7.75V13"/><path d="M21.0802 8.58003V15.42C21.0802 16.54 20.4802 17.58 19.5102 18.15L13.5702 21.58C12.6002 22.14 11.4002 22.14 10.4202 21.58L4.48016 18.15C3.51016 17.59 2.91016 16.55 2.91016 15.42V8.58003C2.91016 7.46003 3.51016 6.41999 4.48016 5.84999L10.4202 2.42C11.3902 1.86 12.5902 1.86 13.5702 2.42L19.5102 5.84999C20.4802 6.41999 21.0802 7.45003 21.0802 8.58003Z"/><path d="M12 16.2002V16.3002" stroke-width="2"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"/><path d="M18.9004 5L4.90039 19"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"/><path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5L9.6 17L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M17 17L7 7"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12H18"/><path d="M12 18V6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M13.2603 3.60022L5.05034 12.2902C4.74034 12.6202 4.44034 13.2702 4.38034 13.7202L4.01034 16.9602C3.88034 18.1302 4.72034 18.9302 5.88034 18.7302L9.10034 18.1802C9.55034 18.1002 10.1803 17.7702 10.4903 17.4302L18.7003 8.74022C20.1203 7.24022 20.7603 5.53022 18.5503 3.44022C16.3503 1.37022 14.6803 2.10022 13.2603 3.60022Z"/><path d="M11.8896 5.0498C12.3196 7.8098 14.5596 9.9198 17.3396 10.1998"/><path d="M3 22H21"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M19.7897 14.9303C17.7297 16.9803 14.7797 17.6103 12.1897 16.8003L7.47966 21.5003C7.13966 21.8503 6.46966 22.0603 5.98966 21.9903L3.80966 21.6903C3.08966 21.5903 2.41966 20.9103 2.30966 20.1903L2.00966 18.0103C1.93966 17.5303 2.16966 16.8603 2.49966 16.5203L7.19966 11.8203C6.39966 9.22031 7.01966 6.27031 9.07966 4.22031C12.0297 1.27031 16.8197 1.27031 19.7797 4.22031C22.7397 7.17031 22.7397 11.9803 19.7897 14.9303Z"/><path d="M6.88965 17.4902L9.18965 19.7902"/><path d="M16 9.5C16 10.3284 15.3284 11 14.5 11C13.6716 11 13 10.3284 13 9.5C13 8.67157 13.6716 8 14.5 8C15.3284 8 16 8.67157 16 9.5Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z"/><path d="M15.7099 15.1798L12.6099 13.3298C12.0699 13.0098 11.6299 12.2398 11.6299 11.6098V7.50977"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M2.03009 12.42C2.39009 17.57 6.76009 21.76 11.9901 21.99C15.6801 22.15 18.9801 20.43 20.9601 17.72C21.7801 16.61 21.3401 15.87 19.9701 16.12C19.3001 16.24 18.6101 16.29 17.8901 16.26C13.0001 16.06 9.00009 11.97 8.98009 7.13996C8.97009 5.83996 9.24009 4.60996 9.73009 3.48996C10.2701 2.24996 9.62009 1.65996 8.37009 2.18996C4.41009 3.85996 1.70009 7.84996 2.03009 12.42Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M18.5 12C18.5 15.5899 15.5899 18.5 12 18.5C8.41015 18.5 5.5 15.5899 5.5 12C5.5 8.41015 8.41015 5.5 12 5.5C15.5899 5.5 18.5 8.41015 18.5 12Z"/><path d="M19.14 19.14L19.01 19.01M19.01 4.99L19.14 4.86L19.01 4.99ZM4.86 19.14L4.99 19.01L4.86 19.14ZM12 2.08V2V2.08ZM12 22V21.92V22ZM2.08 12H2H2.08ZM22 12H21.92H22ZM4.99 4.99L4.86 4.86L4.99 4.99Z" stroke-width="2"/></symbol><symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M21.9697 12C21.9697 17.5228 17.4926 22 11.9697 22C6.44688 22 1.96973 17.5228 1.96973 12C1.96973 6.47715 6.44688 2 11.9697 2C17.4926 2 21.9697 6.47715 21.9697 12Z"/><path d="M8.74023 12.2296V10.5596C8.74023 8.47964 10.2102 7.62964 12.0102 8.66964L13.4602 9.50964L14.9102 10.3496C16.7102 11.3896 16.7102 13.0896 14.9102 14.1296L13.4602 14.9696L12.0102 15.8096C10.2102 16.8496 8.74023 15.9996 8.74023 13.9196V12.2296Z"/></symbol><symbol id="i-circle-pause" viewBox="0 0 24 24"><path d="M21.9697 12C21.9697 17.5228 17.4926 22 11.9697 22C6.44688 22 1.96973 17.5228 1.96973 12C1.96973 6.47715 6.44688 2 11.9697 2C17.4926 2 21.9697 6.47715 21.9697 12Z"/><path d="M10.72 14.5298V9.4698C10.72 8.9898 10.52 8.7998 10.01 8.7998H8.71C8.2 8.7998 8 8.9898 8 9.4698V14.5298C8 15.0098 8.2 15.1998 8.71 15.1998H10C10.52 15.1998 10.72 15.0098 10.72 14.5298Z"/><path d="M16 14.5298V9.4698C16 8.9898 15.8 8.7998 15.29 8.7998H14C13.49 8.7998 13.29 8.9898 13.29 9.4698V14.5298C13.29 15.0098 13.49 15.1998 14 15.1998H15.29C15.8 15.1998 16 15.0098 16 14.5298Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z"/><path d="M20.5901 22C20.5901 18.13 16.7402 15 12.0002 15C7.26015 15 3.41016 18.13 3.41016 22"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M8.5 19H8C4 19 2 18 2 13V8C2 4 4 2 8 2H16C20 2 22 4 22 8V13C22 17 20 19 16 19H15.5C15.19 19 14.89 19.15 14.7 19.4L13.2 21.4C12.54 22.28 11.46 22.28 10.8 21.4L9.3 19.4C9.14 19.18 8.77 19 8.5 19Z"/><path d="M15.9965 11H16.0054" stroke-width="2"/><path d="M11.9955 11H12.0045" stroke-width="2"/><path d="M7.99451 11H8.00349" stroke-width="2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M2 11V9C2 5.5 4 4 7 4H17C20 4 22 5.5 22 9V15C22 18.5 20 20 17 20H12"/><path d="M14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5C13.3807 9.5 14.5 10.6193 14.5 12Z"/><path d="M18.5 9.5V14.5"/><path d="M2 15.5H7.34003C7.98003 15.5 8.5 16.02 8.5 16.66V17.94"/><path d="M3.21997 14.2803L2 15.5002L3.21997 16.7202"/><path d="M8.5 20.7798H3.15997C2.51997 20.7798 2 20.2598 2 19.6198V18.3398"/><path d="M7.28125 22.0005L8.50122 20.7806L7.28125 19.5605"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7H21"/><path d="M3 12H21"/><path d="M3 17H21"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M8.37988 12.0001L10.7899 14.4201L15.6199 9.58008"/><path d="M10.7499 2.45031C11.4399 1.86031 12.5699 1.86031 13.2699 2.45031L14.8499 3.81031C15.1499 4.07031 15.7099 4.28031 16.1099 4.28031H17.8099C18.8699 4.28031 19.7399 5.15031 19.7399 6.21031V7.91031C19.7399 8.30031 19.9499 8.87031 20.2099 9.17031L21.5699 10.7503C22.1599 11.4403 22.1599 12.5703 21.5699 13.2703L20.2099 14.8503C19.9499 15.1503 19.7399 15.7103 19.7399 16.1103V17.8103C19.7399 18.8703 18.8699 19.7403 17.8099 19.7403H16.1099C15.7199 19.7403 15.1499 19.9503 14.8499 20.2103L13.2699 21.5703C12.5799 22.1603 11.4499 22.1603 10.7499 21.5703L9.16988 20.2103C8.86988 19.9503 8.30988 19.7403 7.90988 19.7403H6.17988C5.11988 19.7403 4.24988 18.8703 4.24988 17.8103V16.1003C4.24988 15.7103 4.03988 15.1503 3.78988 14.8503L2.43988 13.2603C1.85988 12.5703 1.85988 11.4503 2.43988 10.7603L3.78988 9.17031C4.03988 8.87031 4.24988 8.31031 4.24988 7.92031V6.20031C4.24988 5.14031 5.11988 4.27031 6.17988 4.27031H7.90988C8.29988 4.27031 8.86988 4.06031 9.16988 3.80031L10.7499 2.45031Z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M2 10V14C2 16 3 17 5 17H6.43C6.8 17 7.17 17.11 7.49 17.3L10.41 19.13C12.93 20.71 15 19.56 15 16.59V7.41C15 4.43 12.93 3.29 10.41 4.87L7.49 6.7C7.17 6.89 6.8 7 6.43 7H5C3 7 2 8 2 10Z"/><path d="M18 8C19.78 10.37 19.78 13.63 18 16"/><path d="M19.8301 5.5C22.7201 9.35 22.7201 14.65 19.8301 18.5"/></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M17 18.4297H13L8.54999 21.3897C7.88999 21.8297 7 21.3598 7 20.5598V18.4297C4 18.4297 2 16.4297 2 13.4297V7.42969C2 4.42969 4 2.42969 7 2.42969H17C20 2.42969 22 4.42969 22 7.42969V13.4297C22 16.4297 20 18.4297 17 18.4297Z"/><path d="M11.9998 11.3604V11.1504C11.9998 10.4704 12.4198 10.1104 12.8398 9.82037C13.2498 9.54037 13.6598 9.18039 13.6598 8.52039C13.6598 7.60039 12.9198 6.86035 11.9998 6.86035C11.0798 6.86035 10.3398 7.60039 10.3398 8.52039"/><path d="M11.9955 13.75H12.0045"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 6.5H16"/><path d="M6 6.5H2"/><path d="M13.5 6.5C13.5 8.433 11.933 10 10 10C8.067 10 6.5 8.433 6.5 6.5C6.5 4.567 8.067 3 10 3C11.933 3 13.5 4.567 13.5 6.5Z"/><path d="M22 17.5H18"/><path d="M8 17.5H2"/><path d="M17.5 17.5C17.5 19.433 15.933 21 14 21C12.067 21 10.5 19.433 10.5 17.5C10.5 15.567 12.067 14 14 14C15.933 14 17.5 15.567 17.5 17.5Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M12.0196 2.91C8.7096 2.91 6.0196 5.6 6.0196 8.91V11.8C6.0196 12.41 5.7596 13.34 5.4496 13.86L4.2996 15.77C3.5896 16.95 4.0796 18.26 5.3796 18.7C9.6896 20.14 14.3396 20.14 18.6496 18.7C19.8596 18.3 20.3896 16.87 19.7296 15.77L18.5796 13.86C18.2796 13.34 18.0196 12.41 18.0196 11.8V8.91C18.0196 5.61 15.3196 2.91 12.0196 2.91Z"/><path d="M13.8699 3.2C13.5599 3.11 13.2399 3.04 12.9099 3C11.9499 2.88 11.0299 2.95 10.1699 3.2C10.4599 2.46 11.1799 1.94 12.0199 1.94C12.8599 1.94 13.5799 2.46 13.8699 3.2Z"/><path d="M15.0195 19.06C15.0195 20.71 13.6695 22.06 12.0195 22.06C11.1995 22.06 10.4395 21.72 9.89953 21.18C9.35953 20.64 9.01953 19.88 9.01953 19.06"/></symbol><symbol id="i-sms" viewBox="0 0 24 24"><path d="M17 20.5H7C4 20.5 2 19 2 15.5V8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5Z"/><path d="M17 9L13.87 11.5C12.84 12.32 11.15 12.32 10.12 11.5L7 9"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M13.7299 3.50965L15.4899 7.02965C15.7299 7.51965 16.3699 7.98965 16.9099 8.07965L20.0999 8.60965C22.1399 8.94965 22.6199 10.4296 21.1499 11.8896L18.6699 14.3696C18.2499 14.7896 18.0199 15.5996 18.1499 16.1796L18.8599 19.2496C19.4199 21.6796 18.1299 22.6196 15.9799 21.3496L12.9899 19.5796C12.4499 19.2596 11.5599 19.2596 11.0099 19.5796L8.01991 21.3496C5.87991 22.6196 4.57991 21.6696 5.13991 19.2496L5.84991 16.1796C5.97991 15.5996 5.74991 14.7896 5.32991 14.3696L2.84991 11.8896C1.38991 10.4296 1.85991 8.94965 3.89991 8.60965L7.08991 8.07965C7.61991 7.98965 8.25991 7.51965 8.49991 7.02965L10.2599 3.50965C11.2199 1.59965 12.7799 1.59965 13.7299 3.50965Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M22 8.52V3.98C22 2.57 21.36 2 19.77 2H15.73C14.14 2 13.5 2.57 13.5 3.98V8.51C13.5 9.93 14.14 10.49 15.73 10.49H19.77C21.36 10.5 22 9.93 22 8.52Z"/><path d="M22 19.77V15.73C22 14.14 21.36 13.5 19.77 13.5H15.73C14.14 13.5 13.5 14.14 13.5 15.73V19.77C13.5 21.36 14.14 22 15.73 22H19.77C21.36 22 22 21.36 22 19.77Z"/><path d="M10.5 8.52V3.98C10.5 2.57 9.86 2 8.27 2H4.23C2.64 2 2 2.57 2 3.98V8.51C2 9.93 2.64 10.49 4.23 10.49H8.27C9.86 10.5 10.5 9.93 10.5 8.52Z"/><path d="M10.5 19.77V15.73C10.5 14.14 9.86 13.5 8.27 13.5H4.23C2.64 13.5 2 14.14 2 15.73V19.77C2 21.36 2.64 22 4.23 22H8.27C9.86 22 10.5 21.36 10.5 19.77Z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M19.9 13.5H4.1C2.6 13.5 2 14.14 2 15.73V19.77C2 21.36 2.6 22 4.1 22H19.9C21.4 22 22 21.36 22 19.77V15.73C22 14.14 21.4 13.5 19.9 13.5Z"/><path d="M19.9 2H4.1C2.6 2 2 2.64 2 4.23V8.27C2 9.86 2.6 10.5 4.1 10.5H19.9C21.4 10.5 22 9.86 22 8.27V4.23C22 2.64 21.4 2 19.9 2Z"/></symbol><symbol id="i-loc" viewBox="0 0 24 24"><path d="M15.1199 10.3104C15.1199 12.0336 13.723 13.4304 11.9999 13.4304C10.2768 13.4304 8.87988 12.0336 8.87988 10.3104C8.87988 8.5873 10.2768 7.19043 11.9999 7.19043C13.723 7.19043 15.1199 8.5873 15.1199 10.3104Z"/><path d="M3.61971 8.49C5.58971 -0.169998 18.4197 -0.159997 20.3797 8.5C21.5297 13.58 18.3697 17.88 15.5997 20.54C13.5897 22.48 10.4097 22.48 8.38971 20.54C5.62971 17.88 2.46971 13.57 3.61971 8.49Z"/></symbol><symbol id="i-magic" viewBox="0 0 24 24"><path d="M17.2902 4.13999L17.2202 7.92997C17.2102 8.44997 17.5403 9.13999 17.9603 9.44999L20.4403 11.33C22.0303 12.53 21.7703 14 19.8703 14.6L16.6403 15.61C16.1003 15.78 15.5303 16.37 15.3903 16.92L14.6203 19.86C14.0103 22.18 12.4902 22.41 11.2302 20.37L9.47024 17.52C9.15024 17 8.39024 16.61 7.79024 16.64L4.45028 16.81C2.06028 16.93 1.38027 15.55 2.94027 13.73L4.92025 11.43C5.29025 11 5.46024 10.2 5.29024 9.65998L4.28029 6.42997C3.69029 4.52997 4.75028 3.47999 6.64028 4.09999L9.59029 5.06999C10.0903 5.22999 10.8403 5.11998 11.2603 4.80998L14.3403 2.58998C16.0003 1.38998 17.3302 2.08999 17.2902 4.13999Z"/><path d="M21.9099 21.9997L18.8799 18.9697"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 7H21"/><path d="M6 12H18"/><path d="M10 17H14"/></symbol></svg>
 <div class="layout">
   <nav class="side" id="rail" aria-label="Main navigation">
     <div class="sh"><a class="logo" href="#overview" aria-label="OGBees Admin" id="logo"></a><button class="collapse" id="collapse" aria-label="Collapse navigation"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
@@ -723,7 +920,6 @@ tbody tr:hover .avt .tier,tbody tr.sel .avt .tier{filter:drop-shadow(1.4px 0 0 v
       <button class="rb" data-toast="Inbox opens here" aria-label="Messages"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg></button>
       <button class="rb" data-toast="3 status requests waiting on you" aria-label="Notifications"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="dot"></span></button>
       <button class="rb" id="themeBtn" aria-label="Switch theme"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      <img class="me" src="assets/face-gamal.jpg" alt="Gamal, admin">
     </header>
     <main id="view"></main>
   </div>
@@ -765,16 +961,20 @@ const SOC={mariam:{ig:"mariam.adel.ugc",tt:"mariam.adel.ugc"},yara:{tt:"yara.you
 const SOCN={ig:"Instagram",tt:"TikTok"}, SOCU={ig:h=>`https://www.instagram.com/${h}/`,tt:h=>`https://www.tiktok.com/@${h}`};
 const GLYPH={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>',
   tt:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
-function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" title="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
-const ui={dsec:{},orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"grid",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
+function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" data-tip="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
+const ui={dsec:{},pid:null,ptab:"overview",vf:"All",hf:"All",vlimit:12,from:"creators",orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"grid",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",sort:"desc",pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"Any",tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id);
 const verb=r=>r.type==="Suspension"?"Suspend":"Activate";
 const MEDAL=n=>`<svg class="md" viewBox="0 0 20 25" aria-hidden="true"><path class="rbn" d="M5.4 15.6 3.6 23.6l3.8-1.9 2.1 2.5 1.1-8.2z"/><path class="rbn" d="M14.6 15.6l1.8 8-3.8-1.9-2.1 2.5-1.1-8.2z"/><circle cx="10" cy="9.6" r="8.4"/><circle class="in" cx="10" cy="9.6" r="6.3"/><text x="10" y="13.1" text-anchor="middle">${n}</text></svg>`;
-const tierB=t=>`<span class="tier t${t}" role="img" aria-label="Tier ${t}" title="Tier ${t}">${MEDAL(t)}</span>`;
+const tierB=t=>`<span class="tier t${t}" role="img" aria-label="Tier ${t}" data-tip="Tier ${t}${tiers[t-1]?` · ${tiers[t-1].min}–${tiers[t-1].max} concepts`:""}">${MEDAL(t)}</span>`;
 const stCls=s=>s==="Suspended"?"s-sus":s==="Needs review"?"s-rev":s==="Incomplete"?"s-inc":"";
-const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q">?</span>`}</span>`;
+const vids=(c,max)=>c.ugc.slice(0,Math.min(max,c.concepts));
+const hue=c=>[...c.id].reduce((a,x)=>a+x.charCodeAt(0),0)%5;
+const ini=c=>c.name?c.name.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase():"?";
+const ic=c=>c.face||!c.name?"":" i"+hue(c);
+const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q${ic(c)}">${ini(c)}</span>`}</span>`;
 function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.min}:null; }
-function dd(key,label,options,right,anyText){ const v=ui[key],on=v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?(anyText||"All"):esc(o)}</button>`).join("")}</div>`:""}</div>`; }
+function dd(key,label,options,right,anyText,fixed){ const v=ui[key],on=!fixed&&v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}" aria-haspopup="menu">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?(anyText||"All"):esc(o)}</button>`).join("")}</div>`:""}</div>`; }
 
 /* ---------- Creators ---------- */
 const isTop=c=>c.approval>=88&&!c.late&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="Needs review"||c.status==="Incomplete";
@@ -788,36 +988,35 @@ function creatorRows(){
   if(ui.tier!=="Any") r=r.filter(c=>"Tier "+c.tier===ui.tier);
   if(ui.niche!=="Any") r=r.filter(c=>c.niche===ui.niche);
   if(ui.country!=="Any") r=r.filter(c=>c.city.endsWith(ui.country));
-  if(ui.platform!=="Any") r=r.filter(c=>(ui.platform==="Instagram"?"IG":"TT")===c.pf);
   const q=ui.q.trim().toLowerCase().replace(/\s/g,""); if(q) r=r.filter(c=>(c.name+c.phone+c.id+c.niche+c.city).toLowerCase().replace(/\s/g,"").includes(q));
   const d=s=>Date.parse(s), k=ui.csort;
   r.sort((a,b)=>k==="Newest"?d(b.joined)-d(a.joined):k==="Oldest"?d(a.joined)-d(b.joined):k==="Highest approval"?(b.approval??-1)-(a.approval??-1):k==="Most warnings"?(b.warn*2+b.sus*3)-(a.warn*2+a.sus*3):b.earn-a.earn);
   return r;
 }
-function viewSw(){ const v=ui.cview; return `<div class="vt2" role="radiogroup" aria-label="Layout" data-v="${v}"><button role="radio" data-cview="grid" aria-checked="${v==="grid"}" tabindex="${v==="grid"?0:-1}">${I("grid")}<span>Cards</span></button><button role="radio" data-cview="list" aria-checked="${v==="list"}" tabindex="${v==="list"?0:-1}">${I("list")}<span>Table</span></button></div>`; }
+function viewSw(){ const v=ui.cview; return `<div class="vt2" role="radiogroup" aria-label="Layout" data-v="${v}"><button role="radio" data-cview="grid" aria-checked="${v==="grid"}" tabindex="${v==="grid"?0:-1}" aria-label="Cards" data-tip="Cards">${I("grid")}</button><button role="radio" data-cview="list" aria-checked="${v==="list"}" tabindex="${v==="list"?0:-1}" aria-label="Table" data-tip="Table">${I("list")}</button></div>`; }
 const kfmt=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"K":String(n);
 const FLAG={Egypt:"🇪🇬",UAE:"🇦🇪",KSA:"🇸🇦"};
 const PLAY='<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.9l9-5.8c.6-.4.6-1.3 0-1.7l-9-5.8C9.9 4.9 9 5.4 9 6.2z" fill="currentColor"/></svg>';
 function ccard(c){
-  const has=c.ugc.length, rt=RATE[c.id], ctry=(c.city.split(", ")[1]||""), nm=esc(c.name||"Unnamed creator");
+  const vv=vids(c,3), has=vv.length, rt=RATE[c.id], ctry=(c.city.split(", ")[1]||""), nm=esc(c.name||"Unnamed creator");
   const pf=socLinks(c);
   return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${nm}">
-    <div class="cm${has?"":" empty"}">${has?c.ugc.slice(0,3).map(u=>`<span class="tl3"><img src="${A("ugc-"+u)}" alt="" loading="lazy"><span class="pbtn">${PLAY}</span></span>`).join(""):`<span class="nm2">${I("square-play")}No content yet</span>`}
+    <div class="cm${has?"":" empty"} n${has}">${has?vv.map(u=>`<span class="tl3"><img src="${A("ugc-"+u)}" alt="" loading="lazy"><span class="pbtn">${PLAY}</span></span>`).join(""):`<span class="nm2">${I("square-play")}No content yet</span>`}
       <span class="stp ${stCls(c.status)}">${c.status}</span>
-      <span class="cs"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${nm}" ${ui.sel.has(c.id)?"checked":""}></span>
-      ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" title="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn}</span>`:""}${c.sus?`<span class="chip red" title="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus}</span>`:""}</span>`:""}
-      <span class="cavr"><span class="cav">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:"?"}</span>${tierB(c.tier)}</span></div>
+      <span class="cs" data-tip="${ui.sel.has(c.id)?"Deselect":"Select"} creator"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${nm}" ${ui.sel.has(c.id)?"checked":""}></span>
+      ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" data-tip="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn}</span>`:""}${c.sus?`<span class="chip red" data-tip="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus}</span>`:""}</span>`:""}
+      <span class="cavr"><span class="cav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span>${tierB(c.tier)}</span></div>
     <div class="cb2">
-      <div class="cnr"><div class="cn"><b class="${c.name?"":"muted"}">${nm}</b>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}${pf?`<span class="nsoc">${pf}</span>`:""}</div></div>
+      <div class="cnr"><div class="cn"><b class="${c.name?"":"muted"}">${nm}</b>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${pf?`<span class="nsoc">${pf}</span>`:""}</div></div>
       <div class="cmeta"><span class="loc">${ctry?`<i class="fl">${FLAG[ctry]||"🌍"}</i>`:I("loc")}${esc(c.city||"Location not set")}</span><span class="rt">${I("star")}${rt?`<b>${rt.toFixed(1)}</b><em>(${c.concepts})</em>`:"—"}</span></div>
       <div class="cst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${kfmt(c.earn)}</b><small>EGP earned</small></div></div>
-      <div class="cact"><button class="btn pri sm vp" data-open="${c.id}">${I("user")}View profile</button><button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${nm}" title="Change tier">${I("crown")}</button><div class="rmw"><button class="ib2" data-rowmenu="${c.id}" aria-label="More actions for ${nm}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div>
+      <div class="cact"><button class="btn pri sm vp" data-profile="${c.id}">${I("user")}View profile</button><button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${nm}" data-tip="Change tier">${I("crown")}</button><div class="rmw"><button class="ib2" data-rowmenu="${c.id}" data-tip="More actions" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${ui.pop==="row-"+c.id}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div>
     </div></article>`;
 }
 function vCreators(){
   const tabs=[["All","All creators"],["Needs review","Needs review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
   const rows=creatorRows(), n=ui.sel.size;
-  const bulk=`<b>${n} selected</b><button class="btn sec sm" data-bulk="message">${I("message-circle")}Message</button><button class="btn sec sm" data-bulk="tier">${I("crown")}Change tier</button><button class="btn sec sm" data-bulk="warn">${I("triangle-alert")}Issue warning</button><button class="btn dan-o sm" data-bulk="suspend">${I("ban")}Suspend</button><button class="btn ghost sm" data-bulk="clear" style="margin-left:auto">Clear</button>`;
+  const bulk=`<b>${n} selected</b><button class="btn sec sm" data-bulk="tier">${I("crown")}Change tier</button><button class="btn sec sm" data-bulk="warn">${I("triangle-alert")}Issue warning</button><button class="btn dan-o sm" data-bulk="suspend">${I("ban")}Suspend</button><button class="btn ghost sm" data-bulk="clear" style="margin-left:auto">Clear</button><button class="btn pri sm" data-bulk="message">${I("message-circle")}Message ${n} creator${n===1?"":"s"}</button>`;
   const empty=`<div class="empty card"><b>No creators found</b>Try another tab, or clear the search and filters.</div>`;
   const grid=`${n?`<div class="bulkc">${bulk}</div>`:""}<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}`;
   const list=`<section class="tcard">${n?`<div class="bulk">${bulk}</div>`:""}<div class="tw"><table class="ctab">
@@ -832,12 +1031,11 @@ function vCreators(){
       <td class="c">${c.sus?`<span class="chip red">${I("ban")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):"—"}</td>
       <td><span class="stat ${stCls(c.status)}">${c.status}</span></td>
-      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="10"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div></section>`;
+      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" data-tip="More actions" aria-haspopup="menu" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||`<tr><td colspan="10"><div class="empty"><b>No creators found</b>Try another tab, or clear the search and filters.</div></td></tr>`}</tbody></table></div></section>`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${dd("tier","Tier",["Any","Tier 1","Tier 2","Tier 3"],0,"All tiers")}
     ${dd("country","Country",["Any","Egypt","UAE","KSA"],0,"All countries")}
     ${dd("niche","Niche",["Any","Beauty","Food","Fashion","Lifestyle","Tech","Pets","Home"],0,"All niches")}
-    ${dd("platform","Platform",["Any","Instagram","TikTok"],0,"All platforms")}
     ${dd("cstatus","Status",["Any","Active","Needs review","Suspended","Incomplete"],0,"All statuses")}
     <button class="btn sec fb" data-toast="All filters: gender, age, languages, followers, join date">${I("filter")}All filters</button></div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
@@ -845,19 +1043,38 @@ function vCreators(){
   <div class="ph"><h1 class="greet">Creators<small>Add, vet and manage every creator producing UGC for OGBees brands.</small></h1>
     <button class="btn sec" data-toast="Upload a CSV with name, phone and niche">${I("download")}<span class="lbl">Import</span></button>
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add creator</span></button></div>
-  <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+"Top earners",["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners")}</span>${viewSw()}</div></div>
+  <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+(ui.csort==="Any"?"Top earners":esc(ui.csort)),["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners",true)}</span>${viewSw()}</div></div>
   ${filters}
-  ${(()=>{const f=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any"; return f?`<div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator matches":"creators match"} your filters</span><button class="btn ghost sm" data-clearf>${I("x")}Clear all</button></div>`:""})()}
+  ${(()=>{const f=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"; return f?`<div class="rbar"><span class="cnt"><b>${rows.length}</b> ${rows.length===1?"creator matches":"creators match"} your filters</span><button class="btn ghost sm" data-clearf>${I("x")}Clear all</button></div>`:""})()}
   ${ui.cview==="grid"?grid:list}
-  ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any"||ui.platform!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
+  ${(()=>{ const PER=24, filtered=ui.q.trim()||ui.cstatus!=="Any"||ui.tier!=="Any"||ui.niche!=="Any"||ui.country!=="Any", total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
     if(pages<=1||!rows.length) return "";
     return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${fmt(total)} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
-  <p class="note">Sample data for design review: 8 sample creators stand in for page 1 of 1,220.</p>`;
+  <p class="note">Sample data for design review: 24 sample creators stand in for page 1 of 1,220.</p>`;
 }
-function rowMenu(c,inl){ return `<div class="pop r${inl?" dpop":" fx"}" ${inl?"":"id=\"rowPop\""} role="menu" style="text-align:left">
-  ${inl?"":`<button data-open="${c.id}">${I("user")}View profile</button>`}<button data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button>
-  <button data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button data-act="warn" data-id="${c.id}">${I("triangle-alert")}Issue warning</button><button data-toast="Password instructions sent by SMS">${I("key-round")}Send password instructions</button><hr>
-  ${c.status==="Suspended"?`<button data-act="activate" data-id="${c.id}">${I("circle-play")}Reactivate</button>`:`<button class="d" data-act="suspend" data-id="${c.id}">${I("circle-pause")}Suspend</button>`}</div>`; }
+function rowMenu(c,inl){
+  const pg=inl==="page", inc=c.status==="Incomplete", sus=c.status==="Suspended", rev=c.status==="Needs review", id=`data-id="${c.id}"`, nm=esc(c.name||"this creator");
+  const it=(ic,label,attrs,hint,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${attrs}${o.off?" disabled":""}>${I(ic)}<span class="mi">${label}</span>${hint!==undefined&&hint!==""?`<em class="mx">${hint}</em>`:""}</button>`;
+  const g=t=>`<div class="mg" role="presentation">${t}</div>`;
+  return `<div class="pop r mnu${inl?" dpop":" fx"}" ${inl?"":'id="rowPop" '}role="menu" aria-label="Actions for ${nm}">
+  ${g("Open")}
+  ${inl===1?it("user","Open full profile",`data-profile="${c.id}"`):""}${!inl?it("user","View profile",`data-profile="${c.id}"`):""}
+  ${it("square-play",pg?"Videos":"Content",pg?`data-pgo="videos" ${id}`:`data-go="Content" ${id}`,c.concepts?`${c.concepts} concepts`:"None yet",{off:!c.concepts})}
+  ${it("wallet","Payouts",pg?`data-pgo="payouts" ${id}`:`data-go="Payouts" ${id}`,c.earn?egp(c.earn):"None yet",{off:!c.concepts})}
+  ${it("clock",pg?"History":"Activity history",pg?`data-pgo="history" ${id}`:`data-go="Activity" ${id}`)}
+  ${g("Contact")}
+  ${it("message-circle","Message on WhatsApp",`data-toast="WhatsApp opened for ${esc(c.phone)}"`,"",{})}
+  ${it("key-round","Send password instructions",`data-toast="Password instructions sent by SMS to ${esc(c.phone)}"`)}
+  ${it("clipboard-check","Copy phone number",`data-copy="${esc(c.phone)}"`)}
+  ${g("Manage")}
+  ${it("pencil","Edit details",`data-act="edit" ${id}`)}
+  ${it("crown","Change tier",`data-act="tier" ${id}`,`Tier ${c.tier}`)}
+  ${it("triangle-alert","Issue warning",`data-act="warn" ${id}`,c.warn?`${c.warn} on record`:"",{off:inc})}
+  ${g("Status")}
+  ${sus?it("circle-play","Reactivate creator",`data-act="activate" ${id}`,c.sus?`${c.sus} suspension${c.sus>1?"s":""} so far`:""):
+    inc?it("circle-check","Activate creator",`data-act="activate" ${id}`,"Profile incomplete",{off:1}):
+    (rev?it("circle-check","Activate creator",`data-act="activate" ${id}`):"")+it("circle-pause","Suspend creator",`data-act="suspend" ${id}`,c.sus?`${c.sus} before`:"",{d:1})}
+  </div>`; }
 
 /* ---------- Drawer ---------- */
 function drawer(){
@@ -880,23 +1097,24 @@ function drawer(){
   return `<div class="scrim" data-close></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="${nm}">
    <div class="dscroll">
-    <div class="dcov">${c.ugc.length?c.ugc.slice(0,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
+    <div class="dcov n${vids(c,4).length}">${vids(c,4).length?vids(c,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
       <button class="dx" data-close aria-label="Close profile">${I("x")}</button>
-      <span class="dav">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:"?"}</span></div>
+      <span class="dav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span></div>
     <div class="dc">
-      <div class="dhd"><div class="dnm"><h2><span>${nm}</span>${c.v?`<span class="vf" title="Verified">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h2>
+      <div class="dhd"><div class="dnm"><h2><span>${nm}</span>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h2>
           <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
-        <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" title="Message">${I("sms")}</button>
-          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" title="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
+        <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" data-tip="Message">${I("sms")}</button>
+          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" data-tip="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
       ${c.warn||c.sus?`<div class="drec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${[c.warn?`${c.warn} warning${c.warn===1?"":"s"}`:"",c.sus?`${c.sus} suspension${c.sus===1?"":"s"}`:""].filter(Boolean).join(" · ")}</b> on record</span><button data-dtab="Activity">View history</button></div>`:""}
       <div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>
       ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
-      ${chips.length||SOC[c.id]?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}${Object.keys(SOC[c.id]||{}).map(k=>`<a class="schip" href="${SOCU[k](SOC[c.id][k])}" target="_blank" rel="noopener noreferrer" data-ext title="Open on ${SOCN[k]}"><span class="pfb ${k}">${GLYPH[k]}</span>@${SOC[c.id][k]}${I("arrow-right")}</a>`).join("")}</div>`:""}
+      ${chips.length||SOC[c.id]?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}${Object.keys(SOC[c.id]||{}).map(k=>`<a class="schip" href="${SOCU[k](SOC[c.id][k])}" target="_blank" rel="noopener noreferrer" data-ext data-tip="Open on ${SOCN[k]}"><span class="pfb ${k}">${GLYPH[k]}</span>@${SOC[c.id][k]}${I("arrow-right")}</a>`).join("")}</div>`:""}
+      <button class="btn out vpf" data-profile="${c.id}">Open full profile ${I("arrow-right")}</button>
       <div class="dtabs2" role="tablist" aria-label="Profile sections">${[["Overview",""],["Content",c.concepts],["Projects",""],["Payouts",""],["Activity",""]].map(([t,n])=>`<button role="tab" data-dtab="${t}" aria-selected="${ui.dtab===t}">${t}${n!==""?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>
       <div class="dpanel">${ui.dtab==="Overview"?`
         <div class="dcard"><h3>Creator info</h3>${info}</div>
         <div class="drh"><h3>Recent content</h3>${c.ugc.length?`<button data-dtab="Content">View all ${c.concepts} ${I("arrow-right")}</button>`:""}</div>
-        ${c.ugc.length?`<div class="dthumbs">${c.ugc.slice(0,4).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${i===3?"s-rev":""}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`}`
+        ${vids(c,4).length?`<div class="dthumbs">${vids(c,4).map((u,i)=>`<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${i===3?"s-rev":""}">${i===3?"In review":"Approved"}</span></div>`).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`}`
       :ui.dtab==="Content"?(c.ugc.length?`<div class="dthumbs d3">${[...c.ugc,...c.ugc].slice(0,Math.min(9,Math.max(4,c.concepts))).map((u,i)=>{const st=i%5===3?["s-rev","In review"]:i%7===6?["s-sus","Revision"]:["","Approved"];return `<div><img src="${A("ugc-"+u)}" alt=""><span class="stp ${st[0]}">${st[1]}</span></div>`}).join("")}</div>`:`<div class="dempty">${I("square-play")}No content delivered yet</div>`)
       :ui.dtab==="Projects"?`<div class="dcard">${projects}</div>`
       :ui.dtab==="Payouts"?`<div class="dcard">${payouts}<p class="note" style="margin:12px 0 0">Amounts in EGP. Adjustments follow Bonus &amp; deductions rules.</p></div>`
@@ -907,26 +1125,74 @@ function drawer(){
 }
 
 /* ---------- Overview ---------- */
-function spark(pts,dn){ const mx=Math.max(...pts),mn=Math.min(...pts); const d=pts.map((v,i)=>`${(i/(pts.length-1)*72).toFixed(1)},${(24-(v-mn)/(mx-mn||1)*20).toFixed(1)}`).join(" "); return `<svg class="sp2${dn?" "+dn:""}" viewBox="0 0 72 26" aria-hidden="true"><polyline points="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+const WEEKS=["Oct 5","Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16","Nov 23"];
+let sparkN=0;
+function spark(pts,cls,fmtv){
+  const n=pts.length, W=100, H=56, py=8, mx=Math.max(...pts), mn=Math.min(...pts), id="sg"+(sparkN++);
+  const P=pts.map((v,i)=>({x:i/(n-1)*W,y:H-py-(v-mn)/(mx-mn||1)*(H-2*py)}));
+  let d=`M${P[0].x.toFixed(2)},${P[0].y.toFixed(2)}`;
+  for(let i=0;i<n-1;i++){ const a=P[i-1]||P[i], b=P[i], c=P[i+1], e=P[i+2]||c;
+    const y1=Math.min(H,Math.max(0,b.y+(c.y-a.y)/6)), y2=Math.min(H,Math.max(0,c.y-(e.y-b.y)/6));
+    d+=`C${(b.x+(c.x-a.x)/6).toFixed(2)},${y1.toFixed(2)} ${(c.x-(e.x-b.x)/6).toFixed(2)},${y2.toFixed(2)} ${c.x.toFixed(2)},${c.y.toFixed(2)}`; }
+  const f=fmtv||(v=>v);
+  return `<div class="tc ${cls||""}" role="img" aria-label="Trend, last ${n} weeks: ${f(pts[0])} to ${f(pts[n-1])}">
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      <line class="gl" x1="0" x2="${W}" y1="${H*.34}" y2="${H*.34}"/><line class="gl" x1="0" x2="${W}" y1="${H*.68}" y2="${H*.68}"/>
+      <path d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/><path class="ln" d="${d}"/></svg>
+    ${P.map((q,i)=>`<span class="td${i===n-1?" end":""}" style="left:${q.x}%;top:${q.y/H*100}%" data-tip="Week of ${WEEKS[i+8-n]||""} · ${f(pts[i])}"></span>`).join("")}</div>`;
+}
 const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, DEL={mariam:1.8,yara:2.1,nour:2.3,salma:2.9,mona:3.1,lina:4.2,hany:1.5};
+/* more sample creators: 8 hand-written above + 16 generated here. Only 8 face photos exist, so these show initials. */
+(function(){
+  const U={Beauty:["serum","lipstick","perfume","acai"],Food:["latte","burger","pasta","acai"],Fashion:["jeans","handbag","suitcase","perfume"],Lifestyle:["plant","candle","yoga","acai"],Tech:["laptop","phone","sneakers","gamepad"],Pets:["cat","dog","sunset","running"],Home:["plant","candle","yoga","laptop"]};
+  const TG={Beauty:["Beauty","Skincare"],Food:["Food","Cafés"],Fashion:["Fashion","Style"],Lifestyle:["Lifestyle"],Tech:["Tech","Unboxing"],Pets:["Pets"],Home:["Home","Decor"]};
+  // id, name, gender, niche, city, platform, tier, status, concepts, approval, late, due, warn, sus, earn, joined, verified, rating, delivery days, handles
+  const X=[
+   ["laila","Laila Mansour","Female","Beauty","Cairo, Egypt","IG",2,"Active",17,91,0,0,0,0,15800,"Oct 28, 2026",1,4.8,1.9,{ig:"laila.mansour"}],
+   ["omar","Omar Khalil","Male","Tech","Cairo, Egypt","TT",3,"Active",26,94,0,0,0,0,28700,"Oct 14, 2026",1,4.9,1.7,{tt:"omar.khalil",ig:"omarkhalil.tech"}],
+   ["dina","Dina Farouk","Female","Food","Alexandria, Egypt","IG",2,"Active",12,86,1,0,1,0,11300,"Sep 29, 2026",0,4.6,2.6,{ig:"dina.eats"}],
+   ["rana","Rana Tarek","Female","Fashion","Dubai, UAE","IG",3,"Active",22,90,0,1,0,0,24100,"Sep 12, 2026",1,4.8,2.0,{ig:"rana.tarek",tt:"rana.tarek.style"}],
+   ["youssef","Youssef Adel","Male","Fashion","Alexandria, Egypt","TT",1,"Needs review",3,67,0,0,0,0,2100,"Nov 20, 2026",0,4.2,3.4,{tt:"youssef.adel"}],
+   ["hala","Hala Ibrahim","Female","Lifestyle","Jeddah, KSA","IG",2,"Active",15,89,0,0,0,0,13900,"Aug 25, 2026",1,4.7,2.2,{ig:"hala.ibrahim"}],
+   ["karim","Karim Fouad","Male","Tech","Giza, Egypt","TT",1,"Active",8,82,1,0,1,0,6400,"Oct 5, 2026",0,4.4,2.9,{tt:"karim.fouad"}],
+   ["farida","Farida Nabil","Female","Tech","Cairo, Egypt","IG",2,"Active",18,93,0,0,0,0,17200,"Sep 3, 2026",1,4.9,1.8,{ig:"farida.nabil",tt:"farida.nabil"}],
+   ["ahmed","Ahmed Sherif","Male","Food","Mansoura, Egypt","TT",1,"Suspended",5,58,3,0,2,1,3300,"Aug 19, 2026",0,3.9,4.3,{tt:"ahmed.sherif"}],
+   ["jana","Jana Saad","Female","Pets","Giza, Egypt","IG",1,"Active",6,85,0,1,0,0,4800,"Oct 22, 2026",0,4.5,2.7,{ig:"jana.saad"}],
+   ["mostafa","Mostafa Reda","Male","Lifestyle","Riyadh, KSA","IG",2,"Active",13,88,0,0,0,0,10700,"Sep 17, 2026",0,4.6,2.3,{ig:"mostafa.reda"}],
+   ["noha","Noha Gamal","Female","Home","Cairo, Egypt","TT",1,"Needs review",2,100,0,0,0,0,1400,"Nov 18, 2026",0,5.0,1.6,{tt:"noha.gamal"}],
+   ["tamer","Tamer Wahba","Male","Home","Cairo, Egypt","IG",1,"Active",1,100,0,0,0,0,900,"Nov 23, 2026",0,5.0,1.5,{ig:"tamer.wahba"}],
+   ["salwa","Salwa Anwar","Female","Beauty","Abu Dhabi, UAE","IG",3,"Active",24,95,0,0,0,0,29600,"Aug 8, 2026",1,4.9,1.6,{ig:"salwa.anwar",tt:"salwa.anwar"}],
+   ["ziad","Ziad Hegazy","Male","Fashion","Dubai, UAE","TT",2,"Active",11,87,2,0,1,0,9800,"Sep 26, 2026",0,4.5,2.8,{tt:"ziad.hegazy"}],
+   ["habiba","Habiba Essam","Female","Food","Cairo, Egypt","TT",1,"Active",0,null,0,0,0,0,0,"Nov 24, 2026",0,null,null,{tt:"habiba.essam"}]
+  ];
+  X.forEach((x,i)=>{
+    const [id,name,gender,niche,city,pf,tier,status,concepts,approval,late,due,warn,sus,earn,joined,v,rating,del,soc]=x;
+    const ph=(city.endsWith("UAE")?"+971 50 ":city.endsWith("KSA")?"+966 55 ":["+20 100 ","+20 101 ","+20 111 ","+20 122 ","+20 114 "][i%5])+(100+i*37%800)+" "+(1000+i*911%9000);
+    C.push({id,warn,sus,name,v,niche,city,pf,tier,status,concepts,apps:concepts+Math.round(concepts*.4)+1,approval,late,due,earn,joined,phone:ph,
+      payout:i%4===3?"Not added":i%3===0?"Instapay · verified":i%3===1?"Bank transfer · verified":"Vodafone Cash · pending",
+      ugc:concepts?U[niche].slice(0,i%3===0?4:3):[],face:null,gender,tags:TG[niche]});
+    if(rating!=null){ RATE[id]=rating; DEL[id]=del; }
+    SOC[id]=soc;
+  });
+})();
+
 function vOverview(){
   const pend=R.filter(r=>r.status==="Pending");
-  const perf=C.filter(c=>c.name&&c.status!=="Incomplete").sort((a,b)=>b.earn-a.earn);
+  const perf=C.filter(c=>c.name&&c.status!=="Incomplete"&&c.approval!=null).sort((a,b)=>b.earn-a.earn);
   const seg=ui.oseg||"All active";
-  const top=perf.filter(c=>c.approval>=88&&!c.late), under=perf.filter(c=>c.approval<80||c.late>0);
-  const rows=seg==="Top performing"?top:seg==="Underperforming"?under:perf.filter(c=>c.status!=="Suspended");
+  const top=perf.filter(isTop), under=perf.filter(c=>c.approval<80||c.late>0);
+  const rows=(seg==="Top performing"?top:seg==="Underperforming"?under:perf.filter(c=>c.status!=="Suspended")).slice(0,8);
   const total=tiers.reduce((a,t)=>a+t.count,0);
   const h=new Date().getHours(), hi=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
   return `
   <div class="ph"><h1 class="greet">${hi}, Gamal 👋<small>Here’s how your creators are performing this month.</small></h1>
     ${dd("orange","Last 30 days",["Any","Last 7 days","This quarter","This year"],0,"Last 30 days")}
-    ${dd("obrand","All brands",["Any","Glowly","Bean & Co.","Nova Tech"],1,"All brands")}
     <button class="btn sec" data-toast="Report exported as CSV">${I("download")}<span class="lbl">Export report</span></button></div>
   <div class="kpis">
-    <div class="kpi"><span class="h">Active creators<span class="ic">${I("users")}</span></span><div class="kn"><b>318</b>${spark([290,294,297,301,305,309,313,318])}</div><span class="d"><span class="chip green">+12</span>new · 351 total</span></div>
-    <div class="kpi"><span class="h">Concepts delivered<span class="ic">${I("square-play")}</span></span><div class="kn"><b>1,284</b>${spark([40,46,44,52,58,55,64,70])}</div><span class="d"><span class="chip green">+18%</span>vs last month</span></div>
-    <div class="kpi"><span class="h">First-pass approval<span class="ic">${I("badge-check")}</span></span><div class="kn"><b>87%</b>${spark([80,82,81,84,83,85,86,87])}</div><span class="d"><span class="chip green">+3 pts</span>vs last month</span></div>
-    <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><div class="kn"><b>EGP 64K</b>${spark([50,52,51,55,57,58,60,64],"nt")}</div><span class="d"><span class="chip grey">↑ 9%</span>vs last month</span></div>
+    <div class="kpi"><span class="h">Active creators<span class="ic">${I("users")}</span></span><div class="kn"><b>318</b>${spark([290,294,297,301,305,309,313,318],"",v=>v+" creators")}</div><span class="d"><span class="chip green">+12</span>new · 351 total</span></div>
+    <div class="kpi"><span class="h">Concepts delivered<span class="ic">${I("square-play")}</span></span><div class="kn"><b>1,284</b>${spark([880,930,960,1010,1070,1120,1190,1284],"",v=>fmt(v)+" concepts")}</div><span class="d"><span class="chip green">+18%</span>vs last month</span></div>
+    <div class="kpi"><span class="h">First-pass approval<span class="ic">${I("badge-check")}</span></span><div class="kn"><b>87%</b>${spark([80,82,81,84,83,85,86,87],"",v=>v+"%")}</div><span class="d"><span class="chip green">+3 pts</span>vs last month</span></div>
+    <div class="kpi"><span class="h">Payouts due<span class="ic">${I("wallet")}</span></span><div class="kn"><b>EGP 64K</b>${spark([41000,43000,44500,48000,51500,55000,59000,64050],"",v=>"EGP "+fmt(v))}</div><span class="d"><span class="chip green">↑ 9%</span>vs last month</span></div>
   </div>
   <div class="ov">
     <section class="pc">
@@ -942,7 +1208,7 @@ function vOverview(){
       <div style="padding:4px 16px 16px"><a class="allq" href="#creators">View all creators ${I("arrow-right")}</a></div>
     </section>
     <div class="side2">
-      <section class="pc"><div class="panel-h"><h2>Needs your approval</h2><span class="chip amber">${pend.length}</span></div>
+      <section class="pc"><div class="panel-h"><h2>Needs your approval</h2><span class="cbd">${pend.length}</span></div>
         <div class="att2">${pend.map(r=>{const c=cOf(r.c);return `<div class="qi">${avatar(c)}<div class="tx"><b>${verb(r)} ${esc(c.name)}</b><small>Raised by ${r.by}</small><small class="when${r.urgent?" u":""}">${I("clock")}Auto-approves ${r.left}</small></div><button class="ib no" data-reject="${r.id}" aria-label="Reject: ${verb(r)} ${esc(c.name)}">${I("x")}</button><button class="ib ok" data-approve="${r.id}" aria-label="Approve: ${verb(r)} ${esc(c.name)}">${I("check")}</button></div>`}).join("")||`<div class="empty" style="padding:24px 0"><b>All caught up</b>No requests waiting on you.</div>`}
         <a href="#status-requests" class="allq">Open status requests ${I("arrow-right")}</a></div>
 </section>
@@ -973,7 +1239,7 @@ function vRequests(){
     <tbody>${rows.map(r=>{const c=cOf(r.c);return `<tr>
       <td><div class="who">${avatar(c)}<div class="nm"><b>${esc(c.name)}</b><small>Request #${r.id}<span class="byl"> · ${r.by}</span></small></div></div></td>
       <td><span class="chip ${r.type==="Activation"?"green":"red"}">${verb(r)}</span></td>
-      <td style="max-width:240px"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--t2)" title="${esc(r.reason)}" dir="auto">${esc(r.reason)}</span></td>
+      <td style="max-width:240px"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--t2)" data-tip="${esc(r.reason)}" dir="auto">${esc(r.reason)}</span></td>
       <td style="color:var(--t2)">${r.by}</td><td>${r.at}</td>
       <td>${r.status==="Pending"?`<span class="chip ${r.urgent?"red":"amber"}">${I("clock")}${r.left}</span>`:`<span style="color:var(--t3)">${r.left}</span>`}</td>
       <td><span class="stat ${r.status==="Pending"?"s-rev":r.status==="Rejected"?"s-sus":""}">${r.status}</span></td>
@@ -1076,8 +1342,105 @@ function warnModal(list){
     list.forEach(x=>{x.warn++;(x.log=x.log||[]).unshift({at:"Nov 28, 2026",why:why||note});}); ui.sel.clear(); render(); toast(one?`Warning issued to ${c.name||"creator"}`:`Warning issued to ${list.length} creators`); };
 }
 /* ---------- Router ---------- */
-const routes={overview:vOverview,creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
-function parse(){ const h=location.hash.slice(1); const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:(typeof lastList!=="undefined"&&lastList)||"creators",open:m[1]}; return {r:routes[h]?h:"overview",open:null}; }
+/* ---------- Full creator profile page ---------- */
+const UT={serum:"Glow serum routine",lipstick:"Lipstick try-on",perfume:"Perfume unboxing",acai:"Açaí bowl recipe",latte:"Latte art morning",burger:"Burger review",pasta:"One-pan pasta",jeans:"Denim styling",handbag:"Handbag haul",suitcase:"Travel packing",plant:"Plant corner tour",candle:"Candle unboxing",yoga:"Morning yoga flow",laptop:"Desk setup",phone:"Phone first look",sneakers:"Sneaker unboxing",gamepad:"Controller review",cat:"Cat food taste test",dog:"Dog toy review",sunset:"Road trip vlog",running:"Running shoes test"};
+const BR={Beauty:"Glowly",Food:"Bean & Co.",Tech:"Nova Tech",Fashion:"Lulu Wear",Lifestyle:"Nest Living",Pets:"Paws & Co.",Home:"Nest Living"};
+const TODAY=new Date(2026,10,26);
+const fdate=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const jdate=c=>{ const t=Date.parse(c.joined); return isNaN(t)?new Date(TODAY):new Date(t); };
+const dayAt=(c,f)=>{ const j=jdate(c), span=Math.max(1,Math.round((TODAY-j)/864e5)); return new Date(+j+Math.round(span*f)*864e5); };
+function zoneOf(d){ return d>=rules.bF&&d<=rules.bT?"b":d>=rules.nF&&d<=rules.nT?"n":d>=rules.dF&&d<=rules.dT?"d":"x"; }
+function videosOf(c){
+  const base=c.ugc; if(!base.length) return [];
+  const n=Math.min(c.concepts,48);
+  return Array.from({length:n},(_,i)=>{ const u=base[i%base.length], st=i%7===6?"Revision":(i===0&&c.status!=="Active")||i%5===3?"In review":"Approved", q=(c.approval==null?60:c.approval)/100, rn=((i+1)*53+c.id.charCodeAt(0)*17)%100, days=rn<q*45?1+(rn%2):rn<q*45+40?3+(rn%2):5+(rn%2);
+    return {i,u,title:UT[u]||u,brand:BR[c.niche]||"Glowly",st,days,date:dayAt(c,1-i/Math.max(1,n)),dur:`0:${String(18+((i*7)%40)).padStart(2,"0")}`}; });
+}
+function projectsOf(c){
+  if(!c.concepts) return [];
+  const names=[["Autumn skincare drop","Approved"],["Ramadan iftar set","In review"],["Holiday unboxing","Applied"],["Back to school haul","Approved"],["Winter essentials","Approved"],["Weekend reset","Approved"]];
+  const brands=[BR[c.niche]||"Glowly","Bean & Co.","Nova Tech","Lulu Wear","Nest Living","Glowly"];
+  return names.slice(0,Math.min(6,Math.ceil(c.concepts/4)+1)).map(([n,st],i)=>({n,st,brand:brands[i],due:fdate(dayAt(c,1-i*0.12)),delivered:Math.max(1,Math.round(c.concepts/(i+2)))}));
+}
+function payoutsOf(c,V){
+  const base=tiers[c.tier-1].price;
+  return V.slice(0,10).map((v,i)=>{ const z=zoneOf(v.days), adj=z==="b"?rules.bonus:z==="d"?-rules.ded:0; return {title:v.title,days:v.days,base,adj,total:base+adj,st:i<2?"Due Dec 1":"Paid",date:v.date}; });
+}
+function historyOf(c){
+  const ev=[], add=(f,type,title,meta,col)=>ev.push({d:typeof f==="number"?dayAt(c,f):f,type,title,meta,col});
+  add(0,"Account","Account created","Joined through the creator app","var(--line-2)");
+  if(c.concepts) add(.1,"Content",`First concept approved by ${BR[c.niche]||"Glowly"}`,"","var(--brand-text)");
+  if(c.tier>=2) add(.42,"Tier","Upgraded to Tier 2","11 concepts reached · by Super Admin","var(--brand-text)");
+  if(c.tier>=3) add(.78,"Tier","Upgraded to Tier 3","21 concepts reached · by Super Admin","var(--brand-text)");
+  (c.log||[]).forEach(x=>{ const t=Date.parse(x.at); add(isNaN(t)?TODAY:new Date(t),"Warnings","Warning issued",x.why,"var(--amber-dot)"); });
+  const why=["Late delivery on a brand project","Brief requirements missed","Content quality below standard"];
+  for(let i=0;i<Math.max(0,c.warn-(c.log||[]).length);i++) add(.3+i*.2,"Warnings","Warning issued",`${why[i%3]} · by Ops Team`,"var(--amber-dot)");
+  for(let i=0;i<c.sus;i++){ add(.4+i*.25,"Status","Suspended","Repeated late deliveries · by Ops Team","var(--red-solid)"); if(!(i===c.sus-1&&c.status==="Suspended")) add(.45+i*.25,"Status","Reactivated","Reviewed and approved · by Super Admin","var(--green)"); }
+  R.filter(r=>r.c===c.id).forEach(r=>{ const t=Date.parse(r.at); add(isNaN(t)?TODAY:new Date(t),"Status",`${verb(r)} ${r.status==="Pending"?"requested":r.status.toLowerCase()}`,`Raised by ${r.by} · ${r.reason}`,r.status==="Rejected"?"var(--red-solid)":r.status==="Approved"?"var(--green)":"var(--amber-dot)"); });
+  if(c.earn){ add(.55,"Payouts",`Payout EGP ${fmt(Math.round(c.earn*.4))} paid`,c.payout.split(" · ")[0],"var(--green)"); if(c.approval>=88) add(.85,"Payouts",`Bonus +EGP ${fmt(rules.bonus)}`,"Delivered inside the bonus window","var(--green)"); if(c.late) add(.7,"Payouts",`Deduction −EGP ${fmt(rules.ded)}`,"Delivered inside the deduction window","var(--red-solid)"); }
+  if(c.late) add(.62,"Account","WhatsApp reminder sent","Late delivery · by Ops Team","var(--line-2)");
+  return ev.sort((a,b)=>b.d-a.d);
+}
+const monthOf=d=>d.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+function vProfile(){
+  const c=cOf(ui.pid);
+  if(!c) return `<div class="empty card"><b>Creator not found</b><a href="#creators" class="btn sec" style="margin-top:12px">Back to creators</a></div>`;
+  const nm=esc(c.name||"Unnamed creator"), rt=RATE[c.id], dl=DEL[c.id], nt=nextTier(c), V=videosOf(c), H=historyOf(c), P=projectsOf(c), PY=payoutsOf(c,V), tab=ui.ptab;
+  const from=ui.from==="overview"?"Overview":"Creators";
+  const stat=(v,l,cls="")=>`<div class="pfs${cls?" "+cls:""}"><b>${v}</b><span>${l}</span></div>`;
+  const tabs=[["overview","Overview",""],["videos","Videos",V.length||""],["projects","Projects",P.length||""],["payouts","Payouts",""],["history","History",H.length]];
+  const sh=(t,link)=>`<div class="pfsh"><h3>${t}</h3>${link||""}</div>`;
+  const vcard=v=>`<div class="pvc" data-toast="Video player opens here: ${esc(v.title)}"><div class="pvt"><img src="${A("ugc-"+v.u)}" alt="" loading="lazy"><span class="stp ${v.st==="Approved"?"":v.st==="Revision"?"s-sus":"s-rev"}">${v.st}</span><span class="pbtn">${PLAY}</span><span class="pvd">${v.dur}</span></div>
+    <div class="pvm"><b>${esc(v.title)}</b><small>${esc(v.brand)} · ${fdate(v.date)}</small><span class="chip ${zoneOf(v.days)==="b"?"green":zoneOf(v.days)==="d"?"red":"grey"}">${v.days} ${v.days>1?"days":"day"} to deliver</span></div></div>`;
+  const noVid=`<div class="pfempty">${I("square-play")}<b>No videos yet</b><span>${c.status==="Incomplete"?"This creator hasn’t finished their profile.":"They haven’t delivered a concept so far."}</span></div>`;
+  const dist=[1,2,3,4,5,6].map(d=>({d,n:V.filter(v=>v.days===d).length})), mx=Math.max(1,...dist.map(x=>x.n));
+  const speed=V.length?`<div class="pfd">${dist.map(x=>`<div class="r"><span>Day ${x.d}</span><span class="bar"><i class="z-${zoneOf(x.d)}" style="width:${x.n/mx*100}%"></i></span><b>${x.n}</b></div>`).join("")}<div class="lg"><span><i class="z-b"></i>Bonus window · days ${rules.bF}–${rules.bT}</span><span><i class="z-n"></i>On time · days ${rules.nF}–${rules.nT}</span><span><i class="z-d"></i>Late · days ${rules.dF}–${rules.dT}</span></div></div>`:`<p class="note" style="margin:0">Delivery speed appears after the first concept.</p>`;
+  const hRow=e=>`<div class="pfe" style="--c:${e.col}"><span class="pfdot"></span><div class="pft"><b>${esc(e.title)}</b>${e.meta?`<small>${esc(e.meta)}</small>`:""}</div><span class="pfty">${e.type}</span><time>${fdate(e.d)}</time></div>`;
+  const hList=list=>{ let last=""; return list.map(e=>{ const k=monthOf(e.d), head=k!==last?`<div class="pfm">${k}</div>`:""; last=k; return head+hRow(e); }).join(""); };
+  let panel="";
+  if(tab==="overview"){
+    panel=`<div>${sh("Delivery speed",`<span class="note" style="margin:0">${V.length} concepts · bonus and deduction windows from the rules</span>`)}${speed}</div>
+      <div>${sh("Recent videos",V.length?`<button data-ptab="videos">View all ${c.concepts} ${I("arrow-right")}</button>`:"")}${V.length?`<div class="pvg">${V.slice(0,6).map(vcard).join("")}</div>`:noVid}</div>
+      <div>${sh("Recent activity",`<button data-ptab="history">Full history ${I("arrow-right")}</button>`)}<div class="pfl">${hList(H.slice(0,5))}</div></div>`;
+  } else if(tab==="videos"){
+    const f=ui.vf, cnt=k=>k==="All"?V.length:V.filter(v=>v.st===k).length, list=V.filter(v=>f==="All"||v.st===f), lim=ui.vlimit, shown=list.slice(0,lim);
+    panel=`<div class="pfflt"><div class="seg" role="tablist" aria-label="Filter videos">${["All","Approved","In review","Revision"].map(k=>`<button role="tab" data-vf="${k}" aria-selected="${f===k}">${k}<span class="n ${k==="Revision"?"r":""}">${cnt(k)}</span></button>`).join("")}</div></div>
+      ${shown.length?`<div class="pvg">${shown.map(vcard).join("")}</div>${list.length>lim?`<button class="btn sec pfmore" data-vmore>Show more · ${list.length-lim} left</button>`:""}`:(V.length?`<div class="pfempty">${I("square-play")}<b>No ${f.toLowerCase()} videos</b></div>`:noVid)}`;
+  } else if(tab==="projects"){
+    panel=P.length?`<div class="tw"><table class="mini"><thead><tr><th>Project</th><th>Brand</th><th class="c">Concepts</th><th>Status</th><th>Due</th></tr></thead><tbody>${P.map(x=>`<tr><td><b>${x.n}</b></td><td>${esc(x.brand)}</td><td class="c">${x.delivered}</td><td><span class="chip ${x.st==="Approved"?"green":x.st==="In review"?"amber":"grey"}">${x.st}</span></td><td>${x.due}</td></tr>`).join("")}</tbody></table></div>`:`<div class="pfempty">${I("clipboard-check")}<b>No projects yet</b><span>Projects appear after the creator applies to a brief.</span></div>`;
+  } else if(tab==="payouts"){
+    const due=PY.filter(x=>x.st!=="Paid").reduce((a,x)=>a+x.total,0), bon=PY.filter(x=>x.adj>0).reduce((a,x)=>a+x.adj,0), ded=PY.filter(x=>x.adj<0).reduce((a,x)=>a+x.adj,0);
+    panel=PY.length?`<div class="pfk3">${stat(egp(c.earn),"Earned this year")}${stat(egp(due),"Next payout · Dec 1")}${stat("+"+fmt(bon),"Bonuses (recent)","pos")}${stat("−"+fmt(Math.abs(ded)),"Deductions (recent)","neg")}</div>
+      <div class="tw"><table class="mini"><thead><tr><th>Concept</th><th class="c">Delivered</th><th>Tier price</th><th>Adjustment</th><th>Total</th><th>Status</th></tr></thead><tbody>${PY.map(x=>`<tr><td><b>${esc(x.title)}</b><small style="display:block;color:var(--t3)">${fdate(x.date)}</small></td><td class="c">Day ${x.days}</td><td>${fmt(x.base)}</td><td style="color:${x.adj>0?"var(--green-text)":x.adj<0?"var(--red)":"var(--t3)"}">${x.adj>0?"+":x.adj<0?"−":"±"}${fmt(Math.abs(x.adj))}</td><td><b>${fmt(x.total)}</b></td><td><span class="chip ${x.st==="Paid"?"green":"amber"}">${x.st}</span></td></tr>`).join("")}</tbody></table></div><p class="note" style="margin:0">Amounts in EGP. ${esc(c.payout)}. Adjustments follow the Bonus &amp; deductions rules.</p>`:`<div class="pfempty">${I("wallet")}<b>No payouts yet</b><span>${esc(c.payout)}</span></div>`;
+  } else {
+    const types=["All",...["Status","Warnings","Tier","Payouts","Content","Account"].filter(t=>H.some(e=>e.type===t))], f=types.includes(ui.hf)?ui.hf:"All", list=H.filter(e=>f==="All"||e.type===f);
+    panel=`<div class="pfflt"><div class="seg" role="tablist" aria-label="Filter history">${types.map(k=>`<button role="tab" data-hf="${k}" aria-selected="${f===k}">${k}</button>`).join("")}</div></div><div class="pfl">${hList(list)}</div>`;
+  }
+  const info=[["Location",esc(c.city||"Not set")],["Phone",c.phone],["Gender",c.gender||"—"],["Niche",c.niche||"—"],["Joined",c.joined],["Last active",c.status==="Incomplete"?"Never":"12 minutes ago"],["Payout method",esc(c.payout)]];
+  const rec=c.warn||c.sus;
+  return `<nav class="crumb" aria-label="Breadcrumb"><button data-back>${I("chevron-right")}${from}</button><span>/</span><b>${nm}</b></nav>
+  <section class="pc pfh">
+    <div class="pfrow">
+      <div class="pfav"><div class="big${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</div>${tierB(c.tier)}</div>
+      <div class="pfid"><h1><span>${nm}</span>${c.v?`<span class="vf" data-tip="Verified creator">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h1>
+        <div class="pfsub"><span class="rt">${I("star")}${rt?`<b>${rt.toFixed(1)}</b> (${c.concepts} reviews)`:"No reviews yet"}</span><i class="dot"></i><span>${c.niche?esc(c.niche):"Niche not set"}</span><i class="dot"></i><span>${esc(c.city||"Location not set")}</span><span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
+      <div class="pfact"><button class="btn sec" data-act="edit" data-id="${c.id}">${I("pencil")}Edit</button><button class="btn sec" data-act="tier" data-id="${c.id}">${I("crown")}Change tier</button><button class="btn pri" data-toast="WhatsApp template sent to ${esc(c.phone)}">${I("message-circle")}Message</button>
+        <div class="rmw"><button class="sq" data-dmore aria-label="More actions" data-tip="More actions" aria-haspopup="menu" aria-expanded="${ui.pop==="dmore"}">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,"page"):""}</div></div>
+    </div>
+  </section>
+  ${rec?`<div class="drec pfrec${c.sus?" red":""}">${I(c.sus?"ban":"triangle-alert")}<span><b>${[c.warn?`${c.warn} warning${c.warn===1?"":"s"}`:"",c.sus?`${c.sus} suspension${c.sus===1?"":"s"}`:""].filter(Boolean).join(" · ")}</b> on record</span><button data-ptab="history">View history</button></div>`:""}
+  <div class="pfk">${stat(c.concepts,"Concepts delivered")}${stat(c.approval==null?"—":c.approval+"%","First-pass approval")}${stat(dl&&c.concepts?dl.toFixed(1)+" days":"—","Avg. delivery")}${stat(c.earn?egp(c.earn):"0","Earned")}${stat(c.warn,"Warnings",c.warn?"warn":"")}${stat(c.sus,"Suspensions",c.sus?"neg":"")}</div>
+  <div class="pfg">
+    <section class="pc pfmain"><div class="ptabs" role="tablist" aria-label="Profile sections">${tabs.map(([k,t,n])=>`<button role="tab" data-ptab="${k}" aria-selected="${tab===k}">${t}${n!==""?`<span class="n">${n}</span>`:""}</button>`).join("")}</div><div class="pfpanel">${panel}</div></section>
+    <aside class="pfa">
+      <section class="pc"><div class="panel-h"><h2>Creator info</h2></div><div class="pfi"><div class="dkv">${info.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div></section>
+      ${c.tags.length||SOC[c.id]?`<section class="pc"><div class="panel-h"><h2>Profile</h2></div><div class="pfi"><div class="dchips">${c.tags.map(x=>`<span>${esc(x)}</span>`).join("")}${c.name?"<span>Arabic + English</span>":""}${Object.keys(SOC[c.id]||{}).map(k=>`<a class="schip" href="${SOCU[k](SOC[c.id][k])}" target="_blank" rel="noopener noreferrer" data-ext data-tip="Open on ${SOCN[k]}"><span class="pfb ${k}">${GLYPH[k]}</span>@${SOC[c.id][k]}${I("arrow-right")}</a>`).join("")}</div></div></section>`:""}
+      ${nt?`<section class="pc"><div class="panel-h"><h2>Next tier</h2><span>${tierB(c.tier+1)}</span></div><div class="pfi"><span class="prog"><span class="b" style="width:100%"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><p class="note" style="margin:8px 0 0"><b style="color:var(--t1)">${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</p></div></section>`:""}
+    </aside>
+  </div>`;
+}
+const routes={overview:vOverview,profile:vProfile,creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus};
+function parse(){ const h=location.hash.slice(1); const pm=h.match(/^profile-([a-z0-9]+)(?:-(overview|videos|projects|payouts|history))?$/); if(pm&&cOf(pm[1])) return {r:"profile",open:null,pid:pm[1],ptab:pm[2]||null}; const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:(typeof lastList!=="undefined"&&lastList)||"creators",open:m[1]}; return {r:routes[h]?h:"overview",open:null}; }
 /* update the DOM in place: unchanged cards, photos and inputs stay as they are, so nothing flashes */
 function patch(el,html){
   if(!window.morphdom){ el.innerHTML=html; return; }
@@ -1085,21 +1448,38 @@ function patch(el,html){
   morphdom(el,t,{childrenOnly:true,onBeforeElUpdated:(a,b)=>{ if(a.isEqualNode(b)) return false; return true; }});
 }
 function render(keep){
-  const {r,open}=parse(); if(ui.open!==open) ui.dtab="Overview"; ui.open=open;
+  if(typeof hideTip==="function") hideTip();
+  const {r,open,pid,ptab}=parse(); if(ui.open!==open) ui.dtab="Overview"; ui.open=open;
+  if(r==="profile"){ if(ui.pid!==pid){ ui.pid=pid; ui.ptab=ptab||"overview"; ui.vf="All"; ui.hf="All"; ui.vlimit=12; } else if(ptab) ui.ptab=ptab; } else ui.pid=null; if(open&&ui.nextTab){ ui.dtab=ui.nextTab; ui.nextTab=null; }
   const a=document.activeElement, fid=a&&(a.id||(a.dataset&&a.dataset.tier!==undefined?`t-${a.dataset.tier}-${a.dataset.k}`:a.dataset&&a.dataset.rule?"r-"+a.dataset.rule:"")), pos=a&&a.selectionStart;
   patch($("#view"),routes[r]());
-  $$(".ri[data-r]").forEach(n=>n.dataset.r===r?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
+  $$(".ri[data-r]").forEach(n=>n.dataset.r===(r==="profile"?"creators":r)?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending").length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
   const dsc=$(".dscroll"), keepTop=dsc&&render.lastOpen===open?dsc.scrollTop:0; render.lastOpen=open; if(!open) ui.dsec={};
   patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open?"hidden":"";
   const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
-  const rp=$("#rowPop"); if(rp){ const btn=$(`[data-rowmenu="${ui.pop.slice(4)}"]`); const r=btn.getBoundingClientRect(); const h=rp.offsetHeight; const below=innerHeight-r.bottom>h+12; rp.style.top=(below?r.bottom+6:Math.max(8,r.top-h-6))+"px"; rp.style.right=Math.max(8,innerWidth-r.right)+"px"; }
+  const rp=$("#rowPop"); if(rp){
+    const btn=$(`[data-rowmenu="${ui.pop.slice(4)}"]`), r=btn.getBoundingClientRect();
+    const topBar=$(".top"), limit=Math.max(8,(topBar?topBar.getBoundingClientRect().bottom:0)+6);
+    rp.style.maxHeight="none"; const h=rp.offsetHeight;
+    const spBelow=innerHeight-r.bottom-14, spAbove=r.top-limit-6;
+    const w=rp.offsetWidth, roomSide=r.left-6-w>=8 && h<=innerHeight-limit-14;
+    let top,mh=null,side=false;
+    if(h<=spBelow) top=r.bottom+6;
+    else if(h<=spAbove) top=r.top-h-6;
+    else if(roomSide){ side=true; top=Math.min(Math.max(limit,r.bottom-h),innerHeight-h-14); }
+    else if(spBelow>=spAbove){ top=r.bottom+6; mh=Math.max(160,spBelow); }
+    else { mh=Math.max(160,spAbove); top=r.top-mh-6; }
+    rp.style.top=Math.max(limit,top)+"px"; if(mh) rp.style.maxHeight=mh+"px";
+    if(side){ rp.style.left=(r.left-6-w)+"px"; rp.style.right="auto"; }
+    else { rp.style.left=""; rp.style.right=Math.max(8,innerWidth-r.right)+"px"; }
+  }
   if(keep&&fid){ let el=document.getElementById(fid); if(!el&&fid.startsWith("t-")){const [,i,k]=fid.split("-");el=$(`[data-tier="${i}"][data-k="${k}"]`);} if(!el&&fid.startsWith("r-")) el=$(`[data-rule="${fid.slice(2)}"]`); if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}} }
 }
-let lastList=routes[location.hash.slice(1)]?location.hash.slice(1):"overview";
+let lastList=routes[location.hash.slice(1)]&&location.hash.slice(1)!=="profile"?location.hash.slice(1):(/^#profile-/.test(location.hash)?"creators":"overview");
 addEventListener("scroll",()=>{ if(ui.pop&&ui.pop.startsWith("row-")){ ui.pop=null; render(); } },{passive:true});
-addEventListener("hashchange",()=>{ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open) lastList=r; render(); if(!open) scrollTo(0,0); });
+addEventListener("hashchange",()=>{ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open&&r!=="profile") lastList=r; render(); if(!open) scrollTo(0,0); });
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
@@ -1108,11 +1488,19 @@ document.addEventListener("click",e=>{
   const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
     if(k==="clear"){ui.sel.clear();render();} else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") confirmModal(`Suspend ${list.length} creators?`,"They won’t be able to apply to projects until reactivated.","Suspend creators","dan",()=>{list.forEach(c=>{c.status="Suspended";c.sus++});ui.sel.clear();render();toast(`${list.length} creators suspended`);}); return; }
   if(e.target.closest(".cs")&&!e.target.matches(".ck")){ const k=e.target.closest(".cs").querySelector(".ck"); k.click(); return; }
-  const t=e.target.closest("[data-clearf],[data-dmore],[data-dsec],[data-dsec-open],[data-cview],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
+  const t=e.target.closest("[data-profile],[data-back],[data-ptab],[data-pgo],[data-vf],[data-hf],[data-vmore],[data-go],[data-copy],[data-clearf],[data-dmore],[data-dsec],[data-dsec-open],[data-cview],[data-oseg],[data-tab],[data-att],[data-pop],[data-set],[data-rowmenu],[data-open],[data-close],[data-toast],[data-dtab],[data-rtab],[data-ratt],[data-approve],[data-reject],[data-act],#sortJoined,#menuBtn,#themeBtn,#collapse");
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
-  if(d.clearf!==undefined){ Object.assign(ui,{q:"",tier:"Any",niche:"Any",country:"Any",platform:"Any",cstatus:"Any"}); ui.pop=null; render(); return; }
-  if(d.dmore!==undefined){ e.stopPropagation(); ui.pop=ui.pop==="dmore"?null:"dmore"; render(); return; }
+  if(d.profile){ ui.pop=null; ui.from=lastList; location.hash="profile-"+d.profile; return; }
+  if(d.back!==undefined){ location.hash=ui.from&&routes[ui.from]&&ui.from!=="profile"?ui.from:"creators"; return; }
+  if(d.ptab||d.pgo){ ui.pop=null; ui.ptab=d.ptab||d.pgo; try{ history.replaceState(null,"","#profile-"+ui.pid+(ui.ptab==="overview"?"":"-"+ui.ptab)); }catch(err){} render(); scrollTo({top:0}); return; }
+  if(d.vf){ ui.vf=d.vf; ui.vlimit=12; render(); return; }
+  if(d.hf){ ui.hf=d.hf; render(); return; }
+  if(d.vmore!==undefined){ ui.vlimit+=12; render(); return; }
+  if(d.go){ ui.pop=null; if(ui.open===d.id){ ui.dtab=d.go; render(); } else { ui.nextTab=d.go; location.hash="creator-"+d.id; } return; }
+  if(d.copy!==undefined){ ui.pop=null; render(); const done=()=>toast("Phone number copied"); try{ navigator.clipboard.writeText(d.copy).then(done,()=>toast(d.copy+" (copy it manually)")); }catch(err){ toast(d.copy+" (copy it manually)"); } return; }
+  if(d.clearf!==undefined){ Object.assign(ui,{q:"",tier:"Any",niche:"Any",country:"Any",cstatus:"Any"}); ui.pop=null; render(); return; }
+  if(d.dmore!==undefined){ e.stopPropagation(); ui.pop=ui.pop==="dmore"?null:"dmore"; render(); if(ui.pop) $(".dpop button:not([disabled])")?.focus({preventScroll:true}); return; }
   if(d.dsec){ const def=d.dsec==="info"||d.dsec==="activity"; ui.dsec[d.dsec]=!(ui.dsec[d.dsec]??def); render(); return; }
   if(d.dsecOpen){ ui.dsec[d.dsecOpen]=true; render(); const el=$(`[data-dsec="${d.dsecOpen}"]`); el&&el.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   if(d.cview){ if(ui.cview===d.cview) return; const g=t.closest(".vt2"); ui.cview=d.cview; ui.pop=null; try{localStorage.setItem("ogb-karim-cview",d.cview)}catch(err){} if(g){ g.dataset.v=d.cview; $$("button",g).forEach(b=>b.setAttribute("aria-checked",b===t)); setTimeout(()=>{ render(); $(`.vt2 [data-cview="${d.cview}"]`)?.focus(); },200); } else render(); }
@@ -1120,7 +1508,7 @@ document.addEventListener("click",e=>{
   else if(d.att){ ui.att=ui.att===d.att?null:d.att; if(ui.att==="review") ui.tab="Needs review"; else if(ui.att) ui.tab="All"; render(); }
   else if(d.pop){ e.stopPropagation(); ui.pop=ui.pop===d.pop?null:d.pop; render(); }
   else if(d.set){ ui[d.set]=d.v; ui.pop=null; render(); }
-  else if(d.rowmenu){ e.stopPropagation(); ui.pop=ui.pop==="row-"+d.rowmenu?null:"row-"+d.rowmenu; render(); }
+  else if(d.rowmenu){ e.stopPropagation(); ui.pop=ui.pop==="row-"+d.rowmenu?null:"row-"+d.rowmenu; render(); if(ui.pop) $("#rowPop button:not([disabled])")?.focus({preventScroll:true}); }
   else if(d.toast!==undefined){ e.stopPropagation(); ui.pop=null; toast(d.toast); render(); }
   else if(d.act){ e.stopPropagation(); ui.pop=null; render(); act(d.act,d.id); }
   else if(d.open){ ui.pop=null; location.hash="creator-"+d.open; }
@@ -1144,7 +1532,7 @@ function act(a,id){
   else if(a==="tier") tierModal(c);
   else if(a==="suspend") confirmModal(`Suspend ${esc(c.name||"this creator")}?`,`They won’t be able to apply to projects until reactivated. This will be suspension #${c.sus+1} on their record.`,"Suspend creator","dan",()=>{ c.status="Suspended"; c.sus++; render(); toast(`${c.name||"Creator"} suspended`); });
   else if(a==="warn") warnModal([c]);
-  else if(a==="activate"){ c.status="Active"; render(); toast(`${c.name||"Creator"} reactivated`); }
+  else if(a==="activate"){ const was=c.status; c.status="Active"; render(); toast(`${c.name||"Creator"} ${was==="Suspended"?"reactivated":"activated"}`); }
   else if(a==="delete"){ M.close(); confirmModal("Delete creator permanently?",`Type <b>DELETE</b> to remove ${esc(c.name||"this creator")}, their applications and payout history.`,"Delete forever","dan",ev=>{ if(new FormData(ev.target).get("confirm")!=="DELETE"){toast("Type DELETE to confirm");return false;} C.splice(C.indexOf(c),1); location.hash="creators"; toast("Creator deleted"); },`<label class="inp"><input name="confirm" placeholder="DELETE" autocomplete="off"></label>`); }
   else if(a==="save-tiers"){ ui.tDirty=false; render(); toast("Tier settings saved"); }
   else if(a==="save-rules"){ ui.bDirty=false; render(); toast("Bonus & deduction rules saved"); }
@@ -1159,8 +1547,10 @@ document.addEventListener("input",e=>{
   else if(t.dataset.rule){ const v=parseInt(t.value,10); if(!isNaN(v)){ rules[t.dataset.rule]=v; ui.bDirty=true; render(true);} }
 });
 document.addEventListener("keydown",e=>{ const b=e.target.closest&&e.target.closest(".vt2 [role=radio]"); if(b&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){ e.preventDefault(); const o=b.parentNode.querySelector(`[role=radio]:not([data-cview="${b.dataset.cview}"])`); o.click(); } });
+document.addEventListener("keydown",e=>{ const m=e.target.closest&&e.target.closest(".mnu"); if(!m) return; const items=[...m.querySelectorAll("button:not([disabled])")], i=items.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){ e.preventDefault(); items[(i+1)%items.length].focus(); } else if(e.key==="ArrowUp"){ e.preventDefault(); items[(i-1+items.length)%items.length].focus(); } else if(e.key==="Home"){ e.preventDefault(); items[0].focus(); } else if(e.key==="End"){ e.preventDefault(); items[items.length-1].focus(); } else if(e.key==="Tab"){ ui.pop=null; render(); } });
 document.addEventListener("change",e=>{ const t=e.target; if(t.id==="selAll"){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); ids.forEach(id=>t.checked?ui.sel.add(id):ui.sel.delete(id)); render(); return; } if(t.dataset.sel){ t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel); render(); return; } if(e.target.id==="pT"){ui.pT=+e.target.value;render();} if(e.target.id==="pD"){ui.pD=+e.target.value;render();} });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if(e.key==="Escape"&&ui.pop){ui.pop=null;render();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.pop){ ui.pop=null; render(); e.stopPropagation(); return; } if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
 
 /* ---------- Global search ---------- */
 let gIdx=0,gItems=[];
@@ -1189,6 +1579,28 @@ document.addEventListener("click",e=>{ if(!e.target.closest("#gsWrap")) $("#gsPo
 /* ---------- Navigation width: rail by default on tablets ---------- */
 var navPref=null; const mqTab=matchMedia("(min-width:901px) and (max-width:1279px)");
 function applyNav(){ const m=navPref?navPref==="mini":mqTab.matches; $("#rail").classList.toggle("mini",m); $("#collapse").setAttribute("aria-label",m?"Expand navigation":"Collapse navigation"); }
+/* ---------- Tooltips for icon-only controls ---------- */
+const tipEl=document.createElement("div"); tipEl.id="tip"; tipEl.setAttribute("role","tooltip"); document.body.appendChild(tipEl);
+const TIPSEL=".ib2,.sq,.dx,.ib,.rb,.collapse,.dots,.pfb,.tier,.cs,.vf,.chip[data-tip],[data-tip]";
+let tipT=null,tipFor=null;
+function hideTip(){ clearTimeout(tipT); tipT=null; tipFor=null; tipEl.classList.remove("on"); }
+function showTip(el){
+  const txt=el.dataset.tip||el.getAttribute("aria-label"); if(!txt||el.closest(".pop")) return;
+  tipFor=el; tipEl.textContent=txt; tipEl.classList.add("on"); tipEl.classList.remove("below");
+  const r=el.getBoundingClientRect(), w=tipEl.offsetWidth, h=tipEl.offsetHeight;
+  let x=r.left+r.width/2-w/2; x=Math.max(8,Math.min(innerWidth-w-8,x));
+  let y=r.top-h-8, below=false; if(y<8){ y=r.bottom+8; below=true; }
+  tipEl.style.left=x+"px"; tipEl.style.top=y+"px"; tipEl.style.setProperty("--ax",(r.left+r.width/2-x)+"px"); tipEl.classList.toggle("below",below);
+}
+if(matchMedia("(hover:hover)").matches){
+  document.addEventListener("mouseover",e=>{ const el=e.target.closest&&e.target.closest(TIPSEL); if(!el){ if(tipFor) hideTip(); return; } if(el===tipFor) return; hideTip(); tipT=setTimeout(()=>showTip(el),280); });
+  document.addEventListener("mouseout",e=>{ const el=e.target.closest&&e.target.closest(TIPSEL); if(el&&!el.contains(e.relatedTarget)) hideTip(); });
+}
+document.addEventListener("focusin",e=>{ const el=e.target.closest&&e.target.closest(TIPSEL); if(el&&el.matches(":focus-visible")) showTip(el); });
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",hideTip,true);
+addEventListener("scroll",hideTip,{passive:true,capture:true});
+addEventListener("keydown",hideTip,true);
 /* ---------- Theme ---------- */
 const isDark=()=>{ const m=document.documentElement.dataset.theme; return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches; };
 function paintTheme(){ const b=$("#themeBtn"); b.innerHTML=I(isDark()?"sun":"moon"); b.setAttribute("aria-label",isDark()?"Switch to light mode":"Switch to dark mode"); icons(); }
