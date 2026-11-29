@@ -45,3 +45,13 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 ## Creator badges and social links
 - **Tier badge:** an achievement medal with the tier number (1, 2 or 3) inside it, no label (the tooltip and screen readers say "Tier 2"). Tier 1 is grey, Tier 2 teal, Tier 3 lime. It is used on cards, in the table and in the side sheet.
 - **Platform logos:** the real Instagram and TikTok logos sit at the right edge of the name row, overlapping each other, for every platform the creator shared (one or both). The tier medal overlaps the lower-right edge of the photo on cards and in both tables. Each opens the creator's own profile in a new tab (clicking a logo does not open the side sheet). The side sheet lists the handles too. The handles in the sample data are placeholders.
+
+## Tooltips and the creator action menu
+- **Tooltips:** every icon-only control (change tier, more actions, select, tier medal, Instagram/TikTok logos, verified tick, sheet buttons, approve/reject, top-bar buttons, collapse) shows a small label on hover (after a short delay) or keyboard focus. The tier medal says e.g. "Tier 3 · 21–30 concepts". Touch devices skip them.
+- **⋯ menu (card, table row and profile sheet),** grouped by what an admin does with a Creator object:
+  - **Open:** View profile (not in the sheet), Content, Payouts, Activity history. These open the sheet on that tab. Content and Payouts are disabled when the creator has none.
+  - **Contact:** Message on WhatsApp, Send password instructions, Copy phone number.
+  - **Manage:** Edit details, Change tier (shows the current tier), Issue warning (shows the count; disabled for incomplete profiles).
+  - **Status (depends on the creator's state):** Active → Suspend; Needs review → Activate + Suspend; Suspended → Reactivate (shows past suspensions); Incomplete → Activate is disabled ("Profile incomplete").
+  - Keyboard: arrows, Home/End move between items, Escape closes the menu first and the sheet second.
+- **Fix:** card hover no longer uses a transform (it made the fixed menu jump and close).
