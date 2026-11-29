@@ -1,0 +1,43 @@
+# Karim · Admin portal: Creators (Insense UX + OGBees design system)
+
+Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creators management tabs**, using **Insense** as the main UI/UX reference. Once Karim approves the HTML, it goes into Figma.
+
+- Live preview: https://claude.ai/artifact/Err81nHHyfN75C5aBvQL16
+- Source: [`creators/app.html`](creators/app.html). To open locally, serve the folder (e.g. `python3 -m http.server`) and open `creators/index.html`. The logo loads with `fetch`, so it needs a server.
+
+## Screens
+| Route | Screen |
+|---|---|
+| `#overview` (home) | Overview, built from Gamal's draft and extended: greeting with date-range / brand filters and Export report; 4 identical KPI cards (Active creators, Concepts, Approval, Payouts), each with a trend sparkline; Creator performance with a segmented All / Top / Underperforming control, tier badge under each name, approval and delivery chips, rating, warnings and earnings; Needs your approval: admin-raised status changes ("Suspend Salma Fathy · Raised by Ops Team") with round approve/reject buttons and an auto-approve countdown; Next payout run card; Creators by tier |
+| `#creators` | Creators, matching Gamal's frame 25:8725: title and subtitle, Import / Add creator; segmented groups (All creators 351 · Needs review · Top performers · Inactive · Suspended); Filters / AI search switch (AI mode has a prompt bar with suggestions); pill filters (Tier, Country, Niche, Platform, Status, All filters), search; a results bar under the filters shows the count, "Sort by" (Top earners, Newest, Oldest, Highest approval, Most warnings) and a labelled **Cards / Table** switch with a sliding thumb (remembered, arrow-key accessible). Each card has 3 UGC thumbnails, a status pill, an overlapping avatar, name + verified badge + tier, location + rating · niche, a stats strip (concepts, approval, earnings), View profile / Change tier / More, and warning / suspension badges on the media. Hover a card to show its checkbox; selecting any card shows a sticky bulk bar. The table view keeps every column (warnings, suspensions, next-tier progress). |
+| `#creator-<id>` | Creator side sheet, matching Gamal's Figma frame 25:9863: a floating panel 16px from the edges (radius 24, 1px `#EAECF0` stroke), a 4-image content cover, a 104px avatar overlapping the cover, name + verified, rating · tier · status, square Message and More (⋯) buttons. All actions (Edit, Change tier, Issue warning, Send password, Suspend/Reactivate) live in More. A warning/suspension callout appears when there's a record, then 4 stat tiles (Concepts, Approval, Delivery, EGP earned) and progress to the next tier. Below that: niche/language/platform chips, a collapsible Creator info card (incl. warnings and suspensions), Recent content (4 thumbnails with status badges, View all), then sticky tabs: Overview (Creator info card + Recent content), Content (grid with statuses), Projects, Payouts and Activity. "View history" on the record banner jumps to Activity. |
+| `#status-requests` | Admin-raised activations and suspensions (creators can never request a suspension; a second admin approves). Pending / Approved / Rejected / All, auto-decision countdown chips, inline Approve and Reject (with reason) |
+| `#tier-settings` | Tier ladder with live validation, plus an editable table of ranges and prices |
+| `#bonus-deductions` | Summary cards, delivery-day timeline, rules table, payout preview |
+| Dialogs | Add / Edit creator, Change tier (with reason), Suspend confirm, Delete (type DELETE), Reject reason |
+
+## What we took from Insense
+- Collapsible navigation with tooltips when collapsed.
+- Large page title with a primary action on the right, and **text tabs with counts** underlined in the brand colour.
+- **Attention cards** with a chevron (“Profiles awaiting review 3 ›”). They're clickable and filter the table.
+- Wide search plus **pill dropdown filters**.
+- Table with a grey header, avatar with platform badge, two-line names, **mini progress bars** (“7 / 11”), soft **red / amber chips** (“2 late”, “1 due today”), a dot + label status, and “⋯” actions.
+
+## OGBees Figma design system (applied Nov 28)
+- **Icons**: vuesax/linear (Iconsax) exported as SVG from the OGBees library and inlined as a sprite (`<symbol id="i-…">`, 1.5 stroke, `currentColor`). Lucide has been removed.
+- **Shell**: a floating white sidebar card (radius 24) holding the logo + Admin pill, *Creators* and *Brands* groups, and the active item as a light grey pill with dark text and a teal icon. It collapses to a 76px rail, and the setting is remembered. The top row has a pill search (⌘K) and round 48px Messages, Notifications and Theme buttons, then the avatar. The sidebar footer has Settings, Help center and an account card (Gamal Admin · Super admin).
+- **Buttons**: DS pills (radius 999, h40 / sm 34). Primary is teal `#004A43` with lime `#D6FF61` text (in dark mode, lime with dark text). Secondary is grey outline. `.btn.out` is the teal outline style.
+- **Badges**: soft fill plus a 1px border (success `#ABEFC6`, warning `#FEDF89`, error `#FECDCA`). Tier badges have signal bars.
+- **Cards** radius 20–24, inputs h44 radius 12, and the toast is DS `#00665C`, radius 24, with a lime tick.
+- Font: GT America (the DS font) has no web licence, so Inter stands in.
+
+## iPad / tablet (checked at 768×1024, 820×1180, 1024×768, 1180×820, 1024×1366, 1366×1024)
+- 901–1279px: the sidebar opens as the 76px icon rail (tooltips on hover), so content gets the width. The expand button still works and the choice is remembered.
+- ≤900px (portrait): the sidebar becomes a slide-in drawer from the menu button.
+- Tables fit without sideways scrolling: low-priority columns hide step by step (Creators: Next tier → Deliveries/Status → Approval; Status requests: Raised date → Raised by (moved under the creator) → Status; Tier settings: Last updated; Bonus: Effect).
+- Creators filter row: the search fills the remaining space, or goes full width when it wraps.
+
+## What's OGBees
+- Colours come from the Figma v2 dashboard (frame 25:9139), which uses the **OGB Admin · Theme** tokens: canvas `#F2F4F7`, surface `#FFFFFF`, text `#101828` / `#475467` / `#667085`, borders `#EAECF0` / `#D0D5DD`, brand `#004A43` (dark `#008680`), lime `#D6FF61`, and success / warning / error pairs `#ECFDF3`·`#067647`, `#FFFAEB`·`#B54708`, `#FEF3F2`·`#B42318`. Dark mode uses the same token set.
+- Light **and** Dark mode, via the theme toggle in the top bar or the system setting. Works at phone width.
+- All data is **sample**. Tab and card counts come from the dev admin.
