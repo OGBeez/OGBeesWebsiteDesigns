@@ -85,3 +85,6 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - **Trend charts** in the four KPI cards: full-width row, smooth curve, soft area fill, faint grid, a pulsing end point, and a tooltip per week ("Week of Nov 2 · 1,070 concepts") on hover. Green for growth, teal for payouts (a rise there is not good or bad).
 - **Message is the main button, at the right:** in the bulk bar it reads "Message N creators" (filled teal) after Clear; on the full profile the order is Edit, Change tier, **Message**, ⋯.
 - **Checkbox:** pointer cursor over the whole 32px target, teal border + halo on hover, tooltip says Select / Deselect.
+- **Overview KPI cards:** back to the compact style (small trend line beside the number, 168px cards). The trend line keeps the smooth curve, area fill, end point and per-week tooltips.
+- **Right-hand cards** use the same header height as Creator performance, so every card title sits at the same height, and the approval count uses the same teal count circle as the tab counts.
+- **Profile ⋯ menu** is no longer clipped by the header card.
