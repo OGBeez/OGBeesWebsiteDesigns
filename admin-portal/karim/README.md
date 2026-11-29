@@ -43,5 +43,5 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - All data is **sample**. Tab and card counts come from the dev admin.
 
 ## Creator badges and social links
-- **Tier badge:** "Tier" plus an achievement medal with the tier number (1, 2 or 3) inside it. Tier 1 is grey, Tier 2 teal, Tier 3 lime. It is used on cards, in the table and in the side sheet.
+- **Tier badge:** an achievement medal with the tier number (1, 2 or 3) inside it, no label (the tooltip and screen readers say "Tier 2"). Tier 1 is grey, Tier 2 teal, Tier 3 lime. It is used on cards, in the table and in the side sheet.
 - **Platform logos:** the real Instagram and TikTok logos show next to each creator's avatar when they shared that profile. Each opens the creator's own profile in a new tab (clicking a logo does not open the side sheet). The side sheet lists the handles too. The handles in the sample data are placeholders.
