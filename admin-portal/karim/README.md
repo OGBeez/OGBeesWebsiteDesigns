@@ -41,3 +41,7 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - Colours come from the Figma v2 dashboard (frame 25:9139), which uses the **OGB Admin · Theme** tokens: canvas `#F2F4F7`, surface `#FFFFFF`, text `#101828` / `#475467` / `#667085`, borders `#EAECF0` / `#D0D5DD`, brand `#004A43` (dark `#008680`), lime `#D6FF61`, and success / warning / error pairs `#ECFDF3`·`#067647`, `#FFFAEB`·`#B54708`, `#FEF3F2`·`#B42318`. Dark mode uses the same token set.
 - Light **and** Dark mode, via the theme toggle in the top bar or the system setting. Works at phone width.
 - All data is **sample**. Tab and card counts come from the dev admin.
+
+## Creator badges and social links
+- **Tier badge:** "Tier" plus an achievement medal with the tier number (1, 2 or 3) inside it. Tier 1 is grey, Tier 2 teal, Tier 3 lime. It is used on cards, in the table and in the side sheet.
+- **Platform logos:** the real Instagram and TikTok logos show next to each creator's avatar when they shared that profile. Each opens the creator's own profile in a new tab (clicking a logo does not open the side sheet). The side sheet lists the handles too. The handles in the sample data are placeholders.
