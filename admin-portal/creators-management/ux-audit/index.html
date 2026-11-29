@@ -1,0 +1,335 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>OGBees Admin UX Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: report column (max 1080) with sticky section nav on wide screens. Tokens = OGB Admin · Theme. */
+:root{--bg:#F2F4F7;--surface:#FFFFFF;--subtle:#F2F4F7;--line:#EAECF0;--t1:#101828;--t2:#475467;--t3:#667085;
+--brand:#004A43;--brand-text:#004A43;--brand-subtle:#EBF1F0;--accent:#D6FF61;--on-accent:#030F17;
+--crit-bg:#FEF3F2;--crit:#B42318;--crit-line:#FECDCA;--high-bg:#FFFAEB;--high:#B54708;--high-line:#FEDF89;--med-bg:#EFF8FF;--med:#175CD3;--med-line:#B2DDFF;--low-bg:#F2F4F7;--low:#475467;--low-line:#D0D5DD;--ok:#067647;--ok-bg:#ECFDF3;
+--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C111D;--surface:#161B26;--subtle:#1F242F;--line:#1F242F;--t1:#F5F5F6;--t2:#CECFD2;--t3:#94969C;--brand:#008680;--brand-text:#00CCB8;--brand-subtle:#03201D;
+--crit-bg:#55160C;--crit:#F97066;--crit-line:#912018;--high-bg:#4E1D09;--high:#FDB022;--high-line:#93370D;--med-bg:#102A56;--med:#84CAFF;--med-line:#1849A9;--low-bg:#1F242F;--low:#CECFD2;--low-line:#333741;--ok:#47CD89;--ok-bg:#053321;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C111D;--surface:#161B26;--subtle:#1F242F;--line:#1F242F;--t1:#F5F5F6;--t2:#CECFD2;--t3:#94969C;--brand:#008680;--brand-text:#00CCB8;--brand-subtle:#03201D;
+--crit-bg:#55160C;--crit:#F97066;--crit-line:#912018;--high-bg:#4E1D09;--high:#FDB022;--high-line:#93370D;--med-bg:#102A56;--med:#84CAFF;--med-line:#1849A9;--low-bg:#1F242F;--low:#CECFD2;--low-line:#333741;--ok:#47CD89;--ok-bg:#053321;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--t1);font:15px/1.6 var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+header.hero{padding-block:48px 28px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+h1{font-size:40px;line-height:1.1;letter-spacing:-1px;margin:0;text-wrap:balance}
+.lede{font-size:17px;color:var(--t2);max-width:68ch;margin:0}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.4px;margin:0 0 4px;text-wrap:balance}
+h3{font-size:16px;margin:0}
+.sub{color:var(--t3);margin:0 0 18px;max-width:72ch}
+section{margin-top:44px;scroll-margin-top:72px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc a{flex:none;font-size:13px;font-weight:500;color:var(--t2);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+nav.toc a:hover{color:var(--t1)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.score b{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.score span{color:var(--t3);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--subtle);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.sev::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-crit{background:var(--crit-bg);color:var(--crit);border-color:var(--crit-line)}.s-high{background:var(--high-bg);color:var(--high);border-color:var(--high-line)}
+.s-med{background:var(--med-bg);color:var(--med);border-color:var(--med-line)}.s-low{background:var(--low-bg);color:var(--low);border-color:var(--low-line)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--t2);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.find{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:18px 20px;border-top:1px solid var(--line)}
+.find:first-child{border-top:0}
+.find .n{font-size:13px;font-weight:600;color:var(--t3);font-variant-numeric:tabular-nums;padding-top:2px}
+.find .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.find .where{font-size:12px;color:var(--t3)}
+.find .heur{font-size:12px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.find p{margin:4px 0;color:var(--t2)}
+.find .fix{color:var(--t1)}.find .fix::before{content:"Fix → ";font-weight:600;color:var(--brand-text)}
+.list{padding:0;overflow:hidden}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--t3);padding:10px 12px;background:var(--subtle);white-space:nowrap}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:top;color:var(--t2)}
+td b{color:var(--t1)}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.tw table{min-width:720px}
+.ref{display:flex;flex-direction:column;gap:4px}
+.ref a{color:var(--brand-text);font-weight:600;text-decoration:none}.ref a:hover{text-decoration:underline}
+.ref span{font-size:13px;color:var(--t3)}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.road .card h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.road .card h3 small{font-size:12px;color:var(--t3);font-weight:500}
+.road ol{margin:0;padding-left:18px;color:var(--t2)}.road li{margin-bottom:6px}
+.callout{border-left:3px solid var(--brand);padding:12px 16px;background:var(--brand-subtle);border-radius:0 12px 12px 0;color:var(--t1)}
+.pending{border:1px dashed var(--line);border-radius:16px;padding:20px;color:var(--t3)}
+.check{color:var(--ok);font-weight:700}.cross{color:var(--crit);font-weight:700}.part{color:var(--high);font-weight:700}
+a{color:var(--brand-text)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shot button{all:unset;cursor:zoom-in;display:block;background:#fff;aspect-ratio:16/10;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.shot .cap{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.shot .cap b{font-size:14px}.shot .cap span{font-size:13px;color:var(--t2)}
+.shot .cap .take{color:var(--t1)}.shot .cap .take::before{content:"Take → ";font-weight:600;color:var(--brand-text)}
+.shot .cap a{font-size:12px;color:var(--t3)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--subtle);color:var(--t3);margin-right:6px}
+.note-s{font-size:12px;color:var(--t3);margin:8px 0 0}
+.pat b{display:block;margin-bottom:4px}.pat span{color:var(--t2);font-size:14px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1200px,94vw)}
+dialog.lb::backdrop{background:rgba(0,0,0,.75)}
+dialog.lb img{max-width:100%;max-height:86vh;display:block;border-radius:12px;background:#fff}
+dialog.lb p{color:#fff;margin:8px 0 0;font-size:14px}
+dialog.lb button{position:absolute;top:8px;right:8px;font:inherit;padding:6px 12px;border-radius:999px;border:0;background:#fff;color:#101828;cursor:pointer}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.road{grid-template-columns:1fr}.g2{grid-template-columns:1fr}h1{font-size:32px}}
+@media (max-width:440px){.g4{grid-template-columns:1fr}.find{grid-template-columns:1fr;gap:4px}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <span class="tag">OGBees Admin · Creators Management · Nov 2026</span>
+  <h1>UX audit: Creators Management</h1>
+  <p class="lede">A heuristic audit of the live admin (<b>app-dev-admin.ogbees.com</b>) and of our two redesign directions (v1 table, v2 content-first), with a Mobbin pattern library, a competitor review and a prioritised fix plan.</p>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#summary">Summary</a><a href="#scores">Scores</a><a href="#live">Live admin · 24 findings</a><a href="#flows">Task flows</a><a href="#redesign">v1 / v2 self-audit</a><a href="#mobbin">Mobbin references</a><a href="#competitors">Competitors</a><a href="#roadmap">Fix plan</a><a href="#method">Method</a>
+</nav>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p class="sub">The admin works as a data-entry tool, but it doesn't help admins decide. The three biggest problems:</p>
+  <div class="grid g3">
+    <div class="card"><h3>1 · Statuses lie or are missing</h3><p class="sub" style="margin:6px 0 0">“Approved” is shown in red. The Creators list has no status column at all. The View page says “Accepted” while elsewhere it's “Active”. Admins can't trust colour, and they can't see who is suspended without opening each profile.</p></div>
+    <div class="card"><h3>2 · Queues are hidden</h3><p class="sub" style="margin:6px 0 0">Pending status requests auto-decide on a timer, but there's no countdown, no pending tab, and no approve/reject in the list. 26 notifications have no triage. Nothing on screen says what needs action today.</p></div>
+    <div class="card"><h3>3 · Destructive actions are too easy</h3><p class="sub" style="margin:6px 0 0">“Force delete” is a primary red button in the Edit page header, one click from “View”. “Suspend” is the most prominent button on the profile. Neither asks for confirmation or explains the consequences.</p></div>
+  </div>
+  <p class="callout" style="margin-top:16px">The v2 direction (content-first grid, attention queue, profile drawer) fixes most of the <i>discovery</i> and <i>queue</i> problems. The open risks are data the backend may not have, low density for bulk work, and Status requests, Tier settings and Bonus settings, which v2 hasn't redesigned yet.</p>
+</section>
+
+<section id="scores">
+  <h2>Scores</h2>
+  <p class="sub">Each heuristic is scored 1–5 by the auditor, for the live admin vs the v2 design. Scores are relative and qualitative; they're useful to track over time, not as absolute numbers.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Heuristic (Nielsen)</th><th>Live admin</th><th>v2 design</th><th>Main reason</th></tr></thead>
+    <tbody id="scoreRows"></tbody>
+  </table></div>
+</section>
+
+<section id="live">
+  <h2>Live admin findings</h2>
+  <p class="sub">From screenshots of Creators list, Filters, View creator, Edit creator, Status Requests, Tier Settings and Bonus/Deduction Settings (dev environment, 26 Nov 2026). Severity: <span class="sev s-crit">Critical</span> blocks a task or risks harm · <span class="sev s-high">High</span> causes errors or a lot of extra work · <span class="sev s-med">Medium</span> slows people down · <span class="sev s-low">Low</span> polish.</p>
+  <div class="filters" role="group" aria-label="Filter findings by severity">
+    <button data-f="all" aria-pressed="true">All</button><button data-f="crit" aria-pressed="false">Critical</button><button data-f="high" aria-pressed="false">High</button><button data-f="med" aria-pressed="false">Medium</button><button data-f="low" aria-pressed="false">Low</button>
+  </div>
+  <div class="card list" id="findings"></div>
+</section>
+
+<section id="flows">
+  <h2>Core task flows</h2>
+  <p class="sub">Steps and friction for the five jobs admins do most, live admin vs v2. Step counts are estimates from the screenshots, not timed tests.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Job</th><th>Live admin</th><th>v2 design</th><th>Still missing</th></tr></thead>
+    <tbody>
+      <tr><td><b>Find suspended creators</b></td><td>Open Filters → Status → Apply. The list still shows no status column, so you have to trust the filter. <b>4 steps</b></td><td>Click the “Suspended 21” tab; every card shows a status badge. <b>1 step</b></td><td>Saved views (“Suspended this month”)</td></tr>
+      <tr><td><b>Approve a pending status request</b></td><td>Status Requests → find a row (no pending filter) → open → approve. No countdown shown. <b>4–5 steps</b></td><td>Overview → Needs your attention → ✓ <b>1 step</b></td><td>Status requests page in v2, bulk approve, reason templates</td></tr>
+      <tr><td><b>Vet a new creator</b></td><td>Creators → eye icon → full page (Overview cards, no content preview) → back. <b>3 steps + page loads</b></td><td>Needs review tab → card shows content → drawer with recent content. <b>2 steps, no page change</b></td><td>Vetting checklist / score, reject with reason</td></tr>
+      <tr><td><b>Change a creator's tier</b></td><td>Not possible per creator. Only global tier ranges in Tier Settings (locked behind Edit).</td><td>Card crown or drawer → Change Tier → pick tier. <b>2 steps</b></td><td>Audit log, reason, and a notification to the creator</td></tr>
+      <tr><td><b>Check this month's payout</b></td><td>Not available in the Creators section.</td><td>Overview → Next payout run → Review Payouts</td><td>Payout review screen (not designed yet)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="redesign">
+  <h2>Self-audit: our v1 and v2 designs</h2>
+  <p class="sub">We applied the same lens to our own work. These need decisions before development.</p>
+  <div class="card list" id="selfFindings"></div>
+</section>
+
+<section id="mobbin">
+  <h2>Mobbin pattern references</h2>
+  <p class="sub">The 23 screens collected in Figma (<i>Mobbin References — Creators Management</i>), grouped by the screen they inform. Links open on Mobbin and need a Mobbin login. <a href="https://mobbin.com/collections/63e2860f-4fb7-47b0-a835-6abc6d7573ab" target="_blank" rel="noopener">Full collection ↗</a></p>
+  <div id="mobbinGroups" class="grid" style="gap:16px"></div>
+</section>
+
+<section id="competitors">
+  <h2>Competitor dashboards</h2>
+  <p class="sub">Real product screens from the competitors' own public websites (captured 28 Nov 2026), used here for internal competitive research. Every image links to its source. Click an image to enlarge it.</p>
+  <div class="filters" role="group" aria-label="Filter competitors">
+    <button data-c="all" aria-pressed="true">All</button><button data-c="ugc" aria-pressed="false">UGC marketplaces</button><button data-c="crm" aria-pressed="false">Creator CRMs</button><button data-c="pay" aria-pressed="false">Payouts</button>
+  </div>
+  <div class="gal" id="gallery"></div>
+
+  <h3 style="margin:28px 0 10px">Comparison matrix</h3>
+  <div class="tw"><table><thead><tr><th>Product</th><th>Type</th><th>Creator discovery</th><th>Profile</th><th>Review / approval</th><th>Payouts</th><th>AI</th></tr></thead><tbody id="matrix"></tbody></table></div>
+  <p class="note-s">Sources: vendor sites, help centres and G2/Trustpilot reviews, gathered through web research. Dark mode and mobile admin weren't verifiable for any product.</p>
+
+  <h3 style="margin:28px 0 10px">10 patterns that work across competitors</h3>
+  <div class="grid g2" id="patterns"></div>
+
+  <h3 style="margin:28px 0 10px">Gaps OGBees can own</h3>
+  <div class="grid g3" id="gaps"></div>
+
+  <h3 style="margin:28px 0 10px">MENA landscape</h3>
+  <div class="card"><p class="sub" style="margin:0">No MENA platform publishes dashboard screenshots. <b>Present in the region:</b> Vamp (Australian, Saudi office), Takefluence (Mitgo, MENA micro-creators), Brand Ripplr (Dubai, platform + agency), Swavy (AI, Arabic, Snapchat), MoonTech for Brands (GCC, coupon ROAS), TAIPPA (GCC), Nra (Arabic-first, early), Starfish (UGC agency, Dubai/Riyadh). <b>Egypt, unverified:</b> Reelak (UGC marketplace with in-house editing), Impactyn. <b>Supply overlap:</b> Collabstr already lists dozens of Cairo UGC creators.</p></div>
+
+  <h3 style="margin:28px 0 10px">More Mobbin references (login required)</h3>
+  <div class="card"><div class="grid g3" id="mobbinMore"></div></div>
+</section>
+
+<section id="roadmap">
+  <h2>Fix plan</h2>
+  <p class="sub">Ordered by impact relative to effort. Items in “Now” can ship on the current admin before the redesign.</p>
+  <div class="road">
+    <div class="card"><h3>Now <small>quick fixes, ~1 sprint</small></h3><ol>
+      <li>Fix status colours: Approved = green, Rejected = red, Pending = amber. Show request <i>type</i> as a separate neutral/brand chip.</li>
+      <li>Add a <b>Status</b> column to Creators; drop Phone Code into the phone (+20 101…).</li>
+      <li>Move <b>Force delete</b> into a danger zone with typed confirmation; make Suspend secondary with a confirm.</li>
+      <li>Add a <b>Pending</b> tab plus inline Approve/Reject to Status Requests; show “auto-approves in 1d 4h”.</li>
+      <li>Placeholder for missing names/avatars (“Unnamed creator”, initials).</li>
+      <li>Fix the Status Requests horizontal overflow at 1440px.</li>
+    </ol></div>
+    <div class="card"><h3>Next <small>v2 foundations, 2–4 sprints</small></h3><ol>
+      <li>Ship the token set (Light + Dark) and the v2 shell: sidebar, topbar, page header.</li>
+      <li>Creators: grid/list toggle, segment tabs with counts, filter chips + applied chips.</li>
+      <li>Profile <b>drawer</b> with Change tier / Suspend / Adjust payout; full page kept for Edit.</li>
+      <li>Overview with <b>Needs your attention</b> queue (tier requests, reactivations, new profiles).</li>
+      <li>Agree the data contract: rating, approval %, avg. delivery, earnings, niche, platform, location.</li>
+    </ol></div>
+    <div class="card"><h3>Later <small>differentiators</small></h3><ol>
+      <li>Status requests, Tier settings and Bonus & deductions in v2 style (ladder bar, day timeline, payout preview).</li>
+      <li>Payout run review (EGP, Instapay / Vodafone Cash / bank), bonus holds.</li>
+      <li>AI search with visible parsed filters; saved views.</li>
+      <li>Arabic / RTL pass; WhatsApp message templates for creators.</li>
+      <li>Audit log on every tier, status and payout change.</li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Method and limits</h2>
+  <div class="card"><p class="sub" style="margin:0">Expert heuristic review against Nielsen’s 10 heuristics and WCAG 2.2 basics, plus task-flow walk-throughs. Inputs: screenshots of the live dev admin shared on 26–27 Nov 2026 (I couldn't log in myself), the Figma file <i>Admin portal</i> (v1 pages, Gamal’s Draft v2, Mobbin board), and the live HTML builds of v1 and v2. <b>Not included:</b> usability testing with real admins, analytics, performance, or screens we didn't see (Brands, Countries, Interests, Place and Moods, Role To Plays, Leave Reasons). Severity reflects likely impact, and should be validated with 3–5 admin sessions.</p></div>
+</section>
+</div>
+
+<script>
+const scores=[
+ ['Visibility of system status',2,4,'No status column, no countdown on auto-decisions, filter badge “0” vs pre-filled dates'],
+ ['Match with the real world',2,4,'“Accepted” vs “Active”, “Tier: Tier 1”, “Price (LE)” vs EGP, raw filename hashes'],
+ ['User control and freedom',2,4,'Force delete and Suspend without confirmation; Tier/Bonus edits not reversible inline'],
+ ['Consistency and standards',2,4,'Orange primary vs OGBees teal; three different primary colours on one page; input affordances inconsistent'],
+ ['Error prevention',1,3,'No range validation shown in Tiers; free-text reasons accept gibberish; destructive actions one click away'],
+ ['Recognition over recall',2,4,'Status hidden in lists; must open each profile; no applied-filter chips'],
+ ['Flexibility and efficiency',2,3,'No bulk approve, no saved views, no keyboard shortcuts; v2 adds tabs and ⌘K, but no bulk actions yet'],
+ ['Aesthetic and minimal design',3,4,'Clean dark UI but empty columns (Creator Tags, Phone Code) and competing CTAs'],
+ ['Help users recover from errors',2,3,'No visible error states or empty states for filters'],
+ ['Help and documentation',2,3,'“Auto Decision At”, “Number of Projects”, “Day From” unexplained; v2 adds a Help center entry']];
+document.getElementById('scoreRows').innerHTML=scores.map(([h,a,b,w])=>`<tr><td><b>${h}</b></td><td>${a}/5<div class="bar"><i style="width:${a*20}%"></i></div></td><td>${b}/5<div class="bar"><i style="width:${b*20}%"></i></div></td><td>${w}</td></tr>`).join('');
+
+const F=[
+ ['crit','Status Requests','Consistency · Error prevention','“Approved” is shown as a red badge.','Red means failure everywhere else; admins will misread approved requests as rejected. Request type (Activation green / Suspension amber) and status use the same badge style, so colour carries two meanings.','Status: Approved = green, Rejected = red, Pending = amber, all with a dot and label. Type: neutral or brand chip without a dot.'],
+ ['crit','Edit creator','Error prevention · User control','“Force delete” is a primary red button in the header, next to “View”.','A one-click, irreversible action sits beside a harmless one. There’s no confirmation or consequence text in the screenshots.','Move it to a “Delete creator” danger zone at the bottom; require typing the creator ID; list what gets deleted (applications, payouts).'],
+ ['crit','Creators list','Visibility of status','No status column. You can’t tell active, suspended or incomplete creators apart in the list.','The most common question (“is this creator active?”) needs a profile open per row. 21 suspended creators are invisible.','Add a Status badge column and segment tabs with counts (All / Active / Suspended / Needs review).'],
+ ['high','Status Requests','Visibility · Efficiency','No Pending view and no approve/reject in the list; “Auto Decision At” is a raw timestamp.','Requests auto-decide on a timer, but the admin can’t see what’s pending or how long is left. Each decision needs opening the request.','Default to a Pending tab; show “auto-approves in 1d 4h”; inline Approve / Reject; bulk approve for safe cases.'],
+ ['high','Status Requests','Aesthetic · Layout','The table overflows at 1440px; “Requested At” is cut off.','Important dates are clipped and there’s no horizontal-scroll affordance.','Drop “Requested By” when it’s always Super Admin (or move it to the detail view); truncate reasons with a tooltip; set column widths.'],
+ ['high','View creator','Consistency · User control','Three filled buttons in three colours (orange Edit, green Send password, red Suspend), with Suspend the most prominent.','Visual weight should follow frequency and safety. A destructive action is the loudest one on the page.','One primary (Edit), secondary for Send password instructions, Suspend as a destructive-outline button with a confirmation step.'],
+ ['high','Global','Consistency','Primary colour is orange, not OGBees brand teal/lime.','The admin doesn’t match the OGBees design system, so components can’t be shared with the creator app or website.','Adopt OGB Admin · Theme tokens: teal primary, lime highlight, semantic success/warning/error.'],
+ ['high','Filters panel','Visibility · Recognition','From / Until come pre-filled with today’s date while the badge says “0 filters”; there are no applied-filter chips after Apply.','It’s unclear whether a date filter is active. Once the panel closes, admins can’t see what’s filtering the list.','Leave dates empty by default; show applied filters as removable chips above the table; the count badge must match.'],
+ ['high','Tier Settings','Error prevention','Min/Max ranges have no visible validation for gaps or overlaps; values are locked behind a global Edit.','A typo (e.g. 11–20 then 20–30) silently assigns creators to two tiers or none, which affects pay.','Inline validation (“Tier 2 should start at 11”), a ladder bar preview, and disable Save while invalid.'],
+ ['med','View creator','Match real world','Terminology drifts: “Accepted” (View), “Active” (expected), “Tier: Tier 1”, “Creator Overview” heading repeated twice.','Admins have to translate between labels, and duplicated labels add noise.','One status vocabulary across the app; “Tier 1” once; remove the duplicate section headings.'],
+ ['med','Creators list','Aesthetic','Empty “Creator Tags” column and a separate “Phone Code” column (always 20).','Two columns carry no information and push useful ones off screen.','Merge the code into phone (+20 101 848 6769); show tags only when present, as chips under the name.'],
+ ['med','Creators list','Recognition','Rows with no name (#348, #339) show blank cells and no avatar.','Blank rows look broken, and admins can’t refer to the creator.','“Unnamed creator” in muted text, a “?” avatar, and an “Incomplete” status.'],
+ ['med','Creators list','Consistency','A chevron next to every header looks like a dropdown, not a sort control.','Sorting isn’t obvious, and the active sort isn’t visible.','Show sort icons only on sortable columns; highlight the active column and its direction.'],
+ ['med','Bonus/Deduction','Consistency · Help','“Day From” has no stepper but “Day To” does; the neutral row shows a disabled input with placeholder text; days are relative to an unstated event.','Inputs look broken, and admins can’t tell what “Day 1” is counted from.','Say “Days after the brief is sent”; use the same control for both fields; replace the disabled input with a static “Tier price (no change)” label; add a payout preview.'],
+ ['med','Tier Settings','Match real world','“Price (LE)” here vs EGP elsewhere; no count of creators per tier.','Mixed currency labels; admins can’t see the impact of a range change.','Use EGP everywhere; show “214 creators” per tier, and preview how many would move.'],
+ ['med','Edit creator','Help','Avatar shows a raw filename hash; the hint says “Best if image size is between 500KB and 1MB”.','The file size is not what matters; a square crop and dimensions are.','Show a square preview with Replace/Remove; hint “Square JPG/PNG, at least 400×400”.'],
+ ['med','Edit creator','Help','“Number of Projects” is ambiguous (OGBees projects? external portfolio?).','Admins may enter conflicting values.','Rename it (“Projects outside OGBees”) and add helper text.'],
+ ['med','Navigation','Information architecture','The sidebar mixes daily creator work with rarely used reference data (Place and Moods, Role To Plays, Leave Reasons).','Daily items compete with set-and-forget settings; the list is long, and Creators work needs scrolling.','Group reference data under Settings; keep Overview, Creators, Requests, Tiers, Bonus and Content at the top level.'],
+ ['med','Global','Visibility','The notification bell shows 26 with no grouping, and there’s no Overview page.','Admins don’t know what to do first when they log in.','An Overview with a “Needs your attention” queue; notifications grouped by type and actionable inline.'],
+ ['med','Accessibility','WCAG 1.4.1 / 4.1.2','Status is shown by colour only in places; row actions are icon-only (eye, pencil) without visible labels.','Fails colour-only guidance; screen readers may announce unlabeled buttons.','Dot plus text label on every status; aria-labels and tooltips on icon buttons; 44px hit targets.'],
+ ['low','Global','Consistency','The header back arrow (‹) next to the logo has an unclear target.','Duplicates browser back and breadcrumbs.','Remove it; rely on breadcrumbs and a “Back to creators” link on detail pages.'],
+ ['low','Status Requests','Error prevention','Reasons accept any text (e.g. “ttttttdasdasdasd”).','Low-quality audit trail; creators may see the reason.','Minimum length and reason templates (e.g. “Missed 3 deadlines”), with optional notes.'],
+ ['low','Global','Flexibility','Dark mode only; no light mode.','Hard to read in bright offices and in screenshots for reports.','Light/Dark toggle on the shared tokens, defaulting to the system setting.'],
+ ['low','Global','Localization','A translate icon is present, but Arabic text inside English tables (reasons) shows mixed direction.','Mixed RTL/LTR breaks alignment and punctuation.','Use dir="auto" on user-generated text; plan a full RTL pass.']];
+const SELF=[
+ ['high','v2 Creators','Efficiency','The card grid shows about 8 creators per screen vs 10+ table rows.','Bulk tasks (suspend 20, export) are slower in a grid.','Remember the last view per admin; default to list for Suspended and Inactive tabs; add bulk select to both views.'],
+ ['high','v2 data','Match real world','Rating, location, niche, platform, approval %, avg. delivery and earnings may not exist in the backend.','Designs that can’t be filled ship as empty cards.','Agree a data contract; define fallbacks (“—”, “Location not set”) — partly done.'],
+ ['high','v2 scope','Consistency','Status requests, Tier settings and Bonus & deductions aren’t redesigned in v2.','Mixed visual languages after launch.','Port the v1 layouts (ladder bar, day timeline, payout preview) into the v2 shell.'],
+ ['med','v2 drawer','User control','No Edit, Send password instructions or Force delete in the drawer.','Admins have to leave for the old pages.','“More” menu → Edit (full page), Send password, Delete (danger zone).'],
+ ['med','v2 AI search','Visibility','The AI query isn’t translated into visible filters.','Admins can’t verify or adjust what the AI understood.','Show the parsed query as chips (“Niche: Fashion · Country: UAE”) that can be edited.'],
+ ['med','v2 card','Recognition','The crown icon button has no label (now has a tooltip in HTML).','Unclear action.','Label it “Tier” on hover, or use a menu “Change tier”.'],
+ ['med','v1 + v2','Accessibility','No RTL layout or Arabic copy yet.','The MENA admin team and Arabic creator names.','An RTL pass on the tokens and layouts; logical CSS properties.'],
+ ['low','v2 overview','Visibility','The “Needs your attention” count showed 5 with 3 items (fixed on 27 Nov).','The count and the list must match.','Fixed — the count is derived from the list.'],
+ ['low','v1 + v2','Help','No loading, error or empty states designed for every view.','Real data is slow or missing.','Skeletons for cards and tables; empty states with a next action.']];
+const sevName={crit:'Critical',high:'High',med:'Medium',low:'Low'};
+const row=(x,i)=>`<div class="find" data-s="${x[0]}"><div class="n">${String(i+1).padStart(2,'0')}</div><div><div class="top"><span class="sev s-${x[0]}">${sevName[x[0]]}</span><h3>${x[3]}</h3></div><div class="pillrow"><span class="where">${x[1]}</span><span class="heur">${x[2]}</span></div><p>${x[4]}</p><p class="fix">${x[5]}</p></div></div>`;
+document.getElementById('findings').innerHTML=F.map(row).join('');
+document.getElementById('selfFindings').innerHTML=SELF.map(row).join('');
+document.querySelectorAll('#live .filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#live .filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#findings .find').forEach(r=>r.hidden=b.dataset.f!=='all'&&r.dataset.s!==b.dataset.f)});
+
+const M=[
+ ['Creators list',[['Docusign','b5c686e8-3354-42f7-a8f6-7cd067f9561f','Keyword search + status filter chips, row Actions menu'],['Asana','2e8fe22f-e3dc-47af-97b9-4a0a1d5d9717','Tabs (All / Members / Invited), avatar + email cell, bulk select'],['Mercury','d620d481-387a-4cbc-b0a8-67463a5ecf73','Minimal table, “Needs review” quick filter, soft status pills'],['Whop — Users','b1276866-b330-4964-b81d-2ffa4de5c7a0','Total spend / joined / last accessed, Export, pagination'],['Google Workspace','bb4d7f66-148a-4b86-829c-0f43a2d0b21d','Add-a-filter pattern, bulk update, rows per page'],['Whop — Affiliates','d8aef183-431d-4f7f-be1b-513e1a5e05a4','Creator leaderboard, per-user commission rules']]],
+ ['Creator detail',[['Deputy','c82a5413-1424-4d7c-bfeb-2c4aa156f610','Right drawer: contact block, sections, recent pending items'],['ElevenLabs','e5619492-dfcd-4ad4-9fc9-d4c0cdd58c6d','Wide drawer: activity timeline + details sidebar'],['Featurebase','adb6998d-208b-48b8-8953-03abb53d7836','Profile modal: key facts card, activity tabs']]],
+ ['Status requests',[['Remote','68c88a4c-0241-4007-928d-41f2a85f311f','Pending table, row menu Approve / Decline / View'],['Deel','ebede796-0ca0-408a-bf05-630420732e1f','“Action required” count, inline ✓ / ✕, bulk approve/deny all'],['Miro','05e59db8-5f5a-4f08-ae23-292fd64fe663','Compact access-request rows, icon approve/reject, expiry date'],['Braintrust','c1a094dc-669d-4811-971b-efced426b82a','Card requests with Pending badge, Decline / Accept'],['Employment Hero','791dadb5-8590-430b-8583-e0674d7cb218','Approve / Decline Selected bulk buttons above table']]],
+ ['Tier settings',[['Square','08692735-4140-4004-ad3c-787abc2f9a28','Tier builder: name, colour, minimum points, benefit'],['Whop — Chat tiers','bd0deccf-69ed-406c-9eaf-6ecfab4d130c','Admin tier editor: name + minimum, save / reset'],['Base44','aa7aea9d-42a2-4900-91fd-9ba2e8e1be19','Level ladder with progress bars and locked states'],['Contra','2394486c-5e37-49f0-9966-f41f16d1e74b','Earnings milestones as tier thresholds'],['lululemon','5eaeb751-d5db-48b1-9452-bd3bdcd4b881','Segmented tier progress + “away from next tier” copy']]],
+ ['Bonus & deductions',[['Oyster','3c8eb387-2acf-4eda-8870-f2ba6870b90e','Bonus table: type, amount, criteria, timeframe, status'],['Fresha','e05cfa6d-ebdc-4f72-a306-b48ed037b67d','Pay-run summary KPIs + per-member adjustments'],['7shifts','262d66df-3422-4bbb-bb15-71f544c06fb6','Bulk edit amounts with effective date, stepper flow'],['Gusto','70a90ded-7bb0-4525-8330-b5d645809665','Earnings vs deductions report with grand totals']]]];
+const S=[
+ ['ugc','Insense','insense-01','Campaigns list','Tabs (Active / Drafts / Closed), KPI strip (campaigns with new applicants, hired creators awaiting reply), per-campaign columns for applications, hired, chats, creatives to review.','Per-project pipeline counts in the list itself.','https://insense.pro/platform/campaign-management'],
+ ['ugc','Insense','insense-05','Campaign table with attention counts','Orange “X awaiting” chips flag where the brand must act; status column with Active / On moderation.','Highlight “needs action” counts inline, not in a separate inbox.','https://insense.pro/platform/campaign-management'],
+ ['ugc','Insense','insense-06','Discover more creators panel','Inline creator suggestions with followers, engagement and one-click Invite (or Invite all).','“Suggested creators” inside a project for fast replacement.','https://insense.pro/platform/campaign-management'],
+ ['ugc','Insense','insense-home-12','Creatives grid','Content-first grid of delivered videos with tabs (All footage / CTAs / B-Rolls / Hooks).','Content library tabs by asset type: hooks, CTAs, B-roll.','https://insense.pro/'],
+ ['ugc','Insense','insense-home-08','Outreach with templates','Email template picker + “AI Auto-Fill” creator list + Launch outreach.','Template-based messages to creators (WhatsApp for MENA).','https://insense.pro/'],
+ ['ugc','Collabstr','collabstr-01','Delivery review','A large video preview with exactly two actions: Request Revision / Mark Order Complete.','Make the delivery review a single focused decision.','https://collabstr.com/features/approve-and-pay'],
+ ['ugc','Collabstr','collabstr-02','Payout list','Creator, location and currency, amount, Paid / In review pill.','Show currency per creator and a clear paid state.','https://collabstr.com/features/approve-and-pay'],
+ ['ugc','Influee','influee-02','Collaboration manager (kanban)','Columns: Onboarding → Collaborations; cards show creator, product sent, payment, Mark as Shipped.','Kanban view for project stages: applied → hired → shipped → delivered → approved.','https://influee.co/features/ugc-management'],
+ ['ugc','Influee','influee-09','Delivery progress','“3/4 videos completed”, progress bar, “4 days until deadline”.','Deadline countdown + progress per creator, matching bonus/deduction days.','https://influee.co/features/ugc-management'],
+ ['ugc','Influee','influee-10','Applicant decision','Creator, number of videos, price, with Approve / Decline buttons in place.','Inline approve/decline on applicant cards.','https://influee.co/features/ugc-management'],
+ ['ugc','JoinBrands','joinbrands-06','Campaign overview','Views, likes, comments and shares tiles plus a top-performing creators strip.','A “top creators” strip on the dashboard, like v2 Overview.','https://joinbrands.com/'],
+ ['crm','Aspire','aspire-01','Creator discovery grid','Each creator card shows a row of recent posts; filters across the top.','Content-first discovery — the same idea as v2 creator cards.','https://www.aspire.io/'],
+ ['crm','Aspire','aspire-02','Offers dashboard','KPI row (clicks, conversions, sales, payouts) above an offers performance table.','KPI row over the table for payouts and bonuses.','https://www.aspire.io/'],
+ ['crm','Aspire','aspire-03','Reporting','Filters (date, network, post type), top-metrics tiles, then a content table.','Overview filters: date range + brand (already in v2).','https://www.aspire.io/'],
+ ['crm','Aspire','aspire-05','Customers → creators','Customer table (orders, TikTok, followers, engagement) with a profile popover and Invite.','Profile popover from a table row before opening the full drawer.','https://www.aspire.io/'],
+ ['crm','CreatorIQ','creatoriq-00','AI discovery (content-first)','“What can we help you discover today?” prompt, then results as rows of creators with their posts.','AI search that returns content, not just names.','https://www.creatoriq.com/influencer-marketing-solution/creator-search'],
+ ['crm','CreatorIQ','creatoriq-01','Advanced filters','Filter builder (platform, followers, engagement, location) above the content results.','Show the AI query as editable filters.','https://www.creatoriq.com/influencer-marketing-solution/creator-search'],
+ ['crm','Modash','modash-02','Creator pipeline','Creator / email / status (Hired, Negotiating, Replied) list.','Simple relationship status per creator.','https://www.modash.io/'],
+ ['crm','Upfluence','upfluence-03','Product shipping','Creators with shipping status and product selection per campaign.','Track samples/products sent to creators.','https://www.upfluence.com/'],
+ ['crm','Upfluence','upfluence-04','Tracking plan','Campaign card with orders and conversion rate tiles plus change versus the previous period.','Delta pills next to KPIs (already in v2).','https://www.upfluence.com/'],
+ ['pay','GRIN','grin-00','Creator payment history','Rows: date, deliverable or product, status (Verified), owed, paid; a Send Payment action.','Per-creator payout ledger with base, bonus and deduction lines.','https://grin.co/product/influencer-payment-platform'],
+ ['pay','GRIN','grin-01','Payment method + tax','PayPal account, W-9 submitted, withholding rate, Send Payment.','Payout method + verification state on the profile (Instapay / Vodafone Cash / bank).','https://grin.co/product/influencer-payment-platform'],
+ ['pay','Modash','modash-05','Payments balance','Balance, open payments, total spent.','Payout run summary: due, on hold, paid.','https://www.modash.io/'],
+ ['pay','Lumanu','lumanu-00','Payments workspace','Campaign payments list, balance and creator rows inside a dark sidebar app.','A payout run as its own workspace with statuses.','https://www.lumanu.com/platform/global-payments'],
+ ['pay','Lumanu','lumanu-02','Payout batch','Batch table with totals and status per payee.','Bulk approve a payout batch, with an audit trail.','https://www.lumanu.com/platform/global-payments']];
+document.getElementById('gallery').innerHTML=S.map(([c,n,f,t,d,take,u])=>`<figure class="shot" data-c="${c}" style="margin:0"><button data-img="competitors/${f}.jpg" data-cap="${n} · ${t}" aria-label="Enlarge ${n} ${t}"><img src="competitors/${f}.jpg" alt="${n}: ${t}" loading="lazy"></button><figcaption class="cap"><b><span class="chip">${n}</span>${t}</b><span>${d}</span><span class="take">${take}</span><a href="${u}" target="_blank" rel="noopener">Source: ${u.replace('https://','')} ↗</a></figcaption></figure>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>{ if(b.tagName==='BUTTON') b.onclick=()=>{document.querySelectorAll('button[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.shot').forEach(s=>s.hidden=b.dataset.c!=='all'&&s.dataset.c!==b.dataset.c)} });
+const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<button>Close</button><img alt=""><p></p>';document.body.appendChild(lb);
+lb.querySelector('button').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
+document.getElementById('gallery').addEventListener('click',e=>{const b=e.target.closest('button[data-img]');if(!b)return;lb.querySelector('img').src=b.dataset.img;lb.querySelector('img').alt=b.dataset.cap;lb.querySelector('p').textContent=b.dataset.cap;lb.showModal()});
+const MX=[
+ ['Insense','UGC marketplace','Marketplace + in-project suggestions','Portfolio page','Approve → post or pay; 3 revision rounds','Pay on completion','—'],
+ ['Billo','UGC marketplace','Filters incl. equipment, smart match','Past videos first','2 edit rounds, 7–12 day SLA','Flat per video','Smart match'],
+ ['Trend.io (soona)','UGC marketplace','Applications tab','Portfolio','Approvals tab','Flat per creator','—'],
+ ['JoinBrands','UGC marketplace','Job assignment, levels','Levels + stars','Auto-approve after 4 days','Per job','—'],
+ ['Collabstr','UGC marketplace','Cards, side-by-side compare','Portfolio + rates','Revise → Mark complete','Escrow, auto-release on approve','—'],
+ ['Cohley','UGC platform','Matched applicants','Portfolio + other brands’ reviews','Shareable review page, team voting','—','Finn guideline check (beta)'],
+ ['Influee','UGC app','Applicant cards','Creator card','Approve / Decline inline, kanban stages','In-app payments, budget tracking','—'],
+ ['Aspire','Creator CRM','AI discovery, content rows','Full profile','Approve / Maybe / Reject, roles','PayPal, recommended rate','AI discovery'],
+ ['GRIN','Creator CRM','Lists + stages','CRM record','Task list per deliverable','PayPal, tax forms, history','—'],
+ ['CreatorIQ','Enterprise CRM','Content-first results','Relationship hub','Yes','Compliant payments','LLM semantic search'],
+ ['Modash','Discovery','Table + filter chips, lookalikes','Summary on top','—','Add-on','AI search'],
+ ['Upfluence','CRM + payments','Search engine','—','Yes','Table + side drawer, blocked reasons, bulk','—'],
+ ['Lumanu','Payouts','—','—','—','Pending → Processing → Paid, bulk approve, audit','—'],
+ ['TikTok One','Platform-native','AI search, inline Shortlist / Invite','Creator card','Video approval, Spark codes','Via TikTok','AI search'],
+ ['Meta Creator Marketplace','Platform-native','Recommendations with reason chips','Insights','Partnership-ad permissions','Off-platform','AI recommendations']];
+document.getElementById('matrix').innerHTML=MX.map(r=>`<tr>${r.map((c,i)=>i===0?`<td><b>${c}</b></td>`:`<td>${c}</td>`).join('')}</tr>`).join('');
+const PT=[['Project tabs as a pipeline','Brief → Applicants → Active → Deliveries → Approvals (Trend, Insense, Influee).'],['Approve / Maybe / Reject with roles','Approver vs Viewer permissions; a status that follows the creator (Aspire).'],['Content before stats','Thumbnails and video first (CreatorIQ, Aspire, Billo, Collabstr).'],['Row → side drawer','Profile or payout details without leaving the list (Upfluence).'],['Editable filter chips + AI search + lookalikes','Modash, CreatorIQ, TikTok One, Meta.'],['Approve-and-pay in one step','Approval releases payment (Collabstr, Insense).'],['Revision cap + countdown','2–3 rounds and a visible deadline, with an admin override (Billo, Influee).'],['Payout status pipeline','Pending → Processing → Paid, blocked reasons, bulk approve, audit trail (Lumanu, Upfluence).'],['Suggested rate','Rate auto-filled from a model — for OGBees, from the creator’s tier (Aspire).'],['Shareable review + timecoded comments','Team voting and feedback on cuts (Cohley, Frame.io).']];
+document.getElementById('patterns').innerHTML=PT.map(([a,b],i)=>`<div class="card pat"><b>${i+1}. ${a}</b><span>${b}</span></div>`).join('');
+const GP=[['Explainable tiers and payouts','A ledger per concept: tier price ± delivery-day bonus/deduction = final amount, with the rule applied. JoinBrands’ opaque levels draw complaints.'],['On-time delivery as a headline metric','Nobody makes timeliness a first-class creator signal; OGBees’ bonus model makes it natural.'],['Egyptian payout methods','Competitors assume PayPal / Tipalti. Paymob disbursements (Vodafone Cash, wallets, cards) + manual InstaPay with “mark as paid” + receipt.'],['Real Arabic / RTL admin','No competitor shows a verified RTL dashboard.'],['WhatsApp as the creator channel','Template messages for activation, revisions and payouts, logged on the profile.'],['Regional compliance','UAE Media Council / Saudi licence fields with expiry alerts; Snapchat and Facebook-first markets.']];
+document.getElementById('gaps').innerHTML=GP.map(([a,b])=>`<div class="card pat"><b>${a}</b><span>${b}</span></div>`).join('');
+const MM=[['Deel — payments flow','explore/flows/7c1be5c5-02eb-4057-a876-7d9712fa1c0e'],['Deel — dashboard','explore/screens/bc7bb8a9-2e2c-4984-8ecb-3753812b3146'],['Stripe — payments table','explore/screens/af632986-d9bc-4a35-ad86-f5b16d43919d'],['Stripe — payment overview','explore/screens/6d812512-d172-4e8d-8921-fe38ed18e434'],['Whop — dashboard','explore/screens/352bece8-4b6e-4d56-80c2-0c3e9ea1ab6b'],['Whop — leaderboard','explore/screens/17e77a87-7ea2-490a-b6c2-0e1fd14083d9'],['Contra — freelancer search','explore/screens/b8e6c01a-be08-459f-a004-7e55eeb484ea'],['Fiverr — approve final delivery','explore/screens/fca5a8b7-0bb5-4bf2-8c70-2c81b152ec23'],['Patreon — membership tiers','explore/screens/d6cac496-7f42-4ddf-ad94-bf72570cfbb0'],['Frame.io — timecoded comments','explore/screens/0073e493-2bdc-49e1-84b1-7dc22b1811ea'],['Homerun — application review','explore/screens/76deb883-22e6-4c6e-85f5-ece555fd93ce'],['Workable — talent pool','explore/screens/ebb83374-5004-4fb3-87a7-e5705f0715e5'],['Attio — pipeline','explore/screens/e9e110f4-72d8-49e6-8486-3a785f88dae5'],['monday.com — ready-for-review column','explore/screens/6ef4ce2f-d19d-4c0d-ad32-e790afdf76e2'],['Pattern: filter & sort','explore/web/screens/filter-sort'],['Pattern: management dashboard','explore/web/screens/management-dashboard']];
+document.getElementById('mobbinMore').innerHTML=MM.map(([n,p])=>`<div class="ref"><a href="https://mobbin.com/${p}" target="_blank" rel="noopener">${n} ↗</a></div>`).join('');
+document.getElementById('mobbinGroups').innerHTML=M.map(([g,items])=>`<div class="card"><h3 style="margin-bottom:12px">${g} <span style="color:var(--t3);font-weight:500;font-size:13px">· ${items.length}</span></h3><div class="grid g3">${items.map(([n,id,d])=>`<div class="ref"><a href="https://mobbin.com/screens/${id}" target="_blank" rel="noopener">${n} ↗</a><span>${d}</span></div>`).join('')}</div></div>`).join('');
+</script>
+</body></html>
