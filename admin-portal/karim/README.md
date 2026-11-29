@@ -64,3 +64,9 @@ Branch `admin-portal/karim-work`. This folder is the HTML design of the **Creato
 - **Tabs:** Overview (delivery-speed chart coloured by the bonus / on-time / late windows from Bonus & deductions, recent videos, recent activity), **Videos** (every video with status filter All / Approved / In review / Revision, delivery-time chip, "Show more"), Projects, Payouts (earned, next payout, bonuses and deductions per concept), **History** (full timeline grouped by month, filter by Status / Warnings / Tier / Payouts / Content / Account).
 - **Side column:** Creator info, Profile (tags, languages, social links), Next tier progress.
 - All video, project, payout and history data is generated sample data; the structure maps 1:1 to the Creator object (content, projects, payouts, activity).
+
+## Sample data
+- 24 sample creators (one full page): 8 hand-written plus 16 generated, covering every state (Active, Needs review, Suspended, Incomplete, no content yet), all three tiers, warnings/suspensions and one or two platforms. Tab counts other than "All creators 1,220" are computed from these.
+- Only 8 face photos exist, so the 16 added creators show coloured initials avatars. Creators without a name show "?".
+- The Overview performance table shows the top 8; "Top performing" there and "Top performers" on Creators use the same rule (approval 88%+, no late deliveries, 5+ concepts).
+- The Sort by dropdown keeps the same look whichever option is picked; only the filters (Tier, Country, Niche, Status) turn teal when active.
