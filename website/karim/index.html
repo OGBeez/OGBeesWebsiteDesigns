@@ -3567,6 +3567,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 "ab.tr.note":"أرقام إجمالية لكل حملات OG Bees. السنوات والمحطات بين قوسين تنتظر تأكيد الفريق.",
 "ab.f.h":"<b>تعرّف</b> <i>على المؤسسين.</i>",
 "ab.f.pill":"[تُعرض بموافقة كل مؤسس]",
+"ab.f.lead":"تعرّف على الأشخاص وراء OG Bees، المؤسسين الذين يشكّلون كل حملة.",
 "ab.f1.n":"[اسم المؤسس]",
 "ab.f1.r":"[شريك مؤسس والرئيس التنفيذي]",
 "ab.f1.p":"[نبذة قصيرة: الخبرة في التسويق والعلامات التجارية، ولماذا بدأ OG Bees.]",
@@ -3719,7 +3720,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
   <div class="ab-fw">
     <div class="ab-fhd">
       <h2 class="ab-fh" data-th="ab.f.h2"><b>Real people</b> <i>run the hive.</i></h2>
-      <div class="ab-fr2"><p class="ab-fnote" data-t="ab.f.pill">[Shown with each founder's approval]</p><button type="button" class="ci-btn" id="ab-fgo" data-t="ab.meet">Meet the founders</button></div>
+      <div class="ab-fr2 vs-cta"><p data-t="ab.f.lead">Meet the people behind OG Bees, the founders who shape every campaign.</p><a class="bt bt-lg bt-pri" href="#ab-fgrid" id="ab-fgo"><span data-t="ab.meet">Meet the founders</span><span class="vs-ar" aria-hidden="true">→</span></a><small data-t="ab.f.pill">[Shown with each founder's approval]</small></div>
     </div>
     <div class="ab-fgrid" id="ab-fgrid">
     <article class="ab-fc rv">
@@ -3808,7 +3809,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
   /* Meet the founders: scroll inside the page (the hash is the router) */
   var meet = root.querySelector("#ab-meet");
   var crb = root.querySelector("#ab-crbtn"); if(crb) crb.addEventListener("click", function(e){ e.preventDefault(); if(window.ogbGo) ogbGo("creators", "cr-download"); });
-  var fgo = root.querySelector("#ab-fgo"); if(fgo) fgo.addEventListener("click", function(){ if(window.ogbScrollTo) ogbScrollTo("ab-fgrid"); });
+  var fgo = root.querySelector("#ab-fgo"); if(fgo) fgo.addEventListener("click", function(e){ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("ab-fgrid"); });
   /* Creators half: For Creators page, opened at its Download section */
   var cr = root.querySelector("#ab-crpath");
   if(cr) cr.addEventListener("click", function(e){ if(!window.ogbGo) return; e.preventDefault(); ogbGo("creators", "cr-download"); });
