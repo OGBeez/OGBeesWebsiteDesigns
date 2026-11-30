@@ -3339,7 +3339,9 @@ html[dir="rtl"] .ab-half:hover .ab-go svg{transform:scaleX(-1) translateX(10px)}
 .ab-gpin{transition:transform .7s cubic-bezier(.65,.05,0,1)}
 .ab-gpin circle{fill:var(--violet-deep)}
 .ab-gpin line{stroke:var(--violet-deep);stroke-width:5;stroke-linecap:round}
-.ab-gnums{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 80px;padding-block:clamp(60px,8vw,120px) 16px}
+.ab-gnums{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 0;padding-block:clamp(60px,8vw,120px) clamp(70px,8vw,120px)}
+.ab-gnums>div{padding-inline:40px}
+.ab-gnums>div+div{border-inline-start:1px solid rgba(73,16,139,.4)}
 .ab-gnums div{display:grid;justify-items:start;text-align:start}
 .ab-gnums b{font-family:var(--ab-c);font-weight:300;font-size:clamp(72px,11vw,170px);line-height:.95;letter-spacing:-.01em;color:var(--violet)}
 .ab-gnums span{margin-top:18px;font-size:clamp(18px,2vw,30px);line-height:1.15;text-transform:uppercase;letter-spacing:-.01em;max-width:9em}
@@ -3352,7 +3354,7 @@ html[lang="ar"] .ab-gnums span{letter-spacing:0;text-transform:none}
   .ab-gh{grid-template-columns:minmax(0,1fr)}.ab-gt{font-size:clamp(36px,9vw,56px);text-align:start}html[lang="ar"] .ab-gt{font-size:clamp(28px,7vw,44px)}
   .ab-gstage{height:auto}.ab-gsticky{position:static;height:auto;grid-template-columns:minmax(0,1fr);padding:24px var(--ab-pad)}
   .ab-gcard{order:2;max-width:320px;justify-self:center}
-  .ab-gnums{flex-direction:column;align-items:flex-start;gap:40px}
+  .ab-gnums{flex-direction:column;align-items:flex-start;gap:0}.ab-gnums>div{padding-inline:0}.ab-gnums>div+div{border-inline-start:0;border-top:1px solid rgba(73,16,139,.4);margin-top:32px;padding-top:32px;align-self:stretch}
 }
 /* lettering stickers on the statement */
 .ab-chips .hs-st{width:var(--sw,180px)}
@@ -3706,7 +3708,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
     <div><b dir="ltr">1,000+</b><span data-t="ab.g.n2">Creators in the hive</span></div>
     <div><b dir="ltr">60+</b><span data-t="ab.g.n3">Campaigns delivered</span></div>
   </div>
-  <p class="ab-w ab-gnote" data-t="ab.g.note">[Markets and numbers to confirm with the team]</p>
+  
 </section>
 
 <!-- 5 · Founders: "Partners" grid (pompandcircumstancepr.com/the-story) -->
