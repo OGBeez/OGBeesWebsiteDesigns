@@ -290,7 +290,7 @@ html[lang="ar"] .rot{font-family:"Alexandria",sans-serif}
 .hv3-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,25vw,520px);min-height:100svh}
 .hv3-left{display:flex;flex-direction:column;align-items:stretch;text-align:start;min-width:0;padding-top:var(--ht);padding-bottom:clamp(20px,4svh,48px);padding-left:max(clamp(20px,2.8vw,56px),env(safe-area-inset-left,0px));padding-right:clamp(20px,3vw,56px)}
 .hv3 .hero-h{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:800;font-weight:800;text-transform:uppercase;letter-spacing:-.012em;line-height:.8;text-align:start;margin:clamp(8px,2svh,28px) 0 0;
-  font-size:clamp(56px,min(9.4vw,17.5svh),210px);color:var(--ink)}
+  font-size:clamp(50px,min(6.8vw,11.5svh),116px);color:var(--ink)}
 .hv3 .hero-h .ln{padding-block:0;margin-block:0;padding-top:.04em}
 .hv3 .hero-h b{font-weight:900}
 .hv3 .hero-h .ln{display:block;white-space:nowrap}
@@ -3450,7 +3450,7 @@ html[lang="ar"] .ab-frole{letter-spacing:0}
 .ab-sdc{position:absolute;inset:0;z-index:0}
 .ab-sdc .ph{position:absolute;overflow:hidden;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);aspect-ratio:4/5;border-radius:10px;translate:0 var(--py,0px);animation:abCard 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
 @keyframes abCard{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
-.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(56px,min(9.4vw,17.5svh),210px);line-height:.86;letter-spacing:-.02em;color:var(--ab-ink)}
+.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:var(--ab-ink)}
 .ab-hero .ab-h1 .ab-l{padding-block:0}
 .ab-hero .ab-h1 .ab-l:nth-child(3){position:absolute;inset-inline-end:var(--ab-pad);bottom:0;text-align:end}
 .ab-hero .ab-h1 em{font-weight:300;letter-spacing:-.01em}
@@ -6865,7 +6865,7 @@ function splitHeads(){ document.querySelectorAll(".sec-h .mix, .final .mix, .ref
 
 /* weight hover on other sections (refund guarantee): letters thicken/thin as the pointer nears; page coordinates, widths locked */
 window.splitWeight = function(){ window.wch = []; if(reduce || lang === "ar") return;
-  const T = [[".ab-h1 .ab-l", 700, 200, 400], [".ab-gt b", 900, 200, 400], [".ab-gt i", 300, 800, 400], [".ab-fh b", 900, 200, 400], [".ab-fh i", 300, 800, 400], [".ab-h1 em", 300, 800, 400], [".ab-st > span:not(:last-child)", 900, 200, 420], [".ab-st > span:last-child > span", 900, 200, 420], [".ab-st mark", 900, 200, 420], [".refund h2 b", 900, 200, 380], [".refund h2 i", 900, 200, 380], [".svc-h b", 900, 200, 400], [".svc-h i", 300, 800, 400], [".vid-h h2 b", 900, 200, 400], [".vid-h h2 i", 300, 800, 400], [".cap-h b", 900, 200, 400], [".cap-h i", 300, 800, 400], [".hv-h b", 900, 200, 400], [".hv-h i", 300, 800, 400], [".wk-h b", 900, 200, 400], [".wk-h i", 300, 800, 400], [".sheet .sec-h h2 b", 900, 200, 400], [".sheet .sec-h h2 i", 300, 800, 400], [".eth2-h h2 b", 900, 200, 400], [".eth2-h h2 i", 300, 800, 400], [".hyp-h b", 900, 200, 400], [".hyp-h i", 300, 800, 400], [".xp-head h2 b", 900, 200, 400], [".xp-head h2 i", 300, 800, 400], [".vs-h b", 900, 200, 400], [".vs-h i", 900, 200, 400], [".tsx-h b", 900, 200, 400], [".tsx-h i", 900, 200, 400], [".fq2-h b", 900, 200, 400], [".fq2-h i", 900, 200, 400], [".gc-cr h2 .gc-ln > span", 900, 200, 400]];
+  const T = [[".ab-h1 .ab-l", 800, 200, 400], [".ab-gt b", 900, 200, 400], [".ab-gt i", 300, 800, 400], [".ab-fh b", 900, 200, 400], [".ab-fh i", 300, 800, 400], [".ab-h1 em", 300, 800, 400], [".ab-st > span:not(:last-child)", 900, 200, 420], [".ab-st > span:last-child > span", 900, 200, 420], [".ab-st mark", 900, 200, 420], [".refund h2 b", 900, 200, 380], [".refund h2 i", 900, 200, 380], [".svc-h b", 900, 200, 400], [".svc-h i", 300, 800, 400], [".vid-h h2 b", 900, 200, 400], [".vid-h h2 i", 300, 800, 400], [".cap-h b", 900, 200, 400], [".cap-h i", 300, 800, 400], [".hv-h b", 900, 200, 400], [".hv-h i", 300, 800, 400], [".wk-h b", 900, 200, 400], [".wk-h i", 300, 800, 400], [".sheet .sec-h h2 b", 900, 200, 400], [".sheet .sec-h h2 i", 300, 800, 400], [".eth2-h h2 b", 900, 200, 400], [".eth2-h h2 i", 300, 800, 400], [".hyp-h b", 900, 200, 400], [".hyp-h i", 300, 800, 400], [".xp-head h2 b", 900, 200, 400], [".xp-head h2 i", 300, 800, 400], [".vs-h b", 900, 200, 400], [".vs-h i", 900, 200, 400], [".tsx-h b", 900, 200, 400], [".tsx-h i", 900, 200, 400], [".fq2-h b", 900, 200, 400], [".fq2-h i", 900, 200, 400], [".gc-cr h2 .gc-ln > span", 900, 200, 400]];
   const esc = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   T.forEach(([sel, rest, near, R])=>document.querySelectorAll(sel).forEach(el=>{ if(el.classList.contains("wt") && el.querySelector(".wc")) return; el.classList.add("wt"); el.style.setProperty("--wr", rest);
     const walk = n=>{ [...n.childNodes].forEach(k=>{ if(k.nodeType === 1) return walk(k); if(k.nodeType !== 3 || !k.textContent.trim()) return;
