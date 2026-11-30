@@ -3334,7 +3334,7 @@ html[dir="rtl"] .ab-half:hover .ab-go svg{transform:scaleX(-1) translateX(10px)}
 .ab-gpin{transition:transform .7s cubic-bezier(.65,.05,0,1)}
 .ab-gpin circle{fill:var(--violet-deep)}
 .ab-gpin line{stroke:var(--violet-deep);stroke-width:5;stroke-linecap:round}
-.ab-gnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-block:clamp(60px,8vw,120px) 16px}
+.ab-gnums{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 80px;padding-block:clamp(60px,8vw,120px) 16px}
 .ab-gnums div{display:grid;justify-items:start;text-align:start}
 .ab-gnums b{font-family:var(--ab-c);font-weight:300;font-size:clamp(72px,11vw,170px);line-height:.95;letter-spacing:-.01em;color:var(--violet)}
 .ab-gnums span{margin-top:18px;font-size:clamp(18px,2vw,30px);line-height:1.15;text-transform:uppercase;letter-spacing:-.01em;max-width:9em}
@@ -3347,7 +3347,7 @@ html[lang="ar"] .ab-gnums span{letter-spacing:0;text-transform:none}
   .ab-gh{grid-template-columns:minmax(0,1fr)}.ab-gt{font-size:clamp(36px,9vw,56px);text-align:start}html[lang="ar"] .ab-gt{font-size:clamp(28px,7vw,44px)}
   .ab-gstage{height:auto}.ab-gsticky{position:static;height:auto;grid-template-columns:minmax(0,1fr);padding:24px var(--ab-pad)}
   .ab-gcard{order:2;max-width:320px;justify-self:center}
-  .ab-gnums{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ab-gnums{flex-direction:column;align-items:flex-start;gap:40px}
 }
 /* lettering stickers on the statement */
 .ab-chips .hs-st{width:var(--sw,180px)}
@@ -3493,6 +3493,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 "ab.h":"<span class=\"ab-l\">OG Bees</span><span class=\"ab-l\">وكالة UGC مصرية</span><span class=\"ab-l\">بصنّاع محتوى <em>حقيقيين</em></span>",
 "ab.intro":"بدأت OG Bees بفكرة بسيطة: العلامات التجارية تحتاج فيديوهات تشبه الناس، والناس يصدّقون من يشبههم. اليوم نربط علامات من مصر والمنطقة بصنّاع محتوى حقيقيين، ونحاسب أنفسنا على النتائج.",
 "ab.meet":"تعرّف على المؤسسين",
+"ab.creator":"انضم كصانع محتوى UGC",
 "ab.work":"اعمل معنا",
 "ab.ring":"صُنع في مصر ✦ صنّاع حقيقيون ✦ نتائج حقيقية ✦ ",
 "ab.ring.c":"منذ",
@@ -3600,7 +3601,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
   </div>
   <div class="ab-w ab-ib">
     <div class="ab-btns">
-      <button type="button" class="ci-btn" id="ab-meet" data-t="ab.meet">Meet the founders</button>
+      <a class="ci-btn" href="#creators" data-route="creators" id="ab-crbtn" data-t="ab.creator">Become a UGC creator</a>
       <a class="ci-btn lime" href="#book" data-route="book" data-t="ab.work">Work with us</a>
     </div>
     <div class="ab-hnums">
@@ -3791,7 +3792,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
   var root = document.querySelector('[data-view="about"]'); if(!root) return;
   /* Meet the founders: scroll inside the page (the hash is the router) */
   var meet = root.querySelector("#ab-meet");
-  if(meet) meet.addEventListener("click", function(){ if(window.ogbScrollTo) ogbScrollTo("ab-founders"); });
+  var crb = root.querySelector("#ab-crbtn"); if(crb) crb.addEventListener("click", function(e){ e.preventDefault(); if(window.ogbGo) ogbGo("creators", "cr-download"); });
   /* Creators half: For Creators page, opened at its Download section */
   var cr = root.querySelector("#ab-crpath");
   if(cr) cr.addEventListener("click", function(e){ if(!window.ogbGo) return; e.preventDefault(); ogbGo("creators", "cr-download"); });
