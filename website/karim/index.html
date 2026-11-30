@@ -2789,6 +2789,11 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .hdr.hdr-auto .logo{color:var(--hdr-logo)!important}
 .hdr.hdr-auto.hdr-dk .cta{--bb:var(--bt-lime);--bc:var(--bt-ink)}
 .hdr.hdr-auto:not(.stuck) .nav.box{background:transparent!important}
+/* while a menu tab is open its dropdown needs a solid card to sit on, whatever colour is behind the header */
+.hdr.hdr-auto .nav.nv-open.box{background:#fff!important;box-shadow:0 14px 34px -18px rgba(15,26,25,.45)!important}
+.hdr.hdr-auto .nav.nv-open>a,.hdr.hdr-auto .nav.nv-open .nv-panel a{color:var(--violet-deep)!important}
+.hdr.hdr-auto .nav.nv-open>a::after{background:var(--violet)!important}
+.hdr.hdr-auto .nav.nv-open .nv-panel a:hover{color:var(--violet)!important}
 
 /* home hero: stickers pop in and out one by one at free spots */
 .hside .hsx{left:0;top:0;opacity:0;scale:.3;transition:opacity .3s ease,scale .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
