@@ -3426,11 +3426,9 @@ html[lang="ar"] .ab-sdbot{font-size:5vw}
 .ab-fp .ab-fc{background:var(--fcb);color:var(--violet-deep);border-radius:20px;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .ab-fp .ab-fc:nth-child(1){--fcb:var(--orchid)}
 .ab-fp .ab-fc:nth-child(2){--fcb:var(--lilac)}
-.ab-fp .ab-fc:nth-child(3){--fcb:var(--chartreuse);grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(24px,4vw,64px);align-items:start}
-.ab-fp .ab-fc:nth-child(3)>.ab-fph{grid-row:1/span 6}
-.ab-fp .ab-fc:nth-child(3)>:not(.ab-fph){grid-column:2;justify-self:start}
+.ab-fp .ab-fc:nth-child(3){--fcb:var(--chartreuse)}
+.ab-fp .ab-fc:nth-child(4){--fcb:var(--guppie)}
 .ab-fp .ab-fph{width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden}
-.ab-fp .ab-fc:nth-child(3) .ab-fph{aspect-ratio:1}
 .ab-fp .ab-frole{color:var(--violet-deep);opacity:.8}
 .ab-fp .ab-fc p,.ab-fp .ab-fc h3{color:var(--violet-deep)}
 .ab-fp .ab-fc h3{margin-top:10px}
@@ -3438,7 +3436,7 @@ html[lang="ar"] .ab-sdbot{font-size:5vw}
 .ab-fp .ab-fbtn:hover{background:var(--violet);color:#fff}
 .ab-fp .ab-fmore .ab-past small{color:var(--violet-deep)}.ab-fp .ab-fmore .ab-past li{border-color:rgba(73,16,139,.4);color:var(--violet-deep)}
 .ab-fp .ab-fmore .ab-li{color:var(--violet-deep);border-color:var(--violet-deep)}
-@media (max-width:900px){.ab-fp .ab-fgrid{grid-template-columns:minmax(0,1fr)}.ab-fp .ab-fc:nth-child(3){display:flex}.ab-fp .ab-fc:nth-child(3) .ab-fph{aspect-ratio:4/5}.ab-fp .ab-fc{border-radius:16px}}
+@media (max-width:900px){.ab-fp .ab-fgrid{grid-template-columns:minmax(0,1fr)}.ab-fp .ab-fc{border-radius:16px}}
 html[lang="ar"] .ab-fh,html[lang="ar"] .ab-fc h3{font-family:"Alexandria",sans-serif;letter-spacing:0;text-transform:none;line-height:1.25}
 html[lang="ar"] .ab-fc p,html[lang="ar"] .ab-fbtn{font-family:"IBM Plex Sans Arabic","Alexandria",sans-serif;letter-spacing:0;line-height:1.85}
 html[lang="ar"] .ab-frole{letter-spacing:0}
@@ -3446,20 +3444,20 @@ html[lang="ar"] .ab-frole{letter-spacing:0}
 
 /* Sadu-style hero: giant lines, a photo collage in between, text inverts where it crosses a photo */
 .ab-hero{padding:max(110px,8.4vw) 0 0}
-.ab-sdh{position:relative;container-type:size;height:clamp(620px,66vw,1040px);padding-inline:var(--ab-pad);text-align:start}
+.ab-sdh{position:relative;container-type:size;height:clamp(570px,61vw,950px);padding-inline:var(--ab-pad);text-align:start}
 .ab-sdc{position:absolute;inset:0;z-index:0}
 .ab-sdc .ph{position:absolute;overflow:hidden;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);aspect-ratio:4/5;border-radius:10px;translate:0 var(--py,0px);animation:abCard 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
 @keyframes abCard{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
-.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:var(--ab-ink)}
+.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:var(--violet)}
 .ab-hero .ab-h1 .ab-l{padding-block:0}
 .ab-hero .ab-h1 .ab-l:nth-child(3){position:absolute;inset-inline-end:var(--ab-pad);bottom:0;text-align:end}
-.ab-hero .ab-h1 em{font-weight:300;letter-spacing:-.01em}
+.ab-hero .ab-h1 em{font-weight:300;letter-spacing:-.01em;color:var(--pink)}
 .ab-sdi{position:absolute;z-index:3;inset-inline-start:var(--ab-pad);bottom:0;width:min(25vw,360px);margin:0;max-width:none;text-align:start;opacity:1;font:500 clamp(15px,1.3vw,20px)/1.2 var(--f-body);letter-spacing:-.01em;color:var(--ab-ink)}
 html[lang="ar"] .ab-hero .ab-h1{font-size:6.2vw;line-height:1.2;letter-spacing:0;font-weight:800}
 html[lang="ar"] .ab-sdi{font-size:clamp(14px,1.15vw,18px);line-height:1.8}
 
 /* light copy of the headline inside each photo: colour inverts against the photo so the text stays readable over images */
-.ab-hc{position:absolute;display:block;left:calc(var(--x)*-1cqw);top:calc(var(--y)*-1cqh);width:100cqw;height:100cqh;padding-inline:var(--ab-pad);box-sizing:border-box;translate:0 calc(var(--py,0px)*-1);color:#fff;mix-blend-mode:difference;pointer-events:none;text-align:start;font-family:var(--ab-c);font-weight:900;font-size:8.7vw;line-height:.86;letter-spacing:-.02em;text-transform:uppercase}
+.ab-hc{position:absolute;display:block;left:calc(var(--x)*-1cqw);top:calc(var(--y)*-1cqh);width:100cqw;height:100cqh;padding-inline:var(--ab-pad);box-sizing:border-box;translate:0 calc(var(--py,0px)*-1);color:#fff;mix-blend-mode:difference;pointer-events:none;text-align:start;font-family:var(--ab-c);font-weight:800;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;text-transform:uppercase}
 .ab-hc .ab-l{display:block}
 .ab-hc .ab-l:nth-child(3){position:absolute;inset-inline-end:var(--ab-pad);bottom:0;text-align:end}
 .ab-hc em{font-style:normal;font-weight:300;letter-spacing:-.01em;text-transform:none}
@@ -3614,6 +3612,10 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 "ab.f3.n":"[اسم المؤسس]",
 "ab.f3.r":"[شريك مؤسس ومدير العمليات]",
 "ab.f3.p":"[نبذة قصيرة: يدير الإنتاج والمراجعة والدفع لصنّاع المحتوى.]",
+"ab.f4.n":"[اسم المؤسس]",
+"ab.f4.r":"[شريك مؤسس ومدير الشراكات]",
+"ab.f4.p":"[نبذة قصيرة: يبني علاقات العلامات ويُبقي كل حملة على المسار.]",
+"ab.f4.p2":"[نبذة أطول: أبرز محطات المسيرة والجوائز والعلامات التي صنعوا لها محتوى.]",
 "ab.f.past":"عمل سابقًا مع",
 "ab.f.past2":"عملت سابقًا مع",
 "ab.f.brand":"[علامة تجارية]",
@@ -3646,7 +3648,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 <!-- 1 · Hero (violet block) -->
 <section class="ab-hero ab-pk" id="ab-top">
   <div class="ab-sdh" id="ab-sdh">
-    <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:1;--y:27;--w:15;--s:0.16;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:16.5;--y:25;--w:15;--s:0.1;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp6" style="--x:32;--y:28;--w:16;--s:0.22;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp2" style="--x:48.5;--y:25.5;--w:15;--s:0.28;--i:3"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:64;--y:29;--w:15;--s:0.12;--i:4"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:80;--y:26;--w:15;--s:0.18;--i:5"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph19" style="--x:3;--y:49;--w:15;--s:0.2;--i:6"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp9" style="--x:19.5;--y:47;--w:15;--s:0.08;--i:7"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph22" style="--x:36.5;--y:50;--w:16;--s:0.24;--i:8"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph21" style="--x:55;--y:48;--w:15;--s:0.14;--i:9"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp4" style="--x:73;--y:46;--w:15;--s:0.26;--i:10"><b class="ab-hc" aria-hidden="true"></b></i></div>
+    <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:1;--y:21.0;--w:15;--s:0.16;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:16.5;--y:18.8;--w:15;--s:0.1;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp6" style="--x:32;--y:22.1;--w:16;--s:0.22;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp2" style="--x:48.5;--y:19.4;--w:15;--s:0.28;--i:3"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:64;--y:23.2;--w:15;--s:0.12;--i:4"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:80;--y:19.9;--w:15;--s:0.18;--i:5"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph19" style="--x:3;--y:44.8;--w:15;--s:0.2;--i:6"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp9" style="--x:19.5;--y:42.6;--w:15;--s:0.08;--i:7"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph22" style="--x:36.5;--y:45.9;--w:16;--s:0.24;--i:8"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph21" style="--x:55;--y:43.7;--w:15;--s:0.14;--i:9"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp4" style="--x:73;--y:41.6;--w:15;--s:0.26;--i:10"><b class="ab-hc" aria-hidden="true"></b></i></div>
     <h1 class="ab-h1" data-th="ab.h"><span class="ab-l">The OG Bees</span><span class="ab-l">is an Egyptian UGC agency</span><span class="ab-l">with real <em>Creators</em></span></h1>
     <p class="ab-intro ab-sdi" data-t="ab.intro">OG Bees started with a simple idea: brands need videos that look like people, and people trust people like them. Today we match brands in Egypt and MENA with real creators, and we hold ourselves to the results.</p>
   </div>
@@ -3795,6 +3797,18 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
         <a class="ab-li" data-li="" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
       </div>
       <button type="button" class="ab-fbtn" aria-expanded="false" aria-controls="ab-fm3"><span data-t="ab.f.more">Show More</span><span data-t="ab.f.less" hidden>Show Less</span><i aria-hidden="true">+</i></button>
+    </article>
+    <article class="ab-fc rv">
+      <div class="ab-fph"><i class="ph ph14"></i></div>
+      <span class="ab-frole" data-t="ab.f4.r">[Co-founder &amp; Head of Partnerships]</span>
+      <h3 data-t="ab.f4.n">[Founder name]</h3>
+      <p data-t="ab.f4.p">[Short bio: builds brand relationships and keeps every campaign on track.]</p>
+      <div class="ab-fmore" id="ab-fm4" hidden>
+        <p data-t="ab.f4.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
+        <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
+        <a class="ab-li" data-li="" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
+      </div>
+      <button type="button" class="ab-fbtn" aria-expanded="false" aria-controls="ab-fm4"><span data-t="ab.f.more">Show More</span><span data-t="ab.f.less" hidden>Show Less</span><i aria-hidden="true">+</i></button>
     </article>
     </div>
   </div>
