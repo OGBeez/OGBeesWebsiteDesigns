@@ -3048,183 +3048,244 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 
 <div class="view" data-view="about" hidden>
 <style>
-/* ===== About page (OGBEES-193) · prefix ab- ===== */
-[data-view="about"]{--ab-r:clamp(20px,2.2vw,30px)}
-.ab-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px 7px;border-radius:999px;background:#fff;color:var(--violet-deep);font-family:var(--f-exp);font-weight:900;font-size:12px;line-height:1;letter-spacing:.01em;box-shadow:0 6px 18px -12px rgba(73,16,139,.5);white-space:nowrap}
-.ab-chip.dk{background:var(--violet-deep);color:#fff}
-.ab-chip.lm{background:var(--chartreuse);color:var(--jungle)}
-.ab-chip svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-html[lang="ar"] .ab-chip{font-family:"Alexandria",sans-serif;font-weight:500;font-size:13px}
-.ab-note{margin:14px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
-.ab-note b{font-weight:600;color:var(--violet)}
+/* ===== About page (OGBEES-193) · prefix ab- =====
+   Editorial colour-block style: full-bleed blocks (violet / ink / warm off-white / alice), thin 1px rules,
+   small uppercase labels, giant compressed type (900 for statements, 300 for editorial text), square photos, no shadows. */
+[data-view="about"]{--ab-ink:#0f1a19;--ab-cr:#f6f2ea;--ab-c:"GT America Compressed","Alexandria",sans-serif;--ab-pad:clamp(16px,2.8vw,40px);--ab-rule:rgba(15,26,25,.2)}
+[data-view="about"] .ph{border-radius:0;background-color:#1d2a28}
+.ab-w{max-width:1440px;margin-inline:auto;padding-inline:var(--ab-pad)}
+.ab-blk{position:relative;padding-block:clamp(88px,10vw,160px)}
+.ab-vi{background:var(--violet);color:#fff}
+.ab-dk{background:var(--ab-ink);color:#fff;--ab-rule:rgba(255,255,255,.22)}
+.ab-cr{background:var(--ab-cr);color:var(--ab-ink)}
+.ab-al{background:var(--alice);color:var(--ab-ink)}
 
-/* hero */
-.ab-hero{padding-block:clamp(120px,11vw,170px) clamp(56px,6vw,96px);background:linear-gradient(180deg,var(--lilac) 0%,#f7ecfb 45%,var(--alice) 100%);overflow:hidden}
-.ab-hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(28px,4vw,72px);align-items:center}
-.ab-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,2vw,30px)}
-.ab-badges .ab-chip:nth-child(1){rotate:-2deg}.ab-badges .ab-chip:nth-child(3){rotate:1.5deg}
-.ab-h1{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-size:clamp(56px,7.2vw,132px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase;color:var(--violet-deep)}
-.ab-h1 b{display:block;font-weight:900}.ab-h1 i{display:block;font-style:normal;font-weight:300;color:var(--violet)}
-html[lang="ar"] .ab-h1{font-family:"Alexandria",sans-serif;font-size:clamp(40px,5vw,88px);line-height:1.2;text-transform:none}
-html[lang="ar"] .ab-h1 b{font-weight:900}html[lang="ar"] .ab-h1 i{font-weight:300}
-.ab-intro{margin:clamp(20px,2vw,28px) 0 0;max-width:34em;font-size:clamp(17px,1.4vw,21px);line-height:1.45;font-weight:500;color:var(--ink)}
-.ab-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,2.4vw,36px)}
-.ab-btns .ci-btn{--bf:clamp(22px,1.95vw,28px);--bpy:11px;--bpx:16px;--bpb:8px;--br:8px}
-.ab-hside{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
-.ab-ptlw{position:relative}
-.ab-round{position:absolute;top:clamp(-30px,-1.6vw,-10px);inset-inline-end:max(4px,calc(env(safe-area-inset-right,0px) - 6px));width:clamp(120px,11vw,168px);aspect-ratio:1;border-radius:50%;background:var(--violet-deep);color:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -20px rgba(73,16,139,.7);z-index:2;rotate:-8deg}
-.ab-round svg.ab-ring{position:absolute;inset:6%;width:88%;height:88%;animation:ab-spin 22s linear infinite;overflow:visible}
-.ab-round text{fill:#fff;font-family:var(--f-exp);font-weight:900;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase}
-html[lang="ar"] .ab-round text{font-family:"Alexandria",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:0}
-.ab-round .ab-rc{position:relative;display:grid;justify-items:center;gap:2px;text-align:center}
-.ab-round .ab-rc b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(30px,2.8vw,42px);line-height:.9;color:var(--chartreuse)}
-.ab-round .ab-rc span{font-family:var(--f-exp);font-weight:900;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-html[lang="ar"] .ab-round .ab-rc span{font-family:"Alexandria",sans-serif;font-size:11px;letter-spacing:0}
+/* type */
+.ab-cap{display:block;margin:0;font:500 12px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.ab-cap b,.ab-cap i{font:inherit}
+.ab-lt{margin:0;font-family:var(--ab-c);font-weight:300;font-size:clamp(44px,5.6vw,92px);line-height:.95;letter-spacing:-.01em;text-wrap:balance}
+.ab-lt b{font-weight:300}.ab-lt i{font-style:normal;font-weight:300}
+.ab-sm{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.45;letter-spacing:-.02em;font-weight:400}
+.ab-note{margin:0;font-size:12.5px;line-height:1.45;opacity:.65}
+.ab-tag{position:absolute;inset-block-end:12px;inset-inline-start:12px;display:inline-block;max-width:calc(100% - 24px);padding:5px 7px 4px;background:var(--ab-ink);color:#fff;font:500 11px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.ab-tag.lm{background:var(--chartreuse);color:var(--ab-ink)}
+html[lang="ar"] .ab-cap,html[lang="ar"] .ab-tag{letter-spacing:0;font-size:13px;font-weight:500}
+html[lang="ar"] .ab-lt{font-family:"Alexandria",sans-serif;font-weight:300;font-size:clamp(34px,4.2vw,68px);line-height:1.3}
+html[lang="ar"] .ab-sm{letter-spacing:0;line-height:1.75}
+
+/* small rectangular buttons (like the reference "GET IN TOUCH") */
+.ab-btn{display:inline-flex;align-items:center;gap:.35em;padding:9px 14px 7px;border:0;border-radius:0;background:var(--ab-ink);color:#fff;font-family:var(--ab-c);font-weight:900;font-size:20px;line-height:1;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.ab-btn:hover,.ab-btn:focus-visible{background:#fff;color:var(--ab-ink)}
+.ab-btn.lm{background:var(--chartreuse);color:var(--ab-ink)}
+.ab-btn.lm:hover,.ab-btn.lm:focus-visible{background:#fff}
+.ab-btn:focus-visible,.ab-half:focus-visible,.ab-li:focus-visible{outline:2px solid var(--chartreuse);outline-offset:3px}
+html[lang="ar"] .ab-btn{font-family:"Alexandria",sans-serif;font-weight:500;font-size:15px;padding:10px 16px}
+
+/* 1 · hero */
+.ab-hero{padding-top:clamp(124px,11vw,168px);text-align:center;overflow:hidden}
+.ab-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;opacity:.9}
+.ab-tags .ab-cap{padding-inline:14px}
+.ab-tags .ab-cap+.ab-cap{border-inline-start:1px solid rgba(255,255,255,.45)}
+.ab-h1{margin:clamp(22px,2.6vw,40px) auto 0;max-width:13em;font-family:var(--ab-c);font-weight:900;font-size:clamp(68px,15vw,250px);line-height:.84;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance}
+.ab-h1 b{font-weight:900}
+.ab-h1 i{font-style:normal;font-weight:300;text-transform:capitalize;letter-spacing:-.02em}
+html[lang="ar"] .ab-h1{font-family:"Alexandria",sans-serif;font-size:clamp(44px,7.4vw,124px);line-height:1.22;max-width:11em}
+html[lang="ar"] .ab-h1 i{font-weight:300}
+/* the emblem: round "Since [2023]" badge */
+.ab-round{position:relative;width:clamp(130px,12vw,176px);aspect-ratio:1;margin:clamp(48px,6vw,96px) auto 0;color:#fff}
+.ab-ring{position:absolute;inset:0;width:100%;height:100%;animation:ab-spin 28s linear infinite;overflow:visible}
+.ab-ring text{font:500 9.2px var(--f-body);letter-spacing:.14em;text-transform:uppercase;fill:currentColor}
+html[lang="ar"] .ab-ring text{font-family:"Alexandria",sans-serif;font-size:9.6px;letter-spacing:0;text-transform:none}
+.ab-ring circle{fill:none;stroke:currentColor;stroke-width:.6;opacity:.6}
+.ab-rc{position:absolute;inset:23%;border-radius:50%;background:var(--chartreuse);color:var(--ab-ink);display:grid;place-content:center;gap:1px}
+.ab-rc span{font:500 10px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+.ab-rc b{font-family:var(--ab-c);font-weight:900;font-size:clamp(22px,2vw,30px);line-height:.9}
+html[lang="ar"] .ab-rc span{font-family:"Alexandria",sans-serif;letter-spacing:0;font-size:12px}
 @keyframes ab-spin{to{transform:rotate(360deg)}}
-html[dir="rtl"] .ab-round svg.ab-ring{animation-direction:reverse}
-@media (prefers-reduced-motion:reduce){.ab-round svg.ab-ring{animation:none}}
-.ab-hnum{background:var(--c,#fff);color:var(--k,var(--violet-deep));border-radius:var(--ab-r);padding:clamp(18px,1.8vw,26px);min-height:clamp(150px,13vw,200px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px -28px rgba(73,16,139,.55)}
-.ab-hnum:nth-child(1){rotate:-2deg}.ab-hnum:nth-child(2){rotate:2deg;margin-bottom:28px}
-.ab-hnum b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(52px,5.4vw,88px);line-height:.85;unicode-bidi:isolate}
-.ab-hnum span{font-weight:600;font-size:clamp(14px,1.1vw,16px);line-height:1.3}
-/* photo timeline */
-.ab-ptl{list-style:none;margin:clamp(48px,5vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-.ab-ptl li{position:relative;min-width:0}
-.ab-ptl li::before{content:"";position:absolute;top:15px;inset-inline-start:0;inset-inline-end:calc(-1 * clamp(14px,1.6vw,24px));height:2px;background:color-mix(in srgb,var(--violet) 30%,transparent)}
-.ab-ptl li:last-child::before{inset-inline-end:0;background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 30%,transparent),transparent)}
-html[dir="rtl"] .ab-ptl li:last-child::before{background:linear-gradient(270deg,color-mix(in srgb,var(--violet) 30%,transparent),transparent)}
-.ab-yr{position:relative;display:inline-block;padding:8px 12px 7px;border-radius:999px;background:var(--violet);color:#fff;font-family:var(--f-exp);font-weight:900;font-size:13px;line-height:1;unicode-bidi:isolate}
-.ab-ptl li:last-child .ab-yr{background:var(--chartreuse);color:var(--jungle)}
-.ab-ptl .ph{margin-top:14px;aspect-ratio:4/4.6;border-radius:var(--ab-r);border:5px solid #fff;box-shadow:0 18px 36px -24px rgba(73,16,139,.6)}
-.ab-ptl li:nth-child(odd) .ph{rotate:-1.2deg}.ab-ptl li:nth-child(even) .ph{rotate:1.2deg}
-.ab-ptl h3{margin:16px 0 4px;font-family:var(--f-exp);font-weight:900;font-size:16px;line-height:1.2;color:var(--violet-deep);letter-spacing:0}
-.ab-ptl p{margin:0;font-size:14px;line-height:1.4;color:var(--muted)}
-html[lang="ar"] .ab-ptl h3,html[lang="ar"] .ab-yr{font-family:"Alexandria",sans-serif}
+html[dir="rtl"] .ab-ring{animation-direction:reverse;direction:ltr} /* RTL text on a textPath renders off the path in Chromium; the Arabic run still shapes right to left */
+.ab-intro{max-width:34em;margin:clamp(44px,5vw,72px) auto 0;font-size:16px;line-height:1.5;letter-spacing:-.01em;font-weight:400;opacity:.88}
+html[lang="ar"] .ab-intro{line-height:1.8;letter-spacing:0}
+.ab-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.ab-hnums{display:flex;justify-content:center;gap:0;margin:clamp(40px,4vw,60px) auto 0}
+.ab-hnums div{padding-inline:clamp(18px,2.4vw,36px);text-align:center}
+.ab-hnums div+div{border-inline-start:1px solid rgba(255,255,255,.4)}
+.ab-hnums b{display:block;font-family:var(--ab-c);font-weight:300;font-size:clamp(38px,3.4vw,52px);line-height:.9}
+.ab-hnums .ab-cap{margin-top:8px;font-size:11px;opacity:.85}
+/* photo timeline: full-bleed strip */
+.ab-ptl{list-style:none;margin:clamp(64px,7vw,112px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.35);text-align:start}
+.ab-ptl li{position:relative;overflow:hidden;background:var(--ab-ink)}
+.ab-ptl .ph{aspect-ratio:4/5;width:100%;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ab-ptl li:hover .ph{transform:scale(1.04)}
+.ab-ptl li::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(15,26,25,.82));pointer-events:none}
+.ab-pcap{position:absolute;inset-inline:0;inset-block-end:0;z-index:1;padding:clamp(14px,1.6vw,24px);color:#fff}
+.ab-yr{display:block;font-family:var(--ab-c);font-weight:300;font-size:clamp(34px,3.4vw,56px);line-height:.9}
+.ab-pcap h3{margin:10px 0 0;font:600 12px/1.25 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--chartreuse)}
+.ab-pcap p{margin:6px 0 0;font-size:14px;line-height:1.4;letter-spacing:-.01em;max-width:26em;opacity:.9}
+html[lang="ar"] .ab-pcap h3{letter-spacing:0;font-family:"Alexandria",sans-serif;font-weight:500;font-size:14px}
+html[lang="ar"] .ab-pcap p{line-height:1.7}
 
-/* ribbon */
-.ab-ribsec{padding-block:clamp(26px,3vw,44px);overflow:hidden}
-.ab-ribsec .wk-rib{margin:0}
-.ab-ribsec .wk-rib-row{animation-duration:34s}
+/* 2 · ribbon: flat ink strip */
+.ab-rib.wk-rib{margin:0;rotate:0deg;scale:1;background:var(--ab-ink);color:#fff;padding:16px 0 13px;border-block:1px solid rgba(255,255,255,.12)}
+.ab-rib .wk-rib-row{font-size:clamp(22px,2.2vw,34px)}
+.ab-rib .wk-rib-row i{color:var(--chartreuse)}
+html[lang="ar"] .ab-rib .wk-rib-row{line-height:1.5}
 
-/* mission & vision */
-.ab-mv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:stretch}
-.ab-team{position:relative;min-height:clamp(360px,36vw,560px);border-radius:calc(var(--ab-r) + 4px);overflow:hidden}
-.ab-team .ph{position:absolute;inset:0}
-.ab-team .ab-chip{position:absolute;inset-inline-start:18px;bottom:18px;rotate:-2deg}
-.ab-team .ab-chip.lm{inset-inline-start:auto;inset-inline-end:18px;bottom:auto;top:18px;rotate:3deg}
-.ab-mvtxt{display:flex;flex-direction:column;gap:16px}
-.ab-mvtxt .wk-h{margin-bottom:8px}
-.ab-mvc{border-radius:var(--ab-r);padding:clamp(22px,2.2vw,32px);background:var(--c);color:var(--k)}
-.ab-mvc .ab-mvl{display:block;font-family:var(--f-exp);font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
-.ab-mvc p{margin:10px 0 0;font-family:var(--f-body);font-weight:600;font-size:clamp(19px,1.7vw,26px);line-height:1.28;letter-spacing:-.02em}
-html[lang="ar"] .ab-mvc .ab-mvl{font-family:"Alexandria",sans-serif;letter-spacing:0;font-size:13px}
-html[lang="ar"] .ab-mvc p{letter-spacing:0;line-height:1.55}
+/* 3 · mission & vision: photos bleed to both edges, editorial text in the middle */
+.ab-mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);align-items:stretch}
+.ab-col{display:grid;grid-template-rows:1.35fr 1fr;gap:1px;min-height:100%}
+.ab-col .ph{position:relative;width:100%;height:100%;min-height:220px}
+.ab-col.r{grid-template-rows:1fr 1.35fr}
+.ab-mvt{padding:clamp(80px,9vw,150px) clamp(24px,5vw,96px)}
+.ab-eyebrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--ab-rule)}
+.ab-eyebrow h2{margin:0}
+.ab-eyebrow .ab-cap+h2{padding-inline-start:14px;border-inline-start:1px solid var(--ab-rule)}
+.ab-mvl{display:block;margin-top:clamp(36px,4vw,56px);color:var(--violet)}
+.ab-big{margin:14px 0 0;font-family:var(--ab-c);font-weight:300;font-size:clamp(36px,3.9vw,64px);line-height:1;letter-spacing:-.01em;max-width:14em}
+html[lang="ar"] .ab-big{font-family:"Alexandria",sans-serif;font-size:clamp(26px,2.7vw,42px);line-height:1.45}
+.ab-vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(24px,4vw,64px);margin-top:clamp(40px,4.5vw,64px);padding-top:18px;border-top:1px solid var(--ab-rule)}
+.ab-vrow .ab-mvl{margin-top:0}
+.ab-vrow .ab-sm{font-size:clamp(17px,1.4vw,21px)}
+.ab-mvt .ab-note{margin-top:28px}
 
-/* track record */
-.ab-track .wk-head{margin-bottom:clamp(30px,4vw,56px)}
-.ab-track .nums{margin-bottom:clamp(48px,6vw,88px)}
-.ab-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2vw,30px);position:relative}
-.ab-tl li{position:relative;padding-top:42px;min-width:0}
-.ab-tl li::before{content:"";position:absolute;top:9px;inset-inline-start:0;inset-inline-end:calc(-1 * clamp(16px,2vw,30px));height:2px;background:rgba(233,255,0,.35)}
-.ab-tl li:last-child::before{inset-inline-end:0}
-.ab-tl li::after{content:"";position:absolute;top:2px;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--chartreuse);box-shadow:0 0 0 5px rgba(233,255,0,.18)}
-.ab-tl b{display:block;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(40px,3.6vw,60px);line-height:.9;color:var(--chartreuse);unicode-bidi:isolate}
-.ab-tl h3{margin:12px 0 6px;font-family:var(--f-exp);font-weight:900;font-size:16px;line-height:1.2;color:#fff;letter-spacing:0}
-.ab-tl p{margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.75)}
-html[lang="ar"] .ab-tl h3{font-family:"Alexandria",sans-serif}
-.ab-track .wk-note{margin-top:clamp(28px,3vw,44px)}
+/* 4 · track record */
+.ab-ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(32px,6vw,120px);align-items:end}
+.ab-ed .ab-sm{max-width:28em;opacity:.82}
+.ab-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(16px,2vw,32px);margin-top:clamp(72px,8vw,130px)}
+.ab-nums b{display:block;font-family:var(--ab-c);font-weight:300;font-size:clamp(64px,8.2vw,150px);line-height:.82;letter-spacing:-.025em;color:var(--chartreuse)}
+.ab-nums .ab-cap{margin-top:18px;font-size:clamp(12px,1vw,14px);max-width:12em}
+.ab-tl{list-style:none;margin:clamp(80px,9vw,140px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2vw,32px)}
+.ab-tl li{padding-top:20px;border-top:1px solid var(--ab-rule)}
+.ab-tl li>b{display:block;font-family:var(--ab-c);font-weight:300;font-size:clamp(36px,3.4vw,54px);line-height:.9}
+.ab-tl h3{margin:16px 0 0;font:600 12px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--chartreuse)}
+.ab-tl p{margin:8px 0 0;font-size:15px;line-height:1.45;opacity:.75;max-width:22em}
+html[lang="ar"] .ab-tl h3{letter-spacing:0;font-family:"Alexandria",sans-serif;font-weight:500;font-size:14px}
+html[lang="ar"] .ab-tl p{line-height:1.75}
+.ab-trk .ab-note{margin-top:40px}
 
-/* founders */
-.ab-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,26px)}
-.ab-fc{background:#fff;border-radius:var(--ab-r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -36px rgba(73,16,139,.55)}
-.ab-fimg{position:relative;aspect-ratio:4/4.3;border-bottom:6px solid var(--cc)}
-.ab-fimg .ph{position:absolute;inset:0}
-.ab-fimg .ab-chip{position:absolute;inset-inline-start:14px;bottom:14px;rotate:-3deg}
-.ab-fb{padding:clamp(20px,1.8vw,26px);display:flex;flex-direction:column;gap:10px;flex:1}
-.ab-fb h3{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(30px,2.6vw,40px);line-height:.95;text-transform:uppercase;color:var(--violet-deep)}
-html[lang="ar"] .ab-fb h3{font-family:"Alexandria",sans-serif;font-size:clamp(24px,2vw,30px);line-height:1.3;text-transform:none}
-.ab-role{font-family:var(--f-exp);font-weight:900;font-size:12px;color:var(--violet);letter-spacing:.02em}
-html[lang="ar"] .ab-role{font-family:"Alexandria",sans-serif;font-size:13px;font-weight:600}
-.ab-fb p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
-.ab-past{margin-top:4px;padding:12px 14px;border-radius:14px;background:var(--alice)}
-.ab-past small{display:block;margin-bottom:8px;font-family:var(--f-exp);font-weight:900;font-size:11px;color:var(--violet)}
-html[lang="ar"] .ab-past small{font-family:"Alexandria",sans-serif;font-size:12px}
-.ab-past ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.ab-past li{padding:6px 10px 5px;border-radius:999px;background:#fff;font-weight:600;font-size:13px;line-height:1;color:var(--violet-deep)}
-.ab-li{align-self:flex-start;margin-top:auto}
-.ab-fb .ab-li{margin-top:8px}
-.ab-li.bt{--bf:19px;--bpy:9px;--bpx:13px;--bpb:7px;--br:7px}
-.ab-li svg{width:16px;height:16px;fill:currentColor;margin-top:-2px}
+/* 5 · founders: ecosystem list (rules, small role label, light name) */
+.ab-fs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:40px clamp(32px,6vw,120px);align-items:start}
+.ab-fhead{position:sticky;top:120px}
+.ab-fhead .ab-note{margin-top:22px;opacity:.75}
+.ab-flist{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ab-rule)}
+.ab-fr{display:grid;grid-template-columns:clamp(120px,14vw,210px) minmax(0,1fr);gap:20px clamp(20px,3vw,48px);padding-block:clamp(26px,3vw,40px);border-top:1px solid var(--ab-rule)}
+.ab-fimg{position:relative}
+.ab-fimg .ph{aspect-ratio:4/5;width:100%}
+.ab-fimg .ab-tag{inset-block-end:8px;inset-inline-start:8px;font-size:10px}
+.ab-role{color:var(--violet)}
+.ab-fr h3{margin:6px 0 0;font-family:var(--ab-c);font-weight:300;font-size:clamp(38px,3.8vw,62px);line-height:.95;letter-spacing:-.01em}
+html[lang="ar"] .ab-fr h3{font-family:"Alexandria",sans-serif;font-size:clamp(28px,2.6vw,40px);line-height:1.35}
+.ab-fr p{margin:14px 0 0;font-size:16px;line-height:1.5;letter-spacing:-.01em;max-width:34em}
+html[lang="ar"] .ab-fr p{line-height:1.8;letter-spacing:0}
+.ab-past{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
+.ab-past small{font-size:12px;opacity:.6}
+.ab-past ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ab-past li{padding:4px 8px 3px;border:1px solid var(--ab-rule);font:500 11px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+html[lang="ar"] .ab-past li{letter-spacing:0;font-size:12px}
+.ab-li{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font:600 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ab-ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.ab-li:hover{color:var(--violet)}
+.ab-li svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.6}
+html[dir="rtl"] .ab-li svg{transform:scaleX(-1)}
 
-/* values */
-.ab-vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ab-val{background:var(--cc);color:var(--k,var(--violet-deep));border-radius:26px;padding:26px 24px 28px;min-height:290px;display:flex;flex-direction:column;transition:transform .5s var(--spring)}
-.ab-val:nth-child(odd){rotate:-1.2deg}.ab-val:nth-child(even){rotate:1.2deg}
-.ab-val:hover{transform:translateY(-8px) rotate(0)}
-.ab-val .ab-vn{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(56px,5.4vw,90px);line-height:.85;unicode-bidi:isolate}
-.ab-val h3{margin:auto 0 8px;font-family:var(--f-exp);font-weight:900;font-size:18px;line-height:1.15;letter-spacing:0}
-.ab-val p{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
-.ab-val.dk p{color:rgba(255,255,255,.85)}
-html[lang="ar"] .ab-val h3{font-family:"Alexandria",sans-serif}
+/* 6 · values: pinned statement + numbered list */
+.ab-stmt{position:relative;padding-block:clamp(96px,12vw,180px)}
+.ab-stmt.ab-pin{height:270vh;padding:0}
+.ab-stk{display:grid;place-items:center;text-align:center}
+.ab-pin .ab-stk{position:sticky;top:0;height:100vh;height:100svh}
+.ab-st{margin:0;padding-inline:var(--ab-pad);font-family:var(--ab-c);font-weight:900;font-size:clamp(54px,11.4vw,196px);line-height:.88;text-transform:uppercase;letter-spacing:-.005em}
+.ab-st>span{display:block;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.ab-pin .ab-st>span:not(.on){opacity:.1;transform:translateY(.12em)}
+.ab-st mark{display:inline-block;margin-top:.06em;padding:.06em .1em 0;color:inherit;background:linear-gradient(var(--chartreuse),var(--chartreuse)) no-repeat 0 0/100% 100%;color:var(--ab-ink);transition:background-size .7s var(--ease) .15s,color .4s .2s}
+html[dir="rtl"] .ab-st mark{background-position:100% 0}
+.ab-pin .ab-st>span:not(.on) mark{background-size:0% 100%;color:#fff}
+html[lang="ar"] .ab-st{font-family:"Alexandria",sans-serif;font-size:clamp(40px,7.6vw,128px);line-height:1.3}
+html[lang="ar"] .ab-st mark{padding:0 .14em .06em}
+.ab-vals{padding-bottom:clamp(88px,10vw,160px)}
+.ab-vlist{list-style:none;margin:clamp(48px,5vw,80px) 0 0;padding:0;border-bottom:1px solid var(--ab-rule)}
+.ab-vlist li{display:grid;grid-template-columns:clamp(56px,8vw,140px) minmax(0,1.1fr) minmax(0,1fr);gap:10px clamp(20px,3vw,48px);align-items:baseline;padding-block:clamp(22px,2.6vw,36px);border-top:1px solid var(--ab-rule)}
+.ab-vn{font-family:var(--ab-c);font-weight:300;font-size:clamp(28px,2.4vw,40px);line-height:1;color:var(--chartreuse)}
+.ab-vlist h3{margin:0;font-family:var(--ab-c);font-weight:300;font-size:clamp(34px,3.6vw,60px);line-height:.95;letter-spacing:-.01em}
+html[lang="ar"] .ab-vlist h3{font-family:"Alexandria",sans-serif;font-size:clamp(24px,2.4vw,36px);line-height:1.35}
+.ab-vlist p{margin:0;font-size:16px;line-height:1.5;opacity:.78;max-width:30em}
+html[lang="ar"] .ab-vlist p{line-height:1.8}
 
-/* two paths */
-.ab-paths-sec{padding-bottom:clamp(80px,9vw,140px)}
-.ab-paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.8vw,26px)}
-.ab-path{position:relative;display:flex;flex-direction:column;min-height:clamp(380px,32vw,480px);padding:clamp(26px,3vw,44px);border-radius:calc(var(--ab-r) + 6px);overflow:hidden;text-decoration:none;background:var(--c);color:var(--k);transition:transform .5s var(--spring),box-shadow .5s}
-.ab-path:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(73,16,139,.7)}
-.ab-path .ab-chip{align-self:flex-start;position:relative;z-index:1}
-.ab-path h3{position:relative;z-index:1;margin:22px 0 0;max-width:7.5em;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(46px,4.6vw,80px);line-height:.88;text-transform:uppercase}
-.ab-path h3 i{display:block;font-style:normal;font-weight:300}
-html[lang="ar"] .ab-path h3{font-family:"Alexandria",sans-serif;font-size:clamp(32px,3.4vw,56px);line-height:1.2;text-transform:none}
-.ab-path p{position:relative;z-index:1;margin:16px 0 0;max-width:24em;font-size:clamp(15px,1.2vw,18px);line-height:1.45;font-weight:500}
-.ab-path .ab-go{position:relative;z-index:1;margin-top:auto;align-self:flex-start;display:inline-flex;padding:11px 16px 8px;border-radius:8px;background:var(--gb);color:var(--gc);font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(22px,1.95vw,28px);line-height:1;text-transform:uppercase;transition:background .3s,color .3s}
-.ab-path:hover .ab-go{background:var(--guppie);color:var(--ink)}
-@media (min-width:992px){.ab-path p{max-width:min(24em,calc(100% - clamp(170px,17vw,260px)))}}
-.ab-path .ab-pimg{position:absolute;inset-inline-end:clamp(20px,2.4vw,36px);bottom:clamp(20px,2.4vw,36px);width:clamp(110px,11vw,170px);aspect-ratio:4/5;border-radius:20px;border:5px solid #fff;rotate:5deg;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
-html[dir="rtl"] .ab-path .ab-pimg{rotate:-5deg}
-.ab-path .ab-pimg.b{inset-inline-end:clamp(96px,9.4vw,146px);bottom:clamp(70px,7vw,110px);rotate:-6deg;width:clamp(90px,8.6vw,132px)}
-html[dir="rtl"] .ab-path .ab-pimg.b{rotate:6deg}
+/* 7 · two paths: "let's talk" photo band + two clickable halves */
+.ab-talk{position:relative;min-height:clamp(340px,42vw,620px);display:flex;align-items:center;overflow:hidden;background:var(--ab-cr);color:var(--ab-ink)}
+.ab-talk .ph{position:absolute;inset:0;background-position:70% 30%}
+.ab-talk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ab-cr) 0%,rgba(246,242,234,.92) 30%,rgba(246,242,234,0) 62%)}
+html[dir="rtl"] .ab-talk::before{background:linear-gradient(270deg,var(--ab-cr) 0%,rgba(246,242,234,.92) 30%,rgba(246,242,234,0) 62%)}
+html[dir="rtl"] .ab-talk .ph{transform:scaleX(-1)}
+.ab-talk .ab-w{position:relative;z-index:2;width:100%}
+.ab-talk .ab-lt{font-size:clamp(56px,7.6vw,128px);max-width:6.5em}
+.ab-talk .ab-lt i{font-style:italic}
+html[lang="ar"] .ab-talk .ab-lt{font-size:clamp(40px,5vw,84px);font-style:normal}
+html[lang="ar"] .ab-talk .ab-lt i{font-style:normal}
+.ab-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab-half{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,13vw,200px);grid-template-rows:1fr auto;gap:28px clamp(20px,3vw,48px);min-height:clamp(440px,40vw,600px);padding:clamp(40px,4.5vw,72px) var(--ab-pad) clamp(28px,3vw,44px);text-decoration:none;color:var(--k);background:var(--c);overflow:hidden}
+.ab-half .ab-cap{opacity:.8}
+.ab-half h3{margin:18px 0 0;font-family:var(--ab-c);font-weight:300;font-size:clamp(48px,5.2vw,92px);line-height:.92;letter-spacing:-.01em}
+.ab-half h3 b,.ab-half h3 i{font-style:normal;font-weight:300}
+html[lang="ar"] .ab-half h3{font-family:"Alexandria",sans-serif;font-size:clamp(34px,3.8vw,62px);line-height:1.3}
+.ab-half p{margin:20px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:24em;opacity:.88}
+html[lang="ar"] .ab-half p{line-height:1.8}
+.ab-pimg{width:100%;aspect-ratio:3/4;align-self:start;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.ab-half:hover .ab-pimg{transform:scale(1.04)}
+.ab-go{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid currentColor;font-family:var(--ab-c);font-weight:900;font-size:clamp(24px,2.4vw,38px);line-height:1;text-transform:uppercase}
+html[lang="ar"] .ab-go{font-family:"Alexandria",sans-serif;font-weight:500;font-size:clamp(20px,1.8vw,26px)}
+.ab-go svg{width:clamp(48px,5vw,80px);height:auto;fill:none;stroke:currentColor;stroke-width:2;transition:transform .45s var(--ease)}
+html[dir="rtl"] .ab-go svg{transform:scaleX(-1)}
+.ab-half:hover .ab-go svg{transform:translateX(10px)}
+html[dir="rtl"] .ab-half:hover .ab-go svg{transform:scaleX(-1) translateX(10px)}
 
-@media (max-width:991px){
-  .ab-hgrid{grid-template-columns:1fr}
-  .ab-hside{max-width:560px}
-  .ab-mv{grid-template-columns:1fr}
-  .ab-team{min-height:58vw}
-  .ab-fgrid{grid-template-columns:1fr 1fr}
-  .ab-vgrid{grid-template-columns:1fr 1fr}
-  .ab-paths{grid-template-columns:1fr}
-  .ab-tl{grid-template-columns:1fr 1fr;gap:36px 24px}
-  .ab-tl li::before{display:none}
+/* tablet */
+@media (max-width:1000px){
+  .ab-mv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ab-mvt{grid-column:1/-1;order:-1;padding-inline:var(--ab-pad)}
+  .ab-col{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .ab-col .ph{aspect-ratio:4/5;min-height:0}
+  .ab-ed,.ab-fs{grid-template-columns:minmax(0,1fr)}
+  .ab-fhead{position:static}
+  .ab-nums,.ab-tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-tl{row-gap:40px}
+  .ab-paths{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:700px){
-  .ab-hero{padding-top:110px}
-  .ab-round{top:-34px;inset-inline-end:4px;width:104px}
-  .ab-round .ab-rc b{font-size:24px}
-  .ab-hnum{min-height:132px}
-  .ab-hnum:nth-child(2){margin-bottom:16px}
-  .ab-ptl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none;scroll-padding-inline:20px}
-  .ab-ptl::-webkit-scrollbar{display:none}
-  .ab-ptl li{flex:0 0 64%;scroll-snap-align:start}
-  .ab-ptl li::before{inset-inline-end:-14px}
-  .ab-fgrid,.ab-paths{grid-template-columns:1fr}
-  .ab-vgrid{grid-template-columns:1fr;gap:14px}
-  .ab-val{min-height:210px}
-  .ab-tl{grid-template-columns:1fr;gap:28px;padding-inline-start:30px}
-  .ab-tl li{padding-top:0}
-  .ab-tl li::after{top:6px;inset-inline-start:-30px}
-  .ab-tl li::before{display:block;top:6px;bottom:-34px;inset-inline-start:-23px;inset-inline-end:auto;width:2px;height:auto}
-  .ab-tl li:last-child::before{display:none}
-  .ab-path{min-height:400px}
-  .ab-path .ab-pimg{width:104px}
-  .ab-path .ab-pimg.b{width:90px;inset-inline-end:110px;bottom:58px}
-  .ab-path p{max-width:none}
+/* phone */
+@media (max-width:640px){
+  .ab-tags{gap:6px 14px}
+  .ab-tags .ab-cap{padding-inline:0;font-size:11px}
+  .ab-tags .ab-cap+.ab-cap{border:0}
+  .ab-h1{font-size:clamp(56px,19.5vw,110px)}
+  html[lang="ar"] .ab-h1{font-size:clamp(38px,11vw,56px)}
+  .ab-ptl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-ptl .ph{aspect-ratio:3/4}
+  .ab-pcap p{font-size:12.5px}
+  .ab-pcap h3{font-size:11px}
+  .ab-mv{grid-template-columns:minmax(0,1fr)}
+  .ab-col{grid-template-columns:1fr 1fr}
+  .ab-col.r{display:none}
+  .ab-vrow{grid-template-columns:minmax(0,1fr)}
+  .ab-nums{gap:36px 16px}
+  .ab-nums b{font-size:clamp(64px,20vw,96px)}
+  .ab-tl{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .ab-fr{grid-template-columns:minmax(0,1fr)}
+  .ab-fimg{width:min(100%,260px)}
+  .ab-st{font-size:clamp(46px,14.4vw,72px)}
+  html[lang="ar"] .ab-st{font-size:clamp(30px,8.8vw,46px)}
+  .ab-vlist li{grid-template-columns:44px minmax(0,1fr)}
+  .ab-vlist p{grid-column:2}
+  .ab-talk{min-height:420px;align-items:flex-end;padding-bottom:36px}
+  .ab-talk::before,html[dir="rtl"] .ab-talk::before{background:linear-gradient(0deg,var(--ab-cr) 0%,rgba(246,242,234,.9) 38%,rgba(246,242,234,0) 75%)}
+  .ab-half{grid-template-columns:minmax(0,1fr) 96px;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ab-ring{animation:none}
+  .ab-ptl .ph,.ab-pimg,.ab-go svg{transition:none}
 }
 </style>
 <script>window.__arx = Object.assign(window.__arx || {}, {
 "ab.b1":"تأسست في القاهرة",
 "ab.b2":"منذ [2023]",
 "ab.b3":"UGC · مصر والمنطقة",
-"ab.h":"<b>ناس حقيقيون</b> <i>يديرون الخلية.</i>",
+"ab.h":"<b>ناس حقيقيون يديرون</b> <i>الخلية.</i>",
 "ab.intro":"بدأت OG Bees بفكرة بسيطة: العلامات التجارية تحتاج فيديوهات تشبه الناس، والناس يصدّقون من يشبههم. اليوم نربط علامات من مصر والمنطقة بصنّاع محتوى حقيقيين، ونحاسب أنفسنا على النتائج.",
 "ab.meet":"تعرّف على المؤسسين",
 "ab.work":"اعمل معنا",
@@ -3255,6 +3316,7 @@ html[dir="rtl"] .ab-path .ab-pimg.b{rotate:6deg}
 "ab.v.p":"خلية تجد فيها كل علامة تجارية صانع المحتوى المناسب، ويحصل فيها كل صانع محتوى على أجر عادل وفي موعده.",
 "ab.mv.note":"[نفس صياغة التطبيق] مسودة: تُستبدل بنص الرسالة والرؤية كما هو في التطبيق.",
 "ab.tr.h":"<b>سجلّنا</b> <i>حتى الآن.</i>",
+"ab.tr.p":"منذ أول حملة ونحن نقيس كل شيء: المشاهدات والحفظ والزيارات والمبيعات. هذه هي الأرقام حتى اليوم.",
 "ab.tr.n1":"علامة تجارية عملت معنا",
 "ab.tr.n2":"صانع محتوى موثّق",
 "ab.tr.n3":"مشاهدة عضوية",
@@ -3283,6 +3345,11 @@ html[dir="rtl"] .ab-path .ab-pimg.b{rotate:6deg}
 "ab.f.past2":"عملت سابقًا مع",
 "ab.f.brand":"[علامة تجارية]",
 "ab.f.ok":"✓ بموافقة المؤسس",
+"ab.st.a":"لماذا تصنع إعلانات وأنت تستطيع أن تصنع محتوى؟",
+"ab.st.1":"لماذا تصنع إعلانات",
+"ab.st.2":"وأنت تستطيع",
+"ab.st.3":"أن تصنع",
+"ab.st.w":"محتوى",
 "ab.va.h":"<b>قيم</b> <i>نعمل بها.</i>",
 "ab.va1.h":"الحقيقي أهم من المثالي",
 "ab.va1.p":"بيوت حقيقية، أصوات حقيقية، تجارب حقيقية. هذا ما يصدّقه الناس.",
@@ -3303,162 +3370,200 @@ html[dir="rtl"] .ab-path .ab-pimg.b{rotate:6deg}
 "ab.pc.go":"انضم إلى الخلية ←"
 });</script>
 
-<!-- 1 · Hero -->
-<section class="ab-hero" id="ab-top">
-  <div class="wrap ab-hgrid">
-    <div class="ab-htxt">
-      <div class="ab-badges">
-        <span class="ab-chip dk"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg><span data-t="ab.b1">Founded in Cairo</span></span>
-        <span class="ab-chip" data-t="ab.b2">Since [2023]</span>
-        <span class="ab-chip lm" data-t="ab.b3">UGC · Egypt &amp; MENA</span>
-      </div>
-      <h1 class="ab-h1" data-th="ab.h"><b>Real people</b> <i>run the hive.</i></h1>
-      <p class="ab-intro" data-t="ab.intro">OG Bees started with a simple idea: brands need videos that look like people, and people trust people like them. Today we match brands in Egypt and MENA with real creators, and we hold ourselves to the results.</p>
-      <div class="ab-btns">
-        <button type="button" class="ci-btn dk" id="ab-meet" data-t="ab.meet">Meet the founders</button>
-        <a class="ci-btn lime" href="#book" data-route="book" data-t="ab.work">Work with us</a>
-      </div>
+<!-- 1 · Hero (violet block) -->
+<section class="ab-hero ab-vi" id="ab-top">
+  <div class="ab-w">
+    <div class="ab-tags">
+      <span class="ab-cap" data-t="ab.b1">Founded in Cairo</span>
+      <span class="ab-cap" data-t="ab.b2">Since [2023]</span>
+      <span class="ab-cap" data-t="ab.b3">UGC · Egypt &amp; MENA</span>
     </div>
-    <div class="ab-hside">
-      <div class="ab-hnum" style="--c:var(--chartreuse);--k:var(--violet-deep)"><b dir="ltr">100+</b><span data-t="ab.hn1">brands worked with us</span></div>
-      <div class="ab-hnum" style="--c:var(--violet);--k:#fff"><b dir="ltr">1,000+</b><span data-t="ab.hn2">vetted creators in the hive</span></div>
+    <h1 class="ab-h1" data-th="ab.h"><b>Real people run the</b> <i>hive.</i></h1>
+    <div class="ab-round" aria-hidden="true">
+      <svg class="ab-ring" viewBox="0 0 120 120"><defs><path id="ab-circ" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><circle cx="60" cy="60" r="59"/><text><textPath href="#ab-circ" textLength="310" lengthAdjust="spacing" data-t="ab.ring">Made in Egypt ✦ Real creators ✦ Real results ✦ </textPath></text></svg>
+      <div class="ab-rc"><span data-t="ab.ring.c">Since</span><b dir="ltr">[2023]</b></div>
+    </div>
+    <p class="ab-intro" data-t="ab.intro">OG Bees started with a simple idea: brands need videos that look like people, and people trust people like them. Today we match brands in Egypt and MENA with real creators, and we hold ourselves to the results.</p>
+    <div class="ab-btns">
+      <button type="button" class="ab-btn" id="ab-meet" data-t="ab.meet">Meet the founders</button>
+      <a class="ab-btn lm" href="#book" data-route="book" data-t="ab.work">Work with us</a>
+    </div>
+    <div class="ab-hnums">
+      <div><b dir="ltr">100+</b><span class="ab-cap" data-t="ab.hn1">brands worked with us</span></div>
+      <div><b dir="ltr">1,000+</b><span class="ab-cap" data-t="ab.hn2">vetted creators in the hive</span></div>
     </div>
   </div>
-  <div class="wrap ab-ptlw">
-      <div class="ab-round" aria-hidden="true">
-        <svg class="ab-ring" viewBox="0 0 120 120"><defs><path id="ab-circ" d="M60,60 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#ab-circ" textLength="322" lengthAdjust="spacing" data-t="ab.ring">Made in Egypt ✦ Real creators ✦ Real results ✦ </textPath></text></svg>
-        <div class="ab-rc"><span data-t="ab.ring.c">Since</span><b dir="ltr">[2023]</b></div>
-      </div>
-    <ol class="ab-ptl" aria-label="OG Bees timeline">
-      <li><span class="ab-yr">[2023]</span><i class="ph ph0"></i><h3 data-t="ab.p1.h">The first campaign</h3><p data-t="ab.p1.p">Three founders, one brand and [12] videos filmed in real homes.</p></li>
-      <li><span class="ab-yr">[2024]</span><i class="ph sp8"></i><h3 data-t="ab.p2.h">The hive grows</h3><p data-t="ab.p2.p">[500]+ creators, each one reviewed by a person on our team.</p></li>
-      <li><span class="ab-yr">[2025]</span><i class="ph ph19"></i><h3 data-t="ab.p3.h">100+ brands</h3><p data-t="ab.p3.p">From restaurants to apps, with an in-house production and QC team.</p></li>
-      <li><span class="ab-yr">[2026]</span><i class="ph ph24"></i><h3 data-t="ab.p4.h">The creator app</h3><p data-t="ab.p4.p">Campaigns, payments and ratings in one place.</p></li>
-    </ol>
-  </div>
+  <!-- photo timeline: a full-bleed strip; it is a grid, so in Arabic (dir=rtl) the years run right to left -->
+  <ol class="ab-ptl" aria-label="OG Bees timeline">
+    <li><i class="ph ph0"></i><div class="ab-pcap"><span class="ab-yr" dir="ltr">[2023]</span><h3 data-t="ab.p1.h">The first campaign</h3><p data-t="ab.p1.p">Three founders, one brand and [12] videos filmed in real homes.</p></div></li>
+    <li><i class="ph sp8"></i><div class="ab-pcap"><span class="ab-yr" dir="ltr">[2024]</span><h3 data-t="ab.p2.h">The hive grows</h3><p data-t="ab.p2.p">[500]+ creators, each one reviewed by a person on our team.</p></div></li>
+    <li><i class="ph ph19"></i><div class="ab-pcap"><span class="ab-yr" dir="ltr">[2025]</span><h3 data-t="ab.p3.h">100+ brands</h3><p data-t="ab.p3.p">From restaurants to apps, with an in-house production and QC team.</p></div></li>
+    <li><i class="ph ph25"></i><div class="ab-pcap"><span class="ab-yr" dir="ltr">[2026]</span><h3 data-t="ab.p4.h">The creator app</h3><p data-t="ab.p4.p">Campaigns, payments and ratings in one place.</p></div></li>
+  </ol>
 </section>
 
 <!-- 2 · Ribbon -->
-<div class="ab-ribsec" aria-hidden="true">
-  <div class="wk-rib"><div class="wk-rib-row" data-dup>
-    <span data-t="ab.r1">Real creators</span><i>✦</i><span data-t="ab.r2">Real results</span><i>✦</i><span data-t="ab.r3">Made in Egypt</span><i>✦</i><span data-t="ab.r4">Paid on time</span><i>✦</i><span data-t="ab.r5">No fake views</span><i>✦</i>
-    <span data-t="ab.r1">Real creators</span><i>✦</i><span data-t="ab.r2">Real results</span><i>✦</i><span data-t="ab.r3">Made in Egypt</span><i>✦</i><span data-t="ab.r4">Paid on time</span><i>✦</i><span data-t="ab.r5">No fake views</span><i>✦</i>
-  </div></div>
-</div>
+<div class="wk-rib ab-rib" aria-hidden="true"><div class="wk-rib-row" data-dup>
+  <span data-t="ab.r1">Real creators</span><i>✦</i><span data-t="ab.r2">Real results</span><i>✦</i><span data-t="ab.r3">Made in Egypt</span><i>✦</i><span data-t="ab.r4">Paid on time</span><i>✦</i><span data-t="ab.r5">No fake views</span><i>✦</i>
+  <span data-t="ab.r1">Real creators</span><i>✦</i><span data-t="ab.r2">Real results</span><i>✦</i><span data-t="ab.r3">Made in Egypt</span><i>✦</i><span data-t="ab.r4">Paid on time</span><i>✦</i><span data-t="ab.r5">No fake views</span><i>✦</i>
+</div></div>
 
-<!-- 3 · Mission & vision -->
-<section class="sec ab-mvsec"><div class="wrap ab-mv">
-  <div class="ab-team rv"><i class="ph ph18"></i><span class="ab-chip" data-t="ab.team">The OG Bees team · Cairo</span><span class="ab-chip lm" data-t="ab.team2">✓ In-house team, no middlemen</span></div>
-  <div class="ab-mvtxt">
-    <span class="lab" data-t="ab.mv.eb">Why we exist</span>
-    <h2 class="wk-h" data-th="ab.mv.h"><b>Mission</b> <i>&amp; vision.</i></h2>
-    <div class="ab-mvc rv" style="--c:var(--violet-deep);--k:#fff"><span class="ab-mvl" data-t="ab.m.l">Our mission</span><p data-t="ab.m.p">Help brands in Egypt and MENA grow with real content from real people, and help creators earn from what they love doing.</p></div>
-    <div class="ab-mvc rv d1" style="--c:var(--chartreuse);--k:var(--violet-deep)"><span class="ab-mvl" data-t="ab.v.l">Our vision</span><p data-t="ab.v.p">A hive where every brand finds the right creator, and every creator is paid fairly and on time.</p></div>
+<!-- 3 · Mission & vision (warm off-white; photo collages bleed to both edges) -->
+<section class="ab-cr ab-mv">
+  <div class="ab-col" aria-hidden="true">
+    <i class="ph ph18"><span class="ab-tag" data-t="ab.team">The OG Bees team · Cairo</span></i>
+    <i class="ph ph11"><span class="ab-tag lm" data-t="ab.team2">✓ In-house team, no middlemen</span></i>
+  </div>
+  <div class="ab-mvt">
+    <div class="ab-eyebrow"><span class="ab-cap" data-t="ab.mv.eb">Why we exist</span><h2 class="ab-cap" data-th="ab.mv.h"><b>Mission</b> <i>&amp; vision.</i></h2></div>
+    <span class="ab-cap ab-mvl" data-t="ab.m.l">Our mission</span>
+    <p class="ab-big rv" data-t="ab.m.p">Help brands in Egypt and MENA grow with real content from real people, and help creators earn from what they love doing.</p>
+    <div class="ab-vrow rv">
+      <span class="ab-cap ab-mvl" data-t="ab.v.l">Our vision</span>
+      <p class="ab-sm" data-t="ab.v.p">A hive where every brand finds the right creator, and every creator is paid fairly and on time.</p>
+    </div>
     <p class="ab-note" data-t="ab.mv.note">[Same wording as the app] Draft: replace with the mission and vision text exactly as it reads in the app.</p>
   </div>
-</div></section>
-
-<!-- 4 · Track record -->
-<section class="sec band jg ab-track"><div class="wrap">
-  <div class="wk-head"><h2 class="wk-h light" data-th="ab.tr.h"><b>The track record</b> <i>so far.</i></h2></div></div>
-  <div class="wrap nums">
-    <div class="num rv"><b dir="ltr">100+</b><span data-t="ab.tr.n1">brands worked with us</span></div>
-    <div class="num rv d1"><b dir="ltr">1,000+</b><span data-t="ab.tr.n2">vetted creators</span></div>
-    <div class="num rv d2"><b dir="ltr">33M+</b><span data-t="ab.tr.n3">organic views delivered</span></div>
-    <div class="num rv d3"><b dir="ltr">60+</b><span data-t="ab.tr.n4">campaigns delivered</span></div>
-  </div>
-  <div class="wrap">
-    <ol class="ab-tl">
-      <li class="rv"><b>[2023]</b><h3 data-t="ab.t1.h">Day one</h3><p data-t="ab.t1.p">OG Bees opens in Cairo and runs its first UGC campaign.</p></li>
-      <li class="rv d1"><b>[2024]</b><h3 data-t="ab.t2.h">Two layers of QC</h3><p data-t="ab.t2.p">Every video is checked twice before it reaches the brand.</p></li>
-      <li class="rv d2"><b>[2025]</b><h3 data-t="ab.t3.h">100+ brands</h3><p data-t="ab.t3.p">We pass 100 brands and 33M organic views.</p></li>
-      <li class="rv d3"><b>[2026]</b><h3 data-t="ab.t4.h">The app &amp; MENA</h3><p data-t="ab.t4.p">The creator app launches and we grow across MENA.</p></li>
-    </ol>
-    <p class="wk-note" data-t="ab.tr.note">Totals across all OG Bees campaigns. Years and milestones in brackets wait for the team to confirm.</p>
+  <div class="ab-col r" aria-hidden="true">
+    <i class="ph ph16"></i>
+    <i class="ph sp9"></i>
   </div>
 </section>
 
-<!-- 5 · Founders -->
-<section class="sec ab-fsec" id="ab-founders"><div class="wrap">
-  <div class="wk-head"><h2 class="wk-h" data-th="ab.f.h"><b>Meet</b> <i>the founders.</i></h2><span class="wk-pill o" data-t="ab.f.pill">[Shown with each founder's approval]</span></div>
-  <div class="ab-fgrid">
-    <article class="ab-fc rv" style="--cc:var(--chartreuse)">
-      <div class="ab-fimg"><i class="ph ph21"></i><span class="ab-chip" data-t="ab.f.ok">✓ Approved by founder</span></div>
-      <div class="ab-fb"><span class="ab-role" data-t="ab.f1.r">[Co-founder &amp; CEO]</span><h3 data-t="ab.f1.n">[Founder name]</h3>
+<!-- 4 · Track record (dark) -->
+<section class="ab-blk ab-dk ab-trk"><div class="ab-w">
+  <div class="ab-ed">
+    <h2 class="ab-lt" data-th="ab.tr.h"><b>The track record</b> <i>so far.</i></h2>
+    <p class="ab-sm" data-t="ab.tr.p">Since the first campaign we have measured everything: views, saves, visits and sales. These are the totals so far.</p>
+  </div>
+  <div class="ab-nums">
+    <div class="rv"><b dir="ltr">100+</b><span class="ab-cap" data-t="ab.tr.n1">brands worked with us</span></div>
+    <div class="rv d1"><b dir="ltr">1,000+</b><span class="ab-cap" data-t="ab.tr.n2">vetted creators</span></div>
+    <div class="rv d2"><b dir="ltr">33M+</b><span class="ab-cap" data-t="ab.tr.n3">organic views delivered</span></div>
+    <div class="rv d3"><b dir="ltr">60+</b><span class="ab-cap" data-t="ab.tr.n4">campaigns delivered</span></div>
+  </div>
+  <!-- timeline: a grid row, so in Arabic the years run right to left -->
+  <ol class="ab-tl">
+    <li class="rv"><b dir="ltr">[2023]</b><h3 data-t="ab.t1.h">Day one</h3><p data-t="ab.t1.p">OG Bees opens in Cairo and runs its first UGC campaign.</p></li>
+    <li class="rv d1"><b dir="ltr">[2024]</b><h3 data-t="ab.t2.h">Two layers of QC</h3><p data-t="ab.t2.p">Every video is checked twice before it reaches the brand.</p></li>
+    <li class="rv d2"><b dir="ltr">[2025]</b><h3 data-t="ab.t3.h">100+ brands</h3><p data-t="ab.t3.p">We pass 100 brands and 33M organic views.</p></li>
+    <li class="rv d3"><b dir="ltr">[2026]</b><h3 data-t="ab.t4.h">The app &amp; MENA</h3><p data-t="ab.t4.p">The creator app launches and we grow across MENA.</p></li>
+  </ol>
+  <p class="ab-note" data-t="ab.tr.note">Totals across all OG Bees campaigns. Years and milestones in brackets wait for the team to confirm.</p>
+</div></section>
+
+<!-- 5 · Founders (alice; ecosystem-style list) -->
+<section class="ab-blk ab-al" id="ab-founders"><div class="ab-w ab-fs">
+  <div class="ab-fhead">
+    <h2 class="ab-lt" data-th="ab.f.h"><b>Meet</b> <i>the founders.</i></h2>
+    <p class="ab-note" data-t="ab.f.pill">[Shown with each founder's approval]</p>
+  </div>
+  <ul class="ab-flist">
+    <li class="ab-fr rv">
+      <div class="ab-fimg"><i class="ph ph21"></i><span class="ab-tag" data-t="ab.f.ok">✓ Approved by founder</span></div>
+      <div>
+        <span class="ab-cap ab-role" data-t="ab.f1.r">[Co-founder &amp; CEO]</span>
+        <h3 data-t="ab.f1.n">[Founder name]</h3>
         <p data-t="ab.f1.p">[Short bio: background in marketing and brands, and why they started OG Bees.]</p>
         <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <a class="bt bt-sec ab-li" data-li="https://www.linkedin.com/in/[founder-1]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a class="ab-li" data-li="https://www.linkedin.com/in/[founder-1]" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
       </div>
-    </article>
-    <article class="ab-fc rv d1" style="--cc:var(--orchid)">
-      <div class="ab-fimg"><i class="ph ph22"></i><span class="ab-chip" data-t="ab.f.ok">✓ Approved by founder</span></div>
-      <div class="ab-fb"><span class="ab-role" data-t="ab.f2.r">[Co-founder &amp; Creative Director]</span><h3 data-t="ab.f2.n">[Founder name]</h3>
+    </li>
+    <li class="ab-fr rv">
+      <div class="ab-fimg"><i class="ph ph22"></i><span class="ab-tag" data-t="ab.f.ok">✓ Approved by founder</span></div>
+      <div>
+        <span class="ab-cap ab-role" data-t="ab.f2.r">[Co-founder &amp; Creative Director]</span>
+        <h3 data-t="ab.f2.n">[Founder name]</h3>
         <p data-t="ab.f2.p">[Short bio: years in content and ads, and how she picks creators.]</p>
         <div class="ab-past"><small data-t="ab.f.past2">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <a class="bt bt-sec ab-li" data-li="https://www.linkedin.com/in/[founder-2]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a class="ab-li" data-li="https://www.linkedin.com/in/[founder-2]" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
       </div>
-    </article>
-    <article class="ab-fc rv d2" style="--cc:var(--sky)">
-      <div class="ab-fimg"><i class="ph ph13"></i><span class="ab-chip" data-t="ab.f.ok">✓ Approved by founder</span></div>
-      <div class="ab-fb"><span class="ab-role" data-t="ab.f3.r">[Co-founder &amp; COO]</span><h3 data-t="ab.f3.n">[Founder name]</h3>
+    </li>
+    <li class="ab-fr rv">
+      <div class="ab-fimg"><i class="ph ph13"></i><span class="ab-tag" data-t="ab.f.ok">✓ Approved by founder</span></div>
+      <div>
+        <span class="ab-cap ab-role" data-t="ab.f3.r">[Co-founder &amp; COO]</span>
+        <h3 data-t="ab.f3.n">[Founder name]</h3>
         <p data-t="ab.f3.p">[Short bio: runs production, QC and creator payments.]</p>
         <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <!-- no LinkedIn link yet: data-li is empty, so the button is removed (ticket rule) -->
-        <a class="bt bt-sec ab-li" data-li="" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <!-- no LinkedIn link yet: data-li is empty, so the link is removed (ticket rule) -->
+        <a class="ab-li" data-li="" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
       </div>
-    </article>
-  </div>
+    </li>
+  </ul>
 </div></section>
 
-<!-- 6 · Values -->
-<section class="sec ab-vsec"><div class="wrap">
-  <div class="wk-head"><h2 class="wk-h" data-th="ab.va.h"><b>What we</b> <i>stand for.</i></h2></div>
-  <div class="ab-vgrid">
-    <article class="ab-val rv" style="--cc:var(--chartreuse)"><span class="ab-vn" dir="ltr">01</span><h3 data-t="ab.va1.h">Real over perfect</h3><p data-t="ab.va1.p">Real homes, real voices, real tries. That is what people believe.</p></article>
-    <article class="ab-val rv d1" style="--cc:var(--orchid)"><span class="ab-vn" dir="ltr">02</span><h3 data-t="ab.va2.h">Clear, always</h3><p data-t="ab.va2.p">Clear pricing before we start, honest reports after we post. No surprises.</p></article>
-    <article class="ab-val rv d2" style="--cc:var(--sky)"><span class="ab-vn" dir="ltr">03</span><h3 data-t="ab.va3.h">Fair to creators</h3><p data-t="ab.va3.p">Clear terms, payment on time and respect for every creator's style.</p></article>
-    <article class="ab-val rv d3" style="--cc:var(--guppie)"><span class="ab-vn" dir="ltr">04</span><h3 data-t="ab.va4.h">Results first</h3><p data-t="ab.va4.p">We measure what matters to the brand: sales, visits and cost, not just likes.</p></article>
+<!-- 6 · Values (dark): pinned statement that builds line by line, then the 4 values -->
+<section class="ab-dk">
+  <div class="ab-stmt" id="ab-stmt">
+    <div class="ab-stk">
+      <h2 class="ab-st">
+        <span data-t="ab.st.1">Why make ads</span>
+        <span data-t="ab.st.2">when you can</span>
+        <span><span data-t="ab.st.3">make</span> <mark data-t="ab.st.w">content</mark></span>
+      </h2>
+    </div>
   </div>
-</div></section>
+  <div class="ab-w ab-vals">
+    <h2 class="ab-lt" data-th="ab.va.h"><b>What we</b> <i>stand for.</i></h2>
+    <ol class="ab-vlist">
+      <li class="rv"><span class="ab-vn" dir="ltr">01</span><h3 data-t="ab.va1.h">Real over perfect</h3><p data-t="ab.va1.p">Real homes, real voices, real tries. That is what people believe.</p></li>
+      <li class="rv"><span class="ab-vn" dir="ltr">02</span><h3 data-t="ab.va2.h">Clear, always</h3><p data-t="ab.va2.p">Clear pricing before we start, honest reports after we post. No surprises.</p></li>
+      <li class="rv"><span class="ab-vn" dir="ltr">03</span><h3 data-t="ab.va3.h">Fair to creators</h3><p data-t="ab.va3.p">Clear terms, payment on time and respect for every creator's style.</p></li>
+      <li class="rv"><span class="ab-vn" dir="ltr">04</span><h3 data-t="ab.va4.h">Results first</h3><p data-t="ab.va4.p">We measure what matters to the brand: sales, visits and cost, not just likes.</p></li>
+    </ol>
+  </div>
+</section>
 
-<!-- 7 · Two paths -->
-<section class="sec ab-paths-sec"><div class="wrap">
-  <div class="wk-head"><h2 class="wk-h" data-th="ab.pa.h"><b>Two ways</b> <i>into the hive.</i></h2></div>
+<!-- 7 · Two paths: "let's talk" photo band + two clickable halves -->
+<section class="ab-pa">
+  <div class="ab-talk"><i class="ph ph23" aria-hidden="true"></i>
+    <div class="ab-w"><h2 class="ab-lt" data-th="ab.pa.h"><b>Two ways</b> <i>into the hive.</i></h2></div>
+  </div>
   <div class="ab-paths">
-    <a class="ab-path rv" href="#book" data-route="book" style="--c:var(--violet-deep);--k:#fff;--gb:var(--chartreuse);--gc:var(--ink)">
-      <span class="ab-chip lm" data-t="ab.pb.eb">For brands</span>
-      <h3 data-th="ab.pb.h"><b>Videos</b> <i>that sell.</i></h3>
-      <p data-t="ab.pb.p">Book a call with our team and we'll suggest the right creators and ideas for your goal.</p>
-      <span class="ab-go" data-t="ab.pb.go">Work with us →</span>
-      <i class="ph sp1 ab-pimg b" aria-hidden="true"></i><i class="ph sp5 ab-pimg" aria-hidden="true"></i>
+    <a class="ab-half" href="#book" data-route="book" style="--c:var(--violet);--k:#fff">
+      <div><span class="ab-cap" data-t="ab.pb.eb">For brands</span><h3 data-th="ab.pb.h"><b>Videos</b> <i>that sell.</i></h3><p data-t="ab.pb.p">Book a call with our team and we'll suggest the right creators and ideas for your goal.</p></div>
+      <i class="ph sp5 ab-pimg" aria-hidden="true"></i>
+      <div class="ab-go"><span data-t="ab.pb.go">Work with us →</span><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M2 20h74M58 3l18 17-18 17"/></svg></div>
     </a>
-    <a class="ab-path rv d1" href="#creators" data-route="creators" id="ab-crpath" style="--c:var(--chartreuse);--k:var(--violet-deep);--gb:var(--violet-deep);--gc:#fff">
-      <span class="ab-chip dk" data-t="ab.pc.eb">For creators</span>
-      <h3 data-th="ab.pc.h"><b>Earn</b> <i>in your style.</i></h3>
-      <p data-t="ab.pc.p">Download the app, build your profile and get campaigns that fit your niche, paid on time.</p>
-      <span class="ab-go" data-t="ab.pc.go">Join the hive →</span>
-      <i class="ph sp6 ab-pimg b" aria-hidden="true"></i><i class="ph sp10 ab-pimg" aria-hidden="true"></i>
+    <a class="ab-half" href="#creators" data-route="creators" id="ab-crpath" style="--c:var(--chartreuse);--k:var(--ab-ink)">
+      <div><span class="ab-cap" data-t="ab.pc.eb">For creators</span><h3 data-th="ab.pc.h"><b>Earn</b> <i>in your style.</i></h3><p data-t="ab.pc.p">Download the app, build your profile and get campaigns that fit your niche, paid on time.</p></div>
+      <i class="ph sp6 ab-pimg" aria-hidden="true"></i>
+      <div class="ab-go"><span data-t="ab.pc.go">Join the hive →</span><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M2 20h74M58 3l18 17-18 17"/></svg></div>
     </a>
   </div>
-</div></section>
+</section>
 
 <script>(function(){
   var root = document.querySelector('[data-view="about"]'); if(!root) return;
   /* Meet the founders: scroll inside the page (the hash is the router) */
   var meet = root.querySelector("#ab-meet");
   if(meet) meet.addEventListener("click", function(){ if(window.ogbScrollTo) ogbScrollTo("ab-founders"); });
-  /* Creators card: For Creators page, opened at its Download section */
+  /* Creators half: For Creators page, opened at its Download section */
   var cr = root.querySelector("#ab-crpath");
   if(cr) cr.addEventListener("click", function(e){ if(!window.ogbGo) return; e.preventDefault(); ogbGo("creators", "cr-download"); });
   /* LinkedIn: shown only when the founder has a link (ticket rule) */
   root.querySelectorAll(".ab-li").forEach(function(a){
     var u = (a.getAttribute("data-li") || "").trim();
-    if(u){ a.setAttribute("href", u); a.setAttribute("aria-label", "LinkedIn: " + (a.closest(".ab-fb").querySelector("h3").textContent || "")); }
+    if(u){ a.setAttribute("href", u); var h = a.parentNode.querySelector("h3"); a.setAttribute("aria-label", "LinkedIn: " + (h ? h.textContent : "")); }
     else a.remove();
   });
+  /* pinned statement: lines light up one by one while the block scrolls past.
+     Without JS or with reduced motion the block is not pinned and every line is lit. */
+  var st = root.querySelector("#ab-stmt"), h2 = st && st.querySelector(".ab-st"), lines = h2 ? [].slice.call(h2.children) : [], tick = false;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lit(n){ lines.forEach(function(l, i){ l.classList.toggle("on", i < n); }); }
+  if(st && !reduce) st.classList.add("ab-pin"); else lit(lines.length);
+  function upd(){ tick = false; if(!st || reduce || root.hidden) return;
+    var r = st.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = -r.top / span;
+    lit(p < .08 ? 1 : p < .36 ? 2 : 3); }
+  addEventListener("scroll", function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
+  /* accessible name for the statement in the current language */
+  function aria(lang){ if(h2) h2.setAttribute("aria-label", lang === "ar" ? window.__arx["ab.st.a"] : "Why make ads when you can make content?"); }
+  aria(document.documentElement.lang);
+  addEventListener("ogb:route", function(e){ if(!e.detail) return; aria(e.detail.lang); if(e.detail.route === "about") upd(); });
 })();</script>
 </div>
-
 <div class="view" data-view="audit" hidden>
 <style>
 /* Free Audit (OGBEES-133). Prefix: au- */
