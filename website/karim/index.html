@@ -3445,6 +3445,11 @@ html[lang="ar"] .ab-frole{letter-spacing:0}
 
 /* Sadu-style hero: giant lines, a photo collage in between, text inverts where it crosses a photo */
 .ab-hero{padding:max(110px,8.4vw) 0 0}
+.ab-hstk{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ab-hstk .hs-st{position:absolute;width:var(--sw,170px);opacity:0;scale:.5;pointer-events:none;transition:opacity .4s ease,scale .6s cubic-bezier(.34,1.56,.64,1)}
+.ab-hstk .hs-st.on{opacity:1;scale:1}
+@media (max-width:900px){.ab-hstk{display:none}}
+
 .ab-sdh{position:relative;container-type:size;height:clamp(570px,61vw,950px);padding-inline:var(--ab-pad);text-align:start}
 .ab-sdc{position:absolute;inset:0;z-index:0}
 .ab-sdc .ph{position:absolute;overflow:hidden;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);aspect-ratio:4/5;border-radius:10px;translate:0 var(--py,0px);animation:abCard 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
@@ -3652,7 +3657,21 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
     <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:1;--y:21.0;--w:15;--s:0.16;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:16.5;--y:18.8;--w:15;--s:0.1;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp6" style="--x:32;--y:22.1;--w:16;--s:0.22;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp2" style="--x:48.5;--y:19.4;--w:15;--s:0.28;--i:3"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:64;--y:23.2;--w:15;--s:0.12;--i:4"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:80;--y:19.9;--w:15;--s:0.18;--i:5"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph19" style="--x:3;--y:44.8;--w:15;--s:0.2;--i:6"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp9" style="--x:19.5;--y:42.6;--w:15;--s:0.08;--i:7"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph22" style="--x:36.5;--y:45.9;--w:16;--s:0.24;--i:8"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph21" style="--x:55;--y:43.7;--w:15;--s:0.14;--i:9"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph sp4" style="--x:73;--y:41.6;--w:15;--s:0.26;--i:10"><b class="ab-hc" aria-hidden="true"></b></i></div>
     <h1 class="ab-h1" data-th="ab.h"><span class="ab-l">The OG Bees</span><span class="ab-l">is an Egyptian UGC agency</span><span class="ab-l">with real <em>Creators</em></span></h1>
     <p class="ab-intro ab-sdi" data-t="ab.intro">OG Bees started with a simple idea: brands need videos that look like people, and people trust people like them. Today we match brands in Egypt and MENA with real creators, and we hold ourselves to the results.</p>
+    <div class="ab-hstk" aria-hidden="true">
+      <span class="hs-st" style="--r:-6deg;--d:-1s;--sw:190px"><svg class="lt t-exp" data-en="real|people" data-ar="ناس|حقيقيون" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span>
+      <span class="hs-st" style="--r:5deg;--d:-1s;--sw:180px"><svg class="lt t-exp" data-en="made in|Egypt" data-ar="صُنع في|مصر" data-x="" style="--f:var(--pink);--o:#fff;--c:var(--chartreuse)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span>
+      <span class="hs-st" style="--r:-4deg;--d:-1s;--sw:180px"><svg class="lt t-exp" data-en="hello|hive!" data-ar="أهلاً|بالخلية!" data-x="heart" style="--f:var(--guppie);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span>
+      <span class="hs-st" style="--r:7deg;--d:-1s;--sw:170px"><svg class="lt t-exp" data-en="100+|brands" data-ar="+100|علامة" data-x="" style="--f:#fff;--o:var(--violet);--c:var(--pink)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span>
+    </div>
   </div>
+<script>(function(){ var root = document.querySelector('[data-view="about"]'), stk = root && root.querySelector(".ab-hstk"); if(!stk || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var els = [].slice.call(stk.children), spots = [[71,0],[79,-1],[87,1],[75,4],[83,4]], i = 0, last = -1;
+  function build(){ if(window.__ltBuild){ try{ __ltBuild(); window.__ltLayout && __ltLayout(); }catch(e){} } }
+  function step(){ if(root.hidden || !stk.offsetParent || innerWidth <= 900){ setTimeout(step, 1500); return; }
+    var el = els[i++ % els.length], s; do{ s = Math.floor(Math.random() * spots.length); }while(s === last);
+    last = s; el.style.left = spots[s][0] + "%"; el.style.top = spots[s][1] + "%"; el.style.setProperty("--r", (Math.random() * 20 - 10).toFixed(1) + "deg");
+    el.classList.add("on"); setTimeout(function(){ el.classList.remove("on"); }, 2600); setTimeout(step, 3300); }
+  setTimeout(build, 300); addEventListener("ogb:route", function(){ setTimeout(build, 60); }); setTimeout(step, 1800); })();</script>
   <div class="ab-w ab-ib">
     <div class="ab-btns hd-ctas">
       <a class="hd-btn hd-white" href="#creators" data-route="creators" id="ab-crbtn" data-t="ab.creator">Become a UGC creator</a>
