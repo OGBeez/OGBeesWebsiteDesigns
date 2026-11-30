@@ -3311,26 +3311,30 @@ html[lang="ar"] .ab-gnums span{letter-spacing:0;text-transform:none}
 .ab-sd3{text-align:end}
 html[lang="ar"] .ab-sdt{font-family:"Alexandria",sans-serif;font-weight:800;font-size:5vw;line-height:1.15;letter-spacing:0}
 html[lang="ar"] .ab-sdbot{font-size:5vw}
-/* Founders grid */
-.ab-fp{background:var(--violet);color:#fff;padding:clamp(80px,9vw,140px) 0 clamp(80px,9vw,140px)}
-.ab-fw{width:min(1180px,calc(100% - 2*var(--ab-pad)));margin:0 auto}
-.ab-fh{margin:0;font-family:var(--ab-c);font-weight:900;font-size:clamp(56px,6.6vw,110px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
-.ab-fnote{margin:14px 0 0;font-size:12px;opacity:.65}
-.ab-fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,5vw,80px) clamp(14px,1.3vw,24px);margin-top:clamp(40px,5vw,72px)}
+/* Founders grid: measured from pompandcircumstancepr.com/the-story @1440 (container 1062px = 73.75vw; 2 cols of square photos, 19px gap;
+   heading 68.6px; role 13.7px caps 72%; name 48px caps; bio 15.4px / 1.56; "Show More +") on a white background */
+.ab-fp{background:#fff;color:#191919;padding:100px 0 clamp(90px,8vw,130px)}
+.ab-fw{width:min(73.75vw,1180px);margin:0 auto}
+.ab-fh{margin:0;font-family:var(--f-exp);font-weight:700;font-size:4.76vw;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.ab-fnote{margin:10px 0 0;font-size:12px;color:rgba(25,25,25,.55)}
+.ab-fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 19px;margin-top:100px;align-items:start}
 .ab-fph{aspect-ratio:1;overflow:hidden}
 .ab-fph .ph{display:block;width:100%;height:100%;transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.ab-fc:hover .ab-fph .ph{transform:scale(1.04)}
-.ab-fc h3{margin:clamp(22px,2.4vw,36px) 0 0;font-family:var(--ab-c);font-weight:900;font-size:clamp(40px,4.4vw,72px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
-.ab-frole{display:block;margin-top:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--chartreuse)}
-.ab-fc p{margin:18px 0 0;max-width:34em;font-size:clamp(17px,1.35vw,21px);line-height:1.55}
-.ab-fmore .ab-past{margin-top:20px}.ab-fmore .ab-past small{color:rgba(255,255,255,.7)}.ab-fmore .ab-past li{border-color:rgba(255,255,255,.45);color:#fff}
-.ab-fmore .ab-li{color:#fff;border-color:#fff}
-.ab-fbtn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:0;border:0;background:none;color:#fff;font:400 clamp(17px,1.35vw,21px)/1 var(--f-body);cursor:pointer}
-.ab-fbtn i{font-style:normal;font-size:1.3em;line-height:1;transition:transform .3s}
+.ab-fc:hover .ab-fph .ph{transform:scale(1.03)}
+.ab-frole{display:block;margin-top:24px;font:500 13.7px/1.56 var(--f-body);letter-spacing:.02em;text-transform:uppercase;color:rgba(25,25,25,.72)}
+.ab-fc h3{margin:16px 0 0;font-family:var(--f-exp);font-weight:700;font-size:3.33vw;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase}
+.ab-fc p{margin:18px 0 0;max-width:489px;font:500 15.4px/1.56 var(--f-body);letter-spacing:-.01em}
+.ab-fmore>*:first-child{margin-top:18px}
+.ab-fmore .ab-past{margin-top:20px}.ab-fmore .ab-past small{color:rgba(25,25,25,.6)}.ab-fmore .ab-past li{border-color:rgba(25,25,25,.3);color:#191919}
+.ab-fmore .ab-li{color:#191919;border-color:#191919}
+.ab-fbtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:0;border:0;background:none;color:#191919;font:500 15.4px/1 var(--f-body);cursor:pointer}
+.ab-fbtn:hover{color:var(--violet)}
+.ab-fbtn i{font-style:normal;font-size:1.25em;line-height:1;transition:transform .3s}
 .ab-fbtn[aria-expanded="true"] i{transform:rotate(45deg)}
-html[lang="ar"] .ab-fh,html[lang="ar"] .ab-fc h3{font-family:"Alexandria",sans-serif;font-weight:800;text-transform:none;line-height:1.25}
-html[lang="ar"] .ab-fc p{line-height:1.85}
-@media (max-width:900px){.ab-fgrid{grid-template-columns:minmax(0,1fr)}.ab-sdt,.ab-sdbot{font-size:10vw}.ab-sdimgs{grid-template-columns:minmax(0,1fr)}.ab-sdimgs .ph+.ph{display:none}.ab-sdimgs .ph{border-radius:0}.ab-sdbot{flex-direction:column;gap:.3em}html[lang="ar"] .ab-sdt,html[lang="ar"] .ab-sdbot{font-size:8vw}}
+html[lang="ar"] .ab-fh,html[lang="ar"] .ab-fc h3{font-family:"Alexandria",sans-serif;font-weight:800;letter-spacing:0;text-transform:none;line-height:1.3}
+html[lang="ar"] .ab-fc p,html[lang="ar"] .ab-fbtn{font-family:"IBM Plex Sans Arabic","Alexandria",sans-serif;letter-spacing:0;line-height:1.85}
+html[lang="ar"] .ab-frole{letter-spacing:0}
+@media (max-width:900px){.ab-fgrid{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:48px}.ab-fp{padding-top:64px}.ab-fw{width:auto;padding-inline:15px}.ab-fh{font-size:29px}.ab-fc h3{font-size:25.4px}.ab-frole{font-size:14.5px}.ab-sdt,.ab-sdbot{font-size:10vw}.ab-sdimgs{grid-template-columns:minmax(0,1fr)}.ab-sdimgs .ph+.ph{display:none}.ab-sdimgs .ph{border-radius:0}.ab-sdbot{flex-direction:column;gap:.3em}html[lang="ar"] .ab-sdt,html[lang="ar"] .ab-sdbot{font-size:8vw}}
 /* tablet */
 @media (max-width:1000px){
   .ab-mv{grid-template-columns:minmax(0,1fr)}.ab-col{display:none}
@@ -3566,8 +3570,8 @@ html[lang="ar"] .ab-fc p{line-height:1.85}
     <div class="ab-fgrid">
     <article class="ab-fc rv">
       <div class="ab-fph"><i class="ph ph21"></i></div>
-      <h3 data-t="ab.f1.n">[Founder name]</h3>
       <span class="ab-frole" data-t="ab.f1.r">[Co-founder &amp; CEO]</span>
+      <h3 data-t="ab.f1.n">[Founder name]</h3>
       <p data-t="ab.f1.p">[Short bio: background in marketing and brands, and why they started OG Bees.]</p>
       <div class="ab-fmore" id="ab-fm1" hidden>
         <p data-t="ab.f1.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
@@ -3578,8 +3582,8 @@ html[lang="ar"] .ab-fc p{line-height:1.85}
     </article>
     <article class="ab-fc rv">
       <div class="ab-fph"><i class="ph ph22"></i></div>
-      <h3 data-t="ab.f2.n">[Founder name]</h3>
       <span class="ab-frole" data-t="ab.f2.r">[Co-founder &amp; Creative Director]</span>
+      <h3 data-t="ab.f2.n">[Founder name]</h3>
       <p data-t="ab.f2.p">[Short bio: years in content and ads, and how she picks creators.]</p>
       <div class="ab-fmore" id="ab-fm2" hidden>
         <p data-t="ab.f2.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
@@ -3590,8 +3594,8 @@ html[lang="ar"] .ab-fc p{line-height:1.85}
     </article>
     <article class="ab-fc rv">
       <div class="ab-fph"><i class="ph ph13"></i></div>
-      <h3 data-t="ab.f3.n">[Founder name]</h3>
       <span class="ab-frole" data-t="ab.f3.r">[Co-founder &amp; COO]</span>
+      <h3 data-t="ab.f3.n">[Founder name]</h3>
       <p data-t="ab.f3.p">[Short bio: runs production, QC and creator payments.]</p>
       <div class="ab-fmore" id="ab-fm3" hidden>
         <p data-t="ab.f3.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
