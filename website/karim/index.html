@@ -3429,6 +3429,15 @@ html[lang="ar"] .ab-hc em{font-family:"Alexandria",sans-serif;font-weight:200;le
 /* Home-style number cards under the About hero */
 .ab-imp{background:var(--lilac);overflow:hidden;overflow:clip}
 .ab-imp .imp-c{box-shadow:0 22px 40px -28px rgba(73,16,139,.5)}
+
+/* map section header in the Home "Videos people stop scrolling for" style: heavy heading left, text + CTA right */
+.ab-gh{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end;gap:24px clamp(32px,6vw,110px)}
+.ab-gt{text-align:start;font-weight:900;font-size:clamp(54px,7.4vw,128px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase;color:#fff}
+.ab-gt em{font-style:normal;font-weight:900;color:var(--lilac)}
+.ab-gr{display:grid;justify-items:start;gap:22px}
+.ab-gr .ab-gp{font-size:clamp(17px,1.5vw,23px);line-height:1.3;max-width:24em}
+html[lang="ar"] .ab-gt{font-family:"Alexandria",sans-serif;font-weight:800;font-size:clamp(38px,5vw,84px);line-height:1.2;letter-spacing:0;text-transform:none}
+@media (max-width:900px){.ab-gh{grid-template-columns:minmax(0,1fr);align-items:start}.ab-gt{font-size:clamp(44px,13vw,80px)}html[lang="ar"] .ab-gt{font-size:clamp(34px,9vw,56px)}}
 /* tablet */
 @media (max-width:1000px){
   .ab-mv{grid-template-columns:minmax(0,1fr)}.ab-col{display:none}
@@ -3659,14 +3668,31 @@ html[lang="ar"] .ab-hc em{font-family:"Alexandria",sans-serif;font-weight:200;le
   <p class="ab-note" data-t="ab.tr.note">Totals across all OG Bees campaigns. Years and milestones in brackets wait for the team to confirm.</p>
 </div></section>
 
-<!-- Sadu-style statement: giant lines around two big photos (sadumedia.com) -->
-<section class="ab-sd" id="ab-sd">
-  <h2 class="ab-sdt ab-sd1" data-th="ab.sd.1"><span class="l">We're not just</span><span class="l">content makers</span></h2>
-  <div class="ab-sdimgs" aria-hidden="true"><i class="ph ph18" style="background-position:50% 40%"></i><i class="ph ph23" style="background-position:50% 30%"></i></div>
-  <div class="ab-sdbot">
-    <p class="ab-sdt ab-sd2" data-th="ab.sd.2"><span class="l">We're the team that</span><span class="l">makes it real</span></p>
-    <p class="ab-sdt ab-sd3" data-th="ab.sd.3"><span class="l">And makes</span><span class="l">it sell.</span></p>
+<!-- Where we work: like billiondollarboy.com/about "A Global Partner" (dotted map, pinned location card, big numbers) -->
+<section class="ab-geo" id="ab-geo">
+  <div class="ab-w ab-gh">
+    <h2 class="ab-gt" data-th="ab.g.h">A regional <em>partner</em></h2>
+    <div class="ab-gr"><p class="ab-gp" data-t="ab.g.p">We run campaigns across Egypt and the Gulf, with creators who live where your buyers live, and the same standards of briefs, quality checks and reporting in every market.</p><a class="ci-btn lime" href="#book" data-route="book" data-t="cta.strategy">Book a strategy call</a></div>
   </div>
+  <div class="ab-gstage" id="ab-gstage">
+    <div class="ab-gsticky">
+      <div class="ab-gcard" aria-live="polite">
+        <span class="ab-greg" id="ab-greg">North Africa</span>
+        <b class="ab-gcty" id="ab-gcty">Egypt</b>
+        <span class="ab-gcity" id="ab-gcity">Cairo · HQ</span>
+        <div class="ab-gph"><i class="ph ph18" id="ab-gimg"></i></div>
+        <div class="ab-gths"><i class="ph sp2"></i><i class="ph ph27"></i><i class="ph sp4"></i></div>
+        <span class="ab-gn" dir="ltr"><span id="ab-gi">01</span> / <span id="ab-gt">06</span></span>
+      </div>
+      <div class="ab-gmap"><svg viewBox="555 40 580 410" id="ab-gsvg" role="img" aria-label="Map of the markets where OG Bees runs campaigns"><g id="ab-gdots"></g><g id="ab-gpins"></g><g class="ab-gpin" id="ab-gpin"><circle r="13"/><line x1="0" y1="13" x2="0" y2="40"/></g></svg></div>
+    </div>
+  </div>
+  <div class="ab-w ab-gnums">
+    <div><b dir="ltr">[6]</b><span data-t="ab.g.n1">Markets across MENA</span></div>
+    <div><b dir="ltr">1,000+</b><span data-t="ab.g.n2">Creators in the hive</span></div>
+    <div><b dir="ltr">60+</b><span data-t="ab.g.n3">Campaigns delivered</span></div>
+  </div>
+  <p class="ab-w ab-gnote" data-t="ab.g.note">[Markets and numbers to confirm with the team]</p>
 </section>
 
 <!-- 5 · Founders: "Partners" grid (pompandcircumstancepr.com/the-story) -->
@@ -3739,34 +3765,6 @@ html[lang="ar"] .ab-hc em{font-family:"Alexandria",sans-serif;font-weight:200;le
     </div>
   </div>
   </section>
-
-<!-- Where we work: like billiondollarboy.com/about "A Global Partner" (dotted map, pinned location card, big numbers) -->
-<section class="ab-geo" id="ab-geo">
-  <div class="ab-w ab-gh">
-    <h2 class="ab-gt" data-th="ab.g.h">A regional <em>partner</em></h2>
-    <p class="ab-gp" data-t="ab.g.p">We run campaigns across Egypt and the Gulf, with creators who live where your buyers live, and the same standards of briefs, quality checks and reporting in every market.</p>
-  </div>
-  <div class="ab-gstage" id="ab-gstage">
-    <div class="ab-gsticky">
-      <div class="ab-gcard" aria-live="polite">
-        <span class="ab-greg" id="ab-greg">North Africa</span>
-        <b class="ab-gcty" id="ab-gcty">Egypt</b>
-        <span class="ab-gcity" id="ab-gcity">Cairo · HQ</span>
-        <div class="ab-gph"><i class="ph ph18" id="ab-gimg"></i></div>
-        <div class="ab-gths"><i class="ph sp2"></i><i class="ph ph27"></i><i class="ph sp4"></i></div>
-        <span class="ab-gn" dir="ltr"><span id="ab-gi">01</span> / <span id="ab-gt">06</span></span>
-      </div>
-      <div class="ab-gmap"><svg viewBox="555 40 580 410" id="ab-gsvg" role="img" aria-label="Map of the markets where OG Bees runs campaigns"><g id="ab-gdots"></g><g id="ab-gpins"></g><g class="ab-gpin" id="ab-gpin"><circle r="13"/><line x1="0" y1="13" x2="0" y2="40"/></g></svg></div>
-    </div>
-  </div>
-  <div class="ab-w ab-gnums">
-    <div><b dir="ltr">[6]</b><span data-t="ab.g.n1">Markets across MENA</span></div>
-    <div><b dir="ltr">1,000+</b><span data-t="ab.g.n2">Creators in the hive</span></div>
-    <div><b dir="ltr">60+</b><span data-t="ab.g.n3">Campaigns delivered</span></div>
-  </div>
-  <p class="ab-w ab-gnote" data-t="ab.g.note">[Markets and numbers to confirm with the team]</p>
-</section>
-
 
 <!-- 7 · Two paths: "let's talk" photo band + two clickable halves -->
 <section class="ab-pa">
