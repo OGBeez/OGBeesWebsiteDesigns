@@ -2600,6 +2600,21 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .ab-fp .ab-fc p{margin-top:10px;font-size:14.5px}
 .ab-fp .ab-fbtn{margin-top:14px;padding:9px 16px}
 @media (max-width:900px){.ab-fp .ab-fc{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.ab-fp .ab-fc h3{font-size:26px}.ab-fp .ab-fc p{font-size:13.5px}.ab-frole{font-size:11.5px}}
+/* About hero v2 (desktop): centred headline, photos flanking both sides, like the Free Audit hero */
+@media (min-width:901px){
+  .ab-hero{text-align:center}
+  .ab-sdh{height:clamp(520px,40vw,660px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ab-hero .ab-h1{text-align:center;position:relative;z-index:3;font-size:clamp(50px,min(6.8vw,11.5svh),116px)}
+  .ab-hero .ab-h1 .ab-l:nth-child(n){position:static!important;text-align:center!important;inset:auto!important;bottom:auto!important}
+  .ab-hero .ab-h1 .ab-l{display:block}
+  .ab-sdc .ph{aspect-ratio:4/5;border-radius:18px;box-shadow:0 22px 40px -26px rgba(15,26,25,.55)}
+  .ab-sdc .ab-hc{display:none}
+  .ab-sdi{position:static!important;width:auto!important;max-width:520px!important;margin:22px auto 0!important;text-align:center!important;z-index:3;font-size:clamp(15px,1.25vw,19px)}
+  html[lang="ar"] .ab-hero .ab-h1{font-size:clamp(34px,4.1vw,64px)!important;line-height:1.2!important}
+  .ab-ib .ab-btns,.ab-ib .ab-hnums{justify-content:center}
+  .ab-ib .ab-hnums>div:first-child{padding-inline-start:clamp(18px,2.4vw,36px)}
+  .ab-ib .ab-hnums>div{text-align:center}
+}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
@@ -3799,8 +3814,8 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 <!-- 1 · Hero (violet block) -->
 <section class="ab-hero ab-pk" id="ab-top">
   <div class="ab-sdh" id="ab-sdh">
-    <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:3;--y:31;--w:14;--s:0.16;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:19;--y:33;--w:14;--s:0.1;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:35;--y:29;--w:14;--s:0.12;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph21" style="--x:51;--y:38;--w:14;--s:0.18;--i:3"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph22" style="--x:67;--y:31;--w:14;--s:0.14;--i:4"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:83;--y:36;--w:14;--s:0.2;--i:5"><b class="ab-hc" aria-hidden="true"></b></i></div>
-    <h1 class="ab-h1" data-th="ab.h"><span class="ab-l">The OG Bees</span><span class="ab-l">is an Egyptian UGC agency</span><span class="ab-l">with real <em>Creators</em></span></h1>
+    <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:1;--y:5;--w:15;--s:0.12;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:9;--y:36;--w:15;--s:0.2;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:84;--y:3;--w:15;--s:0.16;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:75;--y:35;--w:15;--s:0.1;--i:3"><b class="ab-hc" aria-hidden="true"></b></i></div>
+    <h1 class="ab-h1" data-th="ab.h"><span class="ab-l">The OG Bees</span><span class="ab-l">is an Egyptian</span><span class="ab-l">UGC agency</span><span class="ab-l">with real <em>Creators</em></span></h1>
     <p class="ab-intro ab-sdi" data-t="ab.intro">OG Bees started with a simple idea: brands need videos that look like people, and people trust people like them. Today we match brands in Egypt and MENA with real creators, and we hold ourselves to the results.</p>
     <div class="ab-hstk" aria-hidden="true">
       <span class="hs-st" style="--r:-6deg;--d:-1s;--sw:190px"><svg class="lt t-exp" data-en="real|people" data-ar="ناس|حقيقيون" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span>
@@ -3810,7 +3825,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
     </div>
   </div>
 <script>(function(){ var root = document.querySelector('[data-view="about"]'), stk = root && root.querySelector(".ab-hstk"); if(!stk || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  var els = [].slice.call(stk.children), spots = [[71,0],[78,-1],[83,1],[74,4],[80,4]], i = 0, last = -1;
+  var els = [].slice.call(stk.children), spots = [[17,0],[2,74],[70,0],[84,72]], i = 0, last = -1;
   function build(){ if(window.__ltBuild){ try{ __ltBuild(); window.__ltLayout && __ltLayout(); }catch(e){} } }
   function step(){ if(root.hidden || !stk.offsetParent || innerWidth <= 900){ setTimeout(step, 1500); return; }
     var el = els[i++ % els.length], s; do{ s = Math.floor(Math.random() * spots.length); }while(s === last);
