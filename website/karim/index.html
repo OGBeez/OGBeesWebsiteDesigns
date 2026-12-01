@@ -2587,7 +2587,10 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .ab-ib .ab-hnums{justify-content:flex-start;margin-top:clamp(28px,3vw,40px)}
 .ab-ib .ab-hnums>div:first-child{padding-inline-start:0}
 .ab-ib .ab-hnums>div{text-align:start}
-.ab-btns .hd-btn.hd-chart{order:-1}
+.ab-btns .hd-btn.hd-chart{order:-1;--bb:var(--violet);--bc:#fff;--hb:var(--violet-deep);--hc:#fff}
+.ab-btns .hd-btn.hd-white{--bb:#fff;--bc:var(--violet-deep);--hb:var(--ink);--hc:#fff}
+.ab-ib .ab-btns{margin-top:clamp(8px,1vw,16px)!important}
+.ab-ib{padding-top:0!important}
 .ab-btns .hd-btn.hd-white{--bg:var(--ink)!important;--fg:#fff!important;box-shadow:none!important}
 .ab-btns .hd-btn.hd-white:hover{--bg:var(--violet-deep)!important}
 .ab-gaddr{display:block;margin-top:4px;font:500 12px/1.4 var(--f-body);opacity:.75}
@@ -2603,7 +2606,7 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 /* About hero v2 (desktop): centred headline, photos flanking both sides, like the Free Audit hero */
 @media (min-width:901px){
   .ab-hero{text-align:center}
-  .ab-sdh{height:clamp(520px,40vw,660px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ab-sdh{height:clamp(480px,35vw,570px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .ab-hero .ab-h1{text-align:center;position:relative;z-index:3;font-size:clamp(50px,min(6.8vw,11.5svh),116px)}
   .ab-hero .ab-h1 .ab-l:nth-child(n){position:static!important;text-align:center!important;inset:auto!important;bottom:auto!important}
   .ab-hero .ab-h1 .ab-l{display:block}
