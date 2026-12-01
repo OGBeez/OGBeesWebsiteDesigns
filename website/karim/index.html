@@ -2623,6 +2623,55 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .ab-fp .ab-fc:nth-child(3){grid-column:1/-1;grid-template-columns:minmax(0,.39fr) minmax(0,1.61fr)!important}
 @media (max-width:900px){.ab-fp .ab-fc:nth-child(3){grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important}}
 .ab-fp .ab-fr2 p{font-size:clamp(16px,1.4vw,22px);font-weight:500}
+/* track record, option C: year ruler + milestone card track */
+.ab-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ab-hx{margin-top:clamp(80px,9vw,140px)}
+.ab-yrs{position:relative;list-style:none;margin:0;padding:0 0 0;display:flex;justify-content:space-between;
+  background:repeating-linear-gradient(90deg,var(--ab-rule) 0 1px,transparent 1px 12px) bottom/100% 8px no-repeat;border-bottom:1px solid var(--ab-rule)}
+.ab-yb{display:flex;align-items:center;gap:10px;padding:0 0 18px;border:0;background:none;color:#fff;cursor:pointer;font:inherit}
+.ab-yb b{font-family:var(--ab-c);font-weight:300;font-size:clamp(30px,3vw,52px);line-height:.85;opacity:.38;transition:opacity .3s,color .3s}
+.ab-yb:hover b{opacity:.8}
+.ab-yb[aria-current="true"] b{opacity:1;color:var(--chartreuse)}
+.ab-yb:focus-visible,.ab-hgo:focus-visible,.ab-hview:focus-visible{outline:2px solid var(--chartreuse);outline-offset:4px;border-radius:6px}
+.ab-yri{position:absolute;bottom:-2px;left:0;height:4px;width:var(--w,60px);border-radius:4px;background:var(--chartreuse);transform:translateX(var(--x,0));transition:transform .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.ab-trk .ab-now{display:inline-block;padding:5px 10px 4px;border-radius:999px;background:var(--chartreuse);color:var(--ab-ink);font:600 12px/1.2 var(--f-body)}
+.ab-hview{margin-top:clamp(32px,3.4vw,48px);margin-inline-end:calc(var(--ab-pad)*-1 - max(0px,(100vw - 1440px)/2));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;scroll-padding-inline:0}
+.ab-hview::-webkit-scrollbar{display:none}
+.ab-hview.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.ab-htrack{list-style:none;margin:0;padding:0 var(--ab-pad) 8px 0;display:flex;gap:clamp(12px,1.4vw,20px);width:max-content}
+.ab-mc{scroll-snap-align:start;flex:0 0 clamp(260px,26vw,380px);display:flex;flex-direction:column;padding:14px 14px 22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:background .3s,border-color .3s}
+.ab-mc:hover{background:rgba(255,255,255,.1);border-color:rgba(233,255,0,.5)}
+.ab-mcy{order:-1;margin:4px 6px 12px;font-family:var(--ab-c);font-weight:300;font-size:24px;line-height:1;color:var(--chartreuse)}
+.ab-mcph{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.ab-mcph .ph{display:block;width:100%;height:100%;pointer-events:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.ab-mc:hover .ab-mcph .ph{transform:scale(1.04)}
+.ab-mc h3{margin:18px 6px 0;font-family:var(--ab-c);font-weight:900;font-size:clamp(28px,2.4vw,38px);line-height:.92;text-transform:uppercase}
+.ab-mc p{margin:10px 6px 0;font-size:15px;line-height:1.5;opacity:.8}
+.ab-hnav{display:flex;gap:10px;margin-top:28px}
+.ab-hgo{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.ab-hgo:hover:not(:disabled){background:var(--chartreuse);border-color:var(--chartreuse);color:var(--ab-ink)}
+.ab-hgo:disabled{opacity:.3;cursor:default}
+.ab-hgo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+html[dir="rtl"] .ab-hgo svg{transform:scaleX(-1)}
+html[dir="rtl"] .ab-yrs{background-position:bottom}
+html[lang="ar"] .ab-mc h3{font-family:"Alexandria",sans-serif;font-weight:800;text-transform:none;line-height:1.25;font-size:clamp(22px,1.9vw,30px)}
+html[lang="ar"] .ab-mc p{line-height:1.8}
+html[lang="ar"] .ab-trk .ab-now{font-family:"Alexandria",sans-serif;font-weight:500}
+html[dir="rtl"] .ab-mcy{text-align:right}
+/* desktop: one card per year, all four in a row under their year on the ruler; no sliding needed */
+@media (min-width:901px){
+  .ab-yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(12px,1.4vw,20px)}
+  .ab-yb{justify-self:start}
+  .ab-hview{margin-inline-end:0;overflow:visible;cursor:auto;scroll-snap-type:none}
+  .ab-htrack{width:auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ab-hnav{display:none}
+  .ab-mcy{display:none}
+  .ab-mc{padding-top:14px}
+  .ab-mc.on{border-color:rgba(233,255,0,.6);background:rgba(255,255,255,.1)}
+}
+@media (max-width:640px){.ab-yb b{font-size:26px}.ab-yb{gap:6px}.ab-trk .ab-now{padding:3px 7px 2px;font-size:11px}.ab-mc{flex-basis:78vw}}
+.ab-trk .ab-hx{margin-top:clamp(40px,4vw,64px)}
+.ab-trk .ab-nums{margin-top:clamp(64px,7vw,110px)}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
@@ -3766,6 +3815,9 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 "ab.tr.n2":"صانع محتوى موثّق",
 "ab.tr.n3":"مشاهدة عضوية",
 "ab.tr.n4":"حملة منفّذة",
+"ab.t.now":"الآن",
+"ab.ch.prev":"السابق",
+"ab.ch.next":"التالي",
 "ab.t1.h":"البداية",
 "ab.t1.p":"تأسست OG Bees في القاهرة وأطلقت أول حملة UGC.",
 "ab.t2.h":"مراجعة على مرحلتين",
@@ -3900,19 +3952,24 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
     <h2 class="ab-lt" data-th="ab.tr.h"><b>The track record</b> <i>so far.</i></h2>
     <p class="ab-sm" data-t="ab.tr.p">Since the first campaign we have measured everything: views, saves, visits and sales. These are the totals so far.</p>
   </div>
+<div class="ab-hx" id="ab-hx">
+    <ol class="ab-yrs" id="ab-yrs"><li><button type="button" class="ab-yb" data-y="2023" aria-current="true"><b dir="ltr">[2023]</b></button></li><li><button type="button" class="ab-yb" data-y="2024"><b dir="ltr">[2024]</b></button></li><li><button type="button" class="ab-yb" data-y="2025"><b dir="ltr">[2025]</b></button></li><li><button type="button" class="ab-yb" data-y="2026"><b dir="ltr">[2026]</b><span class="ab-now" data-t="ab.t.now">Now</span></button></li><li class="ab-yri" aria-hidden="true"></li></ol>
+    <div class="ab-hview" id="ab-hview" role="region" aria-labelledby="ab-trh" tabindex="0">
+      <ol class="ab-htrack">
+        <li class="ab-mc" data-y="2023" style="--i:0"><span class="ab-mcy" dir="ltr">[2023]</span><div class="ab-mcph"><i class="ph ph18"></i></div><h3 data-t="ab.t1.h">Day one</h3><p data-t="ab.t1.p">OG Bees opens in Cairo and runs its first UGC campaign.</p></li>
+        <li class="ab-mc" data-y="2024" style="--i:1"><span class="ab-mcy" dir="ltr">[2024]</span><div class="ab-mcph"><i class="ph sp6"></i></div><h3 data-t="ab.t2.h">Two layers of QC</h3><p data-t="ab.t2.p">Every video is checked twice before it reaches the brand.</p></li>
+        <li class="ab-mc" data-y="2025" style="--i:2"><span class="ab-mcy" dir="ltr">[2025]</span><div class="ab-mcph"><i class="ph ph27"></i></div><h3 data-t="ab.t3.h">100+ brands</h3><p data-t="ab.t3.p">We pass 100 brands and 33M organic views.</p></li>
+        <li class="ab-mc" data-y="2026" style="--i:3"><span class="ab-mcy" dir="ltr">[2026]</span><div class="ab-mcph"><i class="ph sp8"></i></div><h3 data-t="ab.t4.h">The app &amp; MENA</h3><p data-t="ab.t4.p">The creator app launches and we grow across MENA.</p></li>
+      </ol>
+    </div>
+    <div class="ab-hnav"><button type="button" class="ab-hgo" data-d="-1" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span class="ab-vh" data-t="ab.ch.prev">Previous</span></button><button type="button" class="ab-hgo" data-d="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg><span class="ab-vh" data-t="ab.ch.next">Next</span></button></div>
+  </div>
   <div class="ab-nums">
     <div class="rv"><b dir="ltr">100+</b><span class="ab-cap" data-t="ab.tr.n1">brands worked with us</span></div>
     <div class="rv d1"><b dir="ltr">1,000+</b><span class="ab-cap" data-t="ab.tr.n2">vetted creators</span></div>
     <div class="rv d2"><b dir="ltr">33M+</b><span class="ab-cap" data-t="ab.tr.n3">organic views delivered</span></div>
     <div class="rv d3"><b dir="ltr">60+</b><span class="ab-cap" data-t="ab.tr.n4">campaigns delivered</span></div>
   </div>
-  <!-- timeline: a grid row, so in Arabic the years run right to left -->
-  <ol class="ab-tl">
-    <li class="rv"><b dir="ltr">[2023]</b><h3 data-t="ab.t1.h">Day one</h3><p data-t="ab.t1.p">OG Bees opens in Cairo and runs its first UGC campaign.</p></li>
-    <li class="rv d1"><b dir="ltr">[2024]</b><h3 data-t="ab.t2.h">Two layers of QC</h3><p data-t="ab.t2.p">Every video is checked twice before it reaches the brand.</p></li>
-    <li class="rv d2"><b dir="ltr">[2025]</b><h3 data-t="ab.t3.h">100+ brands</h3><p data-t="ab.t3.p">We pass 100 brands and 33M organic views.</p></li>
-    <li class="rv d3"><b dir="ltr">[2026]</b><h3 data-t="ab.t4.h">The app &amp; MENA</h3><p data-t="ab.t4.p">The creator app launches and we grow across MENA.</p></li>
-  </ol>
   <p class="ab-note" data-t="ab.tr.note">Totals across all OG Bees campaigns. Years and milestones in brackets wait for the team to confirm.</p>
 </div></section>
 
@@ -4060,6 +4117,41 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
     var m = root.querySelector("#" + b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
     m.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
     var sp = b.querySelectorAll("span"); sp[0].hidden = open; sp[1].hidden = !open; }); });
+  (function(){
+  /* track record: one card per year. Desktop shows all four under the ruler; phones and tablets slide (swipe, drag or arrows) */
+  var hx = root.querySelector("#ab-hx");
+  if(hx){ var hv = hx.querySelector("#ab-hview"), hcs = [].slice.call(hx.querySelectorAll(".ab-mc")), ybs = [].slice.call(hx.querySelectorAll(".ab-yb")), yri = hx.querySelector(".ab-yri"), hg = hx.querySelectorAll(".ab-hgo"), yrs = hx.querySelector("#ab-yrs");
+    var wide = matchMedia("(min-width:901px)"), sel = hcs[hcs.length - 1].getAttribute("data-y"), hov = null, picked = null;
+    var rtlH = function(){ return getComputedStyle(hv).direction === "rtl"; };
+    var sx = function(){ return Math.abs(hv.scrollLeft); };
+    var cardX = function(c){ var vr = hv.getBoundingClientRect(), cr = c.getBoundingClientRect(); return rtlH() ? vr.right - cr.right : cr.left - vr.left; };
+    var first = function(){ var best = 0, bd = 1e9; hcs.forEach(function(c, i){ var d = Math.abs(cardX(c)); if(d < bd){ bd = d; best = i; } }); return best; };
+    var go = function(i){ i = Math.max(0, Math.min(hcs.length - 1, i)); var d = cardX(hcs[i]); hv.scrollBy({left: rtlH() ? -d : d, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+    var mark = function(y){ ybs.forEach(function(b){ var on = b.getAttribute("data-y") === y; if(on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+        if(on){ var yr = yrs.getBoundingClientRect(), br = b.getBoundingClientRect(); yri.style.setProperty("--w", br.width + "px"); yri.style.setProperty("--x", (br.left - yr.left) + "px"); } });
+      hcs.forEach(function(c){ c.classList.toggle("on", wide.matches && c.getAttribute("data-y") === y); }); };
+    var sync = function(){
+      if(wide.matches){ mark(hov || sel); return; }
+      var max = hv.scrollWidth - hv.clientWidth, atEnd = sx() >= max - 4;
+      mark(atEnd ? (picked || hcs[hcs.length - 1].getAttribute("data-y")) : hcs[first()].getAttribute("data-y"));
+      hg[0].disabled = sx() <= 4; hg[1].disabled = atEnd; };
+    ybs.forEach(function(b){ b.addEventListener("click", function(){ var y = b.getAttribute("data-y");
+      if(wide.matches){ sel = y; sync(); return; }
+      picked = y; for(var i = 0; i < hcs.length; i++){ if(hcs[i].getAttribute("data-y") === y){ go(i); break; } } }); });
+    hcs.forEach(function(c){ var y = c.getAttribute("data-y"), on = function(){ if(wide.matches){ hov = y; sync(); } }, off = function(){ if(wide.matches){ hov = null; sync(); } };
+      c.addEventListener("mouseenter", on); c.addEventListener("mouseleave", off); });
+    [].forEach.call(hg, function(g){ g.addEventListener("click", function(){ picked = null; go(first() + (+g.getAttribute("data-d"))); }); });
+    var raf; hv.addEventListener("scroll", function(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, {passive:true});
+    addEventListener("resize", sync); addEventListener("ogb:route", function(){ setTimeout(sync, 120); }); addEventListener("hashchange", function(){ setTimeout(sync, 160); });
+    ["pointerdown","wheel","touchstart","keydown"].forEach(function(ev){ hv.addEventListener(ev, function(){ picked = null; }, {passive:true}); });
+    /* drag to scroll with a mouse (only when the cards slide) */
+    var dn = false, x0 = 0, s0 = 0, moved = false;
+    hv.addEventListener("pointerdown", function(e){ if(e.pointerType !== "mouse" || wide.matches) return; dn = true; moved = false; x0 = e.clientX; s0 = hv.scrollLeft; });
+    addEventListener("pointermove", function(e){ if(!dn) return; var dx = e.clientX - x0; if(Math.abs(dx) > 4){ moved = true; hv.classList.add("drag"); } hv.scrollLeft = s0 - dx; });
+    addEventListener("pointerup", function(){ if(!dn) return; dn = false; if(moved){ hv.classList.remove("drag"); go(first()); } });
+    setTimeout(sync, 300);
+  }
+  })();
   /* Sadu section: photos settle from slightly smaller to full size as the section scrolls in */
   var sd = root.querySelector("#ab-sd"), sdi = sd ? [].slice.call(sd.querySelectorAll(".ab-sdimgs .ph")) : [];
   function sdk(){ if(!sd || reduce || root.hidden) return; var r = sd.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return;
