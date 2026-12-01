@@ -2620,6 +2620,9 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
   .ab-ib .ab-hnums>div:first-child{padding-inline-start:clamp(18px,2.4vw,36px)}
   .ab-ib .ab-hnums>div{text-align:center}
 }
+.ab-fp .ab-fc:nth-child(3){grid-column:1/-1;grid-template-columns:minmax(0,.39fr) minmax(0,1.61fr)!important}
+@media (max-width:900px){.ab-fp .ab-fc:nth-child(3){grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important}}
+.ab-fp .ab-fr2 p{font-size:clamp(16px,1.4vw,22px);font-weight:500}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
@@ -3618,7 +3621,8 @@ html[lang="ar"] .ab-frole{letter-spacing:0}
 .ab-sdc{position:absolute;inset:0;z-index:0}
 .ab-sdc .ph{position:absolute;overflow:hidden;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);aspect-ratio:4/5;border-radius:10px;translate:0 var(--py,0px);animation:abCard 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
 @keyframes abCard{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
-.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:var(--ab-ink)}
+.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:var(--violet-deep)}
+.ab-hero .ab-h1 .ab-l:last-child{color:#c8145f}
 .ab-hero .ab-h1 .ab-l{padding-block:0}
 .ab-hero .ab-h1 .ab-l:nth-child(3){position:absolute;inset-inline-end:var(--ab-pad);bottom:0;text-align:end}
 .ab-hero .ab-h1 em{font-weight:300;letter-spacing:-.01em}
@@ -3942,59 +3946,30 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 
 <!-- 5 · Founders: "Partners" grid (pompandcircumstancepr.com/the-story) -->
 <section class="ab-fp" id="ab-founders">
+  <script>window.__arx=Object.assign(window.__arx||{},{"ab.fh2":"<b>تعرّف على</b> <i>المؤسسين</i>","ab.fsub":"الفريق وراء OG Bees","ab.fx1.r":"المؤسس والرئيس التنفيذي","ab.fx1.n":"Hussien Elagaty","ab.fx1.p":"خبرة تتجاوز 10 سنوات في التسويق بالأداء. أدار ملايين الدولارات من الإنفاق الإعلاني في المنطقة. يقود الاستراتيجية والتسعير والأرباح والخسائر وجمع التمويل.","ab.fx2.r":"شريك مؤسس، التسويق","ab.fx2.n":"Mahmoud Khalifa","ab.fx2.p":"الرئيس التنفيذي والشريك المؤسس لشركة Hive Analytics. نمّى الوكالة من 3 إلى أكثر من 50 شخصًا منذ 2017. ماجستير إدارة أعمال، تسويق.","ab.fx3.r":"شريك مؤسس، الاستثمار","ab.fx3.n":"Nabil Khalifa","ab.fx3.p":"رائد أعمال متسلسل بين مصر والولايات المتحدة. جمع أكثر من 10 ملايين دولار وأرشد أكثر من 50 شركة ناشئة. مؤسس Sigma Fit."});</script>
   <div class="ab-fw">
     <div class="ab-fhd">
-      <h2 class="ab-fh" data-th="ab.f.h2"><b>Real people</b> <i>run the hive.</i></h2>
-      <div class="ab-fr2 vs-cta"><p data-t="ab.f.lead">Meet the people behind OG Bees, the founders who shape every campaign.</p><a class="bt bt-lg bt-pri" href="#ab-fgrid" id="ab-fgo"><span data-t="ab.meet">Meet the founders</span><span class="vs-ar" aria-hidden="true">→</span></a><small data-t="ab.f.pill">[Shown with each founder's approval]</small></div>
+      <h2 class="ab-fh" data-th="ab.fh2"><b>Meet the</b> <i>founders</i></h2>
+      <div class="ab-fr2"><p data-t="ab.fsub">The team behind OG Bees</p></div>
     </div>
     <div class="ab-fgrid" id="ab-fgrid">
     <article class="ab-fc rv">
       <div class="ab-fph"><i class="ph ph21"></i></div>
-      <span class="ab-frole" data-t="ab.f1.r">[Co-founder &amp; CEO]</span>
-      <h3 data-t="ab.f1.n">[Founder name]</h3>
-      <p data-t="ab.f1.p">[Short bio: background in marketing and brands, and why they started OG Bees.]</p>
-      <div class="ab-fmore" id="ab-fm1" hidden>
-        <p data-t="ab.f1.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
-        <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <a class="ab-li" data-li="https://www.linkedin.com/in/[founder-1]" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
-      </div>
-      <button type="button" class="ab-fbtn" aria-expanded="false" aria-controls="ab-fm1"><span data-t="ab.f.more">Show More</span><span data-t="ab.f.less" hidden>Show Less</span><i aria-hidden="true">+</i></button>
+      <span class="ab-frole" data-t="ab.fx1.r">Founder &amp; CEO</span>
+      <h3 data-t="ab.fx1.n">Hussien Elagaty</h3>
+      <p data-t="ab.fx1.p">10+ years in performance marketing. Managed millions in MENA ad spend. Leads strategy, pricing, P&amp;L and fundraising.</p>
     </article>
     <article class="ab-fc rv">
       <div class="ab-fph"><i class="ph ph22"></i></div>
-      <span class="ab-frole" data-t="ab.f2.r">[Co-founder &amp; Creative Director]</span>
-      <h3 data-t="ab.f2.n">[Founder name]</h3>
-      <p data-t="ab.f2.p">[Short bio: years in content and ads, and how she picks creators.]</p>
-      <div class="ab-fmore" id="ab-fm2" hidden>
-        <p data-t="ab.f2.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
-        <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <a class="ab-li" data-li="https://www.linkedin.com/in/[founder-2]" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
-      </div>
-      <button type="button" class="ab-fbtn" aria-expanded="false" aria-controls="ab-fm2"><span data-t="ab.f.more">Show More</span><span data-t="ab.f.less" hidden>Show Less</span><i aria-hidden="true">+</i></button>
+      <span class="ab-frole" data-t="ab.fx2.r">Co-Founder, Marketing</span>
+      <h3 data-t="ab.fx2.n">Mahmoud Khalifa</h3>
+      <p data-t="ab.fx2.p">CEO &amp; Co-Founder of Hive Analytics. Built the agency from 3 to 50+ since 2017. MBA, Marketing.</p>
     </article>
     <article class="ab-fc rv">
       <div class="ab-fph"><i class="ph ph13"></i></div>
-      <span class="ab-frole" data-t="ab.f3.r">[Co-founder &amp; COO]</span>
-      <h3 data-t="ab.f3.n">[Founder name]</h3>
-      <p data-t="ab.f3.p">[Short bio: runs production, QC and creator payments.]</p>
-      <div class="ab-fmore" id="ab-fm3" hidden>
-        <p data-t="ab.f3.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
-        <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <a class="ab-li" data-li="" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
-      </div>
-      <button type="button" class="ab-fbtn" aria-expanded="false" aria-controls="ab-fm3"><span data-t="ab.f.more">Show More</span><span data-t="ab.f.less" hidden>Show Less</span><i aria-hidden="true">+</i></button>
-    </article>
-    <article class="ab-fc rv">
-      <div class="ab-fph"><i class="ph ph14"></i></div>
-      <span class="ab-frole" data-t="ab.f4.r">[Co-founder &amp; Head of Partnerships]</span>
-      <h3 data-t="ab.f4.n">[Founder name]</h3>
-      <p data-t="ab.f4.p">[Short bio: builds brand relationships and keeps every campaign on track.]</p>
-      <div class="ab-fmore" id="ab-fm4" hidden>
-        <p data-t="ab.f4.p2">[Longer bio: career highlights, awards and the brands they built content for.]</p>
-        <div class="ab-past"><small data-t="ab.f.past">Worked with</small><ul><li data-t="ab.f.brand">[Brand]</li><li data-t="ab.f.brand">[Brand]</li></ul></div>
-        <a class="ab-li" data-li="" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
-      </div>
-      <button type="button" class="ab-fbtn" aria-expanded="false" aria-controls="ab-fm4"><span data-t="ab.f.more">Show More</span><span data-t="ab.f.less" hidden>Show Less</span><i aria-hidden="true">+</i></button>
+      <span class="ab-frole" data-t="ab.fx3.r">Co-Founder, Investment</span>
+      <h3 data-t="ab.fx3.n">Nabil Khalifa</h3>
+      <p data-t="ab.fx3.p">Serial entrepreneur across Egypt and the US. $10M+ raised, 50+ startups mentored. Founder of Sigma Fit.</p>
     </article>
     </div>
   </div>
