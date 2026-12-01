@@ -963,7 +963,7 @@ html body [data-wv][data-wv]{font-weight:var(--wv,400)}
 .svc .sec-h .svc-eb{color:var(--violet-deep)}
 @media (min-width:761px){.svc .sec-h h2.svc-h{white-space:nowrap}.svc-h .ln{display:inline-block!important}.svc-h .ln+.ln{margin-inline-start:.22em}}
 .svc-eb{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;font-size:2.5em;line-height:1;letter-spacing:-.016em;color:var(--violet-deep)}
-.svc .sec-h h2.svc-h{font-size:8em;line-height:.8;letter-spacing:-.02em;color:#fff}
+.svc .sec-h h2.svc-h{font-size:8em;line-height:.8;letter-spacing:-.02em;color:var(--violet-deep)}
 .svc-h b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900}
 .svc-h i{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;font-weight:300;color:var(--violet)}
 .svc-h .wt{--wd:62}.svc-h b.wt{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:400}
@@ -1570,6 +1570,7 @@ html[lang="ar"] .f2-grid>.f2-cta .f2-ch{font-size:clamp(26px,2.4vw,40px);line-he
 /* swap (owner): newsletter sits on the right under the columns, the CTA takes the newsletter's place bottom-left */
 .f2-grid>.f2-news{grid-column:2/-1;justify-self:end;width:min(403px,100%);margin-top:clamp(36px,5vh,72px)}
 .f2-grid>.f2-news .f2-nh{margin-bottom:22px}
+.f2-apps{display:flex;flex-wrap:wrap;gap:12px}
 .f2-bot>.f2-cta{justify-items:start;text-align:start;gap:14px;padding:0;margin:0;border:0}
 .f2-bot>.f2-cta .f2-ch{font-size:clamp(36px,3.6vw,64px);line-height:.9}
 html[lang="ar"] .f2-bot>.f2-cta .f2-ch{font-size:clamp(26px,2.4vw,40px);line-height:1.35}
@@ -1711,7 +1712,7 @@ html[lang="ar"] .imp-h{font-size:clamp(24px,2.9vw,42px);line-height:1.45;letter-
 .imp-c{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:26px;border-radius:13.5px;background:#fff;text-align:start;scale:0;transform:rotate(calc(var(--rt)*4)) translate3d(0,2rem,0);transition:scale .6s cubic-bezier(.47,1.64,.41,.8) var(--d),transform .6s cubic-bezier(.47,1.64,.41,.8) var(--d)}
 .imp.in .imp-c{scale:1;transform:none}
 .imp-n{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(48px,4.6vw,68px);line-height:.95;letter-spacing:-.01em;color:var(--violet)}
-.imp-p{margin:0;font-family:var(--f-body);font-weight:500;font-size:clamp(15px,1.25vw,18px);line-height:1.3;letter-spacing:-.02em;color:#fff}
+.imp-p{margin:0;font-family:var(--f-body);font-weight:500;font-size:clamp(15px,1.25vw,18px);line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
 html[lang="ar"] .imp-p{letter-spacing:0;line-height:1.55}
 .imp-n{direction:ltr;unicode-bidi:isolate}html[dir="rtl"] .imp-n{text-align:right}
 .stack>.stmt.imp{display:flex;flex-direction:column;justify-content:center}
@@ -2463,7 +2464,7 @@ html[lang="ar"] .svp-pk .svp-q{font-family:"Alexandria",sans-serif}
 .svc-pops .svp-zone{position:absolute;pointer-events:auto;background:transparent}
 /* Videos headline: both lines the same weight; CTA in the headline violet (owner) */
 .vs-h i{font-weight:900}
-.vs-cta .bt{--bb:var(--violet)!important;--bc:#fff!important;--hb:var(--violet-deep)!important;--hc:#fff!important}
+.vs-cta .bt{--bb:var(--guppie)!important;--bc:var(--ink)!important;--hb:var(--violet)!important;--hc:#fff!important}
 /* Made for the feed: text aligned to the start (left in English) (owner) */
 .refund .txt{text-align:start!important;align-items:flex-start!important;justify-items:start!important;margin-inline:0!important}
 .refund .txt>*{margin-inline-start:0!important;margin-inline-end:auto!important;text-align:start!important}
@@ -6979,11 +6980,11 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a>
           <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10.5 3.9 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a>
         </div></div>
-    <form class="f2-news" id="f2news">
-      <p class="f2-nh" data-t="ft.news">Sign up to our newsletter</p>
-      <label class="f2-in"><span data-t="ft.email">Email address</span><input type="email" name="email" required autocomplete="email"><button type="submit" aria-label="Sign up"><span>→</span></button></label>
-      <p class="f2-ok" data-t="ft.ok" hidden>Thanks! Your email app will open to confirm.</p>
-    </form>
+    <script>window.__arx=Object.assign(window.__arx||{},{"ft.app":"حمّل التطبيق"});</script>
+    <div class="f2-news f2-app">
+      <p class="f2-nh" data-t="ft.app">Download the app</p>
+      <div class="f2-apps"><a class="ci-btn" href="#creators" data-route="creators" onclick="if(window.ogbGo){ogbGo('creators','cr-download');return false}">App Store</a><a class="ci-btn lime" href="#creators" data-route="creators" onclick="if(window.ogbGo){ogbGo('creators','cr-download');return false}">Google Play</a></div>
+    </div>
   </div>
   <div class="f2-bot">
     <div class="f2-cta">
