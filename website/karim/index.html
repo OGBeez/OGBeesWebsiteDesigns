@@ -2605,7 +2605,7 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 @media (max-width:900px){.ab-fp .ab-fc{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.ab-fp .ab-fc h3{font-size:26px}.ab-fp .ab-fc p{font-size:13.5px}.ab-frole{font-size:11.5px}}
 /* About hero v2 (desktop): centred headline, photos flanking both sides, like the Free Audit hero */
 @media (min-width:901px){
-  .ab-hero{text-align:center}
+  .ab-hero{text-align:center;padding-top:max(86px,6.3vw)!important}
   .ab-sdh{height:clamp(480px,35vw,570px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .ab-hero .ab-h1{text-align:center;position:relative;z-index:3;font-size:clamp(50px,min(6.8vw,11.5svh),116px)}
   .ab-hero .ab-h1 .ab-l:nth-child(n){position:static!important;text-align:center!important;inset:auto!important;bottom:auto!important}
@@ -3616,7 +3616,7 @@ html[lang="ar"] .ab-frole{letter-spacing:0}
 .ab-sdc{position:absolute;inset:0;z-index:0}
 .ab-sdc .ph{position:absolute;overflow:hidden;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);aspect-ratio:4/5;border-radius:10px;translate:0 var(--py,0px);animation:abCard 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
 @keyframes abCard{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
-.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:#c8145f}
+.ab-hero .ab-h1{margin:0;text-align:start;font-weight:900;font-size:clamp(50px,min(6.8vw,11.5svh),116px);line-height:.8;letter-spacing:-.02em;color:var(--ab-ink)}
 .ab-hero .ab-h1 .ab-l{padding-block:0}
 .ab-hero .ab-h1 .ab-l:nth-child(3){position:absolute;inset-inline-end:var(--ab-pad);bottom:0;text-align:end}
 .ab-hero .ab-h1 em{font-weight:300;letter-spacing:-.01em}
