@@ -2582,6 +2582,24 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 
 
 .hdr.hdr-auto.over-hero.stuck::before{background:var(--hdr-bg)}
+/* hero lower part: one left edge, strong buttons */
+.ab-ib .ab-btns{justify-content:flex-start;margin-top:clamp(28px,3vw,44px)}
+.ab-ib .ab-hnums{justify-content:flex-start;margin-top:clamp(28px,3vw,40px)}
+.ab-ib .ab-hnums>div:first-child{padding-inline-start:0}
+.ab-ib .ab-hnums>div{text-align:start}
+.ab-btns .hd-btn.hd-chart{order:-1}
+.ab-btns .hd-btn.hd-white{--bg:var(--ink)!important;--fg:#fff!important;box-shadow:none!important}
+.ab-btns .hd-btn.hd-white:hover{--bg:var(--violet-deep)!important}
+.ab-gaddr{display:block;margin-top:4px;font:500 12px/1.4 var(--f-body);opacity:.75}
+/* founders: compact horizontal cards */
+.ab-fp .ab-fc{display:grid!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);column-gap:clamp(16px,2vw,28px);align-items:start;padding:clamp(16px,1.8vw,24px)}
+.ab-fp .ab-fc>.ab-fph{grid-row:1/span 7;aspect-ratio:4/5;align-self:start}
+.ab-fp .ab-fc>:not(.ab-fph){grid-column:2;justify-self:start}
+.ab-fp .ab-fc h3{font-size:clamp(30px,3vw,48px);margin-top:6px}
+.ab-fp .ab-frole{margin-top:2px}
+.ab-fp .ab-fc p{margin-top:10px;font-size:14.5px}
+.ab-fp .ab-fbtn{margin-top:14px;padding:9px 16px}
+@media (max-width:900px){.ab-fp .ab-fc{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.ab-fp .ab-fc h3{font-size:26px}.ab-fp .ab-fc p{font-size:13.5px}.ab-frole{font-size:11.5px}}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
@@ -3670,6 +3688,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 "ab.b1":"تأسست في القاهرة",
 "ab.b2":"منذ [2023]",
 "ab.b3":"UGC · مصر والمنطقة",
+"ab.g.addr":"[عنوان المكتب] · [الهاتف] · [البريد الإلكتروني]",
 "ab.h":"<span class=\"ab-l\">OG Bees</span><span class=\"ab-l\">وكالة UGC مصرية</span><span class=\"ab-l\">بصنّاع محتوى <em>حقيقيين</em></span>",
 "ab.intro":"بدأت OG Bees بفكرة بسيطة: العلامات التجارية تحتاج فيديوهات تشبه الناس، والناس يصدّقون من يشبههم. اليوم نربط علامات من مصر والمنطقة بصنّاع محتوى حقيقيين، ونحاسب أنفسنا على النتائج.",
 "ab.meet":"تعرّف على المؤسسين",
@@ -3885,6 +3904,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
         <span class="ab-greg" id="ab-greg">North Africa</span>
         <b class="ab-gcty" id="ab-gcty">Egypt</b>
         <span class="ab-gcity" id="ab-gcity">Cairo · HQ</span>
+        <span class="ab-gaddr" data-t="ab.g.addr">[Office address] · [Phone] · [Email]</span>
         <div class="ab-gph"><i class="ph ph18" id="ab-gimg"></i></div>
         <div class="ab-gths"><i class="ph sp2"></i><i class="ph ph27"></i><i class="ph sp4"></i></div>
         <span class="ab-gn" dir="ltr"><span id="ab-gi">01</span> / <span id="ab-gt">06</span></span>
