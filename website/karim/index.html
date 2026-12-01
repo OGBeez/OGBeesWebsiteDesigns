@@ -3055,6 +3055,24 @@ html[lang="ar"] .ow-sc h3{font-family:"Alexandria",sans-serif;text-transform:non
 .ow-n span{display:block;margin-top:18px;font-weight:500;font-size:clamp(16px,1.35vw,20px);line-height:1.25;max-width:12em;letter-spacing:-.01em}
 html[lang="ar"] .ow-n span{line-height:1.6;letter-spacing:0}
 .ow-note{margin:22px 0 0;font-size:13px;color:var(--muted);max-width:60ch}
+/* numbers: Sadu-style split layout (dark block, big title + note + index on the left, staggered cards on the right) */
+.ow-nums{background:var(--ow-ink);color:#fff;padding-block:clamp(72px,8vw,130px)}
+.ow-nums .ow-w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,72px);align-items:stretch}
+.ow-nl{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:100%}
+.ow-nums h2{margin:0;color:#fff;font-size:clamp(56px,7.6vw,132px);line-height:.86}
+.ow-nums h2 b{display:block;color:#fff}.ow-nums h2 i{display:block;color:var(--chartreuse)}
+.ow-nums .ow-note{margin:clamp(18px,2vw,28px) 0 0;max-width:30em;font-size:clamp(15px,1.25vw,19px);line-height:1.45;font-weight:500;color:rgba(255,255,255,.82)}
+.ow-nx{list-style:none;margin:auto 0 0;padding:0;display:flex;font-family:var(--ow-c);font-weight:900;font-size:clamp(70px,9vw,160px);line-height:.85;letter-spacing:-.01em}
+.ow-nx li{color:rgba(255,255,255,.16);transition:color .4s}
+.ow-nx li.on{color:#fff}
+.ow-nums .ow-ng{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);align-items:start}
+.ow-nums .ow-ng>.ow-n:nth-child(even){margin-top:clamp(40px,6vw,96px)}
+.ow-nums .ow-ng>.ow-n:nth-child(n+3){margin-top:0}
+.ow-nums .ow-ng>.ow-n:nth-child(4){margin-top:clamp(40px,6vw,96px)}
+.ow-nums .ow-n{min-height:clamp(260px,25vw,400px)}
+.ow-nums .ow-n b{font-size:clamp(56px,6.2vw,110px)}
+html[dir="rtl"] .ow-nx{direction:ltr;justify-content:flex-end}
+@media (max-width:900px){.ow-nums .ow-w{grid-template-columns:minmax(0,1fr)}.ow-nl{min-height:0}.ow-nx{display:none}.ow-nums .ow-ng>.ow-n:nth-child(n){margin-top:0}.ow-nums .ow-n{min-height:200px}}
 .ow-rib{margin-top:clamp(56px,6vw,96px);background:var(--ow-ink);color:#fff;padding:16px 0 13px;overflow:hidden}
 .ow-rib-row{display:flex;gap:28px;width:max-content;align-items:center;font-family:var(--ow-c);font-weight:900;font-size:clamp(24px,2.4vw,38px);line-height:1;text-transform:uppercase;animation:marq 30s linear infinite}
 .ow-rib-row i{font-style:normal;color:var(--chartreuse)}
@@ -3296,13 +3314,16 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
 </div></section>
 
 <section class="ow-sec ow-nums" id="ow-nums"><div class="ow-w">
-  <h2 class="ow-h wk-h" data-th="wk.n.h"><b>The buzz,</b> <i>in numbers</i></h2>
+  <div class="ow-nl">
+    <h2 class="ow-h wk-h" data-th="wk.n.h"><b>The buzz,</b> <i>in numbers</i></h2>
+    <p class="ow-note" data-t="wk.n.note">Totals across all OG Bees campaigns. Numbers come from brands' ad managers and store data, shared with permission.</p>
+    <ol class="ow-nx" id="ow-nx" aria-hidden="true"><li class="on">01</li><li>02</li><li>03</li><li>04</li></ol>
+  </div>
   <div class="ow-ng">
       <div class="ow-n rv"><b dir="ltr" data-count="100" data-suffix="+">100+</b><span data-t="wk.n1">brands worked with us</span></div>
       <div class="ow-n rv d1"><b dir="ltr" data-count="1000" data-suffix="+" data-sep>1,000+</b><span data-t="wk.n2">UGC creators in the hive</span></div>
       <div class="ow-n rv d2"><b dir="ltr">[00%]</b><span data-t="wk.n3">of brands come back</span></div>
       <div class="ow-n rv d3"><b dir="ltr" data-count="33" data-suffix="M+">33M+</b><span data-t="wk.n4">organic views delivered</span></div></div>
-  <p class="ow-note" data-t="wk.n.note">Totals across all OG Bees campaigns. Numbers come from brands' ad managers and store data, shared with permission.</p>
 </div></section>
 <div class="ow-rib" aria-hidden="true"><div class="ow-rib-row"><span><span data-t="wk.rg.launch">Launch</span></span><i>✦</i><span><span data-t="wk.rg.trust">Build trust</span></span><i>✦</i><span><span data-t="wk.rg.visits">Drive visits</span></span><i>✦</i><span><span data-t="wk.rg.ads">Better ads</span></span><i>✦</i><span><span data-t="wk.rg.sell">Sell more</span></span><i>✦</i><span><span data-t="wk.rg.launch">Launch</span></span><i>✦</i><span><span data-t="wk.rg.trust">Build trust</span></span><i>✦</i><span><span data-t="wk.rg.visits">Drive visits</span></span><i>✦</i><span><span data-t="wk.rg.ads">Better ads</span></span><i>✦</i><span><span data-t="wk.rg.sell">Sell more</span></span><i>✦</i></div></div>
 
@@ -3344,6 +3365,11 @@ function closeAll(x){ dds.forEach(function(d){ if(d !== x){ d.classList.remove("
 dds.forEach(function(d){ d.querySelector(".ow-ddb").addEventListener("click", function(e){ e.stopPropagation(); closeAll(d); var o = d.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o ? "true" : "false"); }); });
 document.addEventListener("click", function(e){ if(!e.target.closest || !e.target.closest(".ow-dd")) closeAll(); });
 addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(); });
+(function(){ var nx = root.querySelector("#ow-nx"), cs = [].slice.call(root.querySelectorAll(".ow-ng .ow-n")); if(!nx || !cs.length) return; var lis = [].slice.call(nx.children);
+  function mark(i){ lis.forEach(function(l, j){ l.classList.toggle("on", j === i); }); }
+  cs.forEach(function(c, i){ c.addEventListener("mouseenter", function(){ mark(i); }); c.addEventListener("focusin", function(){ mark(i); }); });
+  function pick(){ if(root.hidden) return; var best = 0, bd = 1e9, mid = innerHeight / 2; cs.forEach(function(c, i){ var r = c.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return; var d = Math.abs((r.top + r.bottom) / 2 - mid); if(d < bd){ bd = d; best = i; } }); mark(best); }
+  addEventListener("scroll", function(){ requestAnimationFrame(pick); }, {passive:true}); })();
 var see = root.querySelector("#owSee");
 if(see) see.addEventListener("click", function(e){ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("ow-cases"); else { var t = root.querySelector("#ow-cases"); if(t) t.scrollIntoView({behavior:"smooth"}); } });
 apply();
