@@ -3823,7 +3823,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 <!-- 1 · Hero (violet block) -->
 <section class="ab-hero ab-pk" id="ab-top">
   <div class="ab-sdh" id="ab-sdh">
-    <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:1;--y:1;--w:15;--s:0.12;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:10;--y:27;--w:15;--s:0.2;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph22" style="--x:1;--y:52;--w:15;--s:0.1;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:84;--y:1;--w:15;--s:0.16;--i:3"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:75;--y:27;--w:15;--s:0.1;--i:4"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph21" style="--x:84;--y:52;--w:15;--s:0.2;--i:5"><b class="ab-hc" aria-hidden="true"></b></i></div>
+    <div class="ab-sdc" aria-hidden="true"><i class="ph ph18" style="--x:1;--y:3;--w:15;--s:0.12;--i:0"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph23" style="--x:10;--y:45;--w:15;--s:0.2;--i:1"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph27" style="--x:84;--y:3;--w:15;--s:0.16;--i:2"><b class="ab-hc" aria-hidden="true"></b></i><i class="ph ph25" style="--x:75;--y:45;--w:15;--s:0.1;--i:3"><b class="ab-hc" aria-hidden="true"></b></i></div>
     <h1 class="ab-h1" data-th="ab.h"><span class="ab-l">The OG Bees</span><span class="ab-l">is an Egyptian</span><span class="ab-l">UGC agency</span><span class="ab-l">with real <em>Creators</em></span></h1>
     <p class="ab-intro ab-sdi" data-t="ab.intro">Brands need videos that look like people. We match them with real creators across Egypt and MENA.</p>
     <div class="ab-hstk" aria-hidden="true">
@@ -3928,7 +3928,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
         <span class="ab-greg" id="ab-greg">North Africa</span>
         <b class="ab-gcty" id="ab-gcty">Egypt</b>
         <span class="ab-gcity" id="ab-gcity">Cairo · HQ</span>
-        <span class="ab-gaddr" data-t="ab.g.addr">[Office address] · [Phone] · [Email]</span>
+        <span class="ab-gaddr" id="ab-gaddr">[Office address] · [Phone] · [Email]</span>
         <div class="ab-gph"><i class="ph ph18" id="ab-gimg"></i></div>
         <div class="ab-gths"><i class="ph sp2"></i><i class="ph ph27"></i><i class="ph sp4"></i></div>
         <span class="ab-gn" dir="ltr"><span id="ab-gi">01</span> / <span id="ab-gt">06</span></span>
@@ -4079,6 +4079,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
     pin.setAttribute("transform", "translate(" + k.p[0] + "," + (k.p[1] - 40) + ")"); pin.style.transform = "translate(" + k.p[0] + "px," + (k.p[1] - 40) + "px)";
     card.classList.add("sw"); setTimeout(function(){
       root.querySelector("#ab-greg").textContent = k.r[L]; root.querySelector("#ab-gcty").textContent = k.c[L]; root.querySelector("#ab-gcity").textContent = k.t[L];
+      root.querySelector("#ab-gaddr").textContent = k.id === "eg" ? ["[Office address] · [Phone] · [Email]", "[عنوان المكتب] · [الهاتف] · [البريد الإلكتروني]"][L] : ["Served from our Cairo office", "نخدمها من مكتبنا في القاهرة"][L];
       root.querySelector("#ab-gimg").className = "ph " + k.ph; root.querySelectorAll(".ab-gths .ph").forEach(function(t, j){ t.className = "ph " + k.th[j]; }); root.querySelector("#ab-gi").textContent = ("0" + (i + 1)).slice(-2); root.querySelector("#ab-gt").textContent = ("0" + MK.length).slice(-2);
       card.classList.remove("sw"); }, 260); }
   function geo(){ if(!gst || root.hidden) return; var r = gst.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = Math.min(.999, Math.max(0, -r.top / span));
