@@ -2681,6 +2681,13 @@ html[dir="rtl"] .ab-mcy{text-align:right}
   .ab-fp .ab-fgrid>.ab-fc .ab-frole{margin-top:16px}
   .ab-fp .ab-fgrid>.ab-fc h3{font-size:clamp(30px,2.8vw,44px)}
 }
+/* founders header: centred, small phrase above (like Pick your campaign) */
+.ab-fp .ab-fhd{flex-direction:column!important;align-items:center!important;justify-content:center;text-align:center;gap:0}
+.ab-fp .ab-feb{margin:0 0 clamp(8px,1vw,16px);font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;font-size:clamp(24px,2.5vw,40px);line-height:1;letter-spacing:-.016em;color:var(--violet-deep)}
+html[lang="ar"] .ab-fp .ab-feb{font-family:"Alexandria",sans-serif}
+.ab-fp .ab-fh{text-align:center}
+.ab-fp .ab-fh b,.ab-fp .ab-fh i{display:inline}
+.ab-fp .ab-fgrid{margin-top:clamp(36px,4vw,64px)!important}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
@@ -3974,6 +3981,36 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
   </div>
 </div></section>
 
+<section class="ab-fp" id="ab-founders">
+  <script>window.__arx=Object.assign(window.__arx||{},{"ab.fh2":"<b>تعرّف على</b> <i>المؤسسين</i>","ab.feb":"الفريق المؤسس","ab.fx1.r":"المؤسس والرئيس التنفيذي","ab.fx1.n":"Hussien Elagaty","ab.fx1.p":"خبرة تتجاوز 10 سنوات في التسويق بالأداء. أدار ملايين الدولارات من الإنفاق الإعلاني في المنطقة. يقود الاستراتيجية والتسعير والأرباح والخسائر وجمع التمويل.","ab.fx2.r":"شريك مؤسس، التسويق","ab.fx2.n":"Mahmoud Khalifa","ab.fx2.p":"الرئيس التنفيذي والشريك المؤسس لشركة Hive Analytics. نمّى الوكالة من 3 إلى أكثر من 50 شخصًا منذ 2017. ماجستير إدارة أعمال، تسويق.","ab.fx3.r":"شريك مؤسس، الاستثمار","ab.fx3.n":"Nabil Khalifa","ab.fx3.p":"رائد أعمال متسلسل بين مصر والولايات المتحدة. جمع أكثر من 10 ملايين دولار وأرشد أكثر من 50 شركة ناشئة. مؤسس Sigma Fit."});</script>
+  <div class="ab-fw">
+    <div class="ab-fhd">
+      <p class="ab-feb" data-t="ab.feb">The founding team</p>
+      <h2 class="ab-fh" data-th="ab.fh2"><b>Meet the</b> <i>founders</i></h2>
+    </div>
+    <div class="ab-fgrid" id="ab-fgrid">
+    <article class="ab-fc rv">
+      <div class="ab-fph"><i class="ph ph21"></i></div>
+      <span class="ab-frole" data-t="ab.fx1.r">Founder &amp; CEO</span>
+      <h3 data-t="ab.fx1.n">Hussien Elagaty</h3>
+      <p data-t="ab.fx1.p">10+ years in performance marketing. Managed millions in MENA ad spend. Leads strategy, pricing, P&amp;L and fundraising.</p>
+    </article>
+    <article class="ab-fc rv">
+      <div class="ab-fph"><i class="ph ph22"></i></div>
+      <span class="ab-frole" data-t="ab.fx2.r">Co-Founder, Marketing</span>
+      <h3 data-t="ab.fx2.n">Mahmoud Khalifa</h3>
+      <p data-t="ab.fx2.p">CEO &amp; Co-Founder of Hive Analytics. Built the agency from 3 to 50+ since 2017. MBA, Marketing.</p>
+    </article>
+    <article class="ab-fc rv">
+      <div class="ab-fph"><i class="ph ph13"></i></div>
+      <span class="ab-frole" data-t="ab.fx3.r">Co-Founder, Investment</span>
+      <h3 data-t="ab.fx3.n">Nabil Khalifa</h3>
+      <p data-t="ab.fx3.p">Serial entrepreneur across Egypt and the US. $10M+ raised, 50+ startups mentored. Founder of Sigma Fit.</p>
+    </article>
+    </div>
+  </div>
+</section>
+
 <!-- Where we work: like billiondollarboy.com/about "A Global Partner" (dotted map, pinned location card, big numbers) -->
 <section class="ab-geo" id="ab-geo">
   <div class="ab-w ab-gh">
@@ -4003,35 +4040,7 @@ html[lang="ar"] .ab-gt{font-size:clamp(36px,4.4vw,72px);line-height:1.2;letter-s
 </section>
 
 <!-- 5 · Founders: "Partners" grid (pompandcircumstancepr.com/the-story) -->
-<section class="ab-fp" id="ab-founders">
-  <script>window.__arx=Object.assign(window.__arx||{},{"ab.fh2":"<b>تعرّف على</b> <i>المؤسسين</i>","ab.fsub":"الفريق وراء OG Bees","ab.fx1.r":"المؤسس والرئيس التنفيذي","ab.fx1.n":"Hussien Elagaty","ab.fx1.p":"خبرة تتجاوز 10 سنوات في التسويق بالأداء. أدار ملايين الدولارات من الإنفاق الإعلاني في المنطقة. يقود الاستراتيجية والتسعير والأرباح والخسائر وجمع التمويل.","ab.fx2.r":"شريك مؤسس، التسويق","ab.fx2.n":"Mahmoud Khalifa","ab.fx2.p":"الرئيس التنفيذي والشريك المؤسس لشركة Hive Analytics. نمّى الوكالة من 3 إلى أكثر من 50 شخصًا منذ 2017. ماجستير إدارة أعمال، تسويق.","ab.fx3.r":"شريك مؤسس، الاستثمار","ab.fx3.n":"Nabil Khalifa","ab.fx3.p":"رائد أعمال متسلسل بين مصر والولايات المتحدة. جمع أكثر من 10 ملايين دولار وأرشد أكثر من 50 شركة ناشئة. مؤسس Sigma Fit."});</script>
-  <div class="ab-fw">
-    <div class="ab-fhd">
-      <h2 class="ab-fh" data-th="ab.fh2"><b>Meet the</b> <i>founders</i></h2>
-      <div class="ab-fr2"><p data-t="ab.fsub">The team behind OG Bees</p></div>
-    </div>
-    <div class="ab-fgrid" id="ab-fgrid">
-    <article class="ab-fc rv">
-      <div class="ab-fph"><i class="ph ph21"></i></div>
-      <span class="ab-frole" data-t="ab.fx1.r">Founder &amp; CEO</span>
-      <h3 data-t="ab.fx1.n">Hussien Elagaty</h3>
-      <p data-t="ab.fx1.p">10+ years in performance marketing. Managed millions in MENA ad spend. Leads strategy, pricing, P&amp;L and fundraising.</p>
-    </article>
-    <article class="ab-fc rv">
-      <div class="ab-fph"><i class="ph ph22"></i></div>
-      <span class="ab-frole" data-t="ab.fx2.r">Co-Founder, Marketing</span>
-      <h3 data-t="ab.fx2.n">Mahmoud Khalifa</h3>
-      <p data-t="ab.fx2.p">CEO &amp; Co-Founder of Hive Analytics. Built the agency from 3 to 50+ since 2017. MBA, Marketing.</p>
-    </article>
-    <article class="ab-fc rv">
-      <div class="ab-fph"><i class="ph ph13"></i></div>
-      <span class="ab-frole" data-t="ab.fx3.r">Co-Founder, Investment</span>
-      <h3 data-t="ab.fx3.n">Nabil Khalifa</h3>
-      <p data-t="ab.fx3.p">Serial entrepreneur across Egypt and the US. $10M+ raised, 50+ startups mentored. Founder of Sigma Fit.</p>
-    </article>
-    </div>
-  </div>
-</section>
+
 
 <!-- 6 · Values (dark): pinned statement that builds line by line, then the 4 values -->
 <section class="ab-vi ab-stsec">
