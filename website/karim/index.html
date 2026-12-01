@@ -2672,6 +2672,15 @@ html[dir="rtl"] .ab-mcy{text-align:right}
 @media (max-width:640px){.ab-yb b{font-size:26px}.ab-yb{gap:6px}.ab-trk .ab-now{padding:3px 7px 2px;font-size:11px}.ab-mc{flex-basis:78vw}}
 .ab-trk .ab-hx{margin-top:clamp(40px,4vw,64px)}
 .ab-trk .ab-nums{margin-top:clamp(64px,7vw,110px)}
+/* founders: three cards side by side */
+@media (min-width:901px){
+  .ab-fp .ab-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .ab-fp .ab-fgrid>.ab-fc,.ab-fp .ab-fgrid>.ab-fc:nth-child(3){grid-column:auto!important;display:flex!important;flex-direction:column;align-items:flex-start;padding:clamp(16px,1.6vw,24px)}
+  .ab-fp .ab-fgrid>.ab-fc>.ab-fph{grid-row:auto;width:100%;aspect-ratio:4/5}
+  .ab-fp .ab-fgrid>.ab-fc>:not(.ab-fph){grid-column:auto}
+  .ab-fp .ab-fgrid>.ab-fc .ab-frole{margin-top:16px}
+  .ab-fp .ab-fgrid>.ab-fc h3{font-size:clamp(30px,2.8vw,44px)}
+}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
