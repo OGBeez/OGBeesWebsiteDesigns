@@ -2582,6 +2582,9 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 
 
 .hdr.hdr-auto.over-hero.stuck::before{background:var(--hdr-bg)}
+/* nav: active page = a dot under the word (not a line) */
+.hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
+.hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
 /* cream footer */
 html.ftr-under,html.ftr-under body{background:#f9f7f4!important}
 .f2-city i{animation:none!important;box-shadow:none!important}
@@ -7269,7 +7272,7 @@ addEventListener("scroll", ()=>requestAnimationFrame(stmtScroll), {passive:true}
   /* sample the section colour under the header and blend the header into it */
   function hdrBg(){ const els = document.elementsFromPoint(innerWidth/2, 48).filter(e=>!e.closest(".hdr") && !e.closest(".fm")); let c = null;
     for(let e = els[0]; e && !c; e = e.parentElement){ const cs = getComputedStyle(e); let m = cs.backgroundColor.match(/[\d.]+/g); if(!(m && (m.length < 4 || +m[3] > .5))){ const g = cs.backgroundImage.match(/rgba?\([^)]*\)/); m = g ? g[0].match(/[\d.]+/g) : null; } if(m && (m.length < 4 || +m[3] > .5)) c = m.slice(0,3).map(Number); }
-    if(!c) c = [243,248,255]; const L = (.2126*c[0] + .7152*c[1] + .0722*c[2]) / 255, dk = L < .6;
+    if(!c) c = [243,248,255]; if(scrollY > 24) c = [255,255,255]; const L = (.2126*c[0] + .7152*c[1] + .0722*c[2]) / 255, dk = L < .6;
     hdr.style.setProperty("--hdr-bg", `rgb(${c.join(",")})`); hdr.style.setProperty("--hdr-fg", dk ? "#fff" : "var(--violet-deep)");
     hdr.style.setProperty("--hdr-acc", dk ? "var(--chartreuse)" : "var(--violet)"); hdr.style.setProperty("--hdr-logo", dk ? "#fff" : "var(--violet)");
     hdr.classList.add("hdr-auto"); hdr.classList.toggle("hdr-dk", dk); }
