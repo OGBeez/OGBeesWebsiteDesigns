@@ -3055,9 +3055,40 @@ html[lang="ar"] .ow-sc h3{font-family:"Alexandria",sans-serif;text-transform:non
 .ow-n span{display:block;margin-top:18px;font-weight:500;font-size:clamp(16px,1.35vw,20px);line-height:1.25;max-width:12em;letter-spacing:-.01em}
 html[lang="ar"] .ow-n span{line-height:1.6;letter-spacing:0}
 .ow-note{margin:22px 0 0;font-size:13px;color:var(--muted);max-width:60ch}
+
+/* Our Work: result cards (tilted, overlapping; the pointer straightens one and fans the rest) */
+.oc-sec{padding:clamp(8px,2vw,32px) 0 clamp(40px,5vw,80px);overflow-x:clip;position:relative;z-index:1}
+.oc-wrap{padding-inline:3.33vw}
+.oc-cards{display:flex;justify-content:space-between;align-items:flex-start;padding:2vw 0 3vw}
+.oc-card{position:relative;flex:0 1 auto;width:19.5vw;aspect-ratio:4.8/6.2;border-radius:2.5vw;background:var(--c,#ddd);color:var(--k,var(--ink));border:.42vw solid #fff;box-shadow:0 2vw 3vw -1.8vw rgba(73,16,139,.45);transition:transform .8s cubic-bezier(.34,1.56,.64,1);will-change:transform;margin-inline-start:-5.4vw}
+.oc-card:first-child{margin-inline-start:0}
+.oc-card:nth-child(even){margin-top:3.4vw}
+.oc-card.on{z-index:3}
+.oc-card.oc-v{overflow:visible;z-index:1}
+.oc-card:not(.oc-v){overflow:hidden}
+.oc-card .ph{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.oc-c{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:1.67vw;box-sizing:border-box}
+.oc-top{display:flex;flex-direction:column;align-items:flex-start;gap:.5vw}
+.oc-tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;color:var(--violet-deep);font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:max(11px,.85vw);line-height:1;rotate:-3deg}
+.oc-num{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:5vw;line-height:.9;letter-spacing:-.01em;unicode-bidi:isolate}
+.oc-b h3{margin:0;font-family:var(--f-body);font-weight:700;font-size:1.67vw;line-height:1.1;letter-spacing:-.03em}
+.oc-b i{display:block;height:1px;background:currentColor;margin:8px 0 7px}
+.oc-b p{margin:0;font-family:var(--f-body);font-weight:500;font-size:1.04vw;line-height:1.4;letter-spacing:-.03em}
+.oc-views{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:999px;background:rgba(15,26,25,.62);color:#fff;font:600 12px/1 var(--f-body);z-index:2}
+.oc-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;z-index:2}
+.oc-play svg{width:20px;height:20px;fill:var(--ink);margin-inline-start:3px}
+.oc-stk{position:absolute;z-index:4;right:-14%;top:-10%;width:58%;rotate:9deg;container-type:inline-size;animation:ocf 4.5s ease-in-out infinite}
+.oc-stk .lt{width:100%}
+@keyframes ocf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+html[dir="rtl"] .oc-stk{right:auto;left:-14%;rotate:-9deg}
+html[lang="ar"] .oc-tag,html[lang="ar"] .oc-num{font-family:"Alexandria",sans-serif}
+@media (max-width:991px){.oc-card{width:30vw;border-radius:22px;margin-inline-start:-4vw}.oc-card.octm{display:none}.oc-num{font-size:7vw}.oc-c{padding:16px}.oc-b h3{font-size:18px}.oc-b p{font-size:13px}.oc-tag{font-size:11px}}
+@media (max-width:600px){.oc-card{width:46vw;border-width:4px;margin-inline-start:-2.5vw}.oc-card.ocm{display:none}.oc-card:nth-child(even){margin-top:24px}.oc-num{font-size:11vw}.oc-wrap{padding-inline:16px}}
+@media (prefers-reduced-motion:reduce){.oc-stk{animation:none}}
+.ow-rib{margin-top:0!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
-.ow-cases .ow-h b,.ow-cases .ow-vh b{color:var(--ink)!important}
+.ow-cases .ow-h b,.ow-cases .ow-vh b{color:var(--violet)!important}
 .ow-cases .ow-h i,.ow-cases .ow-vh b+b{color:var(--violet)!important}
 .ow-cases .ow-sub,.ow-cr .ow-sub{color:var(--ink)!important}
 .ow-cases .ow-ddb{background:transparent!important;color:var(--violet-deep)!important;box-shadow:inset 0 0 0 1.5px var(--violet-deep)!important}
@@ -3399,6 +3430,7 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
   </div>
 </div></section>
 
+<section class="oc-sec" id="ow-cards" aria-label="Results"><div class="oc-wrap"><div class="oc-cards" id="ocCards"><div class="oc-card stat oc-st " style="--c:var(--sky);--k:var(--ink)"><div class="oc-c"><div class="oc-top"><div class="oc-num" dir="ltr" data-t="wk.hc1.n">983K</div><span class="oc-tag" data-t="wk.g.launch">Launch</span></div><div class="oc-b"><h3 data-t="wk.hc1.l">Views in launch week</h3><i></i><p data-t="wk.hc1.s">Home brand, first 7 days</p></div></div></div><div class="oc-card media oc-v "><i class="ph ph26"></i><span class="oc-views" dir="ltr">1.9M</span><span class="oc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="oc-stk"><svg class="lt t-exp" data-en="real|buyers!" data-ar="عملاء|حقيقيون!" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span></div><div class="oc-card stat oc-st ocm" style="--c:var(--guppie);--k:var(--violet-deep)"><div class="oc-c"><div class="oc-top"><div class="oc-num" dir="ltr" data-t="wk.hc2.n">30%</div><span class="oc-tag" data-t="wk.g.ads">Better ads</span></div><div class="oc-b"><h3 data-t="wk.hc2.l">Cheaper clicks</h3><i></i><p data-t="wk.hc2.s">Snack brand, paid ads</p></div></div></div><div class="oc-card media oc-v octm"><i class="ph ph24"></i><span class="oc-views" dir="ltr">983K</span><span class="oc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="oc-card stat oc-st octm" style="--c:var(--orchid);--k:var(--violet-deep)"><div class="oc-c"><div class="oc-top"><div class="oc-num" dir="ltr" data-t="wk.hc3.n">+42%</div><span class="oc-tag" data-t="wk.g.visits">Drive visits</span></div><div class="oc-b"><h3 data-t="wk.hc3.l">More branch visits</h3><i></i><p data-t="wk.hc3.s">Restaurant chain, 3 branches</p></div></div></div></div></div></section>
 <section class="ow-sec ow-nums" id="ow-nums"><div class="ow-w">
   <div class="ow-nl">
     <h2 class="ow-h wk-h" data-th="wk.n.h"><b>The buzz,</b> <i>in action</i></h2>
@@ -3476,6 +3508,18 @@ addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(); });
   function first(){ var v = vis(); show(v[0]); }
   var __apply = apply; apply = function(){ __apply(); setTimeout(first, 0); };
   first(); addEventListener("resize", function(){ if(cur) show(cur); }); addEventListener("ogb:route", function(){ setTimeout(first, 200); }); })();
+(function(){ var box = root.querySelector("#ocCards"); if(!box) return; var cards = [].slice.call(box.children), st = cards.map(function(){ return {x:0,y:0,r:0,s:1,px:0}; });
+  function rnd(i){ st[i].x = (Math.random() - .5)*10; st[i].y = (Math.random() - .5)*10; st[i].r = (Math.random() - .5)*20; st[i].s = 1; }
+  function put(i){ var v = st[i]; cards[i].style.transform = "translate(" + (v.x + v.px).toFixed(2) + "%," + v.y.toFixed(2) + "%) rotate(" + v.r.toFixed(2) + "deg) scale(" + v.s + ")"; }
+  cards.forEach(function(c, i){ rnd(i); put(i); });
+  setTimeout(function(){ if(window.__ltBuild){ try{ __ltBuild(); window.__ltLayout && __ltLayout(); }catch(e){} } }, 300);
+  if(reduce || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  var curP = 0; function vis(){ return cards.filter(function(c){ return c.offsetParent; }); }
+  box.addEventListener("mousemove", function(e){ var vc = vis(), r = box.getBoundingClientRect(), n = vc.length, a = Math.ceil((e.clientX - r.left)/r.width*n);
+    if(a === curP || a < 1 || a > n) return; if(curP){ rnd(cards.indexOf(vc[curP-1])); }
+    curP = a; var ai = a - 1; vc.forEach(function(c, k){ var i = cards.indexOf(c); if(k === ai){ st[i].x = 0; st[i].y = 0; st[i].r = 0; st[i].s = 1.1; st[i].px = 0; c.classList.add("on"); } else { st[i].px = 24/(k - ai); c.classList.remove("on"); } put(i); }); });
+  box.addEventListener("mouseleave", function(){ var vc = vis(); if(curP){ rnd(cards.indexOf(vc[curP-1])); } curP = 0; cards.forEach(function(c, i){ st[i].px = 0; c.classList.remove("on"); put(i); }); });
+})();
 var see = root.querySelector("#owSee");
 if(see) see.addEventListener("click", function(e){ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("ow-cases"); else { var t = root.querySelector("#ow-cases"); if(t) t.scrollIntoView({behavior:"smooth"}); } });
 apply();
