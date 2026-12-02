@@ -3309,7 +3309,7 @@ html[lang="ar"] .ow-brx .ow-main{font-family:"Alexandria",sans-serif;font-size:c
 .ow-br[hidden]{display:none}
 [data-view="work"] .ow-cases .ow-brx-g{padding-block:clamp(14px,1.4vw,22px) 6px!important}
 /* For Creators hero v13: green background, text left, phone right */
-.cr-hero{background:linear-gradient(180deg,#f9f7f4 0%,#f9f7f4 30%,var(--chartreuse) 100%)!important}
+.cr-hero{background:linear-gradient(180deg,var(--sky) 0%,#7fd8fb 38%,#d8f3fe 72%,#fff 100%)!important}
 .cr-stage-bg{display:none!important}
 .cr-h1,.cr-h1 b{color:var(--violet-deep)!important}.cr-h1 i{color:var(--violet-deep)!important;font-weight:300}
 .cr-intro{color:var(--ink)}
@@ -3319,6 +3319,44 @@ html[lang="ar"] .ow-brx .ow-main{font-family:"Alexandria",sans-serif;font-size:c
 .cr-mono{margin:26px 0 0;font:500 14px/1.4 var(--f-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--violet-deep)}
 html[lang="ar"] .cr-mono{font-family:var(--f-body);letter-spacing:0}
 .cr-float{background:#fff;color:var(--violet-deep)}
+
+/* hero button pop-ups (v13): hover Download -> store tiles; hover Bee quiz -> quiz card */
+.cr-ctas{position:relative}
+.cr-popw{position:relative;height:0;z-index:30}
+.cr-pop{position:absolute;top:14px;left:0;opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transform-origin:0 0;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1),visibility 0s .25s;background:#fff;border-radius:30px;padding:14px;box-shadow:0 30px 60px -30px rgba(15,26,25,.55)}
+.cr-pop.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.cr-pop-dl{display:flex;gap:10px}
+.cr-st{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:2px;width:clamp(200px,16vw,250px);min-height:210px;padding:20px;border:0;border-radius:22px;cursor:pointer;font-family:var(--f-body);text-decoration:none}
+.cr-st-a{background:var(--ink);color:#fff}.cr-st-g{background:#f3f6fb;color:var(--ink)}
+.cr-st-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.1);margin-bottom:auto}
+.cr-st-g .cr-st-ic{background:#fff}
+.cr-st-go{position:absolute;top:18px;inset-inline-end:18px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%}
+.cr-st-a .cr-st-go{background:var(--chartreuse);color:var(--ink)}.cr-st-g .cr-st-go{background:var(--ink);color:#fff}
+.cr-st small{font-size:15px;font-weight:500;opacity:.85}
+.cr-st b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(30px,2.4vw,40px);line-height:.95;text-transform:uppercase}
+.cr-st em{font-style:normal;font-size:15px;font-weight:500;opacity:.85}
+.cr-pop-bq{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:clamp(300px,24vw,380px);text-decoration:none;color:var(--ink)}
+.cr-pop-bq{background:#fff}
+.cr-pop-bq>*:not(.cr-st-go){position:relative}
+.cr-pop-bq .cr-st-go{position:absolute}
+.cr-pop-bq::before{content:"";position:absolute;inset:14px;border-radius:22px;background:var(--lilac);z-index:0}
+.cr-pop-bq>*{z-index:1}
+.cr-pop-bq{padding:34px 34px 30px}
+.cr-bq-em{display:flex}.cr-bq-em i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;border:3px solid var(--lilac)}
+.cr-bq-em i:nth-child(1){background:var(--violet)}.cr-bq-em i:nth-child(2){background:var(--pink);margin-inline-start:-10px}.cr-bq-em i:nth-child(3){background:var(--sky);margin-inline-start:-10px}.cr-bq-em i:nth-child(4){background:var(--guppie);margin-inline-start:-10px}
+.cr-pop-bq .cr-st-go{background:var(--ink);color:#fff;top:32px;inset-inline-end:32px}
+.cr-pop-bq small{margin-top:26px;font-size:16px;font-weight:500}
+.cr-pop-bq b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(32px,2.6vw,44px);line-height:.95;text-transform:uppercase;color:var(--violet-deep)}
+.cr-pop-bq em{font-style:normal;margin-top:8px;padding:8px 14px;border-radius:999px;background:#fff;font-size:15px;font-weight:600}
+html[lang="ar"] .cr-st b,html[lang="ar"] .cr-pop-bq b{font-family:"Alexandria",sans-serif;text-transform:none}
+.cr-ctas .hd-btn[aria-expanded="true"]:not(.hd-white){--bb:var(--ink);--bc:var(--chartreuse)}
+@media (max-width:900px),(hover:none){.cr-popw{display:none}}
+.cr-st-a,.cr-st-a small,.cr-st-a b,.cr-st-a em{color:#fff!important}
+.cr-st-g,.cr-st-g small,.cr-st-g b,.cr-st-g em{color:var(--ink)!important}
+.cr-st-a .cr-st-ic{color:#fff}
+.cr-pop-bq small,.cr-pop-bq em{color:var(--ink)!important}.cr-pop-bq b{color:var(--violet-deep)!important}
+.cr-pop-bq{min-height:0}
+.cr-popw{z-index:60}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -6568,7 +6606,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 "cr.b1":"+1,000 صانع محتوى","cr.b2":"مصر والشرق الأوسط","cr.b3":"الدفع في موعده",
 "cr.h":"<b>اكسب من صناعة المحتوى</b> <i>مع علامات تجارية تحبها</i>",
 "cr.intro":"تطبيق OG Bees يرشّح لك حملات تناسب مجالك. صوّر بأسلوبك، وارفع الفيديو من هاتفك، واستلم مستحقاتك في موعدها. التسجيل من التطبيق فقط.",
-"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
+"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.pp.dl":"حمّل من","cr.pp.ios":"لأجهزة آيفون","cr.pp.get":"احصل عليه من","cr.pp.and":"لأجهزة أندرويد","cr.pp.ns":"لست متأكدًا من نوعك؟","cr.pp.fb":"اكتشف نوع نحلتك","cr.pp.q5":"٥ أسئلة سريعة","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
 "cr.f1":"✓ تمت الموافقة على السكريبت","cr.f2":"💸 تم الدفع في موعده",
 "cr.cap0":"سجّل برقم هاتفك في دقيقتين.","cr.cap1":"اصنع ملفك: مجالك وأسلوبك وأفضل فيديوهاتك.","cr.cap2":"يراجع فريقنا كل صانع محتوى بنفسه.","cr.cap3":"قدّم على الحملات واستلم مستحقاتك في موعدها.",
 "cr.s.join":"انضم إلى الخلية","cr.s.phone":"رقم الهاتف","cr.s.handle":"حساب TikTok أو Instagram","cr.s.cont":"متابعة","cr.s.terms":"بالمتابعة توافق على الشروط وسياسة الخصوصية.",
@@ -6626,6 +6664,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
       <button type="button" class="hd-btn" data-cr-dl data-t="cr.dl">Download the app</button>
       <a class="hd-btn hd-white" href="#quiz" data-route="quiz" data-t="cr.bq">Bee quiz</a>
     </div>
+    <div class="cr-popw"><div class="cr-pop cr-pop-dl" id="crPopDl" role="group" aria-label="Download the app"><button type="button" class="cr-st cr-st-a" data-cr-dl><span class="cr-st-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.700-2.900-1.900-3.500-1.900-1.500-.15-2.900.9-3.700.9s-1.900-.85-3.200-.8c-1.600 0-3.100.95-4 2.400-1.700 3-.45 7.400 1.200 9.800.8 1.200 1.800 2.500 3.100 2.500 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.400c.95-1.400 1.300-2.700 1.400-2.800-.05 0-2.800-1.100-2.800-4.100zM14 5.400c.7-.85 1.100-2 1-3.200-1 .05-2.200.7-2.900 1.500-.65.7-1.200 1.900-1.100 3.100 1.100.1 2.300-.55 3-1.400z"/></svg></span><span class="cr-st-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small data-t="cr.pp.dl">Download on the</small><b>App Store</b><em data-t="cr.pp.ios">For iPhone</em></button><button type="button" class="cr-st cr-st-g" data-cr-dl><span class="cr-st-ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#00d2ff" d="M4 3.500v17l9-8.500z"/><path fill="#00f076" d="M4 3.500l12 6.800-3 1.700z"/><path fill="#ff3a44" d="M4 20.500l12-6.800-3-1.700z"/><path fill="#ffd400" d="M16 10.300l4 2.200c.7.4.7 1 0 1.400l-4 2.200-3.200-1.700z"/></svg></span><span class="cr-st-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small data-t="cr.pp.get">Get it on</small><b>Google Play</b><em data-t="cr.pp.and">For Android</em></button></div><a class="cr-pop cr-pop-bq" id="crPopBq" href="#quiz" data-route="quiz"><span class="cr-bq-em"><i>🎬</i><i>⚡</i><i>🔍</i><i>☕</i></span><span class="cr-st-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small data-t="cr.pp.ns">Not sure what kind of creator you are?</small><b data-t="cr.pp.fb">Find your Bee type</b><em data-t="cr.pp.q5">5 quick questions</em></a></div>
     <p class="cr-mono"><span data-t="cr.b1">1,000+ creators</span> · <span data-t="cr.b2">Egypt &amp; MENA</span> · <span data-t="cr.b3">Paid on time</span></p>
   </div>
   <div class="cr-stage" aria-label="App walkthrough">
@@ -6851,6 +6890,11 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
   $$("[data-cr-clone]").forEach(box=>{ const c = screens[+box.dataset.crClone].cloneNode(true); c.classList.add("on"); box.appendChild(c); });
 
   /* every "store" / locked-card / get-the-app button above Download scrolls to Download */
+    (function(){ var dl = root.querySelector(".cr-ctas [data-cr-dl]"), bq = root.querySelector(".cr-ctas .hd-white"), pd = root.querySelector("#crPopDl"), pq = root.querySelector("#crPopBq"); if(!dl || !bq || !pd || !pq || !matchMedia("(hover:hover) and (pointer:fine)").matches) return; var t = 0, cur = null;
+    function show(p, b){ clearTimeout(t); cur = p; [pd, pq].forEach(function(x){ x.classList.toggle("on", x === p); }); dl.setAttribute("aria-expanded", p === pd ? "true" : "false"); bq.setAttribute("aria-expanded", p === pq ? "true" : "false"); if(p === pq){ var r = bq.getBoundingClientRect(), w = root.querySelector(".cr-popw").getBoundingClientRect(); pq.style.left = Math.max(0, r.left - w.left) + "px"; } }
+    function hide(){ clearTimeout(t); t = setTimeout(function(){ cur = null; pd.classList.remove("on"); pq.classList.remove("on"); dl.setAttribute("aria-expanded", "false"); bq.setAttribute("aria-expanded", "false"); }, 200); }
+    [[dl, pd], [bq, pq]].forEach(function(x){ x[0].addEventListener("mouseenter", function(){ show(x[1]); }); x[0].addEventListener("focus", function(){ show(x[1]); }); x[0].addEventListener("mouseleave", hide); x[1].addEventListener("mouseenter", function(){ clearTimeout(t); }); x[1].addEventListener("mouseleave", hide); });
+    root.addEventListener("keydown", function(e){ if(e.key === "Escape") hide(); }); })();
   root.addEventListener("click", e=>{ const b = e.target.closest("[data-cr-dl]"); if(b){ e.preventDefault(); window.ogbScrollTo ? ogbScrollTo("cr-download") : document.getElementById("cr-download").scrollIntoView({behavior:"smooth"}); } });
 
   /* hero walkthrough: cycles the 4 app screens with captions */
