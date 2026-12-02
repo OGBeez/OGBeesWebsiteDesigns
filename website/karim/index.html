@@ -3101,6 +3101,11 @@ html[lang="ar"] .oc-tag,html[lang="ar"] .oc-num{font-family:"Alexandria",sans-se
 html[lang="ar"] .ow-nsw b{font-family:"Alexandria",sans-serif;font-weight:200}
 html[lang="ar"] .ow-nsw span{text-transform:none;line-height:1.5}
 @media (max-width:700px){.ow-nsw>div{flex:0 0 50%;padding-block:8px}.ow-nsw>div+div{border-inline-start:0}.ow-nsw>div:nth-child(even){border-inline-start:1px solid rgba(73,16,139,.4)}}
+.ow-wct{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:3em;font-size:16px}
+.ow-wct .hd-btn{width:auto!important;flex:0 0 auto}
+.ow-wct .hd-btn.hd-chart{--bb:var(--ink);--bc:#fff;--hb:var(--violet);--hc:#fff}
+.ow-wct .hd-btn.hd-white{--bb:transparent;--bc:var(--ink);--hb:var(--ink);--hc:#fff;box-shadow:inset 0 0 0 2px var(--ink)!important}
+.ow-svc .svc-item{cursor:default}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h b,.ow-cases .ow-vh b{color:var(--violet)!important}
@@ -3481,11 +3486,15 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
 
 
 
-<section class="ow-sec ow-meas" id="ow-meas"><div class="ow-w">
-  <div class="ow-head"><h2 class="ow-h wk-h" data-th="wk.m.h"><b>How we measure</b> <i>impact</i></h2>
-    <p class="ow-sp" data-t="wk.m.p">Every case climbs the same ladder, from attention to money in the bank. We report all three levels, and we never publish what a brand paid.</p></div>
-  <ol class="ow-ladder"><li class="ow-lv rv d0" style="--k:0"><span class="ow-lvn" dir="ltr">01</span><h3 data-t="wk.lv0.h">Attention</h3><p data-t="wk.lv0.p">Views, reach, thumb-stop rate and watch time.</p></li><li class="ow-lv rv d1" style="--k:1"><span class="ow-lvn" dir="ltr">02</span><h3 data-t="wk.lv1.h">Engagement</h3><p data-t="wk.lv1.p">Saves, shares, comments and clicks.</p></li><li class="ow-lv rv d2" style="--k:2"><span class="ow-lvn" dir="ltr">03</span><h3 data-t="wk.lv2.h">Business</h3><p data-t="wk.lv2.p">Sales, store visits, installs and cost per result, as % change.</p></li></ol>
-</div></section>
+<section class="sec svc ow-svc" id="ow-svc"><script>window.__arx=Object.assign(window.__arx||{},{"ow.w.eb":"لنعمل معاً","ow.w.h":"<b>اختر</b> <i>حملتك</i>"});</script><div class="svc-wrap"><div class="sec-h svc-title rv"><p class="svc-eb" data-t="ow.w.eb">Let's work together</p><h2 class="mix svc-h" data-th="ow.w.h"><b>Choose your</b> <i>campaign</i></h2></div>
+<div class="svc-list" id="owSvc">
+        <div class="svc-item" data-g="ugc"><div class="svc-in"><div class="svc-card" style="--c:var(--violet)"><div class="svc-media"><i class="ph ph23"></i></div><div class="svc-txt"><h3 data-t="o.ugc">UGC</h3><p data-t="o.ugc.s">Ad-ready videos you own</p></div></div></div></div>
+        <div class="svc-item" data-g="inf"><div class="svc-in"><div class="svc-card" style="--c:var(--sky)"><div class="svc-media"><i class="ph ph21"></i></div><div class="svc-txt"><h3 data-t="o.inf">Micro-influencers</h3><p data-t="o.inf.s">Trusted voices, targeted reach</p></div></div></div><span class="svc-new" data-t="o.new">New</span></div>
+        <div class="svc-item" data-g="act"><div class="svc-in"><div class="svc-card" style="--c:var(--pink)"><div class="svc-media"><i class="ph ph18"></i></div><div class="svc-txt"><h3 data-t="o.act">Activation</h3><p data-t="o.act.s">Creators post, you get the reach</p></div></div></div></div>
+        <div class="svc-item" data-g="add"><div class="svc-in"><div class="svc-card" style="--c:var(--jungle)"><div class="svc-media"><i class="ph ph22"></i></div><div class="svc-txt"><h3 data-t="o.addons">Add-ons</h3><p data-t="o.add.s">Seeding, trials, visits and paid media</p></div></div></div></div>
+      </div>
+<div class="ow-wct hd-ctas"><a class="hd-btn hd-chart" href="#audit" data-route="audit" data-t="wk.audit">Get a free audit</a><a class="hd-btn hd-white" href="#book" data-route="book" data-t="cta.strategy">Book a strategy call</a></div></div></section>
+
 <script>(function(){
 /* Our Work: goal + industry filters (work together, no reload), "See the cases" scroll, hero parallax + stickers.
    Case cards are real links to case-<id> (the router adds the ar- prefix). No globals. */
@@ -3534,6 +3543,19 @@ addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(); });
     if(a === curP || a < 1 || a > n) return; if(curP){ rnd(cards.indexOf(vc[curP-1])); }
     curP = a; var ai = a - 1; vc.forEach(function(c, k){ var i = cards.indexOf(c); if(k === ai){ st[i].x = 0; st[i].y = 0; st[i].r = 0; st[i].s = 1.1; st[i].px = 0; c.classList.add("on"); } else { st[i].px = 24/(k - ai); c.classList.remove("on"); } put(i); }); });
   box.addEventListener("mouseleave", function(){ var vc = vis(); if(curP){ rnd(cards.indexOf(vc[curP-1])); } curP = 0; cards.forEach(function(c, i){ st[i].px = 0; c.classList.remove("on"); put(i); }); });
+})();
+(function(){ var box = root.querySelector("#owSvc"); if(!box || reduce || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  var items = [].slice.call(box.querySelectorAll(".svc-item")); function inner(el){ return el.querySelector(".svc-in"); } var rot = new Map(items.map(function(el){ return [el, +(Math.random()*10 - 5).toFixed(1)]; }));
+  var FOCUS = 1.075, REST = .9, GAP = 1, LIFT = 15, PUSH = .5; function fall(d){ var x = 1/(1 + Math.pow(d-1, 1.2)*.45); return d === 2 ? x*1.1 : x; }
+  function set(el, xp, yp, sc, r){ inner(el).style.transform = "translate(" + xp.toFixed(2) + "%," + yp.toFixed(2) + "%) scale(" + sc.toFixed(4) + ") rotate(" + r.toFixed(2) + "deg)"; }
+  var cur = null; function reset(){ cur = null; items.forEach(function(el){ el.removeAttribute("data-focus"); set(el, 0, 0, 1, 0); }); }
+  function focus(it){ if(cur === it || getComputedStyle(box).flexDirection !== "row") return; cur = it; items.forEach(function(el){ el.toggleAttribute("data-focus", el === it); });
+    var L = box.getBoundingClientRect(), Fy = L.top + L.height/2, R = L.width*GAP/100; function rc(el){ return el.getBoundingClientRect(); } function cx(r){ return r.left + r.width/2; }
+    var ord = items.slice().sort(function(a, b){ return cx(rc(a)) - cx(rc(b)); }), k = ord.indexOf(it), z = rc(it), G = cx(z), l0 = G - z.width*FOCUS/2, r0 = G + z.width*FOCUS/2, pl = 0, pr = 0;
+    if(ord[k-1]){ var h1 = rc(ord[k-1]); pl = Math.min(0, l0 - R - (cx(h1) + h1.width*REST/2))*PUSH; } if(ord[k+1]){ var h2 = rc(ord[k+1]); pr = Math.max(0, r0 + R - (cx(h2) - h2.width*REST/2))*PUSH; }
+    ord.forEach(function(el, i){ if(el === it) return set(el, 0, 0, FOCUS, 0); var h = rc(el), m = i - k, X = fall(Math.abs(m)), Z = (Fy - (h.top + h.height/2))/(L.height/2);
+      set(el, (m < 0 ? pl : pr)*X/h.width*100, LIFT*Z*X, REST - (1-X)*.12, rot.get(el)*X); }); }
+  box.addEventListener("pointermove", function(e){ var t = document.elementFromPoint(e.clientX, e.clientY), it = t && t.closest && t.closest(".svc-item"); it && box.contains(it) ? focus(it) : reset(); }); box.addEventListener("pointerleave", reset);
 })();
 var see = root.querySelector("#owSee");
 if(see) see.addEventListener("click", function(e){ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("ow-cases"); else { var t = root.querySelector("#ow-cases"); if(t) t.scrollIntoView({behavior:"smooth"}); } });
