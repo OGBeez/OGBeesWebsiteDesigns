@@ -3136,10 +3136,20 @@ html[lang="ar"] .ow-nsw span{text-transform:none;line-height:1.5}
 .ow-row:hover .ow-rm{position:relative;z-index:2}
 @media (max-width:900px){.ow-rband{display:none}}
 .ow-row:hover,.ow-card.ow-row:hover,.ow-row.on,.ow-row:focus-visible{transform:none!important}
+/* cases head exactly like v17: bold ink line + light violet line, filters as white pills */
+.ow-cases .ow-vh b,.ow-cases .ow-vh b+b,.ow-cases .ow-h b{color:var(--ink)!important;font-weight:900!important}
+.ow-cases .ow-vh i,.ow-cases .ow-h i{color:var(--violet)!important;font-weight:300!important;font-style:normal;display:block}
+.ow-cases .ow-vh{font-size:clamp(52px,7vw,128px)!important;line-height:.88!important}
+.ow-cases .ow-chead .ow-cr{flex:0 0 min(440px,100%)!important;width:min(440px,100%)!important;display:grid;gap:18px}
+.ow-cr .ow-filters{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.ow-cases .ow-ddb{background:#fff!important;border-radius:999px!important;padding:13px 20px!important;min-width:0;width:100%;box-shadow:inset 0 0 0 1.5px rgba(73,16,139,.16)!important}
+.ow-cases .ow-dd.open .ow-ddb{box-shadow:inset 0 0 0 2px var(--violet-deep)!important}
+.ow-cases .ow-ddl{font-size:22px}
+.ow-cr .ow-dd{width:100%;min-width:0}
+.ow-cases .ow-ddm{border-radius:22px;min-width:220px}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
-.ow-cases .ow-h b,.ow-cases .ow-vh b{color:var(--violet)!important}
-.ow-cases .ow-h i,.ow-cases .ow-vh b+b{color:var(--violet)!important}
+.ow-cases .ow-h i{color:var(--violet)!important}
 .ow-cases .ow-sub,.ow-cr .ow-sub{color:var(--ink)!important}
 .ow-cases .ow-ddb{background:transparent!important;color:var(--violet-deep)!important;box-shadow:inset 0 0 0 1.5px var(--violet-deep)!important}
 .ow-cases .ow-ddl,.ow-cases .ow-ddv,.ow-cases .ow-ddc{color:var(--violet-deep)!important;stroke:var(--violet-deep)!important}
@@ -3497,7 +3507,7 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
 
 <div class="ow-mq" id="owMq" aria-hidden="true"><div class="ow-mq-row" id="owMqRow"></div></div>
 <section class="ow-sec ow-cases" id="ow-cases"><div class="ow-w">
-  <div class="ow-chead"><div class="ow-ht"><h2 class="ow-h wk-h ow-vh" data-th="wk.c.h"><b>Pick your goal</b> <b>See who hit it</b></h2></div>
+  <div class="ow-chead"><div class="ow-ht"><h2 class="ow-h wk-h ow-vh" data-th="wk.c.h"><b>Pick your goal</b> <i>See who hit it</i></h2></div>
     <div class="ow-cr"><p class="ow-sub" data-t="wk.c.intro">Filter by what you need from UGC. Each case leads with the business result, then shows how we got there.</p><div class="ow-filters"><div class="ow-dd" data-dd="goal"><button type="button" class="ow-ddb" aria-haspopup="listbox" aria-expanded="false"><span class="ow-ddl" data-t="wk.f.goal">Goal</span><span class="ow-ddv" data-t="wk.all">All</span><svg class="ow-ddc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ow-ddm" role="listbox"><button type="button" role="option" class="ow-chip" aria-pressed="true" data-goal="all" data-t="wk.all">All</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-goal="launch" data-t="wk.g.launch">Launch</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-goal="trust" data-t="wk.g.trust">Build trust</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-goal="visits" data-t="wk.g.visits">Drive visits</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-goal="ads" data-t="wk.g.ads">Better ads</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-goal="sell" data-t="wk.g.sell">Sell more</button></div></div><div class="ow-dd" data-dd="ind"><button type="button" class="ow-ddb" aria-haspopup="listbox" aria-expanded="false"><span class="ow-ddl" data-t="wk.f.ind">Industry</span><span class="ow-ddv" data-t="wk.all">All</span><svg class="ow-ddc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ow-ddm" role="listbox"><button type="button" role="option" class="ow-chip" aria-pressed="true" data-ind="all" data-t="wk.all">All</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-ind="electronics" data-t="wk.i.electronics">Electronics</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-ind="food" data-t="wk.i.food">Food &amp; beverage</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-ind="restaurants" data-t="wk.i.restaurants">Restaurants</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-ind="beauty" data-t="wk.i.beauty">Beauty</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-ind="apps" data-t="wk.i.apps">Apps</button><button type="button" role="option" class="ow-chip" aria-pressed="false" data-ind="home" data-t="wk.i.home">Home &amp; furniture</button></div></div></div></div></div>
   <div class="ow-list" id="owList"><div class="ow-lc" id="owLc">
 <a class="ow-card ow-row" href="#case-glow" data-route="case-glow" data-case="glow" data-goal="ads" data-ind="beauty" data-ph="ph23" data-brand="SKINCARE BRAND" style="--cc:var(--orchid)"><span class="ow-rn" dir="ltr">01</span><span class="ow-rb" dir="ltr">Skincare brand</span><span class="ow-rm"><span class="ow-tag g" data-t="wk.g.ads">Better ads</span><span class="ow-rr" data-t="wk.glow.main">−34% cost per purchase</span></span></a>
