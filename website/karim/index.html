@@ -3504,6 +3504,10 @@ html[dir="rtl"] .cr-key-n{text-align:right}
 .cr-numsec .cr-key:hover{rotate:0deg}
 @media (max-width:1100px){.cr-numsec .cr-key,.cr-numsec .cr-key:nth-child(even){margin-top:0}}
 
+.cr-impsec{background:var(--lilac);padding:clamp(48px,6vw,96px) 0;overflow:hidden}
+.cr-imp{overflow:hidden;overflow:clip}
+#cr-top .cr-gp{margin-bottom:0!important}
+.cr-impsec{margin-top:0!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -6857,6 +6861,9 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
     <span hidden data-t="cr.cap3" data-cr-cap="3">Track your active bees and get paid on time.</span>
   </div></div>
 </section>
+<section class="cr-impsec" id="cr-imp"><div class="imp cr-imp" id="cr-impx"><div class="imp-sl" ><ul class="imp-tr" id="cr-impTr"><li class="imp-s"><div class="imp-c" style="--d:0.00s"><p class="imp-n" data-t="imp0.n">100+</p><p class="imp-p" data-t="imp0.p">Brands in Egypt and MENA trust OG Bees to launch, sell, convert and build trust.</p></div></li><li class="imp-s"><div class="imp-c" style="--d:0.08s"><p class="imp-n" data-t="imp1.n">1,000+</p><p class="imp-p" data-t="imp1.p">Vetted creators. You bring the product and the goal, we bring the creators and the concepts.</p></div></li><li class="imp-s"><div class="imp-c" style="--d:0.16s"><p class="imp-n" data-t="imp2.n">2×</p><p class="imp-p" data-t="imp2.p">Two layers of quality control, so your team only reviews finished, on-brand videos.</p></div></li><li class="imp-s"><div class="imp-c" style="--d:0.24s"><p class="imp-n" data-t="imp3.n">33M+</p><p class="imp-p" data-t="imp3.p">Organic views delivered on TikTok, Reels and Snapchat.</p></div></li><li class="imp-s"><div class="imp-c" style="--d:0.32s"><p class="imp-n" data-t="imp4.n">1</p><p class="imp-p" data-t="imp4.p">One team, one deadline, zero chasing: concepts, scripts, creator matching and reporting.</p></div></li><li class="imp-s"><div class="imp-c" style="--d:0.40s"><p class="imp-n" data-t="imp5.n">3</p><p class="imp-p" data-t="imp5.p">Years building UGC in Egypt, so we know what makes local buyers stop scrolling.</p></div></li></ul>
+      <div class="imp-nav"><button class="imp-b prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="imp-b next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></section>
+
 <section class="cr-numsec"><div class="wrap cr-keys" id="cr-keys">
   <div class="cr-key rv" style="--c:var(--pink);--k:#fff"><div class="cr-key-top"><span class="cr-key-ic" aria-hidden="true">🐝</span><span class="cr-kv cr-kv-avs" aria-hidden="true"><i class="ph sp0"></i><i class="ph sp5"></i><i class="ph sp7"></i><b>+</b></span></div><b class="cr-key-n" dir="ltr"><span class="cr-cnt" data-to="1000">1,000</span>+</b><p data-t="cr.n1.p">Vetted creators already in the hive.</p></div>
   <div class="cr-key rv d1" style="--c:var(--violet);--k:#fff"><div class="cr-key-top"><span class="cr-key-ic" aria-hidden="true">⚡</span><svg class="cr-kv cr-kv-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="p" cx="22" cy="22" r="18"/><path d="M22 4v-3M19 1h6"/></svg></div><b class="cr-key-n" dir="ltr"><span class="cr-cnt" data-to="2">2</span> <em>min</em></b><p data-t="cr.n2.p">To sign up in the app. Free.</p></div>
@@ -7180,6 +7187,17 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
     el.style.left = spots[p][0] + "%"; el.style.top = spots[p][1] + "%"; el.style.setProperty("--r", (Math.random() * 16 - 8).toFixed(1) + "deg");
     el.classList.add("on"); setTimeout(function(){ el.classList.remove("on"); }, 2400); setTimeout(step, 3000); }
   setTimeout(build, 300); addEventListener("ogb:route", function(){ setTimeout(build, 60); }); setTimeout(step, 1800); })();</script>
+<script>(function(){ var root = document.querySelector('[data-view="creators"]'), imp = root && root.querySelector("#cr-impx"), itr = imp && imp.querySelector("#cr-impTr"); if(!imp || !itr) return;
+  var prev = imp.querySelector(".prev"), next = imp.querySelector(".next"), ii = 0, sx = null, dx = 0;
+  if("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){ var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ imp.classList.add("in"); io.disconnect(); } }); }, {threshold:.2}); io.observe(imp); } else imp.classList.add("in");
+  var stepw = function(){ var a = itr.children[0], b = itr.children[1]; return b ? Math.abs(b.getBoundingClientRect().left - a.getBoundingClientRect().left) : 300; };
+  var maxI = function(){ var w = imp.clientWidth, st = stepw(); return Math.max(0, Math.ceil((itr.scrollWidth - w) / st)); };
+  var rtl = function(){ return document.documentElement.dir === "rtl"; };
+  var go = function(n){ ii = Math.max(0, Math.min(maxI(), n)); itr.style.transform = "translate3d(" + ((rtl() ? 1 : -1) * ii * stepw()) + "px,0,0)"; prev.disabled = ii === 0; next.disabled = ii >= maxI(); };
+  prev.addEventListener("click", function(){ go(ii - 1); }); next.addEventListener("click", function(){ go(ii + 1); });
+  itr.addEventListener("pointerdown", function(e){ sx = e.clientX; dx = 0; }); addEventListener("pointermove", function(e){ if(sx !== null) dx = e.clientX - sx; });
+  addEventListener("pointerup", function(){ if(sx === null) return; if(Math.abs(dx) > 40) go(ii + ((dx < 0) !== rtl() ? 1 : -1)); sx = null; });
+  addEventListener("resize", function(){ go(ii); }); addEventListener("ogb:route", function(){ setTimeout(function(){ go(0); }, 80); }); setTimeout(function(){ go(0); }, 400); })();</script>
 <div class="view" data-view="ethics" hidden>
 <style>
 /* ===== Code of Ethics page (OGBEES-192) · prefix et- ===== */
