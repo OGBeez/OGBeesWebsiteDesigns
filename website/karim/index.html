@@ -3186,6 +3186,11 @@ html.ftr-under main [data-view="work"] .ow-who,html.ftr-under main [data-view="w
 .ow-who{padding-top:0!important}
 [data-view="work"] .ow-svc{padding-bottom:0!important}
 .ow-svc .ow-wct{margin-bottom:clamp(24px,3vw,48px)}
+/* hover: static name, colour block + opening card; equal padding top and bottom */
+.ow-rband span{display:none!important}
+.ow-row:hover .ow-rb,.ow-row:focus-visible .ow-rb{opacity:1!important}
+section.ow-cases .ow-row:hover,section.ow-cases .ow-row:focus-visible{padding-top:clamp(16px,1.8vw,28px)!important;padding-bottom:clamp(16px,1.8vw,28px)!important}
+.ow-row:hover .ow-rd,.ow-row:focus-visible .ow-rd{padding:8px 0 0!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
