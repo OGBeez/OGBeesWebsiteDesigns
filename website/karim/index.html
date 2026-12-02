@@ -3120,6 +3120,19 @@ html[lang="ar"] .ow-nsw span{text-transform:none;line-height:1.5}
 .ow-rm{flex:0 0 100%;order:3;padding-inline-start:calc(2.2em + clamp(10px,1.2vw,18px));max-height:0;opacity:0;overflow:hidden;transition:max-height .35s cubic-bezier(.16,1,.3,1),opacity .25s,margin .3s}
 .ow-row:hover .ow-rm,.ow-row:focus-visible .ow-rm{max-height:48px;opacity:1;margin:4px 0 2px!important}
 @media (max-width:900px){.ow-rm{max-height:48px;opacity:1;margin:4px 0 2px!important;padding-inline-start:0}}
+/* hovered case: full-width colour band with the brand name running through it (billiondollarboy.com/work) */
+.ow-cases{overflow-x:clip}
+.ow-row{position:relative;width:100%}
+.ow-row>*{position:relative;z-index:1}
+.ow-rband{position:absolute!important;z-index:0!important;left:50%;width:100vw;margin-left:-50vw;top:0;bottom:0;background:var(--cc,var(--chartreuse));overflow:hidden;opacity:0;pointer-events:none;transition:opacity .2s;display:flex;align-items:center}
+.ow-rband span{display:inline-flex;white-space:nowrap;gap:.5em;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(40px,5vw,72px);line-height:1;text-transform:uppercase;color:var(--ink);animation:owMq 14s linear infinite;will-change:transform}
+.ow-rband i{font-style:normal;padding-inline:.35em}
+.ow-row:hover .ow-rband,.ow-row:focus-visible .ow-rband{opacity:1}
+.ow-row:hover .ow-rb,.ow-row:focus-visible .ow-rb{opacity:0}
+.ow-row:hover .ow-rn,.ow-row:hover .ow-rm .ow-rr{color:var(--ink)!important}
+.ow-row:hover .ow-rm{position:relative;z-index:2}
+@media (max-width:900px){.ow-rband{display:none}}
+.ow-row:hover,.ow-card.ow-row:hover,.ow-row.on,.ow-row:focus-visible{transform:none!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h b,.ow-cases .ow-vh b{color:var(--violet)!important}
@@ -3535,6 +3548,7 @@ addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(); });
   setInterval(function(){ if(root.hidden || hov || !box) return; var r = box.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return; mark((cur + 1) % ps.length); }, 2600); mark(0); })();
 (function(){ var list = root.querySelector("#owList"), pv = root.querySelector("#owPv"), mqr = root.querySelector("#owMqRow"), rows = [].slice.call(root.querySelectorAll(".ow-row")); if(!list || !pv || !mqr) return;
   var cur = null, pvph = pv.querySelector(".ph");
+  rows.forEach(function(r){ var t = r.getAttribute("data-brand") || "", h = ""; for(var n = 0; n < 16; n++) h += t + "<i>\u2726</i>"; var b = document.createElement("div"); b.className = "ow-rband"; b.setAttribute("aria-hidden", "true"); b.innerHTML = "<span>" + h + "</span>"; r.insertBefore(b, r.firstChild); r.addEventListener("mouseenter", function(){ var bb = r.querySelector(".ow-rband"), L = r.getBoundingClientRect().left; bb.style.left = (-L) + "px"; bb.style.marginLeft = "0"; bb.style.width = document.documentElement.clientWidth + "px"; }); });
   function vis(){ return rows.filter(function(r){ return !r.hidden; }); }
   function setMq(t){ var h = ""; for(var n = 0; n < 12; n++) h += "<span>" + t + "</span>"; mqr.innerHTML = h; }
   function show(r){ if(!r) return; cur = r; rows.forEach(function(x){ x.classList.toggle("on", x === r); });
