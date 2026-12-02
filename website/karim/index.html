@@ -3419,6 +3419,11 @@ html[lang="ar"] [data-view="creators"] .cr-gp .cr-h1 b,html[lang="ar"] [data-vie
 .cr-gp .cr-ctas .hd-dd.hd-open .hd-menu{transform:translate(0,0)}
 html[dir="rtl"] .cr-gp .cr-ctas .hd-menu{left:auto;right:0;transform-origin:100% 0}
 .cr-gp .cr-intro{margin:20px 0 24px!important}
+[data-view="creators"] .cr-gp .cr-h1{font-size:clamp(50px,min(6.8vw,11.5svh),116px)!important;line-height:.8!important;letter-spacing:-.012em!important}
+[data-view="creators"] .cr-gp .cr-h1 b{font-weight:900}
+[data-view="creators"] .cr-gp .cr-h1 i{font-weight:300}
+html[lang="ar"] [data-view="creators"] .cr-gp .cr-h1{font-size:clamp(34px,min(5vw,9svh),88px)!important;line-height:1.15!important}
+@media (max-width:900px){[data-view="creators"] .cr-gp .cr-h1{font-size:clamp(44px,13vw,90px)!important}}
 .cr-gp .cr-ctas{margin-top:0}
 /* Our Work hero headline = Home hero size and weight */
 .ow-hero .ow-h1{font-size:clamp(50px,min(6.8vw,11.5svh),116px)!important;line-height:.8!important;letter-spacing:-.012em!important}
@@ -8220,7 +8225,7 @@ function splitHeads(){ document.querySelectorAll(".sec-h .mix, .final .mix, .ref
 
 /* weight hover on other sections (refund guarantee): letters thicken/thin as the pointer nears; page coordinates, widths locked */
 window.splitWeight = function(){ window.wch = []; if(reduce || lang === "ar") return;
-  const T = [[".ab-h1 .ab-l", 800, 200, 400], [".ab-gt b", 900, 200, 400], [".ab-gt i", 300, 800, 400], [".ab-fh b", 900, 200, 400], [".ab-fh i", 300, 800, 400], [".ab-h1 em", 300, 800, 400], [".ab-st > span:not(:last-child)", 900, 200, 420], [".ab-st > span:last-child > span", 900, 200, 420], [".ab-st mark", 900, 200, 420], [".refund h2 b", 900, 200, 380], [".refund h2 i", 900, 200, 380], [".svc-h b", 900, 200, 400], [".svc-h i", 300, 800, 400], [".vid-h h2 b", 900, 200, 400], [".vid-h h2 i", 300, 800, 400], [".cap-h b", 900, 200, 400], [".cap-h i", 300, 800, 400], [".hv-h b", 900, 200, 400], [".hv-h i", 300, 800, 400], [".wk-h b", 900, 200, 400], [".wk-h i", 300, 800, 400], [".sheet .sec-h h2 b", 900, 200, 400], [".sheet .sec-h h2 i", 300, 800, 400], [".eth2-h h2 b", 900, 200, 400], [".eth2-h h2 i", 300, 800, 400], [".xp-head h2 b", 900, 200, 400], [".xp-head h2 i", 300, 800, 400], [".vs-h b", 900, 200, 400], [".vs-h i", 900, 200, 400], [".tsx-h b", 900, 200, 400], [".tsx-h i", 900, 200, 400], [".fq2-h b", 900, 200, 400], [".fq2-h i", 900, 200, 400], [".gc-cr h2 .gc-ln > span", 900, 200, 400]];
+  const T = [[".cr-gp .cr-h1 b", 900, 200, 400], [".cr-gp .cr-h1 i", 300, 800, 400], [".ab-h1 .ab-l", 800, 200, 400], [".ab-gt b", 900, 200, 400], [".ab-gt i", 300, 800, 400], [".ab-fh b", 900, 200, 400], [".ab-fh i", 300, 800, 400], [".ab-h1 em", 300, 800, 400], [".ab-st > span:not(:last-child)", 900, 200, 420], [".ab-st > span:last-child > span", 900, 200, 420], [".ab-st mark", 900, 200, 420], [".refund h2 b", 900, 200, 380], [".refund h2 i", 900, 200, 380], [".svc-h b", 900, 200, 400], [".svc-h i", 300, 800, 400], [".vid-h h2 b", 900, 200, 400], [".vid-h h2 i", 300, 800, 400], [".cap-h b", 900, 200, 400], [".cap-h i", 300, 800, 400], [".hv-h b", 900, 200, 400], [".hv-h i", 300, 800, 400], [".wk-h b", 900, 200, 400], [".wk-h i", 300, 800, 400], [".sheet .sec-h h2 b", 900, 200, 400], [".sheet .sec-h h2 i", 300, 800, 400], [".eth2-h h2 b", 900, 200, 400], [".eth2-h h2 i", 300, 800, 400], [".xp-head h2 b", 900, 200, 400], [".xp-head h2 i", 300, 800, 400], [".vs-h b", 900, 200, 400], [".vs-h i", 900, 200, 400], [".tsx-h b", 900, 200, 400], [".tsx-h i", 900, 200, 400], [".fq2-h b", 900, 200, 400], [".fq2-h i", 900, 200, 400], [".gc-cr h2 .gc-ln > span", 900, 200, 400]];
   const esc = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   T.forEach(([sel, rest, near, R])=>document.querySelectorAll(sel).forEach(el=>{ if(el.classList.contains("wt") && el.querySelector(".wc")) return; el.classList.add("wt"); el.style.setProperty("--wr", rest);
     const walk = n=>{ [...n.childNodes].forEach(k=>{ if(k.nodeType === 1) return walk(k); if(k.nodeType !== 3 || !k.textContent.trim()) return;
