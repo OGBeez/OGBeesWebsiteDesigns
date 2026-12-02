@@ -3308,6 +3308,17 @@ html[lang="ar"] .ow-brx .ow-main{font-family:"Alexandria",sans-serif;font-size:c
 [data-view="work"] .ow-cases .ow-bl .ow-br>a .ow-w,[data-view="work"] .ow-cases .ow-bl .ow-brx-g{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,2.8vw,40px)}
 .ow-br[hidden]{display:none}
 [data-view="work"] .ow-cases .ow-brx-g{padding-block:clamp(14px,1.4vw,22px) 6px!important}
+/* For Creators hero v13: green background, text left, phone right */
+.cr-hero{background:var(--guppie)!important}
+.cr-stage-bg{display:none!important}
+.cr-h1,.cr-h1 b{color:var(--violet-deep)!important}.cr-h1 i{color:var(--violet-deep)!important;font-weight:300}
+.cr-intro{color:var(--ink)}
+.cr-ctas .hd-btn{--bb:var(--violet);--bc:#fff;--hb:var(--violet-deep);--hc:#fff}
+.cr-ctas .hd-btn.hd-white{--bb:#fff;--bc:var(--ink);--hb:var(--ink);--hc:#fff;box-shadow:none}
+.cr-ctas{margin-top:0}
+.cr-mono{margin:26px 0 0;font:500 14px/1.4 var(--f-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--violet-deep)}
+html[lang="ar"] .cr-mono{font-family:var(--f-body);letter-spacing:0}
+.cr-float{background:#fff;color:var(--violet-deep)}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -6557,7 +6568,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 "cr.b1":"+1,000 صانع محتوى","cr.b2":"مصر والشرق الأوسط","cr.b3":"الدفع في موعده",
 "cr.h":"<b>اكسب من صناعة المحتوى</b> <i>مع علامات تجارية تحبها</i>",
 "cr.intro":"تطبيق OG Bees يرشّح لك حملات تناسب مجالك. صوّر بأسلوبك، وارفع الفيديو من هاتفك، واستلم مستحقاتك في موعدها. التسجيل من التطبيق فقط.",
-"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
+"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
 "cr.f1":"✓ تمت الموافقة على السكريبت","cr.f2":"💸 تم الدفع في موعده",
 "cr.cap0":"سجّل برقم هاتفك في دقيقتين.","cr.cap1":"اصنع ملفك: مجالك وأسلوبك وأفضل فيديوهاتك.","cr.cap2":"يراجع فريقنا كل صانع محتوى بنفسه.","cr.cap3":"قدّم على الحملات واستلم مستحقاتك في موعدها.",
 "cr.s.join":"انضم إلى الخلية","cr.s.phone":"رقم الهاتف","cr.s.handle":"حساب TikTok أو Instagram","cr.s.cont":"متابعة","cr.s.terms":"بالمتابعة توافق على الشروط وسياسة الخصوصية.",
@@ -6609,14 +6620,13 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 <!-- 1. HERO -->
 <section class="cr-hero"><div class="wrap cr-hero-g">
   <div>
-    <div class="cr-badges"><span class="cr-chip cr-lime" data-t="cr.b1">1,000+ creators</span><span class="cr-chip" data-t="cr.b2">Egypt &amp; MENA</span><span class="cr-chip" data-t="cr.b3">Paid on time</span></div>
-    <h1 class="mix cr-h1" data-th="cr.h"><b>Get paid to create</b> <i>with brands you love</i></h1>
+        <h1 class="mix cr-h1" data-th="cr.h"><b>Get paid to create</b> <i>with brands you love</i></h1>
     <p class="cr-intro" data-t="cr.intro">The OG Bees app matches you with campaigns that fit your niche. Film in your own style, upload from your phone and get paid on time. Sign-up happens in the app only.</p>
     <div class="hd-ctas cr-ctas">
-      <button type="button" class="hd-btn" data-cr-dl>App Store</button>
-      <button type="button" class="hd-btn hd-chart" data-cr-dl>Google Play</button>
+      <button type="button" class="hd-btn" data-cr-dl data-t="cr.dl">Download the app</button>
+      <a class="hd-btn hd-white" href="#quiz" data-route="quiz" data-t="cr.bq">Bee quiz</a>
     </div>
-    <a class="cr-alt" href="#quiz" data-route="quiz" data-t="cr.alt">Not sure what kind of creator you are? Find your Bee type</a>
+    <p class="cr-mono"><span data-t="cr.b1">1,000+ creators</span> · <span data-t="cr.b2">Egypt &amp; MENA</span> · <span data-t="cr.b3">Paid on time</span></p>
   </div>
   <div class="cr-stage" aria-label="App walkthrough">
     <div class="cr-stage-bg" aria-hidden="true"></div>
