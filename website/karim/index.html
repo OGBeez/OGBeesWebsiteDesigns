@@ -2691,6 +2691,9 @@ html[lang="ar"] .ab-fp .ab-feb{font-family:"Alexandria",sans-serif}
 /* nav: active page = a dot under the word (not a line) */
 .hdr .nav>a::after{left:50%!important;right:auto!important;width:6px;height:6px!important;margin-left:-3px;bottom:5px!important;border-radius:50%!important;transform:scale(0)!important;transform-origin:50% 50%!important}
 .hdr .nav>a.active::after,.hdr .nav.nv-open>a.nv-on::after{transform:scale(1)!important}
+/* footer curtain reveal: page slides up off a still footer; small gap above it */
+html.ftr-under main>[data-view]:not([hidden])>section:last-of-type,html.ftr-under main>[data-view]:not([hidden])>section.lift{padding-bottom:clamp(24px,3vw,48px)!important;margin-bottom:0!important}
+html.ftr-under main .lift{border-radius:0!important}
 /* cream footer */
 html.ftr-under,html.ftr-under body{background:#f9f7f4!important}
 .f2-city i{animation:none!important;box-shadow:none!important}
@@ -8039,8 +8042,7 @@ __ltBuild(); __ltLayout(); document.fonts && document.fonts.ready.then(()=>{ __l
     document.documentElement.style.setProperty("--ftrh", Math.round(FH*k) + "px"); FH = Math.round(FH*k);
     if(fin){ fin.classList.add("lift"); const h = fin.offsetHeight; main.style.setProperty("--fh", Math.max(h - 48, 0) + "px"); main.style.setProperty("--finh", h + "px"); } else main.style.setProperty("--fh", "0px"); run(); };
   const run = ()=>{ if(!fin || reduce || !fin.offsetParent) return; const r = fin.getBoundingClientRect(), vh = innerHeight, p = Math.min(Math.max((vh - r.bottom)/Math.min(FH, vh), 0), 1), e = 1 - Math.pow(1 - p, 2), rtl = document.documentElement.dir === "rtl" ? -1 : 1;
-    const lift = 40 + innerWidth/2*Math.sin(7*Math.PI/180)*.84; fin.style.transform = p > 0 ? `translateY(${(-e*lift).toFixed(1)}px) rotate(${(-e*7*rtl).toFixed(3)}deg) scale(${(1 - e*.16).toFixed(4)})` : "";
-    fin.style.borderRadius = p > 0 ? `0 0 ${Math.round(e*48)}px ${Math.round(e*48)}px` : ""; if(p > .8 && scrollY > 300 && window.__emoRain) __emoRain(); main.style.setProperty("--sp", (Math.min(p*3, 1)*100).toFixed(1) + "%"); };
+    fin.style.transform = ""; fin.style.borderRadius = ""; if(p > .8 && scrollY > 300 && window.__emoRain) __emoRain(); main.style.setProperty("--sp", (Math.min(p*3, 1)*100).toFixed(1) + "%"); };
   addEventListener("scroll", ()=>requestAnimationFrame(run), {passive:true}); addEventListener("resize", size); addEventListener("hashchange", ()=>setTimeout(size, 60)); addEventListener("load", size); document.fonts && document.fonts.ready.then(size); size();
   const nf = document.getElementById("f2news"); if(nf) nf.addEventListener("submit", e=>{ e.preventDefault(); const v = nf.email.value.trim(); if(!v) return;
     nf.querySelector(".f2-ok").hidden = false; location.href = "mailto:support@ogbees.com?subject=" + encodeURIComponent("Newsletter sign-up") + "&body=" + encodeURIComponent("Please add " + v + " to the OG Bees newsletter."); });
