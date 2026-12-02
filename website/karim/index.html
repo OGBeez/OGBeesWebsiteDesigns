@@ -3091,6 +3091,16 @@ html[lang="ar"] .oc-tag,html[lang="ar"] .oc-num{font-family:"Alexandria",sans-se
 .ow-gw .ow-nums h2 i{font-weight:900!important}
 .ow-gw .ow-nums h2 i,.ow-gw .ow-nums h2 i.wt{--wr:900!important;--wv:900!important}
 .ow-gw .ow-nums h2 i .wc{font-weight:900!important}
+/* numbers strip (like the About map numbers) */
+.ow-ns{padding:clamp(40px,6vw,96px) 0 clamp(48px,6vw,96px)}
+.ow-nsw{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 0;max-width:1440px;margin:0 auto;padding-inline:var(--ow-pad,clamp(16px,2.8vw,40px))}
+.ow-nsw>div{display:grid;align-content:start;justify-items:start;text-align:start;padding-inline:clamp(20px,2.8vw,40px)}
+.ow-nsw>div+div{border-inline-start:1px solid rgba(73,16,139,.4)}
+.ow-nsw b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;font-size:clamp(64px,10vw,160px);line-height:.95;letter-spacing:-.01em;color:var(--violet);unicode-bidi:isolate}
+.ow-nsw span{margin-top:16px;font-size:clamp(16px,1.9vw,28px);line-height:1.15;text-transform:uppercase;letter-spacing:-.01em;max-width:9em;color:var(--violet-deep);font-weight:500}
+html[lang="ar"] .ow-nsw b{font-family:"Alexandria",sans-serif;font-weight:200}
+html[lang="ar"] .ow-nsw span{text-transform:none;line-height:1.5}
+@media (max-width:700px){.ow-nsw>div{flex:0 0 50%;padding-block:8px}.ow-nsw>div+div{border-inline-start:0}.ow-nsw>div:nth-child(even){border-inline-start:1px solid rgba(73,16,139,.4)}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h b,.ow-cases .ow-vh b{color:var(--violet)!important}
@@ -3436,6 +3446,7 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
 </div></section>
 
 <section class="oc-sec" id="ow-cards" aria-label="Results"><div class="oc-wrap"><div class="oc-cards" id="ocCards"><div class="oc-card stat oc-st " style="--c:var(--sky);--k:var(--ink)"><div class="oc-c"><div class="oc-top"><div class="oc-num" dir="ltr" data-t="wk.hc1.n">983K</div><span class="oc-tag" data-t="wk.g.launch">Launch</span></div><div class="oc-b"><h3 data-t="wk.hc1.l">Views in launch week</h3><i></i><p data-t="wk.hc1.s">Home brand, first 7 days</p></div></div></div><div class="oc-card media oc-v "><i class="ph ph26"></i><span class="oc-views" dir="ltr">1.9M</span><span class="oc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="oc-stk"><svg class="lt t-exp" data-en="real|buyers!" data-ar="عملاء|حقيقيون!" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span></div><div class="oc-card stat oc-st ocm" style="--c:var(--guppie);--k:var(--violet-deep)"><div class="oc-c"><div class="oc-top"><div class="oc-num" dir="ltr" data-t="wk.hc2.n">30%</div><span class="oc-tag" data-t="wk.g.ads">Better ads</span></div><div class="oc-b"><h3 data-t="wk.hc2.l">Cheaper clicks</h3><i></i><p data-t="wk.hc2.s">Snack brand, paid ads</p></div></div></div><div class="oc-card media oc-v octm"><i class="ph ph24"></i><span class="oc-views" dir="ltr">983K</span><span class="oc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="oc-card stat oc-st octm" style="--c:var(--orchid);--k:var(--violet-deep)"><div class="oc-c"><div class="oc-top"><div class="oc-num" dir="ltr" data-t="wk.hc3.n">+42%</div><span class="oc-tag" data-t="wk.g.visits">Drive visits</span></div><div class="oc-b"><h3 data-t="wk.hc3.l">More branch visits</h3><i></i><p data-t="wk.hc3.s">Restaurant chain, 3 branches</p></div></div></div></div></div></section>
+<section class="ow-ns" id="ow-ns" aria-label="What 60+ campaigns taught us"><div class="ow-nsw"><div class="rv d0"><b dir="ltr">2s</b><span data-t="wk.in0.h">Hook in 2 seconds</span></div><div class="rv d1"><b dir="ltr">2x</b><span data-t="wk.in1.h">Real homes beat studios</span></div><div class="rv d2"><b dir="ltr">+18</b><span data-t="wk.in2.h">Speak the dialect</span></div><div class="rv d3"><b dir="ltr">5→1</b><span data-t="wk.in3.h">Test 5, scale 1</span></div></div></section>
 <section class="ow-sec ow-nums" id="ow-nums"><div class="ow-w">
   <div class="ow-nl">
     <h2 class="ow-h wk-h" data-th="wk.n.h"><b>The buzz,</b> <i>in action</i></h2>
@@ -3468,10 +3479,7 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
   <p class="ow-samp" data-t="wk.samp">Sample data: brand names, results and videos are placeholders until each brand approves publishing.</p>
 </div></section>
 
-<section class="ow-insb" id="ow-ins"><div class="ow-w">
-  <div class="ow-head"><h2 class="ow-h wk-h" data-th="wk.in.h"><b>What 60+ campaigns</b> <i>taught us</i></h2><span class="ow-pill" data-t="wk.in.s">[Sample insights]</span></div>
-  <div class="ow-ingrid"><article class="ow-in rv d0" style="--cc:var(--chartreuse)"><b class="ow-inn" dir="ltr">2s</b><h3 data-t="wk.in0.h">Hook in 2 seconds</h3><p data-t="wk.in0.p">Videos that show the product in the first 2 seconds keep twice the viewers.</p></article><article class="ow-in rv d1" style="--cc:var(--orchid)"><b class="ow-inn" dir="ltr">2x</b><h3 data-t="wk.in1.h">Real homes beat studios</h3><p data-t="wk.in1.p">Lived-in rooms and real kitchens get twice the saves of a clean set.</p></article><article class="ow-in rv d2" style="--cc:var(--sky)"><b class="ow-inn" dir="ltr">+18</b><h3 data-t="wk.in2.h">Speak the dialect</h3><p data-t="wk.in2.p">Egyptian Arabic voice-overs lift trust scores by up to 18 points.</p></article><article class="ow-in rv d3" style="--cc:var(--guppie)"><b class="ow-inn" dir="ltr">5→1</b><h3 data-t="wk.in3.h">Test 5, scale 1</h3><p data-t="wk.in3.p">Launch five hooks, keep the winner. One hook often brings most of the results.</p></article></div>
-</div></section>
+
 
 <section class="ow-sec ow-meas" id="ow-meas"><div class="ow-w">
   <div class="ow-head"><h2 class="ow-h wk-h" data-th="wk.m.h"><b>How we measure</b> <i>impact</i></h2>
