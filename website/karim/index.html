@@ -3016,7 +3016,7 @@ html[lang="ar"] .ow-tag{font-family:"Alexandria",sans-serif;letter-spacing:0;fon
 .ow-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
 .ow-play svg{width:20px;height:20px;fill:var(--ow-ink);margin-inline-start:3px}
 /* 1 hero: cream to lilac */
-.ow-hero{position:relative;padding:max(128px,10vw) 0 clamp(56px,6vw,96px);background:linear-gradient(180deg,#fff 0%,#fff 22%,var(--guppie) 100%);color:var(--ink);overflow:hidden;overflow:clip}
+.ow-hero{position:relative;padding:max(128px,10vw) 0 clamp(56px,6vw,96px);background:none;color:var(--ink);overflow:hidden;overflow:clip}
 .ow-top{position:relative}
 .ow-h1{font-size:clamp(64px,10.4vw,190px);line-height:.84;letter-spacing:-.02em}
 .ow-h1 b,.ow-h1 i{display:block}
@@ -3077,6 +3077,13 @@ html[lang="ar"] .ow-n span{line-height:1.6;letter-spacing:0}
 .ow-nums h2{font-size:clamp(56px,7.4vw,128px)}
 
 /* Our Work v3: dark hero, brand marquee strip and a big stacked case list with a photo that follows the hovered row (billiondollarboy.com/our-work) */
+.ow-gw{background:linear-gradient(180deg,#fff 0%,#fff 12%,var(--guppie) 100%)}
+.ow-gw .ow-nums{background:none;color:var(--ink)}
+.ow-gw .ow-nums h2,.ow-gw .ow-nums h2 b{color:var(--ink)}.ow-gw .ow-nums h2 i{color:var(--violet)}
+.ow-gw .ow-nums .ow-note,.ow-gw .ow-stp span{color:var(--ink)}
+.ow-gw .ow-stp b{color:var(--violet)}
+.ow-gw .ow-nx li{color:rgba(15,26,25,.2)}.ow-gw .ow-nx li.on{color:var(--ink)}
+.ow-gw .ow-ph .ph{filter:brightness(.8)}.ow-gw .ow-ph .ph.on{filter:none}
 .ow-hero .ow-h1 b{color:var(--ink)}.ow-hero .ow-h1 i{color:var(--violet)}
 .ow-hero .ow-eb{color:var(--ink)}
 .ow-hero .ow-btns .hd-btn.hd-chart{--bb:var(--ink);--bc:#fff;--hb:var(--violet);--hc:#fff}
@@ -3362,7 +3369,7 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
 "wk.lv2.p": "المبيعات وزيارات الفروع والتثبيتات وتكلفة النتيجة، كنسبة تغيّر."
 });</script>
 
-<section class="ow-hero" id="wk-top"><div class="ow-w">
+<div class="ow-gw"><section class="ow-hero" id="wk-top"><div class="ow-w">
   <div class="ow-top">
     <p class="ow-sub ow-eb" data-t="wk.sub">Want proof before you pick an agency?</p>
     <h1 class="ow-h ow-h1 wk-h" data-th="wk.h"><b>Real campaigns</b> <i>Real results</i></h1>
@@ -3386,7 +3393,7 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
   <div class="ow-ph" id="ow-ph" role="img" aria-label="Brief, filming, sound and delivery">
     <i class="ph ow-s1 ow-p1"></i><i class="ph ow-s3 ow-p2"></i><i class="ph ow-s2 ow-p3"></i>
   </div>
-</div></section>
+</div></section></div>
 <div class="ow-rib" aria-hidden="true"><div class="ow-rib-row"><span><span data-t="wk.rg.launch">Launch</span></span><i>✦</i><span><span data-t="wk.rg.trust">Build trust</span></span><i>✦</i><span><span data-t="wk.rg.visits">Drive visits</span></span><i>✦</i><span><span data-t="wk.rg.ads">Better ads</span></span><i>✦</i><span><span data-t="wk.rg.sell">Sell more</span></span><i>✦</i><span><span data-t="wk.rg.launch">Launch</span></span><i>✦</i><span><span data-t="wk.rg.trust">Build trust</span></span><i>✦</i><span><span data-t="wk.rg.visits">Drive visits</span></span><i>✦</i><span><span data-t="wk.rg.ads">Better ads</span></span><i>✦</i><span><span data-t="wk.rg.sell">Sell more</span></span><i>✦</i></div></div>
 
 <div class="ow-mq" id="owMq" aria-hidden="true"><div class="ow-mq-row" id="owMqRow"></div></div>
