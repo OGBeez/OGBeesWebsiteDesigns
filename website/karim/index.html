@@ -3456,6 +3456,54 @@ html[lang="ar"] [data-view="creators"] .cr-gp .cr-h1 b,html[lang="ar"] [data-vie
 .cr-numsec{padding-top:clamp(24px,3vw,48px)}
 .cr-numsec .cr-nums{margin-top:0!important;padding-top:0!important;transform:none!important}
 .cr-numsec{margin-top:0!important}
+.cr-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,64px)}
+.cr-key{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:230px;padding:22px;border-radius:22px;background:var(--c);color:var(--k);transition:transform .5s var(--spring),box-shadow .4s}
+.cr-key.rv.in{transition:transform .5s var(--spring),box-shadow .4s,opacity .9s var(--ease)}
+.cr-key::after{content:"";position:absolute;inset:-40% auto -40% -60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg) translateX(0);transition:transform .9s var(--ease);pointer-events:none}
+.cr-key:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 44px -28px rgba(73,16,139,.6)}
+.cr-key:nth-child(even):hover{transform:translateY(-8px) rotate(1deg)}
+.cr-key:hover::after{transform:skewX(-18deg) translateX(480%)}
+.cr-key-top{display:flex;justify-content:space-between;align-items:center}
+.cr-key-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.24);transition:transform .5s var(--spring)}
+.cr-key:hover .cr-key-ic{transform:rotate(-12deg) scale(1.1)}
+.cr-key-n{margin-top:auto;display:block;text-align:start;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(52px,5vw,84px);line-height:.9;white-space:nowrap}
+.cr-key-n em{font-style:normal;font-weight:300;font-size:.55em}
+html[dir="rtl"] .cr-key-n{text-align:right}
+.cr-key p{margin:0;font-size:15px;line-height:1.4;font-weight:500;max-width:16em}
+/* mini visuals */
+.cr-kv-avs{display:flex;align-items:center}
+.cr-kv-avs .ph{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--c);margin-inline-start:-8px;transform:translateY(8px);opacity:0;transition:transform .6s var(--spring),opacity .4s}
+.cr-kv-avs b{margin-inline-start:-8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--pink);font-size:16px;box-shadow:0 0 0 2px var(--c);transform:scale(0);transition:transform .5s var(--spring) .45s}
+.cr-key.in .cr-kv-avs .ph{transform:none;opacity:1}.cr-key.in .cr-kv-avs .ph:nth-child(2){transition-delay:.12s}.cr-key.in .cr-kv-avs .ph:nth-child(3){transition-delay:.24s}
+.cr-key.in .cr-kv-avs b{transform:none}
+.cr-kv-ring{width:44px;height:44px;fill:none;stroke-width:4;stroke-linecap:round}
+.cr-kv-ring circle{stroke:rgba(255,255,255,.25)}
+.cr-kv-ring circle.p{stroke:var(--chartreuse);stroke-dasharray:113.1;stroke-dashoffset:113.1;transform:rotate(-90deg);transform-origin:center}
+.cr-kv-ring path{stroke:#fff;stroke-width:3}
+.cr-key.in .cr-kv-ring circle.p{animation:cr-ring 3.2s var(--ease) infinite}
+@keyframes cr-ring{0%{stroke-dashoffset:113.1}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-113.1}}
+.cr-kv-clock{position:relative;width:44px;height:44px;border-radius:50%;border:3px solid var(--jungle);background:#fff}
+.cr-kv-clock i{position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--jungle);transform-origin:50% 100%}
+.cr-kv-clock .h{height:10px;animation:cr-spin 12s linear infinite}
+.cr-kv-clock .m{height:15px;background:var(--violet);animation:cr-spin 2s linear infinite}
+@keyframes cr-spin{to{transform:rotate(360deg)}}
+.cr-kv-steps{display:flex;gap:5px}
+.cr-kv-steps i{width:10px;height:10px;border-radius:50%;background:rgba(0,74,67,.2)}
+.cr-key.in .cr-kv-steps i{animation:cr-stepf 3.2s infinite}
+.cr-kv-steps i:nth-child(2){animation-delay:.4s!important}.cr-kv-steps i:nth-child(3){animation-delay:.8s!important}.cr-kv-steps i:nth-child(4){animation-delay:1.2s!important}
+@keyframes cr-ring{0%{stroke-dashoffset:113.1}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-113.1}}
+@keyframes cr-spin{to{transform:rotate(360deg)}}
+@keyframes cr-stepf{0%,8%{background:rgba(0,74,67,.2);transform:none}14%,80%{background:var(--jungle);transform:scale(1.15)}100%{background:rgba(0,74,67,.2)}}
+@media (max-width:1100px){.cr-keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cr-keys{gap:12px}.cr-key{min-height:190px;padding:18px}.cr-key-n{font-size:46px}.cr-key p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.cr-kv-ring circle.p,.cr-kv-clock i,.cr-kv-steps i{animation:none!important}}
+.cr-numsec{background:#fff;padding:clamp(36px,4vw,64px) 0 clamp(24px,3vw,48px)}
+.cr-numsec .cr-keys{margin-top:0;align-items:start}
+.cr-numsec .cr-key{rotate:-2deg;transition:rotate .4s var(--spring)}
+.cr-numsec .cr-key:nth-child(even){rotate:2deg;margin-top:clamp(16px,2vw,32px)}
+.cr-numsec .cr-key:hover{rotate:0deg}
+@media (max-width:1100px){.cr-numsec .cr-key,.cr-numsec .cr-key:nth-child(even){margin-top:0}}
+
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -6809,11 +6857,11 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
     <span hidden data-t="cr.cap3" data-cr-cap="3">Track your active bees and get paid on time.</span>
   </div></div>
 </section>
-<section class="cr-numsec"><div class="wrap cr-nums rv">
-  <div class="cr-nc" style="--c:var(--pink)"><b>1,000+</b><p data-t="cr.n1.p">Vetted creators already in the hive.</p></div>
-  <div class="cr-nc" style="--c:var(--violet)"><b>2 min</b><p data-t="cr.n2.p">To sign up in the app. Free.</p></div>
-  <div class="cr-nc" style="--c:var(--chartreuse);--k:var(--jungle)"><b>[X] days</b><p data-t="cr.n3.p">For a person to review every profile.</p></div>
-  <div class="cr-nc" style="--c:var(--guppie);--k:var(--jungle)"><b>4</b><p data-t="cr.n4.p">Steps from download to your first campaign.</p></div>
+<section class="cr-numsec"><div class="wrap cr-keys" id="cr-keys">
+  <div class="cr-key rv" style="--c:var(--pink);--k:#fff"><div class="cr-key-top"><span class="cr-key-ic" aria-hidden="true">🐝</span><span class="cr-kv cr-kv-avs" aria-hidden="true"><i class="ph sp0"></i><i class="ph sp5"></i><i class="ph sp7"></i><b>+</b></span></div><b class="cr-key-n" dir="ltr"><span class="cr-cnt" data-to="1000">1,000</span>+</b><p data-t="cr.n1.p">Vetted creators already in the hive.</p></div>
+  <div class="cr-key rv d1" style="--c:var(--violet);--k:#fff"><div class="cr-key-top"><span class="cr-key-ic" aria-hidden="true">⚡</span><svg class="cr-kv cr-kv-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="p" cx="22" cy="22" r="18"/><path d="M22 4v-3M19 1h6"/></svg></div><b class="cr-key-n" dir="ltr"><span class="cr-cnt" data-to="2">2</span> <em>min</em></b><p data-t="cr.n2.p">To sign up in the app. Free.</p></div>
+  <div class="cr-key rv d2" style="--c:var(--chartreuse);--k:var(--jungle)"><div class="cr-key-top"><span class="cr-key-ic" aria-hidden="true">👀</span><span class="cr-kv cr-kv-clock" aria-hidden="true"><i class="h"></i><i class="m"></i></span></div><b class="cr-key-n" dir="ltr"><span data-t="cr.n3.n">[X] hours</span></b><p data-t="cr.n3.p">For a person to review every profile.</p></div>
+  <div class="cr-key rv d3" style="--c:var(--guppie);--k:var(--jungle)"><div class="cr-key-top"><span class="cr-key-ic" aria-hidden="true">🚀</span><span class="cr-kv cr-kv-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><b class="cr-key-n" dir="ltr"><span class="cr-cnt" data-to="4">4</span> <em data-t="cr.n4.u">steps</em></b><p data-t="cr.n4.p">Steps from download to your first campaign.</p></div>
 </div></section>
 <section class="cr-hero cr-old" hidden><div class="wrap cr-hero-g">
   <div>
