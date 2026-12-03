@@ -8211,7 +8211,7 @@ html[lang="ar"] .et-mini b{font-family:"Alexandria",sans-serif;font-weight:600;f
 
 /* sticky switch */
 .et-main{position:relative;background:#f9f7f4}
-.et-swbar{position:sticky;top:var(--et-top);z-index:20;padding:6px 0 0;pointer-events:none}
+.et-swbar{position:sticky;bottom:max(0px,env(safe-area-inset-bottom,0px));z-index:20;margin-top:-104px;padding-bottom:28px;pointer-events:none}
 .et-swin{display:flex;justify-content:center}
 .et-sw{pointer-events:auto;position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px -18px rgba(73,16,139,.55),inset 0 0 0 1px rgba(98,32,217,.12)}
 .et-sw::before{content:"";position:absolute;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:999px;background:var(--violet-deep);transition:transform .45s var(--spring)}
@@ -8393,13 +8393,6 @@ html[lang="ar"] .et-part .et-card h3{font-family:"Alexandria",sans-serif;font-we
 </section>
 
 <div class="et-main">
-  <!-- For brands / For creators switch: sticky, scrolls to each part, highlights the part being read -->
-  <div class="et-swbar"><div class="wrap et-swin">
-    <div class="et-sw" data-on="brands" role="navigation" aria-label="Code of Ethics parts">
-      <button type="button" data-go="et-brands" aria-current="true"><span data-t="et.sw.b">For brands</span><small data-t="et.sw.n3">3 rules</small></button>
-      <button type="button" data-go="et-creators" aria-current="false"><span data-t="et.sw.c">For creators</span><small data-t="et.sw.n4">4 rules</small></button>
-    </div>
-  </div></div>
 
   <!-- 2 · For brands & clients -->
   <section class="et-part br" id="et-brands" data-part="brands"><div class="wrap">
@@ -8457,6 +8450,13 @@ html[lang="ar"] .et-part .et-card h3{font-family:"Alexandria",sans-serif;font-we
       </article>
     </div>
   </div></section>
+  <!-- For brands / For creators switch: sticky at the bottom of the screen, scrolls to each part, highlights the part being read -->
+  <div class="et-swbar"><div class="wrap et-swin">
+    <div class="et-sw" data-on="brands" role="navigation" aria-label="Code of Ethics parts">
+      <button type="button" data-go="et-brands" aria-current="true"><span data-t="et.sw.b">For brands</span><small data-t="et.sw.n3">3 rules</small></button>
+      <button type="button" data-go="et-creators" aria-current="false"><span data-t="et.sw.c">For creators</span><small data-t="et.sw.n4">4 rules</small></button>
+    </div>
+  </div></div>
 </div>
 
 <!-- 4 · Report a concern -->
