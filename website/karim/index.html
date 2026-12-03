@@ -3844,6 +3844,14 @@ html[dir="rtl"] .cr-vis .stk.emo{left:auto;right:6%}
 .cr-qc.vid .cr-bcd-n,.cr-qc.vid .cr-bcd-tag{color:#fff}
 .cr-qc.vid .cr-qc-play{opacity:1;scale:1}
 @media (max-width:900px){.cr-qz2-g{grid-template-columns:1fr}.cr-qc{aspect-ratio:3/4.2;margin:0}}
+
+/* Bee quiz: no label; info line under the CTA, no fill, thin vertical separators */
+.cr-qz2 .cr-h2{margin-top:0!important}
+.cr-qz2 .cr-qz-meta{gap:0;margin-top:18px;align-items:center}
+.cr-qz2 .cr-qz-meta span{background:none;box-shadow:none;padding:0 14px;border-radius:0;font-size:14px;color:var(--ink)}
+.cr-qz2 .cr-qz-meta span:first-child{padding-inline-start:0}
+.cr-qz2 .cr-qz-meta span+span{border-inline-start:1px solid rgba(15,26,25,.25)}
+@media (max-width:900px){.cr-qz2 .cr-qz-meta{flex-wrap:nowrap}.cr-qz2 .cr-qz-meta span{padding:0 8px;font-size:12px;white-space:nowrap}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7349,11 +7357,10 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 <!-- 4. BEE QUIZ TEASER -->
 <section class="cr-qzs" id="cr-quiz"><div class="cr-qz2"><div class="wrap cr-qz2-g">
   <div class="cr-qz2-l rv">
-    <span class="lab" data-t="cr.qz.lab">Bee Quiz</span>
     <h2 class="mix cr-h2" style="margin-top:14px" data-th="cr.qz.h"><b>What kind of bee</b> <i>are you?</i></h2>
     <p class="cr-sub" data-t="cr.qz.p">Five quick questions show your creator style, and the brands and campaigns that fit it. Get a story card to share.</p>
-    <div class="cr-qz-meta"><span data-t="cr.qz.m1">⏱ 5 questions</span><span data-t="cr.qz.m2">🎴 Story card to share</span><span data-t="cr.qz.m3">🔒 Nothing is saved</span></div>
     <a class="bt bt-lg bt-pri" href="#quiz" data-route="quiz"><span data-t="cr.qz.b2">Take the full quiz</span><span class="vs-ar" aria-hidden="true">→</span></a>
+    <div class="cr-qz-meta"><span data-t="cr.qz.m1">⏱ 5 questions</span><span data-t="cr.qz.m2">🎴 Story card to share</span><span data-t="cr.qz.m3">🔒 Nothing is saved</span></div>
   </div>
   <div class="cr-qz2-r rv d1" hidden>
     <div class="cr-bdeck" id="cr-bdeck">
