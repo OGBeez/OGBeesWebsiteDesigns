@@ -3959,6 +3959,17 @@ html[lang="ar"] .cr-ui-brief small{text-transform:none;letter-spacing:0}
 @media (max-width:760px){.cr-ui-pay{grid-template-columns:1fr}.cr-ui-pay .cr-wal{grid-row:auto}}
 @media (max-width:640px){#crSheet .cr-bento{grid-template-columns:1fr}#crSheet .cr-bx-a,#crSheet .cr-bx-b,#crSheet .cr-bx-c,#crSheet .cr-bx-d,#crSheet .cr-bx-e,#crSheet .cr-bx-f{grid-column:auto}#crSheet .cr-bx{min-height:0}}
 @media (prefers-reduced-motion:reduce){.cr-mheart,.cr-sw-w b,.cr-typing i,.cr-coins i,.cr-on::after{animation:none}.cr-sw-w b:first-child{transform:none}}
+
+/* For Creators sheet: Home "Why OG Bees" cards with creator content; visuals replay their micro animations on hover */
+.cr-wpay{position:absolute;z-index:4;left:6%;top:8%;display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center;padding:10px 14px 10px 10px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 30px -18px rgba(73,16,139,.55);rotate:-4deg;opacity:0;translate:0 14px;transition:opacity .5s .7s,translate .7s cubic-bezier(.34,1.56,.64,1) .7s}
+.cr-wpay i{grid-row:span 2;font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--chartreuse);font-size:18px}
+.cr-wpay b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:22px;line-height:1;color:var(--jungle)}
+.cr-wpay em{font-style:normal;font-size:11px;font-weight:800;color:var(--jungle)}
+.bcv-a.on .cr-wpay{opacity:1;translate:0 0}
+#crSheet .bcv{cursor:default}
+#crSheet .bcv:hover .cr-wpay{animation:cr-wob .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cr-wob{30%{rotate:3deg;scale:1.06}60%{rotate:-6deg}}
+#crSheet .bct{transition:none}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7208,7 +7219,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 "cr.b1":"+1,000 صانع محتوى","cr.b2":"مصر والشرق الأوسط","cr.b3":"الدفع في موعده",
 "cr.h":"<b>اكسب من صناعة المحتوى</b> <i>مع علامات تجارية تحبها</i>",
 "cr.intro":"تطبيق OG Bees يرشّح لك حملات تناسب مجالك. صوّر بأسلوبك، وارفع الفيديو من هاتفك، واستلم مستحقاتك في موعدها. التسجيل من التطبيق فقط.",
-"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.pp.dl":"حمّل من","cr.pp.ios":"لأجهزة آيفون","cr.pp.get":"احصل عليه من","cr.pp.and":"لأجهزة أندرويد","cr.pp.ns":"لست متأكدًا من نوعك؟","cr.pp.fb":"اكتشف نوع نحلتك","cr.pp.q5":"٥ أسئلة سريعة","cr.cta.dl":"حمّل التطبيق","cr.cta.qz":"اختبار النحلة","cr.t.ios":"لأجهزة آيفون","cr.t.and":"لأجهزة أندرويد","cr.t.qzs":"لست متأكدًا من نوعك؟","cr.t.qzh":"اكتشف نوع نحلتك","cr.t.qzp":"٥ أسئلة سريعة","cr.terms":"أكثر من 1,000 صانع محتوى · مصر والمنطقة · الدفع في موعده","cr.fug.lab":"طريقة العمل","cr.fug.p0":"استلم البريف، ثم صوّر بأسلوبك من هاتفك.","cr.fug.p1":"ارفع الفيديو من التطبيق مباشرة. يراجعه فريقنا ويرسل لك ملاحظات إن لزم.","cr.fug.p2":"بعد موافقة العلامة التجارية، تُدفع مستحقاتك في الموعد المتفق عليه.","cr.v.for":"مراجعة Adrian Cars · في موعدها ✓","cr.v.hook":"الفكرة في أول ثانيتين","cr.v.now":"الآن","cr.v.ok":"وافقت العلامة التجارية على الفيديو ✓","cr.v.paid":"تم إرسال الدفعة","cr.v.rec":"تسجيل","cr.v.sent":"أُرسل للمراجعة ✓","cr.v.up":"جارٍ الرفع","cr.why.p":"كل ما تحتاجه لتصنع وتكسب، في تطبيق واحد، ومعك فريق حقيقي.","cr.u.month":"مستحقات هذا الشهر","cr.u.paid":"تم الدفع","cr.u.ontime":"في موعده ✓","cr.u.brand2":"[اسم العلامة]","cr.u.match":"تطابق!","cr.u.script":"سكريبت جامد","cr.u.way":"بأسلوبك:","cr.u.w1":"مضحك","cr.u.w2":"هادئ","cr.u.w3":"سينمائي","cr.u.w4":"صادق","cr.u.brief":"البريف","cr.u.b1":"فيديوهان UGC","cr.u.b2":"TikTok + Reels","cr.u.b3":"التسليم يوم الخميس","cr.u.b4":"الأجر واضح من البداية","cr.u.team":"فريق OG Bees","cr.u.fb1":"الافتتاحية رائعة! جرّب لقطة أقرب عند 0:04","cr.u.fb2":"تمام، جاري التعديل 🙌","cr.u.online":"فريق القاهرة · متصل","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
+"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.pp.dl":"حمّل من","cr.pp.ios":"لأجهزة آيفون","cr.pp.get":"احصل عليه من","cr.pp.and":"لأجهزة أندرويد","cr.pp.ns":"لست متأكدًا من نوعك؟","cr.pp.fb":"اكتشف نوع نحلتك","cr.pp.q5":"٥ أسئلة سريعة","cr.cta.dl":"حمّل التطبيق","cr.cta.qz":"اختبار النحلة","cr.t.ios":"لأجهزة آيفون","cr.t.and":"لأجهزة أندرويد","cr.t.qzs":"لست متأكدًا من نوعك؟","cr.t.qzh":"اكتشف نوع نحلتك","cr.t.qzp":"٥ أسئلة سريعة","cr.terms":"أكثر من 1,000 صانع محتوى · مصر والمنطقة · الدفع في موعده","cr.fug.lab":"طريقة العمل","cr.fug.p0":"استلم البريف، ثم صوّر بأسلوبك من هاتفك.","cr.fug.p1":"ارفع الفيديو من التطبيق مباشرة. يراجعه فريقنا ويرسل لك ملاحظات إن لزم.","cr.fug.p2":"بعد موافقة العلامة التجارية، تُدفع مستحقاتك في الموعد المتفق عليه.","cr.v.for":"مراجعة Adrian Cars · في موعدها ✓","cr.v.hook":"الفكرة في أول ثانيتين","cr.v.now":"الآن","cr.v.ok":"وافقت العلامة التجارية على الفيديو ✓","cr.v.paid":"تم إرسال الدفعة","cr.v.rec":"تسجيل","cr.v.sent":"أُرسل للمراجعة ✓","cr.v.up":"جارٍ الرفع","cr.why.p":"كل ما تحتاجه لتصنع وتكسب، في تطبيق واحد، ومعك فريق حقيقي.","cr.u.month":"مستحقات هذا الشهر","cr.u.paid":"تم الدفع","cr.u.ontime":"في موعده ✓","cr.u.brand2":"[اسم العلامة]","cr.u.match":"تطابق!","cr.u.script":"سكريبت جامد","cr.u.way":"بأسلوبك:","cr.u.w1":"مضحك","cr.u.w2":"هادئ","cr.u.w3":"سينمائي","cr.u.w4":"صادق","cr.u.brief":"البريف","cr.u.b1":"فيديوهان UGC","cr.u.b2":"TikTok + Reels","cr.u.b3":"التسليم يوم الخميس","cr.u.b4":"الأجر واضح من البداية","cr.u.team":"فريق OG Bees","cr.u.fb1":"الافتتاحية رائعة! جرّب لقطة أقرب عند 0:04","cr.u.fb2":"تمام، جاري التعديل 🙌","cr.u.online":"فريق القاهرة · متصل","cr.wa.s":"كل دفعة تتابعها من التطبيق","cr.wb.s":"أشخاص حقيقيون وملاحظات حقيقية","cr.wx1.p":"اعرف أجرك قبل ما تقدّم.","cr.wx2.h":"تطبيق واحد لكل شيء","cr.wx2.p":"البريف والرفع والمدفوعات، كلها في مكان واحد.","cr.wv.st":"جنيه دخلك هذا الشهر","cr.wv.m0":"يناير","cr.wv.m1":"فبراير","cr.wv.m2":"مارس","cr.wv.m3":"أبريل","cr.wv.m4":"مايو","cr.wv.ot":"في موعده","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
 "cr.f1":"✓ تمت الموافقة على السكريبت","cr.f2":"💸 تم الدفع في موعده",
 "cr.cap0":"سجّل برقم هاتفك في دقيقتين.","cr.cap1":"اصنع ملفك: مجالك وأسلوبك وأفضل فيديوهاتك.","cr.cap2":"يراجع فريقنا كل صانع محتوى بنفسه.","cr.cap3":"قدّم على الحملات واستلم مستحقاتك في موعدها.",
 "cr.s.join":"انضم إلى الخلية","cr.s.phone":"رقم الهاتف","cr.s.handle":"حساب TikTok أو Instagram","cr.s.cont":"متابعة","cr.s.terms":"بالمتابعة توافق على الشروط وسياسة الخصوصية.",
@@ -7469,65 +7480,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
     <div class="sheet" id="crSheet">
       <div class="wrap">
         <div class="sec-h"><span class="lab" data-t="cr.why.lab">Why creators join</span><h2 class="mix xl" data-th="cr.why.h"><b>Built for</b> <i>creators</i></h2><p class="cr-sub cr-why-p" data-t="cr.why.p">Everything you need to create and earn, in one app, with a real team behind you.</p></div>
-  <div class="cr-bento">
-    <!-- A · paid on time -->
-    <article class="cr-bx cr-bx-a rv" style="--c:var(--violet);--k:#fff">
-      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">💸</span><h3 data-t="cr.w1.h">Paid on time</h3><p data-t="cr.w1.p">You get paid on the agreed date, and you can track every payout in the app.</p></div>
-      <div class="cr-bx-ui cr-ui-pay" aria-hidden="true">
-        <div class="cr-wal"><small data-t="cr.u.month">Payouts this month</small><b dir="ltr"><span class="cr-cnt" data-to="12500">0</span> <em>EGP</em></b>
-          <span class="cr-coins" aria-hidden="true"><i>💸</i><i>✨</i><i>💸</i></span><div class="cr-wal-g"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:60%"></i><i style="--h:84%"></i><i style="--h:100%" class="on"></i></div></div>
-        <div class="cr-ntf n1"><span class="cr-ntf-ic">💸</span><div><b data-t="cr.u.paid">Paid</b><small>Adrian Cars</small></div><span class="cr-ntf-amt" dir="ltr">+5,000</span><span class="cr-ntf-ok" data-t="cr.u.ontime">On time ✓</span></div>
-        <div class="cr-ntf n2"><span class="cr-ntf-ic">💸</span><div><b data-t="cr.u.paid">Paid</b><small data-t="cr.u.brand2">[Brand name]</small></div><span class="cr-ntf-amt" dir="ltr">+2,500</span><span class="cr-ntf-ok" data-t="cr.u.ontime">On time ✓</span></div>
-      </div>
-      <span class="cr-bx-n" dir="ltr">01</span>
-    </article>
-    <!-- B · brands you love -->
-    <article class="cr-bx cr-bx-b rv d1" style="--c:var(--pink);--k:#fff">
-      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">♥</span><h3 data-t="cr.w2.h">Brands you love</h3><p data-t="cr.w2.p">We match you to campaigns that fit your niche and audience, not just anything that's open.</p></div>
-      <div class="cr-bx-ui cr-ui-match" aria-hidden="true">
-        <span class="cr-av"><i class="ph sp3"></i></span><span class="cr-mheart">♥</span><span class="cr-av cr-av-b">🛍️</span>
-        <span class="cr-mpill" data-t="cr.u.match">It's a match</span>
-        <div class="cr-mtags"><span data-t="cr.t1">Beauty</span><span data-t="cr.t2">Food</span><span data-t="cr.t3">Lifestyle</span></div>
-      </div>
-      <span class="cr-bx-n" dir="ltr">02</span>
-    </article>
-    <!-- C · your own style -->
-    <article class="cr-bx cr-bx-c rv d2" style="--c:var(--chartreuse);--k:var(--jungle)">
-      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">🎬</span><h3 data-t="cr.w3.h">Your own style</h3><p data-t="cr.w3.p">A clear brief, then you film your way, in your own voice. No stiff scripts.</p></div>
-      <div class="cr-bx-ui cr-ui-style" aria-hidden="true">
-        <s data-t="cr.u.script">Stiff script</s>
-        <div class="cr-sw"><span data-t="cr.u.way">Your way:</span> <span class="cr-sw-w"><b data-t="cr.u.w1">funny</b><b data-t="cr.u.w2">calm</b><b data-t="cr.u.w3">cinematic</b><b data-t="cr.u.w4">honest</b></span></div>
-      </div>
-      <span class="cr-bx-n" dir="ltr">03</span>
-    </article>
-    <!-- D · clear briefs -->
-    <article class="cr-bx cr-bx-d rv" style="--c:var(--sky);--k:var(--ink)">
-      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">📋</span><h3 data-t="cr.w4.h">Clear briefs</h3><p data-t="cr.w4.p">Know what's needed before you apply: how many videos, which platform, which date.</p></div>
-      <div class="cr-bx-ui cr-ui-brief" aria-hidden="true">
-        <small data-t="cr.u.brief">The brief</small>
-        <ul><li data-t="cr.u.b1">2 UGC videos</li><li data-t="cr.u.b2">TikTok + Reels</li><li data-t="cr.u.b3">Due Thursday</li><li data-t="cr.u.b4">Fee shown up front</li></ul>
-      </div>
-      <span class="cr-bx-n" dir="ltr">04</span>
-    </article>
-    <!-- E · feedback -->
-    <article class="cr-bx cr-bx-e rv d1" style="--c:var(--orchid);--k:#fff">
-      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">📈</span><h3 data-t="cr.w5.h">Feedback that grows you</h3><p data-t="cr.w5.p">Specific notes on every video help you get better from one campaign to the next.</p></div>
-      <div class="cr-bx-ui cr-ui-fb" aria-hidden="true">
-        <div class="cr-bub l"><small data-t="cr.u.team">OG Bees team</small><span data-t="cr.u.fb1">Love the hook! Try a closer shot at 0:04</span></div>
-        <div class="cr-bub r"><span data-t="cr.u.fb2">On it 🙌</span></div>
-      </div>
-      <span class="cr-bx-n" dir="ltr">05</span>
-    </article>
-    <!-- F · real team -->
-    <article class="cr-bx cr-bx-f rv d2" style="--c:var(--jungle);--k:#fff">
-      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">🐝</span><h3 data-t="cr.w6.h">A real team</h3><p data-t="cr.w6.p">A team in Cairo answers your questions from the first brief to the payout.</p></div>
-      <div class="cr-bx-ui cr-ui-team" aria-hidden="true">
-        <div class="cr-avs"><i class="ph sp0"></i><i class="ph sp5"></i><i class="ph sp7"></i><span class="cr-on"></span></div>
-        <div class="cr-team-s"><b data-t="cr.u.online">Cairo team · online</b><span class="cr-typing"><i></i><i></i><i></i></span></div>
-      </div>
-      <span class="cr-bx-n" dir="ltr">06</span>
-    </article>
-  </div>
+  <div class="wwrap"><div class="wgrid"><div class="wcol"><article class="bct bct-a"><div class="bct-top"><h3><span data-t="cr.w1.h">Paid on time</span><span class="g" data-t="cr.wa.s">Every payout tracked in the app</span></h3><p data-t="cr.w1.p">You get paid on the agreed date, and you can track every payout in the app.</p></div><button type="button" class="btn" data-cr-dl><span class="ab"><em>→</em></span><span data-t="cr.cta.dl">Download the app</span></button><ul class="bfe"><li style="--i:0"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="cr.w2.h">Brands you love</b><span data-t="cr.w2.p">We match you to campaigns that fit your niche and audience, not just anything that's open.</span></div></li><li style="--i:1"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="cr.w3.h">Your own style</b><span data-t="cr.w3.p">A clear brief, then you film your way, in your own voice. No stiff scripts.</span></div></li><li style="--i:2"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="cr.w4.h">Clear briefs</b><span data-t="cr.w4.p">Know what's needed before you apply: how many videos, which platform, which date.</span></div></li></ul></article><div class="bcv bcv-b" aria-hidden="true"><div class="bchart"><div class="bch-h"><b dir="ltr">12.5K</b><span data-t="cr.wv.st">EGP paid to you this month</span></div><div class="bch-g"><div class="bcol" style="--h:0.3;--i:0"><i></i><span data-t="cr.wv.m0">Jan</span></div><div class="bcol" style="--h:0.44;--i:1"><i></i><span data-t="cr.wv.m1">Feb</span></div><div class="bcol" style="--h:0.38;--i:2"><i></i><span data-t="cr.wv.m2">Mar</span></div><div class="bcol" style="--h:0.66;--i:3"><i></i><span data-t="cr.wv.m3">Apr</span></div><div class="bcol" style="--h:0.95;--i:4"><i></i><span data-t="cr.wv.m4">May</span></div></div></div><div class="bglass bdn"><span class="bpill" data-t="cr.wv.ot">on time</span><svg viewBox="0 0 120 120"><circle class="d0" cx="60" cy="60" r="44" pathLength="100"/><circle class="d1" cx="60" cy="60" r="44" pathLength="100"/><circle class="d2" cx="60" cy="60" r="44" pathLength="100"/></svg></div><div class="bav"><i class="ph sp0 av"></i><i class="ph sp5 av"></i><i class="ph sp7 av"></i><span class="av plus">+</span></div></div></div><div class="wcol"><div class="wslot" id="crWslot"><div class="bcv bcv-a" aria-hidden="true"><div class="bp bp1"><i class="ph sp3"></i></div><div class="bp bp2"><i class="ph sp6"></i><span class="bpill">og bees</span></div><span class="cr-wpay"><i>💸</i><b dir="ltr">+5,000 EGP</b><em data-t="cr.u.ontime">On time ✓</em></span><div class="bglass bst"><b class="bnum" data-to="1000">1000+</b><span data-t="n2">vetted creators</span><div class="bbars"><i style="--h:.42;--i:0"></i><i style="--h:.62;--i:1"></i><i style="--h:.9;--i:2"></i></div></div></div></div><article class="bct bct-b"><div class="bct-top"><h3><span data-t="cr.w6.h">A real team</span><span class="g" data-t="cr.wb.s">Real people, real feedback</span></h3><p data-t="cr.w6.p">A team in Cairo answers your questions from the first brief to the payout.</p></div><a class="btn" href="#quiz" data-route="quiz"><span class="ab"><em>→</em></span><span data-t="cr.pp.fb">Find your Bee type</span></a><ul class="bfe"><li style="--i:0"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="cr.w5.h">Feedback that grows you</b><span data-t="cr.w5.p">Specific notes on every video help you get better from one campaign to the next.</span></div></li><li style="--i:1"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="cr.u.b4">Fee shown up front</b><span data-t="cr.wx1.p">Know what you'll earn before you apply.</span></div></li><li style="--i:2"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="cr.wx2.h">One app for everything</b><span data-t="cr.wx2.p">Briefs, uploads and payouts, all in one place.</span></div></li></ul></article></div></div></div>
       </div>
     </div>
   </section>
@@ -7799,6 +7752,11 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
   [].forEach.call(document.querySelectorAll("#crSheet .cr-cnt"), function(cnt){ var to = +cnt.dataset.to;
     function run(){ if(red){ cnt.textContent = to.toLocaleString("en-US"); return; } var t0 = performance.now(); function f(t){ var k = Math.min(1, (t - t0)/1400), e = 1 - Math.pow(1 - k, 3); cnt.textContent = Math.round(to*e).toLocaleString("en-US"); if(k < 1) requestAnimationFrame(f); } requestAnimationFrame(f); }
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); io.disconnect(); } }); }, {threshold:.4}); io.observe(cnt); }); })();
+</script>
+<script>
+/* For Creators why cards: hover replays each visual's micro animations (bars, donut, photos, counter) */
+(function(){ var sh = document.getElementById("crSheet"); if(!sh || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  [].forEach.call(sh.querySelectorAll(".bcv"), function(v){ var busy = false; v.addEventListener("mouseenter", function(){ if(busy || !v.classList.contains("on")) return; busy = true; v.classList.remove("on"); void v.offsetWidth; requestAnimationFrame(function(){ v.classList.add("on"); var n = v.querySelector(".bnum"); if(n){ var to = +n.dataset.to, t0 = performance.now(); (function f(t){ var k = Math.min((t - t0)/1400, 1), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(to*e) + "+"; if(k < 1) requestAnimationFrame(f); })(t0); } setTimeout(function(){ busy = false; }, 1400); }); }); }); })();
 </script>
 <div class="view" data-view="ethics" hidden>
 <style>
