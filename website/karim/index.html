@@ -4264,6 +4264,9 @@ html[lang="ar"] .d2-h{font-family:"Alexandria",sans-serif;font-size:clamp(40px,4
 .d2-ph{width:min(clamp(190px,15vw,232px),calc((100vh - 160px)*.46));padding:6px;border-radius:36px;box-shadow:0 0 0 5px #fff,0 30px 60px -28px rgba(40,10,90,.55)}
 .d2-scr{border-radius:30px;padding:10px 9px 8px;gap:6px;zoom:.8}
 @media (max-width:900px){.d2-ph{width:220px}}
+[data-view="creators"] .cr-gp .cr-gp-g{row-gap:24px!important}
+[data-view="creators"] .cr-gp .cr-h1{margin-bottom:12px!important}
+[data-view="creators"] .cr-gp .cr-intro{margin-top:0!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -8226,6 +8229,28 @@ html[lang="ar"] .et-st{font-family:"Alexandria",sans-serif;font-weight:400;font-
 .et-bf{display:grid;justify-items:center;gap:14px;animation:etIn 1.1s .25s var(--ease) both}
 .et-bdb .et-ctas{justify-content:center;margin:0}
 .et-bdb .et-upd{margin:0;background:rgba(255,255,255,.55);color:var(--ink)}
+/* parts: Billion Dollar Boy "values" layout. Sticky big headline left, numbered rule rows right */
+.et-part.br,.et-part.cr{background:var(--ink);color:#fff}
+.et-part.cr{background:var(--violet-deep)}
+.et-part>.wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,120px);align-items:start}
+.et-part .et-phead{position:sticky;top:150px;display:block;margin:0}
+.et-part .et-phead .wk-h{margin-top:6px;font-size:clamp(46px,5.2vw,96px);line-height:.94;color:#fff}
+.et-part .et-phead .wk-h b,.et-part .et-phead .wk-h i{display:block;font-weight:900!important;font-style:normal;color:#fff!important}
+html[lang="ar"] .et-part .et-phead .wk-h{font-size:clamp(32px,3.2vw,56px);line-height:1.3}
+.et-part .et-phead .wk-h .wc,.et-part .et-phead .wk-h .ww{font-weight:900!important;font-variation-settings:normal!important}
+.et-part .et-phead .wk-sub{margin-top:22px;max-width:26em;color:rgba(255,255,255,.75)}
+.et-part .et-grid{display:block!important}
+.et-part .et-card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,4vw,72px);padding:28px 0 clamp(40px,4vw,64px);border-top:1px solid rgba(255,255,255,.35);border-radius:0;background:none;color:#fff}
+.et-part .et-num{grid-row:1/5;align-self:start;margin:4px 0 0;display:block}
+.et-part .et-num b{display:grid;place-items:center;min-width:clamp(56px,4.6vw,76px);height:clamp(48px,3.9vw,64px);padding:4px 8px 0;background:var(--cb);color:var(--ct);font-size:clamp(34px,3vw,50px);line-height:1}
+.et-part .et-num i{display:none}
+.et-part .et-card h3{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:-.01em;color:#fff}
+html[lang="ar"] .et-part .et-card h3{font-family:"Alexandria",sans-serif;font-weight:400;font-size:clamp(26px,2.4vw,40px);line-height:1.3}
+.et-part .et-card>p{margin:12px 0 0;max-width:28em;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:rgba(255,255,255,.88)}
+.et-part .et-card ul{margin:18px 0 0;padding:0;border:0;gap:8px}
+.et-part .et-card li{font-weight:500;font-size:15px;color:rgba(255,255,255,.72)}
+.et-part .et-card li .et-ck{background:var(--cb);color:var(--ct)}
+@media (max-width:900px){.et-part>.wrap{grid-template-columns:1fr}.et-part .et-phead{position:static;margin-bottom:24px}}
 @keyframes etIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.et-st,.et-bf{animation:none}}
 </style>
