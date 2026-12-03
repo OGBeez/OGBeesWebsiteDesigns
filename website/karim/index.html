@@ -3758,6 +3758,19 @@ html[lang="ar"] .cr-bcd-top small{text-transform:none;letter-spacing:0}
 .cr-vl:not(.f-c)>*:not(.cr-sbg){opacity:0}
 @media (max-width:900px){.cr-vis{width:min(84vw,340px)}}
 @media (prefers-reduced-motion:reduce){.cr-vl{transition:none}}
+
+/* How you earn: micro elements around the sheets (Home "Made for the feed" stickers) */
+.cr-vis .stk{translate:none;z-index:5;pointer-events:none}
+.cr-vis .stk.emo{left:6%;top:-3%;bottom:auto}
+.cr-vis .stk.heart{left:-5%;top:56%;width:13%}
+.cr-vis .stk.star{left:auto;right:-6%;top:24%}
+.cr-vis .stk.av{left:auto;right:-4%;top:70%;width:15%}
+.cr-mk-dot{position:absolute;border-radius:50%;z-index:0;animation:stkf 5s ease-in-out infinite}
+.cr-mk-dot.a{left:-2%;top:18%;width:14px;height:14px;background:var(--pink)}
+.cr-mk-dot.b{right:4%;bottom:-2%;width:10px;height:10px;background:#fff;animation-delay:-2s}
+.cr-mk-sp{position:absolute;left:44%;bottom:-6%;color:#fff;font-size:26px;line-height:1;z-index:5;animation:stkf 4s -1s ease-in-out infinite}
+html[dir="rtl"] .cr-vis .stk.emo{left:auto;right:6%}
+@media (max-width:900px){.cr-vis .stk.emo span{font-size:18px}.cr-vis .stk.star{right:-2%}.cr-vis .stk.av{right:0}.cr-vis .stk.heart{left:-1%}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7232,7 +7245,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
       <div class="cr-fug-bar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
     <div class="cr-fug-r" aria-hidden="true">
-      <div class="cr-vis" id="cr-vis" data-s="0">
+      <div class="cr-vis" id="cr-vis" data-s="0"><div class="stk emo cr-mk" aria-hidden="true"><span>🎬🔥🤩</span></div><div class="stk heart cr-mk" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ff397e"/><stop offset="1" stop-color="#c13584"/></linearGradient></defs><path fill="url(#hg2)" d="M12 21.2s-8.4-5.1-10.4-10.3C.2 7.2 2.3 3.3 6.3 3.3c2.4 0 4 1.3 5.7 3.4 1.7-2.1 3.3-3.4 5.7-3.4 4 0 6.1 3.9 4.7 7.6-2 5.2-10.4 10.3-10.4 10.3z"/></svg></div><div class="stk star cr-mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.2 6.6.7-4.9 4.5 1.4 6.6L12 17.2l-6 3.3 1.4-6.6-4.9-4.5 6.6-.7z"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stk av cr-mk" aria-hidden="true"><i class="ph sp0"></i></div><span class="cr-mk cr-mk-dot a"></span><span class="cr-mk cr-mk-dot b"></span><span class="cr-mk cr-mk-sp">✦</span>
                 <!-- film -->
         <div class="cr-vl cr-v0"><i class="ph sp6 cr-sbg"></i>
           <div class="cr-rec"><i></i><span data-t="cr.v.rec">REC</span><b dir="ltr" id="cr-rect">00:00</b></div>
