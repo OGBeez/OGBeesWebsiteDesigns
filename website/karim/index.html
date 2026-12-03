@@ -3998,7 +3998,7 @@ html[lang="ar"] .cr-ui-brief small{text-transform:none;letter-spacing:0}
 @media (max-width:900px){.cr-stk>.cr-qzs{background:linear-gradient(180deg,#d6175f 0,#f08bb0 50px,#fde8f0 110px,#fff 160px)}}
 
 /* Bee quiz: headline line in ink; cards without stroke, G2 (squircle) corners via JS clip-path; gethyped.nl card motion (JS, elastic) */
-.cr-qzs .cr-qz2 .cr-h2 b{color:var(--ink)}
+.cr-qzs .cr-qz2 .cr-h2 b{color:var(--violet-deep)}
 .cr-qrow{filter:drop-shadow(0 26px 26px rgba(40,10,90,.28))}
 .cr-qrow .cr-qc,.cr-qrow .cr-qc.on,.cr-qrow .cr-qc:nth-child(n),.cr-qzs .cr-qc[data-b]{rotate:none!important;scale:none!important;translate:none!important;box-shadow:none!important;border:0;outline:0;border-radius:0;will-change:transform;transition:none}
 .cr-qrow .cr-qc:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
@@ -7680,26 +7680,6 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
   <div class="cr-pan" role="tabpanel" id="cr-pan3" aria-labelledby="cr-tab3" hidden><div><div class="cr-n" dir="ltr">04</div><h3 data-t="cr.p3.h">Apply &amp; earn</h3><p data-t="cr.p3.p">Browse open campaigns, apply to the ones that fit, film, upload and get paid on time.</p><ul><li data-t="cr.p3.l1">Every campaign's status in one place</li><li data-t="cr.p3.l2">Paid on time</li></ul></div><div class="cr-pan-ph"><div class="cr-phone"><div class="cr-scrn" data-cr-clone="3"></div></div></div></div>
 </div></section>
 
-<!-- 7. QUICK CHECK -->
-<section class="sec"><div class="wrap cr-qc">
-  <div class="rv">
-    <span class="lab" data-t="cr.qc.lab">Quick check</span>
-    <h2 class="mix cr-h2" style="margin-top:14px" data-th="cr.qc.h"><b>Ready</b> <i>to join?</i></h2>
-    <p class="cr-sub" data-t="cr.qc.p">Tap everything that's true for you. Nothing is saved.</p>
-    <div class="cr-ctr" dir="ltr" aria-live="polite"><span id="cr-qcn">0</span><small>/4</small></div>
-  </div>
-  <div>
-    <div class="cr-items">
-      <button type="button" class="cr-it" aria-pressed="false"><i aria-hidden="true">✓</i><span data-t="cr.qc.i1">I'm 18 or older</span></button>
-      <button type="button" class="cr-it" aria-pressed="false"><i aria-hidden="true">✓</i><span data-t="cr.qc.i2">I have a TikTok or Instagram account with my own content</span></button>
-      <button type="button" class="cr-it" aria-pressed="false"><i aria-hidden="true">✓</i><span data-t="cr.qc.i3">I can film clear, well-lit video on my phone</span></button>
-      <button type="button" class="cr-it" aria-pressed="false"><i aria-hidden="true">✓</i><span data-t="cr.qc.i4">I can deliver on agreed dates</span></button>
-    </div>
-    <p class="cr-msg cr-no" id="cr-qcno" data-t="cr.qc.no">Not all ticked yet? That's fine. Download the app and we'll tell you what to work on before you apply.</p>
-    <div class="cr-msg cr-yes" id="cr-qcyes" hidden><span data-t="cr.qc.yes">You're ready. Download the app and apply.</span><button type="button" class="bt bt-md bt-sec cr-btn" data-cr-dl><span data-t="cr.qc.go">Get the app</span><span class="vs-ar" aria-hidden="true">→</span></button></div>
-  </div>
-</div></section>
-
 <!-- 8. SUCCESS STORIES -->
 <section class="sec cr-sto"><div class="wrap">
   <div class="cr-hd rv"><div><span class="lab" data-t="cr.st.lab">Success stories</span><h2 class="mix cr-h2" data-th="cr.st.h"><b>Creators</b> <i>from the hive</i></h2></div></div>
@@ -7781,7 +7761,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 
   /* Quick check: tick/untick, n/4 counter, not-ready line (nothing saved) */
   const items = $$(".cr-it"), qn = $("#cr-qcn"), no = $("#cr-qcno"), yes = $("#cr-qcyes");
-  function upd(){ const n = items.filter(b=>b.getAttribute("aria-pressed")==="true").length; qn.textContent = n; no.hidden = n === 4; yes.hidden = n !== 4; }
+  function upd(){ if(!qn) return; const n = items.filter(b=>b.getAttribute("aria-pressed")==="true").length; qn.textContent = n; no.hidden = n === 4; yes.hidden = n !== 4; }
   items.forEach(b=>b.addEventListener("click", ()=>{ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"); upd(); }));
   upd();
 
