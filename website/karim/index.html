@@ -3742,6 +3742,22 @@ html[lang="ar"] .cr-bcd-top small{text-transform:none;letter-spacing:0}
 @media (max-width:640px){.cr-qz2{border-radius:20px;padding-inline:4px}}
 @keyframes cr-drag{0%,100%{transform:translateX(6px) rotate(8deg)}50%{transform:translateX(-8px) rotate(-6deg)}}
 @keyframes cr-nudge{50%{translate:-5px 0}}
+
+/* How you earn: white accents only; three frameless sheets, active step's sheet in front (Home "Made for the feed" fan) */
+.cr-fug-list li.on .cr-fug-w mark{color:#fff}
+.cr-fug-list li.on .cr-fug-n{background:#fff;color:var(--violet-deep)}
+.cr-fug-bar b{background:#fff}
+.cr-vis{width:clamp(420px,38vw,560px);aspect-ratio:1/1.08;border-radius:0;overflow:visible;background:none;box-shadow:none;transform:none!important}
+.cr-vl{left:22%;top:2%;width:56%;height:94%;inset:auto;opacity:1;pointer-events:none;border-radius:clamp(18px,2.6vw,34px);overflow:hidden;background:#222;box-shadow:0 30px 60px -28px rgba(20,0,60,.6);
+  transform:none;transition:left .8s var(--spring),top .8s var(--spring),rotate .8s var(--spring),scale .8s var(--spring),filter .6s}
+.cr-vl>*:not(.cr-sbg){transition:opacity .5s}
+.cr-sbg{position:absolute;inset:0;background-size:cover;background-position:center}
+.cr-vl.f-c{left:22%;top:2%;rotate:0deg;scale:1;z-index:3}
+.cr-vl.f-l{left:2%;top:12%;rotate:-8deg;scale:.8;z-index:1;filter:brightness(.92)}
+.cr-vl.f-r{left:42%;top:12%;rotate:8deg;scale:.8;z-index:2;filter:brightness(.92)}
+.cr-vl:not(.f-c)>*:not(.cr-sbg){opacity:0}
+@media (max-width:900px){.cr-vis{width:min(84vw,340px)}}
+@media (prefers-reduced-motion:reduce){.cr-vl{transition:none}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7217,16 +7233,15 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
     </div>
     <div class="cr-fug-r" aria-hidden="true">
       <div class="cr-vis" id="cr-vis" data-s="0">
-        <i class="ph sp6 cr-vis-bg"></i>
-        <!-- film -->
-        <div class="cr-vl cr-v0">
+                <!-- film -->
+        <div class="cr-vl cr-v0"><i class="ph sp6 cr-sbg"></i>
           <div class="cr-rec"><i></i><span data-t="cr.v.rec">REC</span><b dir="ltr" id="cr-rect">00:00</b></div>
           <span class="cr-cor tl"></span><span class="cr-cor tr"></span><span class="cr-cor bl"></span><span class="cr-cor br"></span>
           <span class="cr-chip cr-v-hook" data-t="cr.v.hook">Hook in the first 2 seconds</span>
           <div class="cr-shut"><i></i></div>
         </div>
         <!-- upload -->
-        <div class="cr-vl cr-v1">
+        <div class="cr-vl cr-v1"><i class="ph sp9 cr-sbg"></i>
           <div class="cr-upc">
             <div class="cr-up-top"><i class="ph sp6"></i><div><b dir="ltr">my_video_final.mp4</b><small data-t="cr.v.up">Uploading</small></div><span class="cr-up-pc" dir="ltr"><span id="cr-uppc">0</span>%</span></div>
             <div class="cr-up-bar"><i id="cr-upbar"></i></div>
@@ -7234,7 +7249,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
           </div>
         </div>
         <!-- paid -->
-        <div class="cr-vl cr-v2">
+        <div class="cr-vl cr-v2"><i class="ph sp7 cr-sbg"></i>
           <div class="cr-ntf2 a"><span class="cr-ntf-ic">✓</span><div><small><b>OG Bees</b> · <span data-t="cr.v.now">now</span></small><p data-t="cr.v.ok">The brand approved your video ✓</p></div></div>
           <div class="cr-ntf2 b"><span class="cr-ntf-ic">💸</span><div><small><b>OG Bees</b> · <span data-t="cr.v.now">now</span></small><p><b data-t="cr.v.paid">Payment sent</b></p><b class="cr-amt" dir="ltr">+<span id="cr-amt">0</span> EGP</b><small data-t="cr.v.for">Adrian Cars review · on time ✓</small></div></div>
         </div>
@@ -7473,7 +7488,7 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
     requestAnimationFrame(tick); }
   requestAnimationFrame(tick); })();</script>
 <script>(function(){ var root = document.querySelector('[data-view="creators"]'); if(!root) return; var fug = root.querySelector("#cr-stmt"); if(!fug) return;
-  var $ = function(q){ return root.querySelector(q); }, fli = [].slice.call(fug.querySelectorAll(".cr-fug-list li")), fbar = [].slice.call(fug.querySelectorAll(".cr-fug-bar b")), vis = $("#cr-vis");
+  var $ = function(q){ return root.querySelector(q); }, fli = [].slice.call(fug.querySelectorAll(".cr-fug-list li")), fbar = [].slice.call(fug.querySelectorAll(".cr-fug-bar b")), vis = $("#cr-vis"); var vls = vis ? [].slice.call(vis.querySelectorAll(".cr-vl")) : []; function fan(){ var k = +vis.dataset.s || 0, rtl = document.documentElement.dir === "rtl"; vls.forEach(function(v, i){ var d = (i - k + 3) % 3; v.classList.remove("f-c","f-l","f-r"); v.classList.add(d === 0 ? "f-c" : (d === 1) !== rtl ? "f-r" : "f-l"); }); } if(vis){ fan(); new MutationObserver(fan).observe(vis, {attributes:true, attributeFilter:["data-s"]}); }
   var recT = $("#cr-rect"), upPc = $("#cr-uppc"), upBar = $("#cr-upbar"), upOk = $(".cr-up-ok"), amt = $("#cr-amt"), fStep = -1;
   function onFug(){ if(root.hidden) return; var r = fug.getBoundingClientRect(), span = r.height - innerHeight; if(span <= 0) return;
     var p = Math.max(0, Math.min(1, -r.top / span)), raw = p * 3, st = Math.min(2, Math.floor(raw)), lp = Math.min(1, raw - st);
