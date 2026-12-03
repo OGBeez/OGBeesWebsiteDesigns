@@ -3586,6 +3586,9 @@ html[dir="rtl"] .cr-key-n{text-align:right}
 .cr-gp{overflow:visible!important;overflow-x:clip!important;overflow-y:visible!important}
 #cr-top.cr-hero{overflow:visible!important;position:relative;z-index:5}
 .cr-gp .cr-ctas,.cr-gp .cr-dd{position:relative;z-index:40}
+/* For Creators: one CTA style everywhere = Home's main CTA (ink, white text, violet on hover, same size) */
+[data-view="creators"] .bt.bt-pri,[data-view="creators"] .bt.bt-pri.bt-md{--bb:var(--ink)!important;--bc:#fff!important;--hb:var(--violet)!important;--hc:#fff!important;--bf:clamp(26px,2.4vw,34px)!important;--bpy:14px!important;--bpx:22px!important;--bpb:11px!important;--br:8px!important;background:var(--bb)!important;color:var(--bc)!important}
+[data-view="creators"] .bt.bt-pri:hover{background:var(--hb)!important;color:var(--hc)!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
