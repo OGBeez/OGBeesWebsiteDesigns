@@ -4113,6 +4113,42 @@ html[dir="rtl"] .crb-b:hover .mt-av:first-child{translate:-6px 0}html[dir="rtl"]
 @media (max-width:1100px){.crb-g{grid-template-columns:repeat(2,minmax(0,1fr))}.crb-a{grid-column:span 2;grid-row:auto}.crb-b,.crb-c,.crb-d,.crb-e{grid-column:span 1}.crb-f{grid-column:span 2}}
 @media (max-width:640px){.crb-g{grid-template-columns:1fr}.crb-a,.crb-b,.crb-c,.crb-d,.crb-e,.crb-f{grid-column:auto}.crb{min-height:0;padding:30px 22px}.ui-pay{min-height:0;padding-top:24px}}
 @media (prefers-reduced-motion:reduce){.crb *{transition:none!important;animation:none!important}}
+/* Bee quiz v4: gethyped cards. Headline row on top, big overlapping cards below; coloured cards stay coloured */
+.cr-stk>.cr-qzs{justify-content:flex-start;padding-top:clamp(56px,7vh,96px)}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){#cr-stmt.cr-fug{margin-bottom:-22vh}#crStack{position:relative;z-index:1}}
+.cr-qzs .cr-qz2-g{grid-template-columns:minmax(0,1fr);gap:0}
+.cr-qzs .cr-qz2-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25em);column-gap:clamp(24px,4vw,72px);align-items:end}
+.cr-qzs .cr-qz2-l .cr-h2{grid-row:1/4;margin:0!important;font-size:clamp(52px,6.2vw,112px)}
+.cr-qzs .cr-qz2-l .cr-sub{margin:0 0 18px}
+.cr-qzs .cr-qz2-l .bt{justify-self:start}
+@media (min-width:901px){.cr-qzs .cr-qz2-l{grid-template-columns:max-content min(28em,40vw);justify-content:space-between}}
+.cr-qzs .cr-qz2 .cr-qz-meta{flex-wrap:nowrap}.cr-qzs .cr-qz2 .cr-qz-meta span{white-space:nowrap}
+.cr-qzs .cr-qz2-l .cr-h2{font-size:clamp(48px,5.6vw,100px)}
+html[lang="ar"] .cr-qzs .cr-qz2-l .cr-h2{font-size:clamp(38px,4.2vw,72px)}
+@media (min-width:901px){.cr-qzs .cr-qz2-l .cr-h2 b{white-space:nowrap}.cr-qzs .cr-qz2-l .cr-h2 i{display:block}}
+.cr-qzs .cr-qrow{width:min(100%,calc((100vh - 370px)*3.25));margin:clamp(20px,3vh,40px) auto 0;padding:10px 0 20px}
+.cr-qzs .cr-qc{flex:1 1 0;aspect-ratio:4/5;margin-inline-end:-1%;padding:clamp(20px,2.2vw,36px);gap:0;justify-content:flex-start}
+.cr-qzs .cr-qc:last-child{margin-inline-end:0}
+.cr-qzs .cr-qc .cr-bcd-top,.cr-qzs .cr-qc-play,.cr-qzs .cr-qc .cr-bcd-ft>small,.cr-qzs .cr-qc .cr-bcd-v{display:none!important}
+.cr-qzs .cr-qc .cr-bcd-n{font-size:clamp(34px,3.9vw,72px);line-height:.88;letter-spacing:-.01em}
+.cr-qzs .cr-qc .cr-bcd-tag{margin-top:auto;padding-top:14px;border-top:1.5px solid currentColor;font-family:inherit;font-weight:700;font-size:clamp(16px,1.45vw,25px);line-height:1.15;color:var(--k)}
+.cr-qzs .cr-qc .cr-bcd-ft{display:block!important;opacity:1!important;margin:6px 0 0;padding:0;border:0;background:none}
+.cr-qzs .cr-qc .cr-bcd-ch{display:block;font-size:clamp(12px,.95vw,16px);line-height:1.35;font-weight:500;opacity:.85}
+.cr-qzs .cr-qc .cr-bcd-ch span{display:inline;padding:0;background:none;border:0;border-radius:0;font:inherit;color:inherit}
+.cr-qzs .cr-qc .cr-bcd-ch span+span::before{content:" · "}
+.cr-qzs .cr-qc:not(.vid) .cr-qc-v,.cr-qzs .cr-qc:not(.vid)::after{display:none!important}
+.cr-qzs .cr-qc.vid .cr-bcd-n,.cr-qzs .cr-qc.vid .cr-bcd-tag,.cr-qzs .cr-qc.vid .cr-bcd-ft{color:#fff;opacity:1!important}
+.cr-qzs .cr-qc.vid::after{opacity:1;background:linear-gradient(180deg,rgba(15,26,25,.45) 0,rgba(15,26,25,0) 30%,rgba(15,26,25,0) 55%,rgba(15,26,25,.8) 100%)}
+@media (max-width:900px){
+  .cr-stk>.cr-qzs{padding-top:76px}
+  .cr-qzs .cr-qz2-l{grid-template-columns:1fr}
+  .cr-qzs .cr-qz2-l .cr-h2{grid-row:auto;margin-bottom:14px!important;font-size:clamp(44px,13vw,72px)}
+  .cr-qzs .cr-qrow{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:6px}
+  .cr-qzs .cr-qc{margin:0;padding:16px}
+  .cr-qzs .cr-qc .cr-bcd-n{font-size:clamp(22px,6.6vw,34px)}
+  .cr-qzs .cr-qc .cr-bcd-tag{font-size:14px;padding-top:10px}
+  .cr-qzs .cr-qc .cr-bcd-ch{display:none}
+}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7870,7 +7906,7 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
 /* Bee quiz row: hover (or tap on touch) plays the bee type's video */
 (function(){ var row = document.getElementById("cr-qrow"); if(!row) return; var cs = [].slice.call(row.querySelectorAll(".cr-qc")), fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
   var vd = document.getElementById("cr-qv"); cs.forEach(function(c, i){ if(!c.classList.contains("vid") || !vd) return; var cl = vd.cloneNode(true); cl.removeAttribute("id"); cl.autoplay = true; c.insertBefore(cl, c.firstChild); cl.addEventListener("loadedmetadata", function(){ cl.currentTime = i === 1 ? 0 : 7; }, {once:true}); new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p = cl.play(); if(p && p.catch) p.catch(function(){}); } else cl.pause(); }); }).observe(c); });
-  function on(c, v){ if(c.classList.contains("vid")){ c.classList.toggle("on", v); return; } c.classList.toggle("on", v); if(!vd) return; if(v && vd.parentNode !== c) c.insertBefore(vd, c.firstChild); if(!v && vd.parentNode !== c) return; if(v){ vd.currentTime = 0; var p = vd.play(); if(p && p.catch) p.catch(function(){}); } else vd.pause(); }
+  function on(c, v){ c.classList.toggle("on", v && c.classList.contains("vid")); }
   cs.forEach(function(c){
     if(fine){ c.addEventListener("mouseenter", function(){ on(c, true); }); c.addEventListener("mouseleave", function(){ on(c, false); }); }
     if(fine){ c.addEventListener("focus", function(){ on(c, true); }); c.addEventListener("blur", function(){ on(c, false); }); }
