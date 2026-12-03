@@ -3855,6 +3855,110 @@ html[dir="rtl"] .cr-vis .stk.emo{left:auto;right:6%}
 
 /* How you earn: stickers only on the visual side (mirrored in Arabic) */
 html[dir="rtl"] #cr-stmt .hs-st{right:auto!important;left:4%!important}
+
+/* For Creators: v13 "Why creators join" bento inside the rising sheet */
+.cr-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.cr-bx{--mx:50%;--my:50%;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:20px;min-height:290px;padding:clamp(22px,2.2vw,32px);border-radius:24px;background:var(--c);color:var(--k);isolation:isolate;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .4s}
+.cr-bx.rv.in{transition:transform .5s var(--ease),box-shadow .4s,opacity .9s var(--ease)}
+.cr-bx::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .4s}
+.cr-bx:hover{box-shadow:0 30px 50px -30px rgba(73,16,139,.6)}
+.cr-bx:hover::before{opacity:1}
+.cr-bx-a{grid-column:span 7;grid-row:span 2}
+.cr-bx-b,.cr-bx-c{grid-column:span 5}
+.cr-bx-d,.cr-bx-e,.cr-bx-f{grid-column:span 4}
+.cr-bx-t{position:relative;z-index:1;max-width:26em}
+.cr-bx-ic{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;margin-bottom:18px;transition:transform .5s var(--spring)}
+.cr-bx:hover .cr-bx-ic{transform:rotate(-10deg) scale(1.08)}
+.cr-bx h3{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,2.6vw,44px);line-height:.92}
+.cr-bx-a h3{font-size:clamp(44px,4.4vw,76px)}
+html[lang="ar"] .cr-bx h3{font-family:"Alexandria",sans-serif;text-transform:none;line-height:1.3;font-size:clamp(20px,1.8vw,28px)}
+.cr-bx p{margin:10px 0 0;font-size:15px;line-height:1.5;opacity:.9}
+.cr-bx-n{position:absolute;bottom:-.16em;inset-inline-end:14px;z-index:-1;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(110px,10vw,180px);line-height:1;color:currentColor;opacity:.08;transition:transform .6s var(--spring),opacity .4s}
+.cr-bx:hover .cr-bx-n{transform:translateY(-10px);opacity:.14}
+.cr-bx-ui{position:relative;z-index:1;margin-top:auto}
+/* A: payouts */
+.cr-ui-pay{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto;gap:10px 14px;align-items:end}
+.cr-ui-pay .cr-wal{grid-row:span 2}
+.cr-wal{padding:18px;border-radius:18px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.cr-wal small{font-size:12px;font-weight:600;opacity:.8}
+.cr-wal>b{display:block;margin-top:2px;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(44px,4.2vw,64px);line-height:1}
+.cr-wal>b em{font-style:normal;font-weight:300;font-size:.45em}
+.cr-wal-g{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:12px}
+.cr-wal-g i{flex:1;height:var(--h);border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.28);transform-origin:bottom;transform:scaleY(0);transition:transform .8s var(--spring)}
+.cr-wal-g i.on{background:var(--chartreuse)}
+.cr-bx.in .cr-wal-g i{transform:none}
+.cr-wal-g i:nth-child(2){transition-delay:.05s}.cr-wal-g i:nth-child(3){transition-delay:.1s}.cr-wal-g i:nth-child(4){transition-delay:.15s}.cr-wal-g i:nth-child(5){transition-delay:.2s}.cr-wal-g i:nth-child(6){transition-delay:.25s}.cr-wal-g i:nth-child(7){transition-delay:.3s}
+.cr-ntf{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;padding:10px 14px 10px 10px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 14px 30px -18px rgba(0,0,0,.6);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s var(--spring)}
+.cr-bx.in .cr-ntf{opacity:1;transform:none}
+.cr-bx.in .cr-ntf.n1{transition-delay:.5s}.cr-bx.in .cr-ntf.n2{transition-delay:.7s}
+.cr-ntf .cr-ntf-ic{width:36px;height:36px;border-radius:11px;background:var(--chartreuse);color:var(--ink)}
+.cr-ntf b{display:block;font-size:13px}.cr-ntf small{font-size:11.5px;color:var(--muted)}
+.cr-ntf-amt{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:24px;color:var(--jungle)}
+.cr-ntf-ok{grid-column:2/4;justify-self:start;margin-top:2px;font-size:11px;font-weight:800;color:var(--jungle);background:#eaffd0;padding:2px 7px;border-radius:999px}
+.cr-bx-a:hover .cr-ntf.n1{transform:translateX(-6px) rotate(-1deg)}.cr-bx-a:hover .cr-ntf.n2{transform:translateX(6px) rotate(1deg)}
+/* B: match */
+.cr-ui-match{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cr-av{width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#fff;color:var(--pink);font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:26px;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.cr-av .ph{width:100%;height:100%;border-radius:0}
+.cr-mheart{font-size:22px;animation:cr-beat 1.4s ease-in-out infinite}
+@keyframes cr-beat{15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}60%{transform:scale(1)}}
+.cr-mpill{padding:7px 12px 6px;border-radius:999px;background:var(--chartreuse);color:var(--jungle);font-weight:900;font-size:13px;transform:rotate(-4deg)}
+.cr-mtags{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap}
+.cr-mtags span{padding:5px 10px 4px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px;font-weight:700}
+.cr-mtags span::before{content:"✓ "}
+/* C: style */
+.cr-ui-style{display:grid;gap:6px}
+.cr-ui-style s{font-weight:700;font-size:14px;opacity:.55;text-decoration-thickness:2px}
+.cr-sw{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;font-size:clamp(30px,2.8vw,44px);line-height:1;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:.25em;align-items:baseline}
+html[lang="ar"] .cr-sw{font-family:"Alexandria",sans-serif;text-transform:none;font-size:clamp(20px,1.8vw,28px);line-height:1.4}
+.cr-sw-w{position:relative;display:inline-grid;height:1.05em;overflow:hidden}
+.cr-sw-w b{grid-area:1/1;justify-self:start;font-weight:900;padding:0 .14em;background:var(--violet-deep);color:var(--chartreuse);border-radius:.12em;transform:translateY(110%);animation:cr-words 8s var(--ease) infinite}
+.cr-sw-w b:nth-child(2){animation-delay:2s}.cr-sw-w b:nth-child(3){animation-delay:4s}.cr-sw-w b:nth-child(4){animation-delay:6s}
+@keyframes cr-words{0%{transform:translateY(110%)}6%,24%{transform:none}30%,100%{transform:translateY(-110%)}}
+/* D: brief */
+.cr-ui-brief{padding:14px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 14px 30px -18px rgba(0,60,80,.6)}
+.cr-ui-brief small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+html[lang="ar"] .cr-ui-brief small{text-transform:none;letter-spacing:0}
+.cr-ui-brief ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.cr-ui-brief li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.cr-ui-brief li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:900;background:var(--alice);color:transparent;transition:background .3s,color .3s}
+.cr-bx.in .cr-ui-brief li::before{background:var(--sky);color:#fff}
+.cr-ui-brief li:nth-child(1)::before{transition-delay:.4s}.cr-ui-brief li:nth-child(2)::before{transition-delay:.65s}.cr-ui-brief li:nth-child(3)::before{transition-delay:.9s}.cr-ui-brief li:nth-child(4)::before{transition-delay:1.15s}
+/* E: feedback */
+.cr-ui-fb{display:grid;gap:8px}
+.cr-bub{max-width:88%;padding:10px 12px;border-radius:16px;font-size:13px;font-weight:600;line-height:1.35;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .4s,transform .5s var(--spring)}
+.cr-bub small{display:block;font-size:10.5px;font-weight:800;opacity:.6;margin-bottom:2px}
+.cr-bub.l{background:#fff;color:var(--ink);border-end-start-radius:4px}
+.cr-bub.r{justify-self:end;background:var(--violet-deep);color:#fff;border-end-end-radius:4px}
+.cr-bx.in .cr-bub{opacity:1;transform:none}
+.cr-bx.in .cr-bub.l{transition-delay:.35s}.cr-bx.in .cr-bub.r{transition-delay:1s}
+/* F: team */
+.cr-ui-team{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cr-avs{position:relative;display:flex}
+.cr-avs .ph{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px var(--jungle);margin-inline-end:-12px}
+.cr-on{position:absolute;inset-inline-end:-10px;bottom:0;width:13px;height:13px;border-radius:50%;background:var(--guppie);box-shadow:0 0 0 3px var(--jungle)}
+.cr-team-s{display:grid;gap:4px;padding-inline-start:10px}
+.cr-team-s b{font-size:13px}
+.cr-typing{display:inline-flex;gap:4px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.14);width:max-content}
+.cr-typing i{width:6px;height:6px;border-radius:50%;background:#fff;animation:cr-dot 1.2s ease-in-out infinite}
+.cr-typing i:nth-child(2){animation-delay:.15s}.cr-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cr-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cr-ui-pay .cr-wal{position:relative}
+.cr-coins{position:absolute;inset-inline-end:14px;bottom:60px;width:40px;height:90px;pointer-events:none}
+.cr-coins i{position:absolute;bottom:0;left:50%;font-style:normal;font-size:18px;opacity:0;animation:cr-coin 3.2s ease-out infinite}
+.cr-coins i:nth-child(2){animation-delay:1.1s;font-size:14px;margin-left:-14px}.cr-coins i:nth-child(3){animation-delay:2.1s;margin-left:8px}
+@keyframes cr-coin{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-80px) scale(1.05) rotate(14deg);opacity:0}}
+.cr-on::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--guppie);animation:cr-ping2 1.8s ease-out infinite}
+@keyframes cr-ping2{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
+.cr-mtags span{opacity:0;transform:translateY(8px) scale(.9);transition:opacity .4s,transform .5s var(--spring)}
+.cr-bx.in .cr-mtags span{opacity:1;transform:none}
+.cr-bx.in .cr-mtags span:nth-child(1){transition-delay:.6s}.cr-bx.in .cr-mtags span:nth-child(2){transition-delay:.75s}.cr-bx.in .cr-mtags span:nth-child(3){transition-delay:.9s}
+#crSheet .sec-h .cr-why-p{max-width:34em;margin:14px auto 0;color:var(--ink)}
+#crSheet .cr-bento{margin-top:clamp(28px,4vw,56px)}
+@media (max-width:1100px){#crSheet .cr-bento{grid-template-columns:repeat(2,minmax(0,1fr))}#crSheet .cr-bx-a{grid-column:span 2;grid-row:auto}#crSheet .cr-bx-b,#crSheet .cr-bx-c,#crSheet .cr-bx-d,#crSheet .cr-bx-e{grid-column:span 1}#crSheet .cr-bx-f{grid-column:span 2}}
+@media (max-width:760px){.cr-ui-pay{grid-template-columns:1fr}.cr-ui-pay .cr-wal{grid-row:auto}}
+@media (max-width:640px){#crSheet .cr-bento{grid-template-columns:1fr}#crSheet .cr-bx-a,#crSheet .cr-bx-b,#crSheet .cr-bx-c,#crSheet .cr-bx-d,#crSheet .cr-bx-e,#crSheet .cr-bx-f{grid-column:auto}#crSheet .cr-bx{min-height:0}}
+@media (prefers-reduced-motion:reduce){.cr-mheart,.cr-sw-w b,.cr-typing i,.cr-coins i,.cr-on::after{animation:none}.cr-sw-w b:first-child{transform:none}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7104,7 +7208,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 "cr.b1":"+1,000 صانع محتوى","cr.b2":"مصر والشرق الأوسط","cr.b3":"الدفع في موعده",
 "cr.h":"<b>اكسب من صناعة المحتوى</b> <i>مع علامات تجارية تحبها</i>",
 "cr.intro":"تطبيق OG Bees يرشّح لك حملات تناسب مجالك. صوّر بأسلوبك، وارفع الفيديو من هاتفك، واستلم مستحقاتك في موعدها. التسجيل من التطبيق فقط.",
-"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.pp.dl":"حمّل من","cr.pp.ios":"لأجهزة آيفون","cr.pp.get":"احصل عليه من","cr.pp.and":"لأجهزة أندرويد","cr.pp.ns":"لست متأكدًا من نوعك؟","cr.pp.fb":"اكتشف نوع نحلتك","cr.pp.q5":"٥ أسئلة سريعة","cr.cta.dl":"حمّل التطبيق","cr.cta.qz":"اختبار النحلة","cr.t.ios":"لأجهزة آيفون","cr.t.and":"لأجهزة أندرويد","cr.t.qzs":"لست متأكدًا من نوعك؟","cr.t.qzh":"اكتشف نوع نحلتك","cr.t.qzp":"٥ أسئلة سريعة","cr.terms":"أكثر من 1,000 صانع محتوى · مصر والمنطقة · الدفع في موعده","cr.fug.lab":"طريقة العمل","cr.fug.p0":"استلم البريف، ثم صوّر بأسلوبك من هاتفك.","cr.fug.p1":"ارفع الفيديو من التطبيق مباشرة. يراجعه فريقنا ويرسل لك ملاحظات إن لزم.","cr.fug.p2":"بعد موافقة العلامة التجارية، تُدفع مستحقاتك في الموعد المتفق عليه.","cr.v.for":"مراجعة Adrian Cars · في موعدها ✓","cr.v.hook":"الفكرة في أول ثانيتين","cr.v.now":"الآن","cr.v.ok":"وافقت العلامة التجارية على الفيديو ✓","cr.v.paid":"تم إرسال الدفعة","cr.v.rec":"تسجيل","cr.v.sent":"أُرسل للمراجعة ✓","cr.v.up":"جارٍ الرفع","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
+"cr.as.s":"حمّله من","cr.gp.s":"متاح على","cr.pp.dl":"حمّل من","cr.pp.ios":"لأجهزة آيفون","cr.pp.get":"احصل عليه من","cr.pp.and":"لأجهزة أندرويد","cr.pp.ns":"لست متأكدًا من نوعك؟","cr.pp.fb":"اكتشف نوع نحلتك","cr.pp.q5":"٥ أسئلة سريعة","cr.cta.dl":"حمّل التطبيق","cr.cta.qz":"اختبار النحلة","cr.t.ios":"لأجهزة آيفون","cr.t.and":"لأجهزة أندرويد","cr.t.qzs":"لست متأكدًا من نوعك؟","cr.t.qzh":"اكتشف نوع نحلتك","cr.t.qzp":"٥ أسئلة سريعة","cr.terms":"أكثر من 1,000 صانع محتوى · مصر والمنطقة · الدفع في موعده","cr.fug.lab":"طريقة العمل","cr.fug.p0":"استلم البريف، ثم صوّر بأسلوبك من هاتفك.","cr.fug.p1":"ارفع الفيديو من التطبيق مباشرة. يراجعه فريقنا ويرسل لك ملاحظات إن لزم.","cr.fug.p2":"بعد موافقة العلامة التجارية، تُدفع مستحقاتك في الموعد المتفق عليه.","cr.v.for":"مراجعة Adrian Cars · في موعدها ✓","cr.v.hook":"الفكرة في أول ثانيتين","cr.v.now":"الآن","cr.v.ok":"وافقت العلامة التجارية على الفيديو ✓","cr.v.paid":"تم إرسال الدفعة","cr.v.rec":"تسجيل","cr.v.sent":"أُرسل للمراجعة ✓","cr.v.up":"جارٍ الرفع","cr.why.p":"كل ما تحتاجه لتصنع وتكسب، في تطبيق واحد، ومعك فريق حقيقي.","cr.u.month":"مستحقات هذا الشهر","cr.u.paid":"تم الدفع","cr.u.ontime":"في موعده ✓","cr.u.brand2":"[اسم العلامة]","cr.u.match":"تطابق!","cr.u.script":"سكريبت جامد","cr.u.way":"بأسلوبك:","cr.u.w1":"مضحك","cr.u.w2":"هادئ","cr.u.w3":"سينمائي","cr.u.w4":"صادق","cr.u.brief":"البريف","cr.u.b1":"فيديوهان UGC","cr.u.b2":"TikTok + Reels","cr.u.b3":"التسليم يوم الخميس","cr.u.b4":"الأجر واضح من البداية","cr.u.team":"فريق OG Bees","cr.u.fb1":"الافتتاحية رائعة! جرّب لقطة أقرب عند 0:04","cr.u.fb2":"تمام، جاري التعديل 🙌","cr.u.online":"فريق القاهرة · متصل","cr.dl":"حمّل التطبيق","cr.bq":"اختبار النحلة","cr.alt":"لست متأكدًا من نوعك؟ اكتشف نوع النحلة الخاص بك",
 "cr.f1":"✓ تمت الموافقة على السكريبت","cr.f2":"💸 تم الدفع في موعده",
 "cr.cap0":"سجّل برقم هاتفك في دقيقتين.","cr.cap1":"اصنع ملفك: مجالك وأسلوبك وأفضل فيديوهاتك.","cr.cap2":"يراجع فريقنا كل صانع محتوى بنفسه.","cr.cap3":"قدّم على الحملات واستلم مستحقاتك في موعدها.",
 "cr.s.join":"انضم إلى الخلية","cr.s.phone":"رقم الهاتف","cr.s.handle":"حساب TikTok أو Instagram","cr.s.cont":"متابعة","cr.s.terms":"بالمتابعة توافق على الشروط وسياسة الخصوصية.",
@@ -7382,25 +7486,70 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 <section class="sheet-sec" id="cr-why">
     <div class="sheet" id="crSheet">
       <div class="wrap">
-        <div class="sec-h"><span class="lab" data-t="w.eyebrow">Why OG Bees</span><h2 class="mix xl" data-th="w.h"><b>Everything an agency should do.</b> <i>Done properly.</i></h2></div>
-        <div class="wwrap"><div class="wgrid"><div class="wcol"><article class="bct bct-a"><div class="bct-top"><h3><span data-t="wb.a.t">The right creators</span><span class="g" data-t="wb.a.s">Checked by people, matched to you</span></h3><p data-t="wb.a.p">Real people from Egypt and MENA, picked for your niche, look and audience, so every video feels native to your buyers.</p></div><a class="btn" href="#audit" data-route="audit" data-cta><span class="ab"><em>→</em></span><span data-t="cta.start">Start a campaign</span></a><ul class="bfe"><li style="--i:0"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why0.h">Hand-vetted creators</b><span data-t="why0.p">Every creator is reviewed by a person before they join the hive. No bots, no fake followers.</span></div></li><li style="--i:1"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why1.h">The right creator mix</b><span data-t="why1.p">We pick creators by niche, look and audience so the videos feel native to your buyers.</span></div></li><li style="--i:2"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why4.h">Two layers of QC</b><span data-t="why4.p">Our team checks every video against your brief before it ever reaches you.</span></div></li></ul></article><div class="bcv bcv-b" aria-hidden="true"><div class="bchart"><div class="bch-h"><b>2×</b><span data-t="wb.st2">quality checks on every video</span></div><div class="bch-g"><div class="bcol" style="--h:0.34;--i:0"><i></i><span data-t="wb.l0">Brief</span></div><div class="bcol" style="--h:0.42;--i:1"><i></i><span data-t="wb.l1">Script</span></div><div class="bcol" style="--h:0.5;--i:2"><i></i><span data-t="wb.l2">Film</span></div><div class="bcol" style="--h:0.62;--i:3"><i></i><span data-t="wb.l3">QC</span></div><div class="bcol" style="--h:0.95;--i:4"><i></i><span data-t="wb.l4">Live</span></div></div></div><div class="bglass bdn"><span class="bpill">og bees</span><svg viewBox="0 0 120 120"><circle class="d0" cx="60" cy="60" r="44" pathLength="100"/><circle class="d1" cx="60" cy="60" r="44" pathLength="100"/><circle class="d2" cx="60" cy="60" r="44" pathLength="100"/></svg></div><div class="bav"><i class="ph ph26 av"></i><i class="ph ph27 av"></i><i class="ph ph25 av"></i><span class="av plus">+</span></div></div></div><div class="wcol"><div class="wslot" id="crWslot"><div class="bcv bcv-a" aria-hidden="true"><div class="bp bp1"><i class="ph ph24"></i></div><div class="bp bp2"><i class="ph ph21"></i><span class="bpill">og bees</span></div><div class="bglass bst"><b class="bnum" data-to="100">100+</b><span data-t="wb.st1">companies trust OG Bees</span><div class="bbars"><i style="--h:.42;--i:0"></i><i style="--h:.62;--i:1"></i><i style="--h:.9;--i:2"></i></div></div></div></div><article class="bct bct-b"><div class="bct-top"><h3><span data-t="wb.b.t">The work, done properly</span><span class="g" data-t="wb.b.s">On time, on brief, with results</span></h3><p data-t="wb.b.p">Clear deadlines, precise feedback and two quality checks, then a report you can forward to your boss.</p></div><a class="btn" href="#book" data-route="book"><span class="ab"><em>→</em></span><span data-t="cta.strategy">Book a strategy call</span></a><ul class="bfe"><li style="--i:0"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why2.h">Built-in deadlines</b><span data-t="why2.p">Countdowns, reminders and backup creators keep every video on schedule.</span></div></li><li style="--i:1"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why3.h">Second-precise feedback</b><span data-t="why3.p">Comment on the exact second you want changed. No more &quot;the part near the end&quot;.</span></div></li><li style="--i:2"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why5.h">Results you can report</b><span data-t="why5.p">Views, engagement and business results in a report you can forward to your boss.</span></div></li></ul></article></div></div></div>
+        <div class="sec-h"><span class="lab" data-t="cr.why.lab">Why creators join</span><h2 class="mix xl" data-th="cr.why.h"><b>Built for</b> <i>creators</i></h2><p class="cr-sub cr-why-p" data-t="cr.why.p">Everything you need to create and earn, in one app, with a real team behind you.</p></div>
+  <div class="cr-bento">
+    <!-- A · paid on time -->
+    <article class="cr-bx cr-bx-a rv" style="--c:var(--violet);--k:#fff">
+      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">💸</span><h3 data-t="cr.w1.h">Paid on time</h3><p data-t="cr.w1.p">You get paid on the agreed date, and you can track every payout in the app.</p></div>
+      <div class="cr-bx-ui cr-ui-pay" aria-hidden="true">
+        <div class="cr-wal"><small data-t="cr.u.month">Payouts this month</small><b dir="ltr"><span class="cr-cnt" data-to="12500">0</span> <em>EGP</em></b>
+          <span class="cr-coins" aria-hidden="true"><i>💸</i><i>✨</i><i>💸</i></span><div class="cr-wal-g"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:60%"></i><i style="--h:84%"></i><i style="--h:100%" class="on"></i></div></div>
+        <div class="cr-ntf n1"><span class="cr-ntf-ic">💸</span><div><b data-t="cr.u.paid">Paid</b><small>Adrian Cars</small></div><span class="cr-ntf-amt" dir="ltr">+5,000</span><span class="cr-ntf-ok" data-t="cr.u.ontime">On time ✓</span></div>
+        <div class="cr-ntf n2"><span class="cr-ntf-ic">💸</span><div><b data-t="cr.u.paid">Paid</b><small data-t="cr.u.brand2">[Brand name]</small></div><span class="cr-ntf-amt" dir="ltr">+2,500</span><span class="cr-ntf-ok" data-t="cr.u.ontime">On time ✓</span></div>
+      </div>
+      <span class="cr-bx-n" dir="ltr">01</span>
+    </article>
+    <!-- B · brands you love -->
+    <article class="cr-bx cr-bx-b rv d1" style="--c:var(--pink);--k:#fff">
+      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">♥</span><h3 data-t="cr.w2.h">Brands you love</h3><p data-t="cr.w2.p">We match you to campaigns that fit your niche and audience, not just anything that's open.</p></div>
+      <div class="cr-bx-ui cr-ui-match" aria-hidden="true">
+        <span class="cr-av"><i class="ph sp3"></i></span><span class="cr-mheart">♥</span><span class="cr-av cr-av-b">🛍️</span>
+        <span class="cr-mpill" data-t="cr.u.match">It's a match</span>
+        <div class="cr-mtags"><span data-t="cr.t1">Beauty</span><span data-t="cr.t2">Food</span><span data-t="cr.t3">Lifestyle</span></div>
+      </div>
+      <span class="cr-bx-n" dir="ltr">02</span>
+    </article>
+    <!-- C · your own style -->
+    <article class="cr-bx cr-bx-c rv d2" style="--c:var(--chartreuse);--k:var(--jungle)">
+      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">🎬</span><h3 data-t="cr.w3.h">Your own style</h3><p data-t="cr.w3.p">A clear brief, then you film your way, in your own voice. No stiff scripts.</p></div>
+      <div class="cr-bx-ui cr-ui-style" aria-hidden="true">
+        <s data-t="cr.u.script">Stiff script</s>
+        <div class="cr-sw"><span data-t="cr.u.way">Your way:</span> <span class="cr-sw-w"><b data-t="cr.u.w1">funny</b><b data-t="cr.u.w2">calm</b><b data-t="cr.u.w3">cinematic</b><b data-t="cr.u.w4">honest</b></span></div>
+      </div>
+      <span class="cr-bx-n" dir="ltr">03</span>
+    </article>
+    <!-- D · clear briefs -->
+    <article class="cr-bx cr-bx-d rv" style="--c:var(--sky);--k:var(--ink)">
+      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">📋</span><h3 data-t="cr.w4.h">Clear briefs</h3><p data-t="cr.w4.p">Know what's needed before you apply: how many videos, which platform, which date.</p></div>
+      <div class="cr-bx-ui cr-ui-brief" aria-hidden="true">
+        <small data-t="cr.u.brief">The brief</small>
+        <ul><li data-t="cr.u.b1">2 UGC videos</li><li data-t="cr.u.b2">TikTok + Reels</li><li data-t="cr.u.b3">Due Thursday</li><li data-t="cr.u.b4">Fee shown up front</li></ul>
+      </div>
+      <span class="cr-bx-n" dir="ltr">04</span>
+    </article>
+    <!-- E · feedback -->
+    <article class="cr-bx cr-bx-e rv d1" style="--c:var(--orchid);--k:#fff">
+      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">📈</span><h3 data-t="cr.w5.h">Feedback that grows you</h3><p data-t="cr.w5.p">Specific notes on every video help you get better from one campaign to the next.</p></div>
+      <div class="cr-bx-ui cr-ui-fb" aria-hidden="true">
+        <div class="cr-bub l"><small data-t="cr.u.team">OG Bees team</small><span data-t="cr.u.fb1">Love the hook! Try a closer shot at 0:04</span></div>
+        <div class="cr-bub r"><span data-t="cr.u.fb2">On it 🙌</span></div>
+      </div>
+      <span class="cr-bx-n" dir="ltr">05</span>
+    </article>
+    <!-- F · real team -->
+    <article class="cr-bx cr-bx-f rv d2" style="--c:var(--jungle);--k:#fff">
+      <div class="cr-bx-t"><span class="cr-bx-ic" aria-hidden="true">🐝</span><h3 data-t="cr.w6.h">A real team</h3><p data-t="cr.w6.p">A team in Cairo answers your questions from the first brief to the payout.</p></div>
+      <div class="cr-bx-ui cr-ui-team" aria-hidden="true">
+        <div class="cr-avs"><i class="ph sp0"></i><i class="ph sp5"></i><i class="ph sp7"></i><span class="cr-on"></span></div>
+        <div class="cr-team-s"><b data-t="cr.u.online">Cairo team · online</b><span class="cr-typing"><i></i><i></i><i></i></span></div>
+      </div>
+      <span class="cr-bx-n" dir="ltr">06</span>
+    </article>
+  </div>
       </div>
     </div>
   </section>
 </div>
-
-<!-- 5. WHY CREATORS JOIN -->
-<section class="sec"><div class="wrap">
-  <div class="cr-hd rv"><div><span class="lab" data-t="cr.why.lab">Why creators join</span><h2 class="mix cr-h2" data-th="cr.why.h"><b>Built for</b> <i>creators</i></h2></div></div>
-  <div class="cr-ben">
-    <article class="cr-bc rv" style="--c:var(--violet)"><span class="cr-ic" aria-hidden="true">💸</span><h3 data-t="cr.w1.h">Paid on time</h3><p data-t="cr.w1.p">You get paid on the agreed date, and you can track every payout in the app.</p></article>
-    <article class="cr-bc rv d1" style="--c:var(--pink)"><span class="cr-ic" aria-hidden="true">♥</span><h3 data-t="cr.w2.h">Brands you love</h3><p data-t="cr.w2.p">We match you to campaigns that fit your niche and audience, not just anything that's open.</p></article>
-    <article class="cr-bc rv d2" style="--c:var(--chartreuse);--k:var(--jungle)"><span class="cr-ic" aria-hidden="true">🎬</span><h3 data-t="cr.w3.h">Your own style</h3><p data-t="cr.w3.p">A clear brief, then you film your way, in your own voice. No stiff scripts.</p></article>
-    <article class="cr-bc rv" style="--c:var(--sky);--k:var(--ink)"><span class="cr-ic" aria-hidden="true">📋</span><h3 data-t="cr.w4.h">Clear briefs</h3><p data-t="cr.w4.p">Know what's needed before you apply: how many videos, which platform, which date.</p></article>
-    <article class="cr-bc rv d1" style="--c:var(--orchid)"><span class="cr-ic" aria-hidden="true">📈</span><h3 data-t="cr.w5.h">Feedback that grows you</h3><p data-t="cr.w5.p">Specific notes on every video help you get better from one campaign to the next.</p></article>
-    <article class="cr-bc rv d2" style="--c:var(--jungle)"><span class="cr-ic" aria-hidden="true">🐝</span><h3 data-t="cr.w6.h">A real team</h3><p data-t="cr.w6.p">A team in Cairo answers your questions from the first brief to the payout.</p></article>
-  </div>
-</div></section>
 
 <!-- 6. HOW TO JOIN -->
 <section class="sec"><div class="wrap">
@@ -7658,6 +7807,16 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
   function tick(){ if(!st.offsetParent) return; var vh = innerHeight, t = sec.getBoundingClientRect().top; sh.style.setProperty("--s", Math.min(1, Math.max(0, 1 - t/vh)).toFixed(4)); }
   addEventListener("scroll", tick, {passive:true}); addEventListener("resize", function(){ setPin(); tick(); }); addEventListener("load", setPin); addEventListener("ogb:route", function(){ setTimeout(function(){ setPin(); tick(); }, 60); });
   document.fonts && document.fonts.ready.then(setPin); setPin(); tick(); })();
+</script>
+<script>
+/* Why creators join bento (v13): pointer tilt + spotlight, payout counter */
+(function(){ var fine = matchMedia("(hover:hover) and (pointer:fine)").matches, red = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(fine && !red) [].forEach.call(document.querySelectorAll("#crSheet .cr-bx"), function(c){
+    c.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height; c.style.setProperty("--mx", x*100 + "%"); c.style.setProperty("--my", y*100 + "%"); c.style.setProperty("--ry", ((x - .5)*5).toFixed(2) + "deg"); c.style.setProperty("--rx", ((.5 - y)*5).toFixed(2) + "deg"); });
+    c.addEventListener("pointerleave", function(){ c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); }); });
+  [].forEach.call(document.querySelectorAll("#crSheet .cr-cnt"), function(cnt){ var to = +cnt.dataset.to;
+    function run(){ if(red){ cnt.textContent = to.toLocaleString("en-US"); return; } var t0 = performance.now(); function f(t){ var k = Math.min(1, (t - t0)/1400), e = 1 - Math.pow(1 - k, 3); cnt.textContent = Math.round(to*e).toLocaleString("en-US"); if(k < 1) requestAnimationFrame(f); } requestAnimationFrame(f); }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); io.disconnect(); } }); }, {threshold:.4}); io.observe(cnt); }); })();
 </script>
 <div class="view" data-view="ethics" hidden>
 <style>
