@@ -3543,6 +3543,15 @@ html[dir="rtl"] .cr-key-n{text-align:right}
 .cr-stmt.stmt.imp{padding-block:clamp(40px,5vw,72px) 0}
 .cr-stmt .st-logos{margin-bottom:0!important}
 .cr-stmt .imp-tr{padding-top:clamp(24px,3vw,44px)!important}
+/* right side = one big photo, square corners, flush to the right edge (billiondollarboy.com/solutions) */
+.cr-gp .crp{display:none!important}
+.cr-shot{margin:0;position:relative;overflow:hidden;background:#222}
+.cr-shot .ph{position:absolute;inset:0;display:block;background-size:cover;background-position:50% 30%;border-radius:0}
+@media (min-width:981px){
+ .cr-gp .cr-shot{grid-column:2;grid-row:2;justify-self:end;align-self:start;--bleed:calc(20px + max(40px,(100vw - 1360px)/2));width:calc(100% + var(--bleed));margin-right:calc(-1 * var(--bleed));margin-top:clamp(40px,5vw,90px);aspect-ratio:4/5;max-height:none}
+ .cr-gp .cr-gp-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}
+}
+@media (max-width:980px){.cr-gp .cr-shot{width:100%;aspect-ratio:4/5;margin-top:28px}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -6862,6 +6871,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
     </div>
     <p class="mono terms" data-t="cr.terms">1,000+ creators · Egypt &amp; MENA · Paid on time</p>
   </div>
+  <figure class="cr-shot" aria-hidden="true"><i class="ph sp0"></i></figure>
   <div class="pols phs crp" id="crPhs" aria-label="OG Bees app screens">
     <div class="phc l" data-d="14" aria-hidden="true"><img alt="" data-crp="0" draggable="false"></div>
     <div class="phc r" data-d="14" aria-hidden="true"><img alt="" data-crp="3" draggable="false"></div>
