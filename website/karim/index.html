@@ -3509,7 +3509,7 @@ html[dir="rtl"] .cr-key-n{text-align:right}
 #cr-top .cr-gp{margin-bottom:0!important}
 .cr-impsec{margin-top:0!important}
 /* For Creators hero in the billiondollarboy style: dark, huge light headline left, short copy under it */
-.cr-gp{background:linear-gradient(180deg,#141414 0%,#141414 30%,#d78fb9 78%,var(--lilac) 100%)!important;color:#fff!important}
+.cr-gp{background:linear-gradient(180deg,#fff 0%,#fff 22%,#fbd0e4 70%,#f6b9d6 86%,var(--lilac) 100%)!important;color:#fff!important}
 .cr-gp .cr-intro,.cr-gp .terms,.cr-gp .cr-trust-l{color:rgba(255,255,255,.88)!important}
 [data-view="creators"] .cr-gp .cr-h1{color:#fff!important;font-size:clamp(54px,min(8.2vw,15svh),150px)!important;line-height:.9!important;letter-spacing:-.02em!important}
 [data-view="creators"] .cr-gp .cr-h1 b{color:#fff!important;font-weight:300!important}
@@ -3572,6 +3572,12 @@ html[dir="rtl"] .cr-key-n{text-align:right}
 }
 @media (max-width:980px){.cr-gp .cr-vcol{height:460px;margin-top:28px}}
 @media (prefers-reduced-motion:reduce){.cr-vtrack{animation:none}}
+/* light hero: dark text */
+.cr-gp{color:var(--ink)!important}
+[data-view="creators"] .cr-gp .cr-h1,[data-view="creators"] .cr-gp .cr-h1 b,[data-view="creators"] .cr-gp .cr-h1 i,[data-view="creators"] .cr-gp .cr-h1 .wc{color:var(--ink)!important}
+.cr-gp .cr-intro,.cr-gp .terms{color:var(--ink)!important}
+.cr-gp .cr-ctas .hd-btn.hd-chart{--bb:var(--ink)!important;--bc:#fff!important;--hb:var(--violet)!important;--hc:#fff!important}
+.cr-gp .cr-ctas .hd-btn.hd-white{--bb:transparent!important;--bc:var(--ink)!important;--hb:var(--ink)!important;--hc:#fff!important;box-shadow:inset 0 0 0 2px var(--ink)!important}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7240,7 +7246,7 @@ sec.addEventListener("pointerleave", function(){ tx = ty = 0; kick(); });
 box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") box.classList.add("hov"); }); box.addEventListener("pointerleave", function(){ box.classList.remove("hov"); });
 })();</script>
 <script>(function(){ var root = document.querySelector('[data-view="creators"]'), stk = root && root.querySelector(".cr-stks"); if(!stk || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  var els = [].slice.call(stk.children), spots = [[44,14],[50,42],[36,78],[48,88],[30,92],[52,64]], i = 0, last = -1;
+  var els = [].slice.call(stk.children), spots = [[44,14],[50,42],[40,76],[50,70],[30,80],[52,58]], i = 0, last = -1;
   function build(){ if(window.__ltBuild){ try{ __ltBuild(); window.__ltLayout && __ltLayout(); }catch(e){} } }
   function step(){ if(root.hidden || !stk.offsetParent || innerWidth <= 980){ setTimeout(step, 1500); return; }
     var el = els[i++ % els.length], p; do{ p = Math.floor(Math.random() * spots.length); }while(p === last); last = p;
