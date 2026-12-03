@@ -3671,14 +3671,77 @@ html[lang="ar"] .cr-fug-w{font-family:"Alexandria",sans-serif;font-weight:800;fo
   .cr-fug-w{font-size:clamp(46px,14vw,90px)}
   .cr-fug-list li.on p{max-height:6em}
   .cr-fug-lab{display:none}
+}
 .cr-ntf .cr-ntf-ic{width:36px;height:36px;border-radius:11px;background:var(--chartreuse);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
   .cr-fug{height:auto}.cr-fug-pin{position:relative;height:auto;padding:96px 0}
   .cr-fug-list p{max-height:none;opacity:1;margin:8px 0 10px}
   .cr-fug-w{color:#fff;-webkit-text-stroke-color:transparent}
   .cr-hand,.cr-swipe svg,.cr-mouse i,.cr-scue-ar,.cr-mheart,.cr-sw-w b,.cr-typing i,.cr-rec i{animation:none}
+}
 html:not([lang="ar"]) .cr-v .bt,html:not([lang="ar"]) .cr-v .hd-btn,html:not([lang="ar"]) .cr-v .cr-h1,html:not([lang="ar"]) .cr-v .cr-h2,html:not([lang="ar"]) .cr-v .cr-h2 i,html:not([lang="ar"]) .cr-v .cr-h2 b,html:not([lang="ar"]) .cr-v .hd-tile b,html:not([lang="ar"]) .cr-fug-w,html:not([lang="ar"]) .cr-bx h3{font-family:"GTC Q","GT America Compressed","Alexandria",sans-serif!important}
 @keyframes cr-pop{from{transform:translateY(-30px) scale(.9);opacity:0}}
 @keyframes cr-blink{50%{opacity:.2}}
+/* v13 Bee quiz deck */
+.cr-swipe{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;margin-top:-6px;padding:8px 14px 7px;border-radius:999px;background:var(--violet-deep);color:#fff;font-weight:700;font-size:13px;box-shadow:0 12px 24px -14px rgba(73,16,139,.8);transition:opacity .4s,transform .4s}
+.cr-swipe svg{width:16px;height:16px;animation:cr-nudge 1.6s ease-in-out infinite}
+.cr-hand{display:inline-block;animation:cr-drag 1.6s ease-in-out infinite}
+html[dir="rtl"] .cr-swipe svg{transform:scaleX(-1)}
+.cr-swipe.gone{opacity:0;transform:translateY(6px)}
+/* ---------- Bee quiz ---------- */
+.cr-qz2{max-width:1440px;margin:0 auto;background:var(--violet-deep);color:#fff;border-radius:20px;padding:clamp(40px,6vw,96px) clamp(8px,3vw,60px);position:relative;overflow:hidden;overflow:clip}
+.cr-qz2::before{content:"";position:absolute;width:60%;aspect-ratio:1;inset-inline-end:-12%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(226,110,229,.45),transparent 65%);pointer-events:none}
+.cr-qz2-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,90px);align-items:center}
+.cr-qz2 .cr-h2{color:#fff}.cr-qz2 .cr-h2 i{color:var(--chartreuse)}
+.cr-qz2 .cr-sub{color:rgba(255,255,255,.82)}
+.cr-lab-lime{background:var(--chartreuse)!important;color:var(--jungle)!important}
+.cr-qz-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cr-qz-meta span{padding:7px 12px 6px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cr-try{margin-top:26px;padding:18px;border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cr-try-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;font-weight:700;color:var(--chartreuse);text-transform:uppercase;letter-spacing:.04em}
+html[lang="ar"] .cr-try-hd{text-transform:none;letter-spacing:0;font-size:13px}
+.cr-try-dots{display:flex;gap:4px}.cr-try-dots i{width:16px;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}.cr-try-dots i.on{background:var(--chartreuse)}
+.cr-try-q{margin:10px 0 12px;font-weight:800;font-size:clamp(18px,1.5vw,22px)}
+.cr-try-a{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cr-try-a button{display:flex;align-items:center;gap:10px;text-align:start;border:0;cursor:pointer;padding:11px 12px;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:14px;line-height:1.3;transition:transform .3s var(--spring),background .25s,box-shadow .25s}
+.cr-try-a button:hover{transform:translateY(-2px)}
+.cr-try-a .cr-l{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--lilac);color:var(--violet-deep);font-weight:900;font-size:12px}
+.cr-try-a button.sel{background:var(--chartreuse);box-shadow:0 0 0 3px rgba(233,255,0,.35)}
+.cr-try-a button.sel .cr-l{background:var(--violet-deep);color:#fff}
+.cr-try-r{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:14px;line-height:1.45;transition:max-height .4s,opacity .3s,margin .4s}
+.cr-try-r.on{max-height:4em;opacity:1;margin-top:12px}
+.cr-try-r b{color:var(--chartreuse)}
+.cr-qz2-l>.bt{margin-top:24px}
+/* bee deck */
+.cr-qz2-r{display:grid;justify-items:center;gap:26px}
+.cr-bdeck{position:relative;width:min(100%,330px);aspect-ratio:3/4.1;cursor:pointer;perspective:1200px}
+.cr-bcd{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2vw,28px);border-radius:26px;background:var(--c);color:var(--k);box-shadow:0 30px 50px -28px rgba(0,0,0,.7);transform-origin:50% 100%;transition:transform .75s var(--spring),opacity .5s,filter .5s;will-change:transform}
+.cr-bcd-top{display:flex;justify-content:space-between;align-items:center}
+.cr-bcd-top small{font-size:12px;font-weight:800;opacity:.8;text-transform:uppercase;letter-spacing:.05em}
+html[lang="ar"] .cr-bcd-top small{text-transform:none;letter-spacing:0}
+.cr-bcd-emo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.22)}
+.cr-bcd-n{margin-top:auto;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,4.4vw,66px);line-height:.86;direction:ltr;unicode-bidi:isolate;text-align:start}
+.cr-bcd-tag{font-weight:800;font-size:16px;color:var(--a)}
+.cr-bcd-ft{margin-top:10px;padding-top:14px;border-top:1.5px solid color-mix(in srgb,var(--k) 25%,transparent);display:grid;gap:8px}
+.cr-bcd-ft small{font-size:12px;font-weight:600;opacity:.85}
+.cr-bcd-ch{display:flex;flex-wrap:wrap;gap:5px}
+.cr-bcd-ch span{padding:5px 9px 4px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--k) 16%,transparent)}
+.cr-bcd-m{position:absolute;top:-14px;inset-inline-end:18px;padding:8px 12px 7px;border-radius:999px;background:#fff;color:var(--violet-deep);font-weight:900;font-size:13px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transform:rotate(6deg) scale(0);transition:transform .5s var(--spring)}
+.cr-bcd.match .cr-bcd-m{transform:rotate(6deg) scale(1)}
+.cr-bnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cr-bnav button{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;padding:8px 12px 7px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;font-size:13px;transition:background .25s}
+.cr-bnav button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cr-bnav button.on{background:#fff;color:var(--violet-deep)}
+
+/* bee deck: draggable */
+.cr-bdeck{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cr-bdeck.drag{cursor:grabbing}
+.cr-bcd.nt{transition:none!important}
+.cr-bhint{margin-top:-6px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+@media (max-width:900px){.cr-qz2-g{grid-template-columns:1fr}}
+@media (max-width:640px){.cr-qz2{border-radius:20px;padding-inline:4px}}
+@keyframes cr-drag{0%,100%{transform:translateX(6px) rotate(8deg)}50%{transform:translateX(-8px) rotate(-6deg)}}
+@keyframes cr-nudge{50%{translate:-5px 0}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7182,21 +7245,23 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 </section>
 
 <!-- 4. BEE QUIZ TEASER -->
-<section class="cr-qzs"><div class="cr-qz"><div class="wrap cr-qz-g">
-  <div class="rv">
-    <span class="lab" data-t="cr.qz.lab">Bee Quiz</span>
+<section class="cr-qzs" id="cr-quiz"><div class="cr-qz2"><div class="wrap cr-qz2-g">
+  <div class="cr-qz2-l rv">
+    <span class="lab cr-lab-lime" data-t="cr.qz.lab">Bee Quiz</span>
     <h2 class="mix cr-h2" style="margin-top:14px" data-th="cr.qz.h"><b>What kind of bee</b> <i>are you?</i></h2>
     <p class="cr-sub" data-t="cr.qz.p">Five quick questions show your creator style, and the brands and campaigns that fit it. Get a story card to share.</p>
-    <a class="bt bt-lg bt-pri" href="#quiz" data-route="quiz"><span data-t="cr.qz.b">Take the quiz</span><span class="vs-ar" aria-hidden="true">→</span></a>
+    <div class="cr-qz-meta"><span data-t="cr.qz.m1">⏱ 5 questions</span><span data-t="cr.qz.m2">🎴 Story card to share</span><span data-t="cr.qz.m3">🔒 Nothing is saved</span></div>
+    <a class="bt bt-lg bt-pri" href="#quiz" data-route="quiz"><span data-t="cr.qz.b2">Take the full quiz</span><span class="vs-ar" aria-hidden="true">→</span></a>
   </div>
-  <div>
-    <div class="cr-bees rv d1">
-      <div class="cr-bee" style="--c:var(--violet)"><small data-t="cr.qz.bt">Bee type</small><b>The Storyteller Bee</b><span data-t="cr.qz.c1">Stories that land</span></div>
-      <div class="cr-bee" style="--c:var(--pink)"><small data-t="cr.qz.bt">Bee type</small><b>The Hype Bee</b><span data-t="cr.qz.c2">Energy and trends</span></div>
-      <div class="cr-bee" style="--c:var(--sky);--k:var(--ink)"><small data-t="cr.qz.bt">Bee type</small><b>The Expert Bee</b><span data-t="cr.qz.c3">Reviews and how-tos</span></div>
-      <div class="cr-bee" style="--c:var(--guppie);--k:var(--jungle)"><small data-t="cr.qz.bt">Bee type</small><b>The Lifestyle Bee</b><span data-t="cr.qz.c4">Your day, beautifully</span></div>
+  <div class="cr-qz2-r rv d1">
+    <div class="cr-bdeck" id="cr-bdeck">
+      <article class="cr-bcd" data-b="0" style="--c:#6220d9;--k:#fff;--a:#e9ff00"><div class="cr-bcd-top"><small data-t="cr.qz.bt">Bee type</small><span class="cr-bcd-emo">🎬</span></div><b class="cr-bcd-n">The Storyteller Bee</b><span class="cr-bcd-tag" data-t="cr.qz.c1">Stories that land</span><div class="cr-bcd-ft"><small data-t="cr.qz.l1">You'll shine with</small><div class="cr-bcd-ch"><span data-t="cr.bi.00">Food &amp; drinks</span><span data-t="cr.bi.01">Home &amp; family</span><span data-t="cr.bi.02">Telecom &amp; banking</span></div><small class="cr-bcd-v"><span data-t="cr.qz.vibe">Vibe</span>: <span data-t="cr.bv.0">Warm, honest, cinematic</span></small></div><span class="cr-bcd-m" data-t="cr.qz.match">Could be you!</span></article>
+      <article class="cr-bcd" data-b="1" style="--c:#ff397e;--k:#fff;--a:#0f1a19"><div class="cr-bcd-top"><small data-t="cr.qz.bt">Bee type</small><span class="cr-bcd-emo">⚡</span></div><b class="cr-bcd-n">The Hype Bee</b><span class="cr-bcd-tag" data-t="cr.qz.c2">Energy and trends</span><div class="cr-bcd-ft"><small data-t="cr.qz.l1">You'll shine with</small><div class="cr-bcd-ch"><span data-t="cr.bi.10">Fashion</span><span data-t="cr.bi.11">Snacks &amp; drinks</span><span data-t="cr.bi.12">Gaming &amp; apps</span></div><small class="cr-bcd-v"><span data-t="cr.qz.vibe">Vibe</span>: <span data-t="cr.bv.1">Loud, funny, trend-first</span></small></div><span class="cr-bcd-m" data-t="cr.qz.match">Could be you!</span></article>
+      <article class="cr-bcd" data-b="2" style="--c:#00bbf9;--k:#0f1a19;--a:#fff"><div class="cr-bcd-top"><small data-t="cr.qz.bt">Bee type</small><span class="cr-bcd-emo">🔍</span></div><b class="cr-bcd-n">The Expert Bee</b><span class="cr-bcd-tag" data-t="cr.qz.c3">Reviews and how-tos</span><div class="cr-bcd-ft"><small data-t="cr.qz.l1">You'll shine with</small><div class="cr-bcd-ch"><span data-t="cr.bi.20">Skincare</span><span data-t="cr.bi.21">Tech &amp; apps</span><span data-t="cr.bi.22">Finance</span></div><small class="cr-bcd-v"><span data-t="cr.qz.vibe">Vibe</span>: <span data-t="cr.bv.2">Clear, trusted, detailed</span></small></div><span class="cr-bcd-m" data-t="cr.qz.match">Could be you!</span></article>
+      <article class="cr-bcd" data-b="3" style="--c:#00ff73;--k:#004a43;--a:#6220d9"><div class="cr-bcd-top"><small data-t="cr.qz.bt">Bee type</small><span class="cr-bcd-emo">☕</span></div><b class="cr-bcd-n">The Lifestyle Bee</b><span class="cr-bcd-tag" data-t="cr.qz.c4">Your day, beautifully</span><div class="cr-bcd-ft"><small data-t="cr.qz.l1">You'll shine with</small><div class="cr-bcd-ch"><span data-t="cr.bi.30">Fashion &amp; beauty</span><span data-t="cr.bi.31">Home &amp; decor</span><span data-t="cr.bi.32">Cafés &amp; restaurants</span></div><small class="cr-bcd-v"><span data-t="cr.qz.vibe">Vibe</span>: <span data-t="cr.bv.3">Calm, aesthetic, real</span></small></div><span class="cr-bcd-m" data-t="cr.qz.match">Could be you!</span></article>
     </div>
-    <p class="cr-note" data-t="cr.qz.s">Sample results</p>
+    <div class="cr-swipe cr-bhint" aria-hidden="true"><span class="cr-hand">👆</span><span data-t="cr.bhint">Drag the cards</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div>
+    <div class="cr-bnav" id="cr-bnav"><button type="button" data-b="0" style="--c:#6220d9">Storyteller</button><button type="button" data-b="1" style="--c:#ff397e">Hype</button><button type="button" data-b="2" style="--c:#00bbf9">Expert</button><button type="button" data-b="3" style="--c:#00ff73">Lifestyle</button></div>
   </div>
 </div></div></section>
 
@@ -7424,6 +7489,32 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
   var timer = null, vs = [];
   function tickS(){ if(vs.length >= 2) vs.shift().classList.remove("on"); var pool = chips.filter(function(c){ return vs.indexOf(c) < 0 && getComputedStyle(c).display !== "none"; }); if(!pool.length) return; var c = pool[Math.floor(Math.random() * pool.length)]; c.classList.add("on"); vs.push(c); }
   new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!timer){ tickS(); timer = setInterval(tickS, 1300); } } else if(timer){ clearInterval(timer); timer = null; } }); }, {threshold:.05}).observe(fug); })();</script>
+<script>(function(){ const root = document.querySelector('[data-view="creators"]'); if(!root) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; const $ = (q, el = root)=>el.querySelector(q), $$ = (q, el = root)=>[...el.querySelectorAll(q)];
+  const rtl = ()=>document.documentElement.dir === "rtl", live = ()=>!root.hidden, inView = el=>{ const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  if(!$("#cr-bdeck")) return;
+/* ---------- Bee quiz: draggable card deck ---------- */
+  const bdeck = $("#cr-bdeck"), bc = $$(".cr-bcd", bdeck), bn = $$("#cr-bnav button"), bHint = $(".cr-bhint"), BS = [{x:0,y:0,r:-2,s:1},{x:7,y:-5,r:5,s:.95},{x:-8,y:-8,r:-8,s:.9},{x:10,y:-11,r:10,s:.86}];
+  let order = [0,1,2,3], bAuto, bHov = false, bDrag = null, bTouched = false;
+  const bTf = k=>{ const S = BS[k], d = rtl() ? -1 : 1; return `translate(${S.x*d}%,${S.y}%) rotate(${S.r*d}deg) scale(${S.s})`; };
+  function bLay(skip){ order.forEach((b, k)=>{ const c = bc[b]; if(c === skip) return; c.style.transform = bTf(k); c.style.zIndex = 10 - k; c.style.opacity = 1; c.style.filter = k ? `brightness(${1 - k*.08})` : ""; });
+    bn.forEach(b=>b.classList.toggle("on", +b.dataset.b === order[0])); }
+  function bNext(dirn){ const top = bc[order[0]], o = (dirn || -1); top.style.transform = `translate(${o*85}%,-6%) rotate(${o*20}deg) scale(.92)`; top.style.opacity = "0";
+    order.push(order.shift()); bLay(top);
+    setTimeout(()=>{ top.classList.add("nt"); top.style.transform = bTf(3); top.style.zIndex = 7; top.style.filter = "brightness(.76)"; top.offsetWidth; top.classList.remove("nt"); top.style.opacity = 1; }, 380); bArm(); }
+  function bFront(b){ order = [b].concat(order.filter(x=>x !== b)); bLay(); bArm(); }
+  function bArm(){ clearInterval(bAuto); if(reduce) return; bAuto = setInterval(()=>{ if(live() && !bHov && !bDrag && inView(bdeck)) bNext(-1); }, 3000); }
+  const bDone = ()=>{ if(!bTouched){ bTouched = true; bHint && bHint.classList.add("gone"); } };
+  bdeck.addEventListener("pointerdown", e=>{ if(e.button > 0) return; const top = bc[order[0]]; bDrag = {x:e.clientX, dx:0, top, moved:false}; top.classList.add("nt"); bdeck.classList.add("drag"); bdeck.setPointerCapture(e.pointerId); });
+  bdeck.addEventListener("pointermove", e=>{ if(!bDrag) return; bDrag.dx = e.clientX - bDrag.x; if(Math.abs(bDrag.dx) > 4) bDrag.moved = true; bDrag.top.style.transform = `translateX(${bDrag.dx}px) rotate(${-2 + bDrag.dx*.06}deg)`; });
+  const bEnd = ()=>{ if(!bDrag) return; const {dx, top, moved} = bDrag; bDrag = null; bdeck.classList.remove("drag"); top.offsetWidth; top.classList.remove("nt"); bDone();
+    if(dx < -60) bNext(-1); else if(dx > 60) bNext(1); else if(!moved) bNext(-1); else bLay(); };
+  bdeck.addEventListener("pointerup", bEnd); bdeck.addEventListener("pointercancel", bEnd);
+  bdeck.addEventListener("mouseenter", ()=>bHov = true); bdeck.addEventListener("mouseleave", ()=>bHov = false);
+  bn.forEach(b=>b.addEventListener("click", ()=>{ bDone(); bFront(+b.dataset.b); }));
+  bLay(); bArm();
+
+  })();</script>
 <div class="view" data-view="ethics" hidden>
 <style>
 /* ===== Code of Ethics page (OGBEES-192) · prefix et- ===== */
