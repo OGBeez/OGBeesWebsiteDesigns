@@ -3559,8 +3559,7 @@ html[dir="rtl"] .cr-key-n{text-align:right}
 /* right side: creator photos rolling upward, full hero height, flush right */
 .cr-gp{position:relative}
 .cr-vcol{overflow:hidden;background:transparent}
-.cr-vtrack{display:flex;flex-direction:column;gap:10px;animation:crVup 38s linear infinite;will-change:transform}
-.cr-vcol:hover .cr-vtrack{animation-play-state:paused}
+.cr-vtrack{display:flex;flex-direction:column;gap:10px;will-change:transform}
 .cr-vi{display:block;width:100%;aspect-ratio:3/4;background-size:cover;background-position:50% 35%}
 .cr-vi.cr-v3{aspect-ratio:3/4;background-position:50% 60%}
 @keyframes crVup{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 5px))}}
@@ -3571,7 +3570,6 @@ html[dir="rtl"] .cr-key-n{text-align:right}
  [data-view="creators"] .cr-gp .cr-h1{max-width:calc(100% - min(36vw,620px) - 24px)}
 }
 @media (max-width:980px){.cr-gp .cr-vcol{height:460px;margin-top:28px}}
-@media (prefers-reduced-motion:reduce){.cr-vtrack{animation:none}}
 /* light hero: dark text */
 .cr-gp{color:var(--ink)!important}
 [data-view="creators"] .cr-gp .cr-h1,[data-view="creators"] .cr-gp .cr-h1 b,[data-view="creators"] .cr-gp .cr-h1 i,[data-view="creators"] .cr-gp .cr-h1 .wc{color:var(--ink)!important}
@@ -7270,6 +7268,11 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
   itr.addEventListener("pointerdown", function(e){ sx = e.clientX; dx = 0; }); addEventListener("pointermove", function(e){ if(sx !== null) dx = e.clientX - sx; });
   addEventListener("pointerup", function(){ if(sx === null) return; if(Math.abs(dx) > 40) go(ii + ((dx < 0) !== rtl() ? 1 : -1)); sx = null; });
   addEventListener("resize", function(){ go(ii); }); addEventListener("ogb:route", function(){ setTimeout(function(){ go(0); }, 80); }); setTimeout(function(){ go(0); }, 400); })();</script>
+<script>(function(){ var tr = document.querySelector('[data-view="creators"] .cr-vtrack'); if(!tr) return; var y = 0, last = 0, SPEED = 60;
+  function tick(t){ var dt = last ? Math.min(64, t - last) : 16; last = t; var half = tr.scrollHeight / 2 + 5;
+    if(half > 10 && tr.offsetParent){ y += SPEED * dt / 1000; if(y >= half) y -= half; tr.style.transform = "translate3d(0," + (-y).toFixed(2) + "px,0)"; }
+    requestAnimationFrame(tick); }
+  requestAnimationFrame(tick); })();</script>
 <div class="view" data-view="ethics" hidden>
 <style>
 /* ===== Code of Ethics page (OGBEES-192) · prefix et- ===== */
