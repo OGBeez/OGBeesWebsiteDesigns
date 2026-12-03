@@ -3996,6 +3996,12 @@ html[lang="ar"] .cr-ui-brief small{text-transform:none;letter-spacing:0}
 .cr-fug-list li.on .cr-fug-n{color:#d6175f}
 .cr-stk>.cr-qzs{background:linear-gradient(180deg,#d6175f 0%,#ec6a9a 16%,#f9c3d8 34%,#fdeef4 52%,#fff 70%)}
 @media (max-width:900px){.cr-stk>.cr-qzs{background:linear-gradient(180deg,#d6175f 0,#f08bb0 50px,#fde8f0 110px,#fff 160px)}}
+
+/* Bee quiz: headline line in ink; cards without stroke, G2 (squircle) corners via JS clip-path; gethyped.nl card motion (JS, elastic) */
+.cr-qzs .cr-qz2 .cr-h2 b{color:var(--ink)}
+.cr-qrow{filter:drop-shadow(0 26px 26px rgba(40,10,90,.28))}
+.cr-qrow .cr-qc,.cr-qrow .cr-qc.on,.cr-qrow .cr-qc:nth-child(n),.cr-qzs .cr-qc[data-b]{rotate:none!important;scale:none!important;translate:none!important;box-shadow:none!important;border:0;outline:0;border-radius:0;will-change:transform;transition:none}
+.cr-qrow .cr-qc:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7783,6 +7789,36 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
 /* For Creators why cards: hover replays each visual's micro animations (bars, donut, photos, counter) */
 (function(){ var sh = document.getElementById("crSheet"); if(!sh || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   [].forEach.call(sh.querySelectorAll(".bcv"), function(v){ var busy = false; v.addEventListener("mouseenter", function(){ if(busy || !v.classList.contains("on")) return; busy = true; v.classList.remove("on"); void v.offsetWidth; requestAnimationFrame(function(){ v.classList.add("on"); var n = v.querySelector(".bnum"); if(n){ var to = +n.dataset.to, t0 = performance.now(); (function f(t){ var k = Math.min((t - t0)/1400, 1), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(to*e) + "+"; if(k < 1) requestAnimationFrame(f); })(t0); } setTimeout(function(){ busy = false; }, 1400); }); }); }); })();
+</script>
+<script>
+/* Bee quiz cards: G2 squircle corners (figma-squircle maths, smoothing .6) + gethyped.nl mwg_effect025 motion:
+   cards rest at a random tilt; the card under the pointer's portion straightens and scales 1.1, the others are pushed 24/(index-i) %, elastic.out(1,.75) .8s */
+(function(){ var row = document.getElementById("cr-qrow"); if(!row) return; var cards = [].slice.call(row.querySelectorAll(".cr-qc")), n = cards.length;
+  function sq(w, h, R, sm){ var p = Math.min((1 + sm)*R, Math.min(w, h)/2), am = 90*(1 - sm), rad = Math.PI/180, arc = Math.sin(am/2*rad)*R*Math.SQRT2, al = (90 - am)/2, p34 = R*Math.tan(al/2*rad), be = 45*sm, c = p34*Math.cos(be*rad), d = c*Math.tan(be*rad), b = (p - arc - c - d)/3, a = 2*b, f = function(v){ return +v.toFixed(2); };
+    a = f(a); b = f(b); c = f(c); d = f(d); arc = f(arc); var ab = f(a + b), abc = f(a + b + c), bc = f(b + c);
+    return "M " + f(w - p) + " 0 c " + a + " 0 " + ab + " 0 " + abc + " " + d + " a " + R + " " + R + " 0 0 1 " + arc + " " + arc + " c " + d + " " + c + " " + d + " " + bc + " " + d + " " + abc +
+      " L " + w + " " + f(h - p) + " c 0 " + a + " 0 " + ab + " " + (-d) + " " + abc + " a " + R + " " + R + " 0 0 1 " + (-arc) + " " + arc + " c " + (-c) + " " + d + " " + (-bc) + " " + d + " " + (-abc) + " " + d +
+      " L " + f(p) + " " + h + " c " + (-a) + " 0 " + (-ab) + " 0 " + (-abc) + " " + (-d) + " a " + R + " " + R + " 0 0 1 " + (-arc) + " " + (-arc) + " c " + (-d) + " " + (-c) + " " + (-d) + " " + (-bc) + " " + (-d) + " " + (-abc) +
+      " L 0 " + f(p) + " c 0 " + (-a) + " 0 " + (-ab) + " " + d + " " + (-abc) + " a " + R + " " + R + " 0 0 1 " + arc + " " + (-arc) + " c " + c + " " + (-d) + " " + bc + " " + (-d) + " " + abc + " " + (-d) + " Z"; }
+  function clip(){ cards.forEach(function(c){ var w = c.offsetWidth, h = c.offsetHeight; if(!w) return; c.style.clipPath = "path('" + sq(w, h, Math.round(w*.11), .6) + "')"; }); }
+  clip(); if(window.ResizeObserver) new ResizeObserver(clip).observe(row); addEventListener("ogb:route", function(){ setTimeout(clip, 60); });
+  /* motion */
+  var red = matchMedia("(prefers-reduced-motion:reduce)").matches, st = cards.map(function(){ return {x:0, y:0, r:0, s:1}; }), tw = cards.map(function(){ return null; });
+  function rnd(){ return {x:(Math.random() - .5)*10, y:(Math.random() - .5)*10, r:(Math.random() - .5)*20}; }
+  function el(t){ if(t <= 0) return 0; if(t >= 1) return 1; var p = .75, s = p/4; return Math.pow(2, -10*t)*Math.sin((t - s)*2*Math.PI/p) + 1; }
+  function paint(i){ var v = st[i]; cards[i].style.transform = "translate(" + v.x.toFixed(2) + "%," + v.y.toFixed(2) + "%) rotate(" + v.r.toFixed(2) + "deg) scale(" + v.s.toFixed(3) + ")"; }
+  function to(i, tg){ var from = {x:st[i].x, y:st[i].y, r:st[i].r, s:st[i].s}, t0 = performance.now(); tw[i] = t0;
+    if(red){ Object.keys(tg).forEach(function(k){ st[i][k] = tg[k]; }); paint(i); return; }
+    (function f(t){ if(tw[i] !== t0) return; var k = Math.min(1, (t - t0)/800), e = el(k); Object.keys(tg).forEach(function(q){ st[i][q] = from[q] + (tg[q] - from[q])*e; }); paint(i); if(k < 1) requestAnimationFrame(f); })(t0); }
+  cards.forEach(function(c, i){ var r = rnd(); st[i].x = r.x; st[i].y = r.y; st[i].r = r.r; paint(i); });
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  var cur = 0;
+  function reset(i){ if(i < 0) return; var r = rnd(); r.s = 1; cards[i].style.zIndex = ""; to(i, r); }
+  function act(i){ cards.forEach(function(c, j){ if(j === i){ c.style.zIndex = 5; to(j, {x:0, y:0, r:0, s:1.1}); } else to(j, {x:(document.documentElement.dir === "rtl" ? -24 : 24)/(j - i)}); }); }
+  row.addEventListener("mousemove", function(e){ var r = row.getBoundingClientRect(), pc = (e.clientX - r.left)/r.width; if(document.documentElement.dir === "rtl") pc = 1 - pc; var a = Math.ceil(pc*n);
+    if(a !== cur && a > 0 && a <= n){ if(cur) reset(cur - 1); cur = a; act(cur - 1); } });
+  row.addEventListener("mouseleave", function(){ reset(cur - 1); cur = 0; cards.forEach(function(c, j){ to(j, {x:0}); }); });
+})();
 </script>
 <div class="view" data-view="ethics" hidden>
 <style>
