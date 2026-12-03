@@ -3827,6 +3827,11 @@ html[dir="rtl"] .cr-vis .stk.emo{left:auto;right:6%}
 .cr-qc>.cr-qc-v{display:block}
 #cr-qrow>#cr-qv{display:none}
 @media (max-width:900px){.cr-qz2-g{grid-template-columns:1fr}.cr-qc .cr-bcd-n{font-size:clamp(22px,6.2vw,32px)}}
+
+/* For Creators: Home's "Why OG Bees" sheet rises over the pinned Bee quiz (same grail values as Home) */
+.cr-stk>.cr-qzs{position:sticky;top:var(--pin,0px);z-index:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:0}
+.cr-stk>.cr-qzs>.cr-qz2{width:100%}
+@media (prefers-reduced-motion:reduce){.cr-stk>.cr-qzs{position:relative;top:auto}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7328,6 +7333,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
  </div>
 </section>
 
+<div class="stack2 cr-stk" id="crStack">
 <!-- 4. BEE QUIZ TEASER -->
 <section class="cr-qzs" id="cr-quiz"><div class="cr-qz2"><div class="wrap cr-qz2-g">
   <div class="cr-qz2-l rv">
@@ -7355,6 +7361,15 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 <article class="cr-qc" data-b="3" style="--c:#00ff73;--k:#004a43;--a:#6220d9" tabindex="0"><span class="cr-qc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><div class="cr-bcd-top"><small data-t="cr.qz.bt">Bee type</small><span class="cr-bcd-emo">☕</span></div><b class="cr-bcd-n">The Lifestyle Bee</b><span class="cr-bcd-tag" data-t="cr.qz.c4">Your day, beautifully</span><div class="cr-bcd-ft"><small data-t="cr.qz.l1">You'll shine with</small><div class="cr-bcd-ch"><span data-t="cr.bi.30">Fashion &amp; beauty</span><span data-t="cr.bi.31">Home &amp; decor</span><span data-t="cr.bi.32">Cafés &amp; restaurants</span></div><small class="cr-bcd-v"><span data-t="cr.qz.vibe">Vibe</span>: <span data-t="cr.bv.3">Calm, aesthetic, real</span></small></div></article>
 </div>
 </div></div></section>
+<section class="sheet-sec" id="cr-why">
+    <div class="sheet" id="crSheet">
+      <div class="wrap">
+        <div class="sec-h"><span class="lab" data-t="w.eyebrow">Why OG Bees</span><h2 class="mix xl" data-th="w.h"><b>Everything an agency should do.</b> <i>Done properly.</i></h2></div>
+        <div class="wwrap"><div class="wgrid"><div class="wcol"><article class="bct bct-a"><div class="bct-top"><h3><span data-t="wb.a.t">The right creators</span><span class="g" data-t="wb.a.s">Checked by people, matched to you</span></h3><p data-t="wb.a.p">Real people from Egypt and MENA, picked for your niche, look and audience, so every video feels native to your buyers.</p></div><a class="btn" href="#audit" data-route="audit" data-cta><span class="ab"><em>→</em></span><span data-t="cta.start">Start a campaign</span></a><ul class="bfe"><li style="--i:0"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why0.h">Hand-vetted creators</b><span data-t="why0.p">Every creator is reviewed by a person before they join the hive. No bots, no fake followers.</span></div></li><li style="--i:1"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why1.h">The right creator mix</b><span data-t="why1.p">We pick creators by niche, look and audience so the videos feel native to your buyers.</span></div></li><li style="--i:2"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why4.h">Two layers of QC</b><span data-t="why4.p">Our team checks every video against your brief before it ever reaches you.</span></div></li></ul></article><div class="bcv bcv-b" aria-hidden="true"><div class="bchart"><div class="bch-h"><b>2×</b><span data-t="wb.st2">quality checks on every video</span></div><div class="bch-g"><div class="bcol" style="--h:0.34;--i:0"><i></i><span data-t="wb.l0">Brief</span></div><div class="bcol" style="--h:0.42;--i:1"><i></i><span data-t="wb.l1">Script</span></div><div class="bcol" style="--h:0.5;--i:2"><i></i><span data-t="wb.l2">Film</span></div><div class="bcol" style="--h:0.62;--i:3"><i></i><span data-t="wb.l3">QC</span></div><div class="bcol" style="--h:0.95;--i:4"><i></i><span data-t="wb.l4">Live</span></div></div></div><div class="bglass bdn"><span class="bpill">og bees</span><svg viewBox="0 0 120 120"><circle class="d0" cx="60" cy="60" r="44" pathLength="100"/><circle class="d1" cx="60" cy="60" r="44" pathLength="100"/><circle class="d2" cx="60" cy="60" r="44" pathLength="100"/></svg></div><div class="bav"><i class="ph ph26 av"></i><i class="ph ph27 av"></i><i class="ph ph25 av"></i><span class="av plus">+</span></div></div></div><div class="wcol"><div class="wslot" id="crWslot"><div class="bcv bcv-a" aria-hidden="true"><div class="bp bp1"><i class="ph ph24"></i></div><div class="bp bp2"><i class="ph ph21"></i><span class="bpill">og bees</span></div><div class="bglass bst"><b class="bnum" data-to="100">100+</b><span data-t="wb.st1">companies trust OG Bees</span><div class="bbars"><i style="--h:.42;--i:0"></i><i style="--h:.62;--i:1"></i><i style="--h:.9;--i:2"></i></div></div></div></div><article class="bct bct-b"><div class="bct-top"><h3><span data-t="wb.b.t">The work, done properly</span><span class="g" data-t="wb.b.s">On time, on brief, with results</span></h3><p data-t="wb.b.p">Clear deadlines, precise feedback and two quality checks, then a report you can forward to your boss.</p></div><a class="btn" href="#book" data-route="book"><span class="ab"><em>→</em></span><span data-t="cta.strategy">Book a strategy call</span></a><ul class="bfe"><li style="--i:0"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why2.h">Built-in deadlines</b><span data-t="why2.p">Countdowns, reminders and backup creators keep every video on schedule.</span></div></li><li style="--i:1"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why3.h">Second-precise feedback</b><span data-t="why3.p">Comment on the exact second you want changed. No more &quot;the part near the end&quot;.</span></div></li><li style="--i:2"><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></i><div><b data-t="why5.h">Results you can report</b><span data-t="why5.p">Views, engagement and business results in a report you can forward to your boss.</span></div></li></ul></article></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <!-- 5. WHY CREATORS JOIN -->
 <section class="sec"><div class="wrap">
@@ -7616,6 +7631,14 @@ box.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") 
     c.addEventListener("click", function(e){ if(fine) { location.hash = "#quiz"; return; } var was = c.classList.contains("on"); cs.forEach(function(x){ on(x, false); }); on(c, !was); });
     c.addEventListener("keydown", function(e){ if(e.key === "Enter") location.hash = "#quiz"; });
   }); })();
+</script>
+<script>
+/* For Creators: pin the Bee quiz and scrub the Why sheet (--s 0 -> 1 while its top travels one viewport) */
+(function(){ var st = document.getElementById("crStack"), sh = document.getElementById("crSheet"); if(!st || !sh) return; var pin = st.firstElementChild, sec = sh.parentElement;
+  function setPin(){ st.style.setProperty("--pin", Math.min(0, innerHeight - pin.offsetHeight) + "px"); }
+  function tick(){ if(!st.offsetParent) return; var vh = innerHeight, t = sec.getBoundingClientRect().top; sh.style.setProperty("--s", Math.min(1, Math.max(0, 1 - t/vh)).toFixed(4)); }
+  addEventListener("scroll", tick, {passive:true}); addEventListener("resize", function(){ setPin(); tick(); }); addEventListener("load", setPin); addEventListener("ogb:route", function(){ setTimeout(function(){ setPin(); tick(); }, 60); });
+  document.fonts && document.fonts.ready.then(setPin); setPin(); tick(); })();
 </script>
 <div class="view" data-view="ethics" hidden>
 <style>
