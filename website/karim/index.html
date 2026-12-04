@@ -4380,6 +4380,21 @@ html[lang="ar"] .et-big{font-family:"Alexandria",sans-serif;font-size:clamp(48px
 .wk-tags span{border:0!important;background:#fff;box-shadow:0 6px 16px -10px rgba(40,10,90,.25)}
 .wk-fc[hidden]{display:none!important}
 [data-view="work"] .ow-fg{padding-inline:0!important;margin-top:clamp(24px,3vw,40px);padding-bottom:clamp(24px,3vw,48px)}
+/* showcase card v3: tags as words inside the folder tab, whole card fills with colour on hover */
+.wk-ft{width:auto!important;min-width:34%;display:flex;align-items:center;padding-inline:24px 6px;z-index:1;transition:background .35s}
+.wk-ft::after{transition:background .35s}
+.wk-tags{position:static!important;height:auto!important;max-width:none!important;overflow:visible!important;display:flex;gap:0;white-space:nowrap}
+.wk-tags span{all:unset;font:700 12px/1 var(--f-body,inherit);letter-spacing:.08em;text-transform:uppercase;color:rgba(15,26,25,.6);transition:color .35s}
+.wk-tags span+span::before{content:"·";margin-inline:8px;opacity:.6}
+html[lang="ar"] .wk-tags span{letter-spacing:0;font-size:13px}
+.wk-fb{transition:background .35s,box-shadow .35s}
+.wk-n,.wk-s{transition:color .35s}
+.wk-fc:hover .wk-ft,.wk-fc:hover .wk-ft::after,.wk-fc:hover .wk-fb,.wk-fc:focus-visible .wk-ft,.wk-fc:focus-visible .wk-ft::after,.wk-fc:focus-visible .wk-fb{background:var(--ac)}
+.wk-fc:hover .wk-tags span,.wk-fc:focus-visible .wk-tags span{background:none!important;color:var(--at)!important;opacity:.85}
+.wk-fc:hover .wk-n,.wk-fc:focus-visible .wk-n{color:var(--at)}
+.wk-fc:hover .wk-s,.wk-fc:focus-visible .wk-s{color:var(--at);opacity:.8}
+.wk-fc:hover .wk-ar,.wk-fc:focus-visible .wk-ar{background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
+@media (max-width:760px){.wk-ft{padding-inline:18px 4px}.wk-tags span{font-size:11px;letter-spacing:.05em}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -4762,13 +4777,14 @@ window.OGB_CASES = [
   {name:"Richbake", color:"pink", goal:"ads", ind:"food", link:"case-bites", img:"ph25", views:"860K", tags:[["wk.g.ads", "Better ads"], ["wk.i.food", "Food & beverage"]], result:["wk.bites.main", "\u221230% cost per click"]},
   {name:"Ziko", color:"sky", goal:"visits", ind:"restaurants", link:"case-burger", img:"ph19", views:"1.6M", tags:[["wk.g.visits", "Drive visits"], ["wk.i.restaurants", "Restaurants"]], result:["wk.burger.main", "+42% branch visits"]}
 ];
+window.OGB_TEXT_ON = {pink:"#fff", orchid:"var(--violet-deep)", sky:"var(--ink)", guppie:"var(--ink)"};
 window.ogbCaseCard = function(c){
   var esc = function(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
   var arw = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   var tags = c.tags.map(function(t){ return '<span data-t="'+t[0]+'">'+esc(t[1])+'</span>'; }).join("");
   var slug = c.link.replace(/^case-/, "");
-  return '<a class="wk-fc" href="#'+c.link+'" data-route="'+c.link+'" data-case="'+slug+'" data-goal="'+c.goal+'" data-ind="'+c.ind+'" style="--ac:var(--'+c.color+')">'
-    + '<span class="wk-ft" aria-hidden="true"></span><span class="wk-tags">'+tags+'</span>'
+  return '<a class="wk-fc" href="#'+c.link+'" data-route="'+c.link+'" data-case="'+slug+'" data-goal="'+c.goal+'" data-ind="'+c.ind+'" style="--ac:var(--'+c.color+');--at:'+(OGB_TEXT_ON[c.color]||"var(--ink)")+'">'
+    + '<span class="wk-ft"><span class="wk-tags">'+tags+'</span></span>'
     + '<span class="wk-fb"><span class="wk-im"><i class="ph '+c.img+'"></i></span>'
     + '<span class="wk-mt"><span class="wk-tx"><span class="wk-n" dir="ltr">'+esc(c.name)+'</span>'
     + '<span class="wk-s"><span dir="ltr">'+c.views+'</span> <span data-t="wk.views">views</span> · <span data-t="'+c.result[0]+'">'+esc(c.result[1])+'</span></span></span>'
