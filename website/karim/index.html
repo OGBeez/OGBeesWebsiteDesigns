@@ -5976,6 +5976,9 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
 }
 
 /* ===== one-screen Free Audit, works like the Bee quiz ===== */
+html.au-noftr #ftr{display:none!important}
+html.au-noftr main{margin-bottom:0!important;background:none!important}
+
 [data-view="audit"] .au-btns .hd-btn.hd-white{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
 [data-view="audit"] .au-btns .hd-btn.hd-white:hover{background:var(--violet)!important;color:#fff!important}
 [data-view="audit"] .au-btns .hd-btn:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
@@ -5983,7 +5986,7 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
 .au-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .au8{padding:clamp(96px,8vw,112px) 0 clamp(16px,2vw,28px);background:linear-gradient(180deg,#f9f7f4 0%,var(--lilac) 100%)}
 .au8 *{box-sizing:border-box}
-#au-form .au8-card{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px);min-height:calc(100svh - clamp(112px,10vw,140px))!important;padding:clamp(20px,2.6vw,40px)!important}
+#au-form .au8-card{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px);min-height:calc(100svh - clamp(128px,11.2vw,156px))!important;padding:clamp(20px,2.6vw,40px)!important}
 .au8-top{flex:none}
 .au8-prog{flex:0 1 auto!important;display:flex!important;align-items:center;gap:14px!important}
 .au8-prog .qz-hex{width:38px;height:43px}
@@ -6191,7 +6194,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
   const stage = $(".au-stage"), form = $("#au-form"), hero = $(".au-hero"), side = $(".au-side"), card = $(".au-card"), prog = $(".au8-prog"), intro = $(".au8-intro");
   const EMO = {goal:["🚀","🤝","📍","🎬","📈","🤔"],industry:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],concept:["📦","🎟️","🏪"],campaign:["🎞️","📣","🤔"],platforms:["🎵","📸","▶️","💸"],vibe:["🛋️","🌆","☕","🏋️","💡","🌙"],role:["🧐","🎁","🛠️","☀️","✨","🎭"],videos:["🧪","🎬","🎥","♾️"]};
   const LET = "ABCDEFGHI";
-  function setMode(m){ hero.hidden = m==="form"; form.hidden = m!=="form"; window.scrollTo(0,0); if(m==="form") render(); }
+  function setMode(m){ document.documentElement.classList.toggle("au-noftr", m==="form"); hero.hidden = m==="form"; form.hidden = m!=="form"; window.scrollTo(0,0); if(m==="form") render(); }
 
   const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : !!v; };
   const count = ()=> Q.filter(answered).length;
@@ -6290,7 +6293,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
   const st0 = V.querySelector("#au-start"); if(st0) st0.addEventListener("click", e=>{ e.preventDefault(); setMode("form"); });
   /* "Who are you?" cards on other pages (data-au-who) open the form straight on that choice */
   document.addEventListener("click", e=>{ const w = e.target.closest("a[data-au-who]"); if(w) window.__auWho = w.getAttribute("data-au-who"); }, true);
-  addEventListener("ogb:route", e=>{ if(!(e.detail && e.detail.route==="audit")) return;
+  addEventListener("ogb:route", e=>{ if(!(e.detail && e.detail.route==="audit")){ document.documentElement.classList.remove("au-noftr"); return; }
     const w = window.__auWho; window.__auWho = null;
     if(w){ if(w==="brand") { screen = "q"; qi = 0; } else screen = "agency"; setMode("form"); } else { setMode("hero"); render(); } });
   /* keyboard like the Bee quiz: letters pick, Enter moves on */
