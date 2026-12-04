@@ -36,3 +36,8 @@ These rules are applied to every page. Before a new section ships, check it agai
 
 ## Every change
 25. **Check every change** at 1440px and 390px, in English and Arabic. No JS errors, no overflow.
+
+## Showcase cards (one component)
+- Every case/showcase card on the site is rendered from `window.OGB_CASES` and `ogbCaseCard()` in `index.html` (search "SHOWCASE CARDS").
+- Edit a case or the card design there only: it updates the Case Studies grid (all cases, filters included) and the creators page (first 4) together.
+- Card styles live in the `.wk-*` CSS rules.
