@@ -6941,7 +6941,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   addEventListener("ogb:route", e=>{
     if(!e.detail || e.detail.route!=="book") return;
     /* coming from the Free Audit: skip the booking hero and land on the time slots */
-    V.classList.toggle("bk-direct", !!window.__bkDirect); if(window.__bkDirect){ window.__bkDirect = 0; setTimeout(()=>window.scrollTo(0,0), 0); }
+    V.classList.toggle("bk-direct", !!window.__bkDirect); document.documentElement.classList.toggle("au-noftr", !!window.__bkDirect); if(window.__bkDirect){ window.__bkDirect = 0; setTimeout(()=>window.scrollTo(0,0), 0); }
     const h = window.__ogbAudit;
     if(h && h!==lastHand){
       lastHand = h;
