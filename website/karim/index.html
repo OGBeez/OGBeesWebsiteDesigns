@@ -5983,6 +5983,10 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
 .bk-sx small{display:block;font-weight:700;font-size:14px;color:var(--muted)}
 .bk-sx h3{margin:6px 0 16px;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(30px,2.6vw,40px);line-height:.95;text-transform:uppercase;color:var(--violet-deep)}
 html[lang="ar"] .bk-sx h3{font-family:"Alexandria",sans-serif;font-weight:800;font-size:26px;line-height:1.3;text-transform:none}
+/* keep the summary the same height whatever type/time is picked: title always holds 2 lines, list rows never wrap differently */
+.bk-sx h3{min-height:1.9em;display:flex;align-items:flex-start}
+html[lang="ar"] .bk-sx h3{min-height:2.6em}
+.bk-sx>p{min-height:3em}
 .bk-sx ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .bk-sx li{display:flex;align-items:flex-start;gap:10px;font-weight:600;font-size:15px;line-height:1.35;color:var(--ink)}
 .bk-sx li .bk-ic,.bk-sx li svg{flex:none;width:20px;height:20px;color:var(--muted)}
