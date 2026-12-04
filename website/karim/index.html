@@ -4823,7 +4823,7 @@ window.ogbRenderCases = function(el){ if(!el) return; var n = +el.getAttribute("
         <div class="svc-item" data-g="add"><div class="svc-in"><div class="svc-card" style="--c:var(--jungle)"><div class="svc-media"><i class="ph ph22"></i></div><div class="svc-txt"><h3 data-t="o.addons">Add-ons</h3><p data-t="o.add.s">Seeding, trials, visits and paid media</p></div></div></div></div>
       </div>
 <div class="ow-wct hd-ctas"><a class="hd-btn hd-chart" href="#audit" data-route="audit" data-t="wk.audit">Get a free audit</a><a class="hd-btn hd-white" href="#book" data-route="book" data-t="cta.strategy">Book a strategy call</a></div></div></section>
-<section class="ow-who" id="ow-who"><div class="ow-who-in"><div class="au-panel"><h2 class="au-q" data-t="au.who.q">First, who are you?</h2><p class="au-hint" data-t="au.who.h">This decides which questions fit you.</p><div class="au-who-g"><a class="au-wc au-wc-b" href="#audit" data-route="audit"><span class="au-wc-ph" aria-hidden="true"><i class="ph ph3"></i><i class="ph ph9"></i></span><span class="au-wc-go" aria-hidden="true"><svg class="au-arr" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="au-wc-t" data-t="au.brand">A brand</span><span class="au-wc-s" data-t="au.brand.s">I'm planning content for my own brand</span></a><a class="au-wc au-wc-a" href="#book" data-route="book"><span class="au-wc-ph" aria-hidden="true"><i class="ph ph12"></i><i class="ph ph15"></i><i class="ph ph18"></i><i class="ph ph21"></i></span><span class="au-wc-go" aria-hidden="true"><svg class="au-arr" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="au-wc-t" data-t="au.agency">An agency</span><span class="au-wc-s" data-t="au.agency.s">I manage several client brands</span></a></div></div></div></section>
+<section class="ow-who" id="ow-who"><div class="ow-who-in"><div class="au-panel"><h2 class="au-q" data-t="au.who.q">First, who are you?</h2><p class="au-hint" data-t="au.who.h">This decides which questions fit you.</p><div class="au-who-g"><a class="au-wc au-wc-b" href="#audit" data-route="audit" data-au-who="brand"><span class="au-wc-ph" aria-hidden="true"><i class="ph ph3"></i><i class="ph ph9"></i></span><span class="au-wc-go" aria-hidden="true"><svg class="au-arr" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="au-wc-t" data-t="au.brand">A brand</span><span class="au-wc-s" data-t="au.brand.s">I'm planning content for my own brand</span></a><a class="au-wc au-wc-a" href="#book" data-route="book"><span class="au-wc-ph" aria-hidden="true"><i class="ph ph12"></i><i class="ph ph15"></i><i class="ph ph18"></i><i class="ph ph21"></i></span><span class="au-wc-go" aria-hidden="true"><svg class="au-arr" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="au-wc-t" data-t="au.agency">An agency</span><span class="au-wc-s" data-t="au.agency.s">I manage several client brands</span></a></div></div></div></section>
 
 
 <script>(function(){
@@ -5974,6 +5974,58 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
   .au-hero{display:flex;flex-direction:column}.au-hin{order:1}.au-phs{order:2}
   .au-stk{display:none}
 }
+
+/* ===== one-screen Free Audit, works like the Bee quiz ===== */
+.au-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.au8{padding:clamp(96px,8vw,112px) 0 clamp(16px,2vw,28px);background:linear-gradient(180deg,#f9f7f4 0%,var(--lilac) 100%)}
+.au8 *{box-sizing:border-box}
+#au-form .au8-card{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px);min-height:calc(100svh - clamp(112px,10vw,140px))!important;padding:clamp(20px,2.6vw,40px)!important}
+.au8-top{flex:none}
+.au8-prog{flex:0 1 auto!important;display:flex!important;align-items:center;gap:14px!important}
+.au8-prog .qz-hex{width:38px;height:43px}
+.au8-prog .qz-hex.now::after{font-size:18px}
+.au8-eb{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.au8-g{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,22vw,330px);gap:clamp(18px,2.4vw,36px);min-height:0}
+.au8-solo .au8-g{grid-template-columns:minmax(0,1fr)}
+.au8-main{display:flex;flex-direction:column;min-width:0}
+.au8-main>*{flex:1;display:flex;flex-direction:column}
+.au8 .au-qtop{margin-bottom:8px}
+.au8 .qz-q.au8-qt{margin:0!important;font-size:clamp(34px,3.6vw,60px);max-width:none}
+html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
+.au8 .au-hint{margin:8px 0 0}
+.au8-ans{flex:1;grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important;grid-auto-rows:minmax(clamp(108px,15vh,190px),1fr);gap:12px!important;margin-top:clamp(16px,2vw,26px)}
+.au8 .qz-a{min-height:0!important;gap:10px;padding:16px!important}
+.au8 .qz-a:nth-child(4n+1){--tb:#f4dcf6;--tr:-1deg}.au8 .qz-a:nth-child(4n+2){--tb:#e5f6ff;--tr:1deg}
+.au8 .qz-a:nth-child(4n+3){--tb:#eaffd0;--tr:-.6deg}.au8 .qz-a:nth-child(4n+4){--tb:#ffe6ee;--tr:1.2deg}
+.au8 .qz-a .qz-em{font-size:clamp(30px,2.6vw,42px)}
+.au8 .qz-a .qz-l{top:12px;inset-inline-end:12px;width:30px;height:30px;font-size:16px}
+.au8 .qz-at{display:grid;gap:4px}
+.au8 .qz-at b{font-weight:700;font-size:clamp(15px,1.15vw,18px);line-height:1.2}
+.au8 .qz-at small{font-size:13px;line-height:1.35;font-weight:500;opacity:.72}
+.au8 .qz-a.sel small{opacity:.9}
+.au8-foot{display:flex;justify-content:flex-end;margin-top:16px;flex:none!important}
+.au8 .au-side{position:static;align-content:start;gap:10px}
+.au8-intro{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.au8 .au-card{padding:18px 20px;border-radius:22px}
+.au8 .au-ct{margin-top:14px;font-size:clamp(26px,2vw,34px)}
+.au8 .au-chips{margin-top:10px}
+.au8 .au-rows{margin-top:10px}
+.au8 .au-row{padding:7px 0;font-size:13px}
+.au8 .au-panel{background:none;box-shadow:none;padding:0;border-radius:0;animation:none}
+.au8 .au-who-g{flex:1;margin-top:clamp(16px,2vw,26px)}
+.au8 .au-wc{min-height:clamp(220px,40vh,420px)}
+.au8 .au-ag,.au8 .au-done{justify-content:center}
+.au8 .au-done{display:flex;flex-direction:column;align-items:flex-start}
+@media (max-width:1100px){.au8-g{grid-template-columns:minmax(0,1fr)}.au8-eb{display:none}}
+@media (max-width:900px){
+  #au-form .au8-card{min-height:calc(100svh - 112px)!important}
+  .au8-ans{--cols:2!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(104px,auto)}
+  .au8 .qz-a{transform:none}
+  .au8-prog .qz-hex{width:26px;height:30px}.au8-prog .qz-hex.now::after{font-size:13px}
+  .au8-prog{flex-wrap:wrap;gap:6px 10px!important}
+  .au8 .qz-hexs{gap:4px}
+}
+@media (max-width:420px){.au8 .qz-at small{display:none}}
 </style>
 <script>window.__arx = Object.assign(window.__arx || {}, {
 "au.b1":"التحليل المجاني · قبل مكالمتك",
@@ -5982,6 +6034,7 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
 "au.cta1":"ابدأ التحليل المجاني","au.cta2":"احجز مكالمة مباشرة",
 "au.intro":"أجب عن 8 أسئلة سريعة ليتعرّف مدير حسابك على أهدافك قبل المكالمة. تُرسل إجاباتك مع الحجز، فنبدأ الاجتماع بالأفكار لا بالأسئلة.",
 "au.note":"الخطوة التالية: نختار لك صنّاع محتوى بعد مراجعة دقيقة، ونراجع جودة كل فيديو، ثم تراجعه أنت وترسل ملاحظاتك بدقة.",
+"au.title":"أخبرنا عن حملتك قبل أن نلتقي.",
 "au.who.q":"أولًا، من أنت؟",
 "au.who.h":"يحدد ذلك الأسئلة المناسبة لك.",
 "au.brand":"علامة تجارية",
@@ -6026,21 +6079,25 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
   </div>
   <div class="au-hin">
     <h1 class="au-h1" data-th="au.h"><span class="au-l">Tell us about</span><span class="au-l">your campaign</span><span class="au-l">before we <em>meet</em></span></h1>
-    <p class="au-sub au-intro" data-t="au.intro">Answer 8 quick questions so your account manager knows your goals before the call. Your answers go with your booking, so the meeting starts with ideas, not questions.</p>
     <div class="au-btns hd-ctas"><a class="hd-btn hd-chart" href="#audit" data-route="audit" id="au-start" data-t="au.cta1">Start the free audit</a><a class="hd-btn hd-white" href="#book" data-route="book" data-t="au.cta2">Book a call instead</a></div>
   </div>
   
 </section>
-<section class="au au-body" id="au-form"><div class="wrap">
-  <div class="au-grid au-solo">
-    <div class="au-main" id="au-stage-top">
-      <div class="au-prog" hidden><div class="au-prog-top"><span class="au-prog-l"></span><span class="au-prog-p" dir="ltr"></span></div><div class="au-bar" role="progressbar" aria-valuemin="0" aria-valuemax="8"><i></i></div></div>
-      <div class="au-stage" aria-live="polite"></div>
+<section class="au8 au8-solo" id="au-form" hidden><div class="wrap">
+  <div class="qz-card au8-card">
+    <div class="qz-top au8-top">
+      <button type="button" class="qz-btn qz-back" data-act="back"><span class="qz-ar" aria-hidden="true">←</span><span class="au8-bk">Back</span></button>
+      <div class="qz-prog au8-prog" hidden><div class="qz-hexs" role="progressbar" aria-valuemin="0" aria-valuemax="8"></div><span class="qz-pl" aria-live="polite"></span></div>
+      <span class="au8-eb"></span>
     </div>
-    <aside class="au-side" hidden>
-      <div class="au-card"></div>
-      <p class="au-note" data-t="au.note">Next: we match vetted creators, QC every video, and you review with second-precise feedback.</p>
-    </aside>
+    <div class="au8-g">
+      <div class="au8-main au-stage" id="au-stage-top" aria-live="polite"></div>
+      <aside class="au-side" hidden>
+        <p class="au8-intro" data-t="au.intro">Answer 8 quick questions so your account manager knows your goals before the call. Your answers go with your booking, so the meeting starts with ideas, not questions.</p>
+        <div class="au-card"></div>
+        <p class="au-note" data-t="au.note">Next: we match vetted creators, QC every video, and you review with second-precise feedback.</p>
+      </aside>
+    </div>
   </div>
 </div></section>
 <script>(function(){
@@ -6107,7 +6164,7 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
   window.__ogbAuditQ = Q;
   const CHIP = {product:["Product","منتج"],service:["Service","خدمة"],branch:["Branch visit","زيارة لفرع"],ugc:["UGC","UGC"],activation:["Activation","Activation"]};
   const EN = {
-    "au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
+    "au.title":"Tell us about your campaign before we meet.","au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
     "au.brand":"A brand","au.brand.s":"I'm planning content for my own brand","au.agency":"An agency","au.agency.s":"I manage several client brands",
     "au.ag.t":"Agencies get their own plan.","au.ag.p":"You probably manage many brands, so these questions don't fit. Book a call instead — we'll go through your brands together and show you our agency deals and special packages.",
     "au.ag.chip":"Agency packages","au.book":"Book a meeting →","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next →","au.finish":"Finish","au.over":"Start over",
@@ -6127,7 +6184,10 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
   let screen = "who";    /* who | agency | q | done */
   let qi = 0, advT = 0;
   const $ = s => V.querySelector(s);
-  const stage = $(".au-stage"), grid = $(".au-grid"), side = $(".au-side"), card = $(".au-card"), prog = $(".au-prog"), intro = $(".au-intro");
+  const stage = $(".au-stage"), form = $("#au-form"), hero = $(".au-hero"), side = $(".au-side"), card = $(".au-card"), prog = $(".au8-prog"), intro = $(".au8-intro");
+  const EMO = {goal:["🚀","🤝","📍","🎬","📈","🤔"],industry:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],concept:["📦","🎟️","🏪"],campaign:["🎞️","📣","🤔"],platforms:["🎵","📸","▶️","💸"],vibe:["🛋️","🌆","☕","🏋️","💡","🌙"],role:["🧐","🎁","🛠️","☀️","✨","🎭"],videos:["🧪","🎬","🎥","♾️"]};
+  const LET = "ABCDEFGHI";
+  function setMode(m){ hero.hidden = m==="form"; form.hidden = m!=="form"; window.scrollTo(0,0); if(m==="form") render(); }
 
   const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : !!v; };
   const count = ()=> Q.filter(answered).length;
@@ -6138,16 +6198,17 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
     clearTimeout(advT);
     const brandSteps = screen==="q" || screen==="done";
     intro.hidden = screen !== "q";
-    prog.hidden = !brandSteps; side.hidden = !brandSteps; grid.classList.toggle("au-solo", !brandSteps);
+    prog.hidden = !brandSteps; side.hidden = !brandSteps; form.classList.toggle("au8-solo", !brandSteps);
+    $(".au8-eb").textContent = t("au.title"); $(".au8-bk").textContent = t("au.back").replace(/[←→]/g,"").trim();
     if(brandSteps){ renderProg(); renderCard(); }
     stage.innerHTML = screen==="who" ? whoHTML() : screen==="agency" ? agencyHTML() : screen==="done" ? doneHTML() : qHTML();
   }
   function renderProg(){
     const n = count();
-    prog.querySelector(".au-prog-l").textContent = n===8 ? t("au.prog.all") : t("au.prog", {n});
-    prog.querySelector(".au-prog-p").textContent = Math.round(n/8*100) + "%";
-    prog.querySelector(".au-bar i").style.width = (n/8*100) + "%";
-    prog.querySelector(".au-bar").setAttribute("aria-valuenow", n);
+    prog.querySelector(".qz-pl").textContent = n===8 ? t("au.prog.all") : t("au.prog", {n});
+    const hx = prog.querySelector(".qz-hexs");
+    hx.innerHTML = Q.map((q,i)=>`<span class="qz-hex${screen==="q"&&i===qi ? " now" : answered(q) ? " done" : ""}"></span>`).join("");
+    hx.setAttribute("aria-valuenow", n);
   }
   function renderCard(){
     const l = L(), n = count(), ind = Q[1], goal = Q[0];
@@ -6178,17 +6239,18 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
       <div class="au-acts"><button type="button" class="bt bt-lg bt-pri" data-act="book-brand">${esc(t("au.book"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="au-link" data-act="back">${esc(t("au.back"))}</button></div></div>`;
   }
   function qHTML(){
-    const q = Q[qi], l = L(), v = A[q.id], multi = q.pick!=="one";
+    const q = Q[qi], l = L(), v = A[q.id], multi = q.pick!=="one", n = q.o.length;
     const sel = id => multi ? (v||[]).includes(id) : v===id;
-    const opts = q.o.map(o=>`<button type="button" class="au-opt${multi?" multi":""}" data-o="${o.id}" aria-pressed="${sel(o.id)}"><span class="au-ck">${CK}</span><b>${esc(o.t[l])}</b>${o.s?`<span>${esc(o.s[l])}</span>`:""}</button>`).join("");
+    const cols = n<=4 ? n : n===6 ? 3 : 5;
+    const opts = q.o.map((o,i)=>`<button type="button" class="qz-btn qz-a${sel(o.id)?" sel":""}" data-o="${o.id}" aria-pressed="${sel(o.id)}"><span class="qz-em" aria-hidden="true">${EMO[q.id][i]}</span><span class="qz-l" aria-hidden="true">${LET[i]}</span><span class="qz-at"><b>${esc(o.t[l])}</b>${o.s?`<small>${esc(o.s[l])}</small>`:""}</span></button>`).join("");
     const last = qi===7, nextBtn = multi ? `<button type="button" class="bt bt-md bt-pri" data-act="next"${answered(q)?"":" disabled"}>${esc(t("au.next"))}</button>` : last ? `<button type="button" class="bt bt-md bt-pri" data-act="finish"${count()===8?"":" disabled"}>${esc(t("au.finish"))}</button>` : "";
-    return `<div class="au-panel"><div class="au-qtop"><span class="au-qn mono">${esc(t("au.qn",{n:qi+1}))}</span><span class="au-step">${esc(q.n[l])}</span></div>
-      <h2 class="au-q">${esc(q.q[l])}</h2><p class="au-hint">${esc(q.h[l])}</p>
-      <div class="au-opts${q.sm?" sm":""}" role="group" aria-label="${esc(q.q[l])}">${opts}</div>
-      <div class="au-foot"><button type="button" class="bt bt-md bt-sec" data-act="back">${esc(t("au.back"))}</button><div class="au-fx">${nextBtn}</div></div></div>`;
+    return `<div class="au8-q qz-qwrap"><div class="au-qtop"><span class="au-qn mono">${esc(t("au.qn",{n:qi+1}))}</span><span class="au-step">${esc(q.n[l])}</span></div>
+      <h2 class="qz-q au8-qt">${esc(q.q[l])}</h2><p class="au-hint">${esc(q.h[l])}</p>
+      <div class="qz-ans au8-ans${!multi&&v?" picked":""}" style="--cols:${cols}" role="group" aria-label="${esc(q.q[l])}">${opts}</div>
+      ${nextBtn ? `<div class="au8-foot">${nextBtn}</div>` : ""}</div>`;
   }
   function toQ(i){ screen = "q"; qi = i; render(); keepInView(); }
-  function keepInView(){ const r = $("#au-stage-top").getBoundingClientRect(); if(r.top < 70 || r.top > innerHeight*.6) window.ogbScrollTo && ogbScrollTo("au-stage-top"); }
+  function keepInView(){ if(scrollY > 10) window.scrollTo({top:0, behavior:"smooth"}); }
   function next(){ if(qi < 7) toQ(qi+1); else { screen = "done"; render(); keepInView(); } }
   function pick(id){
     const q = Q[qi];
@@ -6206,7 +6268,7 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
     if(window.ogbGo) ogbGo("book"); else location.hash = (L() ? "#ar-" : "#") + "book";
   }
   V.addEventListener("click", e=>{
-    const w = e.target.closest("[data-who]"), o = e.target.closest(".au-opt"), a = e.target.closest("[data-act]"), g = e.target.closest("[data-go]");
+    const w = e.target.closest("[data-who]"), o = e.target.closest("[data-o]"), a = e.target.closest("[data-act]"), g = e.target.closest("[data-go]");
     if(w){ if(w.dataset.who==="brand") toQ(0); else { screen = "agency"; render(); } return; }
     if(o){ pick(o.dataset.o); return; }
     if(g){ toQ(+g.dataset.go); return; }
@@ -6214,15 +6276,27 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
     const act = a.dataset.act;
     if(act==="next") next();
     else if(act==="finish"){ if(count()===8){ screen = "done"; render(); keepInView(); } }
-    else if(act==="back"){ if(screen==="done") toQ(7); else if(qi===0){ screen = "who"; render(); } else toQ(qi-1); }
+    else if(act==="back"){ if(screen==="who") setMode("hero"); else if(screen==="agency"){ screen = "who"; render(); } else if(screen==="done") toQ(7); else if(qi===0){ screen = "who"; render(); } else toQ(qi-1); }
     else if(act==="brand") toQ(0);
     else if(act==="who"){ screen = "who"; render(); }
     else if(act==="over"){ A = {}; qi = 0; screen = "who"; render(); keepInView(); }
     else if(act==="book-agency") toBook("agency");
     else if(act==="book-brand") toBook("brand");
   });
-  const st0 = V.querySelector("#au-start"); if(st0) st0.addEventListener("click", e=>{ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("au-stage-top"); });
-  addEventListener("ogb:route", e=>{ if(e.detail && e.detail.route==="audit") render(); });
+  const st0 = V.querySelector("#au-start"); if(st0) st0.addEventListener("click", e=>{ e.preventDefault(); setMode("form"); });
+  /* "Who are you?" cards on other pages (data-au-who) open the form straight on that choice */
+  document.addEventListener("click", e=>{ const w = e.target.closest("a[data-au-who]"); if(w) window.__auWho = w.getAttribute("data-au-who"); }, true);
+  addEventListener("ogb:route", e=>{ if(!(e.detail && e.detail.route==="audit")) return;
+    const w = window.__auWho; window.__auWho = null;
+    if(w){ if(w==="brand") { screen = "q"; qi = 0; } else screen = "agency"; setMode("form"); } else { setMode("hero"); render(); } });
+  /* keyboard like the Bee quiz: letters pick, Enter moves on */
+  addEventListener("keydown", e=>{
+    if(V.hidden || form.hidden || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))) return;
+    const k = e.key.toUpperCase();
+    if(screen==="who" && (k==="A"||k==="B")){ e.preventDefault(); stage.querySelector(`[data-who="${k==="A"?"brand":"agency"}"]`).click(); return; }
+    if(screen==="q"){ const i = LET.indexOf(k); const b = i>-1 && k.length===1 ? stage.querySelectorAll("[data-o]")[i] : null; if(b){ e.preventDefault(); b.click(); return; }
+      if(e.key==="Enter"){ const nx = stage.querySelector('[data-act="next"]:not(:disabled),[data-act="finish"]:not(:disabled)'); if(nx){ e.preventDefault(); nx.click(); } } }
+  });
   render();
 })();</script>
 </div>
