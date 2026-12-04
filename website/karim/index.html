@@ -5975,6 +5975,49 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
   .au-stk{display:none}
 }
 
+
+/* ===== Book a Meeting step 1, Calendly style: summary | calendar | times ===== */
+[data-view="book"] .bk-s1g{grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(210px,250px)!important;gap:0!important;align-items:stretch!important}
+[data-view="book"] .bk-types{padding-inline-end:clamp(18px,2vw,30px);border-inline-end:1px solid var(--line)}
+[data-view="book"] .bk-cal{padding-inline:clamp(18px,2vw,30px)}
+.bk-sx small{display:block;font-weight:700;font-size:14px;color:var(--muted)}
+.bk-sx h3{margin:6px 0 16px;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:clamp(30px,2.6vw,40px);line-height:.95;text-transform:uppercase;color:var(--violet-deep)}
+html[lang="ar"] .bk-sx h3{font-family:"Alexandria",sans-serif;font-weight:800;font-size:26px;line-height:1.3;text-transform:none}
+.bk-sx ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bk-sx li{display:flex;align-items:flex-start;gap:10px;font-weight:600;font-size:15px;line-height:1.35;color:var(--ink)}
+.bk-sx li .bk-ic,.bk-sx li svg{flex:none;width:20px;height:20px;color:var(--muted)}
+.bk-sx li.on{color:var(--violet-deep);font-weight:700}.bk-sx li.on svg{color:var(--violet)}
+.bk-sx>p{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.bk-sfa{margin-top:18px;padding:14px;border-radius:16px;background:var(--lilac);display:grid;gap:8px}
+.bk-sfa b{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--violet-deep)}
+.bk-sfa b svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--guppie);color:var(--jungle);stroke:currentColor;fill:none;stroke-width:3}
+.bk-sfa span{display:flex;flex-wrap:wrap;gap:14px}
+[data-view="book"] .bk-types .bk-lbl{margin-top:22px}
+[data-view="book"] .bk-types .bk-type{padding:11px 14px;border-radius:14px}
+[data-view="book"] .bk-types .bk-type b{font-size:15px}
+[data-view="book"] .bk-types .bk-type span{font-size:13px}
+.bk-tzl{display:grid;gap:6px;margin-top:20px;font-size:14px}
+.bk-tzl b{color:var(--ink)}
+.bk-tzl span{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+.bk-tzl svg{width:18px;height:18px}
+[data-view="book"] .bk-times{display:block!important;padding:0 0 0 2px!important;background:none!important;border-radius:0!important;align-self:start;max-height:min(560px,70vh);overflow:auto;padding-inline-end:4px!important}
+[data-view="book"] .bk-times .bk-t2{margin:0 0 14px;font-size:clamp(20px,1.6vw,24px)}
+[data-view="book"] .bk-tg{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+[data-view="book"] .bk-time{height:52px;padding:0 10px;border-radius:12px;border:1.5px solid rgba(98,32,217,.45);background:#fff;color:var(--violet);font-size:16px;font-weight:700;transition:border-color .2s,background .2s,color .2s}
+[data-view="book"] .bk-time:hover{border-color:var(--violet);border-width:2px}
+.bk-tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;animation:auIn .3s var(--ease)}
+[data-view="book"] .bk-tr .bk-time{background:var(--ink);border-color:var(--ink);color:#fff}
+[data-view="book"] .bk-tr .bk-tgo{height:52px;width:100%;margin:0;justify-content:center;padding-inline:8px}
+@media (max-width:1100px){
+  [data-view="book"] .bk-s1g{grid-template-columns:minmax(0,1fr) minmax(200px,240px)!important}
+  [data-view="book"] .bk-types{grid-column:1/-1;border:0;border-bottom:1px solid var(--line);padding:0 0 20px;margin-bottom:20px}
+  [data-view="book"] .bk-cal{padding-inline:0 24px}
+}
+@media (max-width:700px){
+  [data-view="book"] .bk-s1g{grid-template-columns:minmax(0,1fr)!important}
+  [data-view="book"] .bk-cal{padding:0}
+  [data-view="book"] .bk-times{max-height:none;margin-top:22px}
+}
 /* ===== one-screen Free Audit, works like the Bee quiz ===== */
 [data-view="book"].bk-direct .bk-hero{display:none!important}
 [data-view="book"].bk-direct .bk-body{padding-top:clamp(104px,9vw,128px)!important}
@@ -6050,6 +6093,8 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
 "au.note":"الخطوة التالية: نختار لك صنّاع محتوى بعد مراجعة دقيقة، ونراجع جودة كل فيديو، ثم تراجعه أنت وترسل ملاحظاتك بدقة.",
 "au.title":"أخبرنا عن حملتك قبل أن نلتقي.",
 "au.home":"العودة إلى الرئيسية",
+"au.prev":"السابق",
+"au.prevl":"→ السابق",
 "au.who.q":"أولًا، من أنت؟",
 "au.who.h":"يحدد ذلك الأسئلة المناسبة لك.",
 "au.brand":"علامة تجارية",
@@ -6179,7 +6224,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
   window.__ogbAuditQ = Q;
   const CHIP = {product:["Product","منتج"],service:["Service","خدمة"],branch:["Branch visit","زيارة لفرع"],ugc:["UGC","UGC"],activation:["Activation","Activation"]};
   const EN = {
-    "au.title":"Tell us about your campaign before we meet.","au.home":"Back to home","au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
+    "au.title":"Tell us about your campaign before we meet.","au.home":"Back to home","au.prev":"Previous","au.prevl":"← Previous","au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
     "au.brand":"A brand","au.brand.s":"I'm planning content for my own brand","au.agency":"An agency","au.agency.s":"I manage several client brands",
     "au.ag.t":"Agencies get their own plan.","au.ag.p":"You probably manage many brands, so these questions don't fit. Book a call instead — we'll go through your brands together and show you our agency deals and special packages.",
     "au.ag.chip":"Agency packages","au.book":"Book a meeting","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next","au.finish":"Finish","au.over":"Start over",
@@ -6253,7 +6298,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
   function doneHTML(){
     return `<div class="au-panel au-done"><div class="au-done-ic">${CK}</div><h2 class="au-q">${esc(t("au.done.t"))}</h2><p>${esc(t("au.done.p"))}</p>
       <div class="au-pills"><span>${esc(t("au.done.c1"))}</span><span>${esc(t("au.done.c2"))}</span><span>${esc(t("au.done.c3"))}</span></div>
-      <div class="au-acts"><button type="button" class="bt bt-lg bt-pri" data-act="book-brand">${esc(t("au.book"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="au-link" data-act="back">${esc(t("au.back"))}</button></div></div>`;
+      <div class="au-acts"><button type="button" class="bt bt-md bt-pri" data-act="book-brand">${esc(t("au.book"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="bt bt-md bt-sec" data-act="back">${esc(t("au.prev"))}</button></div></div>`;
   }
   function qHTML(){
     const q = Q[qi], l = L(), v = A[q.id], multi = q.pick!=="one", n = q.o.length;
@@ -6264,7 +6309,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
     return `<div class="au8-q qz-qwrap"><div class="au-qtop"><span class="au-qn mono">${esc(t("au.qn",{n:qi+1}))}</span><span class="au-step">${esc(q.n[l])}</span></div>
       <h2 class="qz-q au8-qt">${esc(q.q[l])}</h2><p class="au-hint">${esc(q.h[l])}</p>
       <div class="qz-ans au8-ans${!multi&&v?" picked":""}" style="--cols:${cols}" role="group" aria-label="${esc(q.q[l])}">${opts}</div>
-      <div class="au8-foot"><button type="button" class="au-link" data-act="back">${esc(t("au.back"))}</button>${nextBtn}</div></div>`;
+      <div class="au8-foot"><button type="button" class="au-link" data-act="back">${esc(t("au.prevl"))}</button>${nextBtn}</div></div>`;
   }
   function toQ(i){ screen = "q"; qi = i; render(); keepInView(); }
   function keepInView(){ if(scrollY > 10) window.scrollTo({top:0, behavior:"smooth"}); }
@@ -6517,7 +6562,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.mt":"نوع الموعد","bk.min":"{n} دقيقة",
 "bk.disc":"مكالمة تعارف","bk.disc.d":"نتعارف ونرى إن كنا مناسبين لبعضنا","bk.strat":"استراتيجية الحملة","bk.strat.d":"نخطط معًا لحملتك القادمة",
 "bk.prev":"الشهر السابق","bk.next":"الشهر التالي",
-"bk.sel":"اختر تاريخًا","bk.sel.p":"اختر يومًا لعرض المواعيد المتاحة.","bk.none":"لا توجد مواعيد متاحة في هذا اليوم. يُرجى اختيار يوم آخر.",
+"bk.tz.l":"المنطقة الزمنية","bk.org":"OG Bees","bk.pick":"اختر وقتًا","bk.fa.on":"إجابات التحليل المجاني مرفقة","bk.sel":"اختر تاريخًا","bk.sel.p":"اختر يومًا لعرض المواعيد المتاحة.","bk.none":"لا توجد مواعيد متاحة في هذا اليوم. يُرجى اختيار يوم آخر.",
 "bk.full":"جميع مواعيد {t} محجوزة حاليًا. راسلنا على [hello@ogbees.com] وسنجد لك موعدًا مناسبًا.","bk.email":"راسلنا","bk.try":"جرّب {t}","bk.subj":"طلب موعد — {t}",
 "bk.cont":"متابعة","bk.move":"انقل موعدي",
 "bk.rs":"اختر موعدًا جديدًا بدلًا من موعدك يوم {d}.","bk.rs.keep":"أبقِ الموعد الحالي",
@@ -6576,7 +6621,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     <div class="bk-s1">
       <div class="bk-rs" hidden></div>
       <div class="bk-s1g">
-        <div class="bk-types"><p class="bk-lbl" data-t="bk.mt">Meeting type</p><div class="bk-tl"></div></div>
+        <div class="bk-types"><div class="bk-sx"></div><p class="bk-lbl" data-t="bk.mt">Meeting type</p><div class="bk-tl"></div></div>
         <div class="bk-calbox"></div>
       </div>
     </div>
@@ -6636,7 +6681,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     "bk.i2":"Times shown in Cairo time ({o})","bk.min":"{n} min",
     "bk.disc":"Discovery call","bk.disc.d":"Intro & fit","bk.strat":"Campaign strategy","bk.strat.d":"Plan your next campaign",
     "bk.prev":"Previous month","bk.next":"Next month",
-    "bk.sel":"Select a date","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
+    "bk.sel":"Select a date","bk.tz.l":"Time zone","bk.org":"OG Bees","bk.pick":"Pick a time","bk.fa.on":"Free Audit answers attached","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
     "bk.full":"We're fully booked for {t} right now. Email us at [hello@ogbees.com] and we'll find a time for you.","bk.email":"Email us","bk.try":"Try {t}","bk.subj":"Meeting request — {t}",
     "bk.cont":"Continue","bk.move":"Move my meeting","bk.rs":"Pick a new time for your meeting on {d}.","bk.rs.keep":"Keep current time",
     "bk.fa.t":"Your Free Audit answers are attached","bk.fa.p":"Your account manager reads them before the call, and we email you a copy with your confirmation.","bk.fa.edit":"Edit answers","bk.fa.drop":"Don't attach",
@@ -6714,13 +6759,13 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     const l = L();
     $(".bk-tz").textContent = t("bk.i2", {o: C.off});
     V.querySelectorAll(".bk-steps li").forEach(li=>{ const s = +li.dataset.s; li.classList.toggle("on", s===st.step); li.classList.toggle("bk-done", s<st.step); });
-    $(".bk-s1").hidden = st.step!==1; form.hidden = st.step!==2; $(".bk-s3").hidden = st.step!==3;
+    $(".bk-s1").hidden = st.step!==1; form.hidden = st.step!==2; $(".bk-s3").hidden = st.step!==3; $(".bk-info").hidden = st.step===1;
     $(".bk-demo").textContent = st.demoFull ? t("bk.demo.off") : t("bk.demo");
     renderFA();
     if(st.step===1) renderS1(); else if(st.step===2) renderS2(); else renderS3();
   }
   function renderFA(){
-    const Q = window.__ogbAuditQ, fa = $(".bk-fa"), show = st.attached && st.answers && Q && st.step<3 && st.mode==="new";
+    const Q = window.__ogbAuditQ, fa = $(".bk-fa"), show = st.attached && st.answers && Q && st.step===2 && st.mode==="new";
     fa.hidden = !show;
     $(".bk-rm").hidden = !(st.removed && !st.attached && st.step<3 && st.mode==="new");
     $(".bk-rm-edit").hidden = st.client!=="brand";
@@ -6760,13 +6805,27 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     const cal = `<div class="bk-cal"><div class="bk-calh"><h2 class="bk-t2">${esc(MON[l][st.vm])} ${st.vy}</h2><div class="bk-nav"><button type="button" data-act="prev" aria-label="${esc(t("bk.prev"))}"${canPrev?"":" disabled"}>${CHEV(-1)}</button><button type="button" data-act="next" aria-label="${esc(t("bk.next"))}"${canNext?"":" disabled"}>${CHEV(1)}</button></div></div><div class="bk-grid">${cells}</div></div>`;
     /* times */
     let tm;
-    if(st.day==null) tm = `<div><h3 class="bk-t2">${esc(t("bk.sel"))}</h3><p class="bk-muted">${esc(t("bk.sel.p"))}</p></div>`;
+    if(st.day==null) tm = `<h3 class="bk-t2">${esc(t("bk.sel"))}</h3><p class="bk-muted">${esc(t("bk.sel.p"))}</p>`;
     else {
-      const list = slots(st.type, st.day);
-      tm = `<div><h3 class="bk-t2">${esc(fDay(st.day))}</h3>` + (list.length ? `<div class="bk-tg">${list.map(m=>`<button type="button" class="bk-time" data-min="${m}" aria-pressed="${m===st.slot}">${esc(fTime(m))}</button>`).join("")}</div>` : `<p class="bk-muted">${esc(t("bk.none"))}</p>`) + `</div>`;
+      const list = slots(st.type, st.day), go = esc(rs ? t("bk.move") : t("bk.cont"));
+      /* Calendly-style: one column of times; the picked one splits into the time + Continue */
+      tm = `<h3 class="bk-t2">${esc(fDay(st.day))}</h3>` + (list.length ? `<div class="bk-tg">${list.map(m=> m===st.slot
+        ? `<div class="bk-tr on"><button type="button" class="bk-time" data-min="${m}" aria-pressed="true">${esc(fTime(m))}</button><button type="button" class="bt bt-md bt-pri bk-tgo" data-act="cont">${go}</button></div>`
+        : `<button type="button" class="bk-time" data-min="${m}" aria-pressed="false">${esc(fTime(m))}</button>`).join("")}</div>` : `<p class="bk-muted">${esc(t("bk.none"))}</p>`);
     }
-    tm += `<button type="button" class="bt bt-md bt-pri" data-act="cont"${st.slot==null?" disabled":""}>${esc(rs ? t("bk.move") : t("bk.cont"))}</button>`;
     box.innerHTML = cal + `<div class="bk-times" aria-live="polite">${tm}</div>`;
+    const ic = i => { const e = V.querySelector(`.bk-info li:nth-child(${i}) em`); return e ? e.innerHTML : ""; };
+    const tx = i => { const e = V.querySelector(`.bk-info li:nth-child(${i}) span`); return e ? e.textContent : ""; };
+    box.querySelector(".bk-cal").insertAdjacentHTML("beforeend", `<div class="bk-tzl"><b>${esc(t("bk.tz.l"))}</b><span>${ic(2)}${esc(t("bk.i2",{o:C.off}))}</span></div>`);
+    /* left summary */
+    const ty = TYPES.find(x=>x.id===st.type), fa = st.attached && st.answers && st.mode==="new";
+    $(".bk-sx").innerHTML = `<small>${esc(t("bk.org"))}</small><h3>${esc(tName(st.type))}</h3>
+      <ul><li><svg class="bk-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(t("bk.min",{n:ty.len}))}</li>
+      <li>${ic(1)}${esc(tx(1))}</li>
+      <li class="${st.slot!=null?"on":""}"><svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(st.slot!=null ? fDT(st.day, st.slot) : (st.day!=null ? fDay(st.day) + " · " + t("bk.pick") : t("bk.sel")))}</li>
+      <li>${ic(3)}${esc(tx(3))}</li></ul>
+      <p>${esc(t("bk."+st.type+".d"))}</p>
+      ${fa ? `<div class="bk-sfa"><b>${CK.replace("<svg","<svg class=\"bk-ic\"")}${esc(t("bk.fa.on"))}</b><span><button type="button" class="bk-link" data-act="edit">${esc(t("bk.fa.edit"))}</button><button type="button" class="bk-link" data-act="drop">${esc(t("bk.fa.drop"))}</button></span></div>` : ""}`;
   }
   function renderS2(){
     $(".bk-sum-t").textContent = t("bk.sum", {t: tName(st.type), d: fDay(st.day), h: fTime(st.slot)});
