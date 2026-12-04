@@ -1584,7 +1584,7 @@ html[lang="ar"] .f2-bot>.f2-cta .f2-ch{font-size:clamp(26px,2.4vw,40px);line-hei
 #offer{position:relative;z-index:2;margin-top:-3px}
 .sheet .sec-h h2 .wt{--wd:62;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:400}
 /* "Book a strategy call" buttons: on hover a die-cut phone-in-hand sticker pops out of the button and rings (owner) */
-a.ci-btn[data-route="book"]{position:relative;overflow:visible}
+:is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]{position:relative;overflow:visible}
 .ring-stk{position:absolute;z-index:5;right:-.2em;bottom:calc(100% + .75em);width:2.2em;aspect-ratio:132/124;pointer-events:none;
   transform-origin:70% 85%;opacity:0;scale:.3;rotate:25deg;translate:0 .4em;
   filter:drop-shadow(0 8px 10px rgba(15,26,25,.25));
@@ -1592,13 +1592,13 @@ a.ci-btn[data-route="book"]{position:relative;overflow:visible}
 .ring-stk::before,.ring-stk::after{content:"";position:absolute;left:.25em;top:.2em;width:.5em;height:.5em;border:2px solid var(--pink);border-color:var(--pink) transparent transparent transparent;border-radius:50%;rotate:-45deg;opacity:0}
 .ring-stk::after{left:0;top:0;width:.8em;height:.8em}
 @media (hover:hover) and (pointer:fine){
- a.ci-btn[data-route="book"]:hover .ring-stk{opacity:1;scale:1;rotate:-8deg;translate:0 0;animation:ring .9s .25s ease-in-out infinite}
- a.ci-btn[data-route="book"]:hover .ring-stk::before{animation:ringw .9s .25s ease-out infinite}
- a.ci-btn[data-route="book"]:hover .ring-stk::after{animation:ringw .9s .4s ease-out infinite}}
+ :is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk{opacity:1;scale:1;rotate:-8deg;translate:0 0;animation:ring .9s .25s ease-in-out infinite}
+ :is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk::before{animation:ringw .9s .25s ease-out infinite}
+ :is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk::after{animation:ringw .9s .4s ease-out infinite}}
 @keyframes ring{0%,40%,100%{transform:rotate(0)}5%{transform:rotate(-14deg)}10%{transform:rotate(12deg)}15%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}25%{transform:rotate(-8deg)}30%{transform:rotate(6deg)}35%{transform:rotate(-3deg)}}
 @keyframes ringw{0%{opacity:0;scale:.6}20%{opacity:1}60%,100%{opacity:0;scale:1.3}}
 html[dir="rtl"] .ring-stk{right:auto;left:-.2em}
-@media (prefers-reduced-motion:reduce){a.ci-btn[data-route="book"]:hover .ring-stk,a.ci-btn[data-route="book"]:hover .ring-stk::before,a.ci-btn[data-route="book"]:hover .ring-stk::after{animation:none}}
+@media (prefers-reduced-motion:reduce){:is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk,:is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk::before,:is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk::after{animation:none}}
 /* ring sticker v2 (owner: "remove the hand, create a unique sticker"): our own die-cut sticker, a pink handset with a violet 3D edge and a chartreuse "ring!" tag */
 .ring-stk svg{direction:ltr;display:block;width:100%;height:auto;overflow:visible}
 .ring-stk .e{fill:#fff;stroke:#fff;stroke-linejoin:round}
@@ -1609,7 +1609,7 @@ html[dir="rtl"] .ring-stk{right:auto;left:-.2em}
 .ring-stk .pf{fill:var(--chartreuse);stroke:var(--violet-deep);stroke-width:2.5px}
 .ring-stk text{font-family:var(--f-exp);font-weight:900;font-size:21px;letter-spacing:-.5px;text-anchor:middle;fill:var(--violet-deep);text-transform:none}
 .ring-stk .rh{transform-box:fill-box;transform-origin:50% 50%}
-@media (hover:hover) and (pointer:fine){a.ci-btn[data-route="book"]:hover .ring-stk .rp{animation:ringp .9s .25s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}}
+@media (hover:hover) and (pointer:fine){:is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]:hover .ring-stk .rp{animation:ringp .9s .25s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}}
 @keyframes ringp{0%,45%,100%{scale:1}10%{scale:1.12}25%{scale:.96}}
 /* footer: room above the buttons for the ring sticker so it never covers the heading */
 .f2-bot>.f2-cta .f2-cb{margin-top:clamp(48px,6.5vh,72px)}
@@ -5976,6 +5976,10 @@ html[dir="rtl"] .au-stk .hs-st{--flip:1}
 }
 
 /* ===== one-screen Free Audit, works like the Bee quiz ===== */
+.au-btns a.hd-btn .ring-stk{right:auto;left:calc(100% + .25em);bottom:-.15em;width:2.6em}
+html[dir="rtl"] .au-btns a.hd-btn .ring-stk{right:auto;left:calc(100% + .25em)}
+@media (max-width:700px){.au-btns a.hd-btn .ring-stk{display:none}}
+
 html.au-noftr #ftr{display:none!important}
 html.au-noftr main{margin-bottom:0!important;background:none!important}
 
@@ -6194,7 +6198,9 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(24px,2.4vw,38px)}
   const stage = $(".au-stage"), form = $("#au-form"), hero = $(".au-hero"), side = $(".au-side"), card = $(".au-card"), prog = $(".au8-prog"), intro = $(".au8-intro");
   const EMO = {goal:["🚀","🤝","📍","🎬","📈","🤔"],industry:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],concept:["📦","🎟️","🏪"],campaign:["🎞️","📣","🤔"],platforms:["🎵","📸","▶️","💸"],vibe:["🛋️","🌆","☕","🏋️","💡","🌙"],role:["🧐","🎁","🛠️","☀️","✨","🎭"],videos:["🧪","🎬","🎥","♾️"]};
   const LET = "ABCDEFGHI";
-  function setMode(m){ document.documentElement.classList.toggle("au-noftr", m==="form"); hero.hidden = m==="form"; form.hidden = m!=="form"; window.scrollTo(0,0); if(m==="form") render(); }
+  function setMode(m){ document.documentElement.classList.toggle("au-noftr", m==="form"); hero.hidden = m==="form"; form.hidden = m!=="form"; window.scrollTo(0,0); if(m==="form") render(); else replayH1(); }
+  /* the headline lines rise in every time the hero shows (it ran once on load while the view was hidden) */
+  function replayH1(){ hero.querySelectorAll(".au-h1 .au-l").forEach(l=>{ l.style.animation = "none"; void l.offsetWidth; l.style.animation = ""; }); }
 
   const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : !!v; };
   const count = ()=> Q.filter(answered).length;
@@ -10032,7 +10038,7 @@ __ltBuild(); __ltLayout(); document.fonts && document.fonts.ready.then(()=>{ __l
 
 /* phone sticker inside every "Book a strategy call" button */
 document.querySelectorAll('.ci-btn').forEach(a=>{ if(/[\u2190-\u2193]/.test(a.textContent)) a.classList.add('has-ar'); });
-window.__ringStk = ()=>document.querySelectorAll('a.ci-btn[data-route="book"]').forEach(a=>{ if(!a.querySelector(".ring-stk")){ const i = document.createElement("i"); i.className = "ring-stk"; i.setAttribute("aria-hidden", "true"); i.innerHTML = '<svg viewBox="-6 -8 132 124"><g class="rh"><g transform="translate(14 6) scale(3.7)"><path class="e" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path class="o" transform="translate(.7 .9)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path class="f" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path class="hl" d="M5 4.6h2.6"/></g></g><g class="rp" transform="rotate(-8 84 92)"><rect class="e" x="46" y="76" width="76" height="32" rx="16"/><rect class="pf" x="46" y="76" width="76" height="32" rx="16"/><text x="84" y="98.5">ring!</text></g></svg>'; a.appendChild(i); } }); __ringStk();
+window.__ringStk = ()=>document.querySelectorAll(':is(a.ci-btn,.au-btns a.hd-btn)[data-route="book"]').forEach(a=>{ if(!a.querySelector(".ring-stk")){ const i = document.createElement("i"); i.className = "ring-stk"; i.setAttribute("aria-hidden", "true"); i.innerHTML = '<svg viewBox="-6 -8 132 124"><g class="rh"><g transform="translate(14 6) scale(3.7)"><path class="e" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path class="o" transform="translate(.7 .9)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path class="f" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path class="hl" d="M5 4.6h2.6"/></g></g><g class="rp" transform="rotate(-8 84 92)"><rect class="e" x="46" y="76" width="76" height="32" rx="16"/><rect class="pf" x="46" y="76" width="76" height="32" rx="16"/><text x="84" y="98.5">ring!</text></g></svg>'; a.appendChild(i); } }); __ringStk();
 
 /* statement stickers: pop in once the statement is on screen */
 (function(){ const sm = document.getElementById("stmt"); if(!sm || !sm.querySelector(".st-stk")) return;
