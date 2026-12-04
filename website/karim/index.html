@@ -6463,6 +6463,7 @@ html[lang="ar"] .bk-wd{font-size:11px}
 .bk-cc[aria-checked="true"] span{color:rgba(255,255,255,.85)}
 .bk-cc[aria-checked="true"]::before{border:6px solid var(--chartreuse);background:var(--violet)}
 .bk-pre{display:inline-flex;margin-top:10px;padding:6px 11px 5px;border-radius:999px;background:var(--lilac);color:var(--violet-deep);font-size:13px;font-weight:700}
+.bk-cc[disabled]{cursor:default;opacity:1}
 .bk-ctm{margin:10px 0 0;font-size:14px;font-weight:600;color:#c8104f}
 .bk-fg{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
 .bk-f{display:grid;gap:7px;align-content:start;min-width:0}
@@ -6574,7 +6575,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.fa.edit":"عدّل إجاباتك","bk.fa.drop":"لا ترفقه","bk.fa.rm":"تمت إزالة إجابات التحليل المجاني — فهي خاصة بعلامة تجارية واحدة.",
 "bk.sum":"{t} · {d} الساعة {h} (بتوقيت القاهرة)","bk.change":"تغيير",
 "bk.as":"تحجز بصفتك *","bk.brand":"علامة تجارية","bk.brand.s":"لعلامتي التجارية","bk.agency":"وكالة","bk.agency.s":"لعلامة تجارية نديرها لأحد عملائنا",
-"bk.pre":"تم الاختيار من التحليل المجاني — يمكنك تغييره.","bk.ctm":"يُرجى اختيار علامة تجارية أو وكالة.",
+"bk.pre":"تم الاختيار في التحليل المجاني.","bk.ctm":"يُرجى اختيار علامة تجارية أو وكالة.",
 "bk.f.name":"الاسم الكامل *","bk.f.co":"الشركة / العلامة التجارية *","bk.f.ag":"اسم الوكالة *","bk.f.brands":"لأي علامة تجارية (أو علامات) هذا الموعد؟",
 "bk.f.email":"البريد الإلكتروني للعمل *","bk.f.phone":"الهاتف / واتساب","bk.f.int":"ما الذي يهمك؟","bk.f.vid":"كم فيديو تفكر فيه؟","bk.f.notes":"هل هناك ما يجب أن نعرفه؟",
 "bk.o.pick":"اختر…","bk.o.ugc":"فيديوهات UGC لإعلاناتك وصفحاتك","bk.o.act":"حملة Activation على حسابات صنّاع المحتوى","bk.o.both":"الاثنان معًا","bk.o.unsure":"لست متأكدًا بعد",
@@ -6637,7 +6638,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
           <button type="button" class="bk-cc" role="radio" aria-checked="false" data-client="brand"><b data-t="bk.brand">A brand</b><span data-t="bk.brand.s">For my own brand</span></button>
           <button type="button" class="bk-cc" role="radio" aria-checked="false" data-client="agency"><b data-t="bk.agency">An agency</b><span data-t="bk.agency.s">For a client brand we manage</span></button>
         </div>
-        <span class="bk-pre" hidden data-t="bk.pre">Picked from your Free Audit — you can change it.</span>
+        <span class="bk-pre" hidden data-t="bk.pre">Picked in your Free Audit.</span>
         <p class="bk-ctm" hidden data-t="bk.ctm">Please choose brand or agency.</p>
       </fieldset>
       <div class="bk-fg">
@@ -6823,7 +6824,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     box.querySelector(".bk-cal").insertAdjacentHTML("beforeend", `<div class="bk-tzl"><b>${esc(t("bk.tz.l"))}</b><span>${ic(2)}${esc(t("bk.i2",{o:C.off}))}</span></div>`);
     /* left summary */
     const ty = TYPES.find(x=>x.id===st.type), fa = st.attached && st.answers && st.mode==="new";
-    $(".bk-sx").innerHTML = `<small>${esc(t("bk.org"))}</small><h3>${esc(tName(st.type))}</h3>
+    $(".bk-sx").innerHTML = `<small>${esc(t("bk.org"))}</small><h3>${esc(tName(st.type)).replace(" ","<br>")}</h3>
       <ul><li><svg class="bk-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(t("bk.min",{n:ty.len}))}</li>
       <li>${ic(1)}${esc(tx(1))}</li>
       <li class="${st.slot!=null?"on":""}"><svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(st.slot!=null ? fDT(st.day, st.slot) : (st.day!=null ? fDay(st.day) + " · " + t("bk.pick") : t("bk.sel")))}</li>
@@ -6833,7 +6834,9 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   }
   function renderS2(){
     $(".bk-sum-t").textContent = t("bk.sum", {t: tName(st.type), d: fDay(st.day), h: fTime(st.slot)});
-    V.querySelectorAll(".bk-cc").forEach(b=> b.setAttribute("aria-checked", b.dataset.client===st.client));
+    /* picked in the Free Audit: locked, only that choice is shown */
+    if(st.preset) st.client = st.preset;
+    V.querySelectorAll(".bk-cc").forEach(b=>{ b.setAttribute("aria-checked", b.dataset.client===st.client); b.hidden = !!st.preset && b.dataset.client!==st.preset; b.disabled = !!st.preset; });
     $(".bk-pre").hidden = !(st.preset && st.preset===st.client);
     $(".bk-ctm").hidden = !!st.client;
     const ag = st.client==="agency";
@@ -6906,7 +6909,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     if(d.type){ if(!el.disabled) pickType(d.type); return; }
     if(d.day){ st.day = +d.day; st.slot = null; render(); return; }
     if(d.min){ st.slot = +d.min; render(); return; }
-    if(d.client){ setClient(d.client); return; }
+    if(d.client){ if(!st.preset) setClient(d.client); return; }
     switch(d.act){
       case "prev": st.vm--; if(st.vm<0){ st.vm = 11; st.vy--; } render(); break;
       case "next": st.vm++; if(st.vm>11){ st.vm = 0; st.vy++; } render(); break;
