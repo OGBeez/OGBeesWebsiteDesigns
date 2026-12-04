@@ -6535,6 +6535,12 @@ html[lang="ar"] .bk-h1{font-family:"Alexandria",sans-serif;font-weight:800;font-
 html[lang="ar"] .bk-h1 em{font-family:"Alexandria",sans-serif;font-weight:200}
 .bk-sub{max-width:34em;margin:clamp(24px,2.6vw,38px) auto 0;font-size:clamp(16px,1.25vw,19px);line-height:1.5;letter-spacing:-.01em;color:var(--ink);opacity:.82}
 html[lang="ar"] .bk-sub{line-height:1.8;letter-spacing:0}
+/* booking form footer: note on the start side, Book meeting on the end side, one row */
+form.bk-s2 .bk-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:none;margin:clamp(24px,3vw,34px) 0 0;padding-top:22px;font-size:inherit;line-height:1.5;letter-spacing:0;opacity:1}
+form.bk-s2 .bk-sub .bk-bad{flex:1 1 100%}
+form.bk-s2 .bk-sub p[data-t="bk.req"]{order:1;flex:1 1 280px}
+form.bk-s2 .bk-sub .bk-go{order:2;flex:none}
+@media (max-width:700px){form.bk-s2 .bk-sub .bk-go{order:0;width:100%;justify-content:center}}
 .bk-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:26px}
 .bk-btns .hd-btn{width:auto!important;flex:0 0 auto}
 .bk-phs{position:absolute;inset:0;z-index:1;pointer-events:none}
