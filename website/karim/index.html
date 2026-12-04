@@ -4308,6 +4308,10 @@ html[lang="ar"] .cr-wk-stk .hs-st:nth-child(1){top:-10%!important}html[lang="ar"
 .cr-wk-cta{margin-top:clamp(28px,3.5vw,52px)}
 .cr-wk-go{--bb:var(--violet)!important;--bc:#fff!important;--hb:var(--violet-deep)!important;--hc:#fff!important;--bf:clamp(30px,3vw,48px)!important;--bpy:18px!important;--bpx:30px!important;--bpb:15px!important}
 [data-view="creators"] .cr-gp .cr-intro{font-size:clamp(16px,1.15vw,18px)!important;line-height:1.5!important;max-width:32em!important;margin:18px 0 24px!important}
+.oc-sec{margin-top:calc(48px - clamp(56px,6vw,96px))!important}
+@media (min-width:901px){.cr-qzs .cr-qrow{width:min(86%,calc((100vh - 460px)*3.25))!important;margin-top:clamp(56px,8vh,96px)!important}}
+@media (min-width:901px){.cr-qzs .cr-qc{container-type:inline-size}.cr-qzs .cr-qc .cr-bcd-n{font-size:14.5cqw!important}html[lang="ar"] .cr-qzs .cr-qc .cr-bcd-n{font-size:11cqw!important}}
+@media (max-width:600px){[data-view="quiz"] .qz-prog{flex-wrap:wrap;gap:10px 14px;min-width:0;max-width:100%}}
 /* cases on white */
 .ow-cases{background:#fff!important;color:var(--ink)!important}
 .ow-cases .ow-h i{color:var(--violet)!important}
@@ -7932,6 +7936,13 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
     root.addEventListener("keydown", function(e){ if(e.key === "Escape") hide(); }); })();
   root.addEventListener("click", e=>{ const b = e.target.closest("[data-cr-dl]"); if(b){ e.preventDefault(); window.ogbScrollTo ? ogbScrollTo("cr-download") : document.getElementById("cr-download").scrollIntoView({behavior:"smooth"}); } });
 
+  /* Bee quiz: the hero button (and quiz links on this page) open the quiz straight on question 1 */
+  const qzHash = ()=>document.documentElement.lang === "ar" ? "#ar-quiz" : "#quiz";
+  const qzBtn = $(".cr-gp .cr-ctas .cr-dd:nth-child(2) > .hd-btn");
+  if(qzBtn) qzBtn.addEventListener("click", ()=>{ window.__qzAuto = true; if(location.hash === qzHash()) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = qzHash(); });
+  $$('a[data-route="quiz"]').forEach(a=>a.addEventListener("click", ()=>{ window.__qzAuto = true; }));
+  addEventListener("ogb:route", e=>{ if(window.__qzAuto && e.detail && e.detail.route === "quiz"){ window.__qzAuto = false; setTimeout(()=>{ const b = document.getElementById("qz-start"); b && b.click(); }, 40); } });
+
   /* hero walkthrough: cycles the 4 app screens with captions */
   const dots = $$(".cr-dots button"), capN = $("#cr-capn"), capT = $("#cr-capt");
   let wi = 0, wt;
@@ -8596,6 +8607,112 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.qz-scr{animation:none}.qz-bar i{transition:none}}
 </style>
 
+<style>
+/* ===== Bee Quiz redesign ===== */
+.qz-card{transition:background .6s ease}
+.qz-card.qz-done{background:color-mix(in srgb,var(--rc,#6220d9) 7%,#fff)}
+/* question */
+.qz-top{align-items:center}
+.qz-back{height:52px;padding:0 18px;border-radius:14px}
+.qz-prog{flex:0 1 auto;display:flex;align-items:center;gap:16px}
+.qz-pl{white-space:nowrap}
+.qz-top{gap:16px 22px}
+.qz-pl{font-family:var(--f-mono);font-size:13px;letter-spacing:.02em}
+.qz-hexs{display:flex;gap:6px}
+.qz-hex{position:relative;width:46px;height:52px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--alice);font-size:20px;transition:background .4s,transform .5s var(--spring)}
+.qz-hex.done{background:var(--chartreuse)}
+.qz-hex.now{background:var(--violet);transform:scale(1.08);animation:qz-pulse 1.6s ease-in-out infinite}
+.qz-hex.now::after{content:"🐝";font-size:22px;animation:qz-buzz .6s ease-in-out infinite alternate}
+@keyframes qz-pulse{50%{transform:scale(1.14)}}
+@keyframes qz-buzz{to{transform:translate(2px,-2px) rotate(8deg)}}
+.qz-kbd{margin-inline-start:auto;font-size:13px;color:var(--muted);font-weight:600}
+.qz-qwrap{animation:qz-slide .55s var(--ease)}
+.qz-qwrap.out{animation:qz-out .28s ease forwards}
+@keyframes qz-slide{from{opacity:0;transform:translateX(40px)}}
+@keyframes qz-out{to{opacity:0;transform:translateX(-40px)}}
+html[dir="rtl"] .qz-qwrap{animation-name:qz-slide-r}html[dir="rtl"] .qz-qwrap.out{animation-name:qz-out-r}
+@keyframes qz-slide-r{from{opacity:0;transform:translateX(-40px)}}
+@keyframes qz-out-r{to{opacity:0;transform:translateX(40px)}}
+.qz-q{margin:clamp(28px,3.4vw,48px) 0 clamp(22px,2.6vw,34px)}
+.qz-ans{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.qz-a{position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;min-height:clamp(170px,15vw,220px);padding:20px;border:0;border-radius:24px;background:var(--tb);overflow:hidden;transform:rotate(var(--tr,0deg));transition:transform .45s var(--spring),background .3s,color .3s,box-shadow .3s}
+.qz-a:nth-child(1){--tb:#f4dcf6;--tr:-1deg}.qz-a:nth-child(2){--tb:#e5f6ff;--tr:1deg}.qz-a:nth-child(3){--tb:#eaffd0;--tr:-.6deg}.qz-a:nth-child(4){--tb:#ffe6ee;--tr:1.2deg}
+.qz-a:hover{transform:translateY(-8px) rotate(0deg);box-shadow:0 24px 40px -26px rgba(73,16,139,.6);border:0}
+.qz-a .qz-em{font-size:clamp(40px,3.4vw,54px);line-height:1;transition:transform .5s var(--spring)}
+.qz-a:hover .qz-em{transform:scale(1.15) rotate(-8deg)}
+.qz-a .qz-l{position:absolute;top:16px;inset-inline-end:16px;width:34px;height:34px;border-radius:10px;font-size:18px;background:#fff}
+.qz-a .qz-at{font-size:clamp(16px,1.25vw,19px);line-height:1.3}
+.qz-a.sel{background:var(--violet);color:#fff;transform:scale(1.04) rotate(0deg)}
+.qz-a.sel .qz-l{background:var(--chartreuse);color:var(--jungle)}
+.qz-a.sel .qz-em{animation:qz-pop .5s var(--spring)}
+@keyframes qz-pop{40%{transform:scale(1.45) rotate(10deg)}}
+.qz-ans.picked .qz-a:not(.sel){opacity:.45;transform:scale(.97)}
+.qz-burst{position:absolute;pointer-events:none;font-size:22px;animation:qz-fly .8s ease-out forwards;z-index:3}
+@keyframes qz-fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.6);opacity:0}}
+/* result */
+.qz-res2{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:clamp(32px,5vw,72px);align-items:center}
+.qz-rtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qz-rtop .lab{margin:0}
+.qz-match{padding:7px 12px 6px;border-radius:999px;background:var(--chartreuse);color:var(--jungle);font-weight:900;font-size:13px;transform:rotate(3deg);animation:qz-stamp .6s var(--spring) .4s both}
+@keyframes qz-stamp{from{transform:rotate(3deg) scale(2.2);opacity:0}}
+.qz-you{margin:22px 0 0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(32px,3vw,52px);line-height:1;color:var(--violet-deep)}
+html[lang="ar"] .qz-you{font-family:"Alexandria",sans-serif;text-transform:none}
+.qz-rname{margin:4px 0 0;font-family:"GTC Q","GT America Compressed","Alexandria",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(64px,7.6vw,140px);line-height:.86;color:var(--rc);outline:0;direction:ltr;text-align:start;unicode-bidi:isolate}
+html[dir="rtl"] .qz-rname{text-align:right}
+.qz-rname span{display:inline-block;animation:qz-rise .7s var(--spring) both;animation-delay:calc(var(--i)*.08s + .1s)}
+@keyframes qz-rise{from{transform:translateY(60%) rotate(6deg);opacity:0}}
+.qz-rtag{display:inline-block;margin:16px 0 0;padding:8px 14px 7px;border-radius:999px;background:var(--rc);color:#fff;font-weight:800;font-size:15px}
+.qz-rd{margin-top:14px;color:var(--ink)}
+.qz-rgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:24px}
+.qz-rc{position:relative;padding:16px 16px 16px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -20px rgba(73,16,139,.6)}
+.qz-rcw{grid-column:1/-1}
+.qz-rci{position:absolute;top:12px;inset-inline-end:14px;font-size:20px}
+.qz-rc h3{margin:0 0 10px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800}
+html[lang="ar"] .qz-rc h3{letter-spacing:0;font-size:13px}
+.qz-rc .qz-tags span{background:color-mix(in srgb,var(--rc) 12%,#fff);color:var(--violet-deep)}
+.qz-rc .qz-vibe{font-size:17px;line-height:1.35}
+.qz-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.qz-dlw{margin:0}
+.qz-dlw .hd-dd{flex:0 0 auto!important}
+.qz-dlw .hd-btn{border-radius:12px!important}
+.qz-dlw .hd-menu{left:0;transform:translate(0,-8px) scale(.97);transform-origin:top left;top:auto;bottom:calc(100% + 12px)}
+.qz-dlw .hd-dd.hd-open .hd-menu{transform:none}
+html[dir="rtl"] .qz-dlw .hd-menu{left:auto;right:0}
+.qz-dlw .hd-menu.hd-mega{width:420px}
+.qz-shw{position:relative}
+.qz-shb{background:var(--violet-deep)!important;color:#fff!important}
+.qz-shb:hover,.qz-shb[aria-expanded="true"]{background:var(--violet)!important}
+.qz-sh{position:absolute;z-index:30;bottom:calc(100% + 12px);left:0;width:330px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 30px 60px -20px rgba(40,10,90,.45);animation:qz-in .35s var(--ease)}
+html[dir="rtl"] .qz-sh{left:auto;right:0}
+.qz-sh[hidden]{display:none}
+.qz-sh-h{margin:0 0 12px;font-weight:800;font-size:15px;color:var(--violet-deep)}
+.qz-shn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:14px;background:var(--violet);color:#fff;font-weight:800;font-size:15px}
+.qz-shn svg{width:18px;height:18px}
+.qz-shn[hidden]{display:none}
+.qz-shg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.qz-shi{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:14px;text-decoration:none;color:var(--ink);font-size:12px;font-weight:700;transition:background .2s,transform .3s var(--spring)}
+.qz-shi:hover{background:var(--alice);transform:translateY(-2px)}
+.qz-shi i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--b);color:var(--f);font-style:normal}
+.qz-shi i svg{width:22px;height:22px}.qz-shi i b{font-size:19px;font-weight:900;font-family:Arial,sans-serif}
+.qz-shc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;background:var(--alice);color:var(--violet-deep);font-weight:700;font-size:14px}
+.qz-shc b{font-weight:600;color:var(--muted);font-size:13px}
+/* story card */
+.qz-story{position:relative;z-index:1}
+.qz-cvw{perspective:900px}
+.qz-story canvas{width:clamp(250px,24vw,330px);border-radius:26px;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotate(2deg);transition:transform .4s var(--ease);animation:qz-card-in .9s var(--spring) both}
+@keyframes qz-card-in{from{transform:translateY(40px) rotate(12deg) scale(.85);opacity:0}}
+/* confetti */
+.qz-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:5}
+.qz-conf i{position:absolute;top:-30px;font-style:normal;font-size:var(--s,22px);animation:qz-fall var(--t,2.4s) cubic-bezier(.2,.6,.4,1) var(--d,0s) forwards}
+@keyframes qz-fall{to{transform:translate(var(--x),110vh) rotate(var(--r));opacity:0}}
+@media (max-width:1100px){.qz-ans{grid-template-columns:repeat(2,minmax(0,1fr))}.qz-kbd{display:none}}
+@media (max-width:960px){.qz-res2{grid-template-columns:1fr}.qz-story{order:-1}}
+@media (max-width:640px){.qz-hex{width:38px;height:43px;font-size:16px}.qz-a{min-height:130px;padding:16px}.qz-rgrid{grid-template-columns:1fr}.qz-dlw .hd-menu.hd-mega{width:min(92vw,360px)}.qz-sh{width:min(92vw,330px)}}
+@media (prefers-reduced-motion:reduce){.qz-hex.now,.qz-hex.now::after,.qz-rname span,.qz-match,.qz-story canvas{animation:none}.qz-conf{display:none}}
+</style>
+<script>window.__arx = Object.assign(window.__arx || {}, {
+"qz.kbd":"نصيحة: اضغط A أو B أو C أو D","qz.match":"✓ تطابق!","qz.shareb":"شارك","qz.sh.h":"شارك نوع نحلتك","qz.sh.native":"شارك البطاقة…","qz.sh.copy":"انسخ الرابط"
+});</script>
 <script>window.__arx = Object.assign(window.__arx || {}, {
 "qz.lab":"اختبار النحلة","qz.h":"<b>أي نوع نحلة</b> <i>أنت؟</i>",
 "qz.p":"خمسة أسئلة سريعة تكشف أسلوبك كصانع محتوى، والمجالات والحملات التي تتألق فيها. في النهاية تحصل على بطاقة قصة لتشاركها.",
@@ -8629,35 +8746,43 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
   </div>
 
   <!-- 2. QUESTION -->
-  <div class="qz-scr" data-qz="q" hidden>
+  <div class="qz-scr qz-qs" data-qz="q" hidden>
     <div class="qz-top">
       <button type="button" class="qz-btn qz-back" id="qz-back"><span class="qz-ar" aria-hidden="true">←</span><span data-t="qz.back">Back</span></button>
-      <div class="qz-prog"><span class="qz-pl" id="qz-pl" aria-live="polite"></span><div class="qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" id="qz-bar"><i></i></div></div>
+      <div class="qz-prog"><div class="qz-hexs" id="qz-hexs" role="progressbar" aria-valuemin="0" aria-valuemax="5"></div><span class="qz-pl" id="qz-pl" aria-live="polite"></span></div>
+      <span class="qz-kbd" data-t="qz.kbd">Tip: press A, B, C or D</span>
     </div>
-    <h2 class="qz-q" id="qz-q" tabindex="-1"></h2>
-    <div class="qz-ans" id="qz-ans"></div>
+    <div class="qz-qwrap" id="qz-qwrap"><h2 class="qz-q" id="qz-q" tabindex="-1"></h2>
+    <div class="qz-ans" id="qz-ans"></div></div>
   </div>
 
   <!-- 3. RESULT -->
-  <div class="qz-scr qz-res" data-qz="result" hidden>
-    <div>
-      <span class="lab" data-t="qz.lab">Bee Quiz</span>
-      <h2 class="mix qz-rh" id="qz-rh" tabindex="-1"></h2>
-      <p class="qz-p" id="qz-rd"></p>
-      <div class="qz-rows">
-        <div class="qz-row"><h3 id="qz-l1"></h3><div class="qz-tags" id="qz-ind"></div></div>
-        <div class="qz-row"><h3 id="qz-l2"></h3><div class="qz-vibe" id="qz-vibe"></div></div>
-        <div class="qz-row"><h3 id="qz-l3"></h3><div class="qz-tags" id="qz-camp"></div></div>
+  <div class="qz-scr qz-res2" data-qz="result" hidden>
+    <div class="qz-conf" id="qz-conf" aria-hidden="true"></div>
+    <div class="qz-rl">
+      <div class="qz-rtop"><span class="lab" data-t="qz.lab">Bee Quiz</span><span class="qz-match" data-t="qz.match">✓ It's a match!</span></div>
+      <p class="qz-you" id="qz-you">You're</p>
+      <h2 class="qz-rname" id="qz-rh" tabindex="-1"></h2>
+      <p class="qz-rtag" id="qz-rtag"></p>
+      <p class="qz-p qz-rd" id="qz-rd"></p>
+      <div class="qz-rgrid">
+        <div class="qz-rc"><span class="qz-rci" aria-hidden="true">🏷️</span><h3 id="qz-l1"></h3><div class="qz-tags" id="qz-ind"></div></div>
+        <div class="qz-rc qz-rcv"><span class="qz-rci" aria-hidden="true">✨</span><h3 id="qz-l2"></h3><div class="qz-vibe" id="qz-vibe"></div></div>
+        <div class="qz-rc qz-rcw"><span class="qz-rci" aria-hidden="true">🎯</span><h3 id="qz-l3"></h3><div class="qz-tags" id="qz-camp"></div></div>
       </div>
-      <div class="qz-acts hd-ctas">
-        <button type="button" class="hd-btn hd-chart qz-btn" id="qz-app"><span data-t="qz.app">Get the app</span><span class="vs-ar" aria-hidden="true">→</span></button>
-        <button type="button" class="qz-btn qz-sm" id="qz-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="qz.share">Share to Instagram</span></button>
+      <div class="qz-acts">
+        <div class="hd-ctas qz-dlw"><div class="hd-dd qz-dd"><button type="button" class="hd-btn hd-chart" aria-expanded="false" aria-haspopup="true"><span data-t="qz.app">Get the app</span><svg class="hd-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="hd-menu hd-mega qz-menu" role="menu">
+            <a class="hd-tile cr-tile cr-t-ios" role="menuitem" href="https://apps.apple.com/" target="_blank" rel="noopener"><span class="hd-tl-top"><span class="cr-tl-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9-.7 0-1.9-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg></span><span class="hd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><small class="cr-tl-s" data-t="cr.as.s">Download on the</small><b>App Store</b><small data-t="cr.t.ios">For iPhone</small></a>
+            <a class="hd-tile cr-tile cr-t-gp" role="menuitem" href="https://play.google.com/" target="_blank" rel="noopener"><span class="hd-tl-top"><span class="cr-tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.2 13.5 12l-9.9 9.8c-.3-.2-.5-.6-.5-1.1V3.3c0-.5.2-.9.5-1.1z"/><path fill="#ffce00" d="m16.8 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.8 15.3 13.5 12l-9.9 9.8c.4.3 1 .4 1.6 0z"/><path fill="#00f076" d="M16.8 8.7 5.2 2.1c-.6-.3-1.2-.3-1.6.1l9.9 9.8z"/></svg></span><span class="hd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><small class="cr-tl-s" data-t="cr.gp.s">Get it on</small><b>Google Play</b><small data-t="cr.t.and">For Android</small></a>
+          </div></div></div>
+        <div class="qz-shw"><button type="button" class="qz-btn qz-sm qz-shb" id="qz-share" aria-expanded="false" aria-controls="qz-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="qz.shareb">Share</span></button><div class="qz-sh" id="qz-sh" hidden><p class="qz-sh-h" data-t="qz.sh.h">Share your Bee type</p><button type="button" class="qz-btn qz-shn" id="qz-shn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="qz.sh.native">Share the card…</span></button><div class="qz-shg"><a class="qz-shi" data-sh="wa" href="#" style="--b:#25d366;--f:#fff"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm5.2 12.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg></i><span>WhatsApp</span></a><a class="qz-shi" data-sh="x" href="#" style="--b:#0f1a19;--f:#fff"><i><b>𝕏</b></i><span>X</span></a><a class="qz-shi" data-sh="fb" href="#" style="--b:#1877f2;--f:#fff"><i><b>f</b></i><span>Facebook</span></a><a class="qz-shi" data-sh="tg" href="#" style="--b:#27a7e7;--f:#fff"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3 18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5l17.9-6.9c.8-.3 1.6.2 1.3 1.1z"/></svg></i><span>Telegram</span></a><a class="qz-shi" data-sh="li" href="#" style="--b:#0a66c2;--f:#fff"><i><b>in</b></i><span>LinkedIn</span></a><a class="qz-shi" data-sh="story" href="#" style="--b:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);--f:#fff"><i><b>＋</b></i><span>Stories</span></a></div><button type="button" class="qz-btn qz-shc" data-sh="copy"><span data-t="qz.sh.copy">Copy link</span><b dir="ltr">ogbees.com/#quiz</b></button></div></div>
         <button type="button" class="qz-btn qz-sm" id="qz-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="qz.save">Save story card</span></button>
         <button type="button" class="qz-btn qz-sm" id="qz-retake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg><span data-t="qz.retake">Retake the quiz</span></button>
       </div>
       <p class="qz-stat" id="qz-stat" aria-live="polite"></p>
     </div>
-    <div class="qz-story"><canvas id="qz-cv" width="1080" height="1920" role="img" aria-label="Story card"></canvas><small data-t="qz.cardnote">9:16 story card · made on your device</small></div>
+    <div class="qz-story"><div class="qz-cvw" id="qz-cvw"><canvas id="qz-cv" width="1080" height="1920" role="img" aria-label="Story card"></canvas></div><small data-t="qz.cardnote">9:16 story card · made on your device</small></div>
   </div>
 
 </div></div></section>
@@ -8719,6 +8844,8 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
         im:"أنا", bt:"نوع النحلة", find:"اكتشف نوع النحلة الخاص بك", saved:"تم حفظ بطاقة القصة في التنزيلات.", shared:"تمت المشاركة.", file:"og-bees-story-card"}
   };
   let lang = document.documentElement.lang === "ar" ? "ar" : "en";
+  const QEM = [["📖","🔥","🧪","☕"],["📦","🗓️","💅","✍️"],["🛠️","🎞️","💄","🎧"],["🌿","💬","🎉","💜"],["⚡","🎙️","🌅","📝"]];
+  const BEM = ["🎬","⚡","🔍","☕"];
   let step = "intro", answers = [], result = -1, busy = false;
 
   function pick(ans){
@@ -8737,28 +8864,40 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
     $("#qz-fan").innerHTML = TYPES.map((t,i)=>`<div style="--c:${t.c};--k:${t.k};--x:${pos[i][0]};--r:${pos[i][1]};z-index:${i}"><small>${T[lang].bt}</small><b>${t.name}</b><small>${t.tag[lang]}</small></div>`).join("");
   }
   function renderQ(focus){
-    const q = QS[step], L = T[lang], n = step + 1;
+    const q = QS[step], L = T[lang], n = step + 1, EM = QEM[step];
     $("#qz-pl").textContent = L.prog(n, QS.length);
-    $("#qz-bar").setAttribute("aria-valuenow", n); $("#qz-bar i").style.width = (n / QS.length * 100) + "%";
+    const hx = $("#qz-hexs"); hx.setAttribute("aria-valuenow", n);
+    hx.innerHTML = QS.map((_, k)=>`<span class="qz-hex${k < step ? " done" : k === step ? " now" : ""}">${k < step && answers[k] != null ? QEM[k][answers[k]] : ""}</span>`).join("");
     $("#qz-q").textContent = q[lang];
-    $("#qz-ans").innerHTML = q.a.map((a,i)=>`<button type="button" class="qz-btn qz-a${answers[step]===i ? " sel" : ""}" data-i="${i}"><span class="qz-l" aria-hidden="true">${L.letters[i]}</span><span>${lang==="ar" ? a[2] : a[1]}</span></button>`).join("");
+    $("#qz-ans").classList.remove("picked");
+    $("#qz-ans").innerHTML = q.a.map((a,i)=>`<button type="button" class="qz-btn qz-a${answers[step]===i ? " sel" : ""}" data-i="${i}"><span class="qz-em" aria-hidden="true">${EM[i]}</span><span class="qz-l" aria-hidden="true">${L.letters[i]}</span><span class="qz-at">${lang==="ar" ? a[2] : a[1]}</span></button>`).join("");
+    const w = $("#qz-qwrap"); w.classList.remove("out"); w.style.animation = "none"; w.offsetWidth; w.style.animation = "";
     if(focus) $("#qz-q").focus({preventScroll:true});
   }
+  function deep(c){ return c === "#00ff73" ? "#00a84c" : c === "#00bbf9" ? "#0089b8" : c; }
   function renderResult(focus){
-    const t = TYPES[result], L = T[lang];
-    const rh = $("#qz-rh"); rh.style.setProperty("--rc", t.c === "#00ff73" ? "#00a84c" : t.c === "#00bbf9" ? "#0089b8" : t.c);
-    rh.innerHTML = L.you(t.name);
+    const t = TYPES[result], L = T[lang], rc = deep(t.c), card = $("#qz-card");
+    card.style.setProperty("--rc", rc);
+    $("#qz-you").textContent = lang === "ar" ? "أنت" : "You're";
+    const rh = $("#qz-rh"); rh.innerHTML = t.name.split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(" ");
+    $("#qz-rtag").textContent = BEM[result] + "  " + t.tag[lang];
     $("#qz-rd").textContent = t.d[lang];
     $("#qz-l1").textContent = L.l1; $("#qz-l2").textContent = L.l2; $("#qz-l3").textContent = L.l3;
     $("#qz-ind").innerHTML = t.ind[lang].map(x=>`<span>${x}</span>`).join("");
     $("#qz-vibe").textContent = t.vibe[lang];
     $("#qz-camp").innerHTML = t.camp[lang].map(x=>`<span>${x}</span>`).join("");
-    $("#qz-stat").textContent = "";
+    $("#qz-stat").textContent = ""; $("#qz-sh").hidden = true; $("#qz-share").setAttribute("aria-expanded", "false");
     drawCard();
-    if(focus) rh.focus({preventScroll:true});
+    if(focus){ rh.focus({preventScroll:true}); confetti(); }
   }
+  function confetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; const box = $("#qz-conf"), em = ["🐝","✨","💜","🎉",BEM[result]];
+    box.innerHTML = Array.from({length:34}, ()=>`<i style="left:${Math.random()*100}%;--x:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--d:${(Math.random()*.6).toFixed(2)}s;--t:${(1.8+Math.random()*1.4).toFixed(2)}s;--s:${(16+Math.random()*18).toFixed(0)}px">${em[Math.floor(Math.random()*em.length)]}</i>`).join("");
+    setTimeout(()=>box.innerHTML = "", 3800); }
+  function burst(b){ const r = b.getBoundingClientRect(), pr = b.offsetParent.getBoundingClientRect(); for(let k=0;k<8;k++){ const s = document.createElement("span"); s.className = "qz-burst"; s.textContent = ["🐝","✨","💛","💜"][k%4];
+      const a = Math.PI*2*k/8; s.style.left = (r.left - pr.left + r.width/2) + "px"; s.style.top = (r.top - pr.top + r.height/2) + "px"; s.style.setProperty("--dx", Math.cos(a)*90 + "px"); s.style.setProperty("--dy", Math.sin(a)*70 + "px"); s.style.setProperty("--rot", (Math.random()*180) + "deg");
+      b.offsetParent.appendChild(s); setTimeout(()=>s.remove(), 850); } }
   function render(focus){
-    $("#qz-card").classList.toggle("qz-flat", step === "intro");
+    $("#qz-card").classList.toggle("qz-flat", step === "intro"); $("#qz-card").classList.toggle("qz-done", step === "result");
     if(step === "intro"){ show("intro"); renderIntro(); }
     else if(step === "result"){ show("result"); renderResult(focus); }
     else { show("q"); renderQ(focus); }
@@ -8782,41 +8921,52 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
     const cv = $("#qz-cv"), ctx = cv.getContext("2d"), t = TYPES[result], L = T[lang], ar = lang === "ar";
     const disp = '"GT America Compressed","Alexandria",sans-serif', body = ar ? '"IBM Plex Sans Arabic","Alexandria",sans-serif' : '"GT America","IBM Plex Sans Arabic",sans-serif';
     try{ await Promise.all([`900 100px ${disp}`, `300 100px ${disp}`, `700 40px ${body}`, `500 40px ${body}`, `900 60px "Alexandria"`].map(f=>document.fonts.load(f))); }catch(e){}
-    const W = 1080, H = 1920, P = 90, X = ar ? W - P : P;
+    const W = 1080, H = 1920, P = 84, X = ar ? W - P : P, light = t.k !== "#ffffff";
+    const shade = (hex, f)=>{ const n = parseInt(hex.slice(1),16), c = [n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*f)); return `rgb(${c})`; };
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = t.c; ctx.fillRect(0,0,W,H);
-    /* soft hex pattern */
-    ctx.save(); ctx.globalAlpha = .09; ctx.strokeStyle = t.k; ctx.lineWidth = 6;
-    for(let r=0;r<9;r++) for(let c=0;c<6;c++){ const cx = c*210 + (r%2)*105, cy = r*182 + 60, s = 96; ctx.beginPath();
+    /* background: diagonal gradient + soft blobs + honeycomb */
+    const g = ctx.createLinearGradient(0,0,W,H); g.addColorStop(0, t.c); g.addColorStop(1, shade(t.c, light ? .78 : .62)); ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    [[W*.95,260,420,.22],[W*.05,1250,380,.16]].forEach(([x,y,r,a])=>{ const rg = ctx.createRadialGradient(x,y,0,x,y,r); rg.addColorStop(0,`rgba(255,255,255,${a})`); rg.addColorStop(1,"rgba(255,255,255,0)"); ctx.fillStyle = rg; ctx.fillRect(0,0,W,H); });
+    ctx.save(); ctx.globalAlpha = .08; ctx.strokeStyle = t.k; ctx.lineWidth = 5;
+    for(let r=0;r<10;r++) for(let c=0;c<6;c++){ const cx = c*210 + (r%2)*105, cy = r*182 + 40, s = 96; ctx.beginPath();
       for(let k=0;k<6;k++){ const a = Math.PI/3*k + Math.PI/6; ctx[k?"lineTo":"moveTo"](cx + s*Math.cos(a), cy + s*Math.sin(a)); } ctx.closePath(); ctx.stroke(); }
     ctx.restore();
-    ctx.direction = ar ? "rtl" : "ltr"; ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
-    /* top row: wordmark + pill */
-    ctx.fillStyle = t.k; ctx.font = `900 64px ${disp}`; ctx.direction = "ltr"; ctx.textAlign = ar ? "right" : "left"; ctx.fillText("OG BEES", X, 160);
-    ctx.direction = ar ? "rtl" : "ltr"; ctx.textAlign = "start";
-    ctx.font = `700 34px ${body}`; const pill = ar ? "اختبار النحلة" : "BEE QUIZ"; const pw = ctx.measureText(pill).width + 56;
-    const px = ar ? P : W - P - pw; ctx.fillStyle = t.a; rr(ctx, px, 108, pw, 70, 35); ctx.fill();
-    ctx.fillStyle = t.c; ctx.textAlign = "center"; ctx.fillText(pill, px + pw/2, 156); ctx.textAlign = "start";
-    /* I'm / أنا */
-    ctx.fillStyle = t.k; ctx.font = `${ar ? 900 : 300} ${ar ? 92 : 120}px ${ar ? '"Alexandria",sans-serif' : disp}`; ctx.fillText(ar ? L.im : L.im.toUpperCase(), X, 440);
-    /* type name, one word per line, fit to width (always English, LTR) */
-    ctx.direction = "ltr"; ctx.textAlign = ar ? "right" : "left";
-    const words = t.name.toUpperCase().split(" "); let y = 470;
-    words.forEach((w,i)=>{ let fs = 210; ctx.font = `900 ${fs}px ${disp}`; while(ctx.measureText(w).width > W - 2*P && fs > 80){ fs -= 6; ctx.font = `900 ${fs}px ${disp}`; }
-      y += fs * .9; ctx.fillStyle = i === words.length - 2 ? t.a : t.k; ctx.fillText(w, X, y); });
-    ctx.direction = ar ? "rtl" : "ltr"; ctx.textAlign = "start";
-    /* vibe + campaigns */
-    y += 110; ctx.globalAlpha = .75; ctx.font = `700 34px ${body}`; ctx.fillStyle = t.k; ctx.fillText(L.l2, X, y); ctx.globalAlpha = 1;
-    y += 66; ctx.font = `700 54px ${body}`; ctx.fillText(t.vibe[lang], X, y);
-    y += 90; ctx.globalAlpha = .75; ctx.font = `700 34px ${body}`; ctx.fillText(L.l3, X, y); ctx.globalAlpha = 1;
-    ctx.font = `500 46px ${body}`; t.camp[lang].forEach(c=>{ y += 66; ctx.fillText("✦  " + c, X, y); });
+    ctx.textBaseline = "alphabetic";
+    const LTR = ()=>{ ctx.direction = "ltr"; ctx.textAlign = ar ? "right" : "left"; }, NAT = ()=>{ ctx.direction = ar ? "rtl" : "ltr"; ctx.textAlign = "start"; };
+    /* top row */
+    LTR(); ctx.fillStyle = t.k; ctx.font = `900 60px ${disp}`; ctx.fillText("OG BEES", X, 150);
+    NAT(); ctx.font = `800 32px ${body}`; const pill = ar ? "اختبار النحلة" : "BEE QUIZ"; const pw = ctx.measureText(pill).width + 52, px = ar ? P : W - P - pw;
+    ctx.fillStyle = t.a; rr(ctx, px, 102, pw, 66, 33); ctx.fill(); ctx.fillStyle = (t.a === "#ffffff" || t.a === "#e9ff00") ? "#0f1a19" : "#fff"; ctx.textAlign = "center"; ctx.fillText(pill, px + pw/2, 147);
+    /* emoji badge + match sticker */
+    const bx = ar ? W - P - 120 : P + 120, by = 350;
+    ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.beginPath(); ctx.arc(bx, by, 120, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 6; ctx.setLineDash([16,14]); ctx.beginPath(); ctx.arc(bx, by, 142, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `136px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.fillText(BEM[result], bx, by + 10); ctx.textBaseline = "alphabetic";
+    ctx.save(); ctx.translate(ar ? P + 230 : W - P - 230, 360); ctx.rotate(ar ? .08 : -.08); ctx.font = `900 44px ${ar ? '"Alexandria",sans-serif' : disp}`;
+    const ms = ar ? "تطابق!" : "IT'S A MATCH!", mw = ctx.measureText(ms).width + 64; ctx.fillStyle = "#e9ff00"; rr(ctx, -mw/2, -46, mw, 92, 46); ctx.fill();
+    ctx.fillStyle = "#004a43"; ctx.textAlign = "center"; ctx.fillText(ms, 0, 16); ctx.restore();
+    /* I'm + name */
+    NAT(); ctx.fillStyle = t.k; ctx.font = `${ar ? 800 : 300} ${ar ? 84 : 110}px ${ar ? '"Alexandria",sans-serif' : disp}`; ctx.fillText(ar ? L.im : L.im.toUpperCase(), X, 600);
+    LTR(); const words = t.name.toUpperCase().split(" "); let y = 606;
+    words.forEach((w,i)=>{ let fs = 172; ctx.font = `900 ${fs}px ${disp}`; while(ctx.measureText(w).width > W - 2*P && fs > 80){ fs -= 6; ctx.font = `900 ${fs}px ${disp}`; }
+      y += fs * .88; ctx.fillStyle = i === words.length - 2 ? t.a : t.k; ctx.fillText(w, X, y); });
+    /* tagline pill */
+    NAT(); y += 40; ctx.font = `800 40px ${body}`; const tg = t.tag[lang], tw = ctx.measureText(tg).width + 60, tx0 = ar ? W - P - tw : P;
+    ctx.fillStyle = "#fff"; rr(ctx, tx0, y, tw, 78, 39); ctx.fill(); ctx.fillStyle = deep(t.c); ctx.textAlign = "center"; ctx.fillText(tg, tx0 + tw/2, y + 52); NAT();
+    /* vibe + campaigns panel */
+    const py = y + 118; ctx.font = `700 32px ${body}`; let rows = 1, acc = 0; t.camp[lang].forEach(c=>{ const cw = ctx.measureText(c).width + 56; if(acc + cw > W - 2*P - 80){ rows++; acc = 0; } acc += cw; }); const ph = Math.min(1590 - py, 292 + (rows - 1)*70); ctx.fillStyle = "rgba(255,255,255,.16)"; rr(ctx, P, py, W - 2*P, ph, 36); ctx.fill();
+    const ix = ar ? W - P - 40 : P + 40; ctx.fillStyle = t.k; ctx.globalAlpha = .8; ctx.font = `700 30px ${body}`; ctx.fillText(L.l2, ix, py + 62); ctx.globalAlpha = 1;
+    ctx.font = `800 46px ${body}`; ctx.fillText(t.vibe[lang], ix, py + 122);
+    ctx.globalAlpha = .8; ctx.font = `700 30px ${body}`; ctx.fillText(L.l3, ix, py + 186); ctx.globalAlpha = 1;
+    ctx.font = `700 32px ${body}`; let cx = ix, cy = py + 210;
+    t.camp[lang].forEach(c=>{ const cw = ctx.measureText(c).width + 44; if((ar ? cx - cw < P + 30 : cx + cw > W - P - 30)){ cx = ix; cy += 70; }
+      const rx = ar ? cx - cw : cx; ctx.fillStyle = "#fff"; rr(ctx, rx, cy, cw, 58, 29); ctx.fill(); ctx.fillStyle = "#0f1a19"; ctx.textAlign = "center"; ctx.fillText(c, rx + cw/2, cy + 40); NAT(); cx = ar ? cx - cw - 12 : cx + cw + 12; });
     /* footer card with QR */
-    const fy = H - 360, fh = 270; ctx.fillStyle = "#ffffff"; rr(ctx, P, fy, W - 2*P, fh, 40); ctx.fill();
-    const qs = 190, qx = ar ? P + 40 : W - P - 40 - qs; qrPath(ctx, qx, fy + 40, qs);
-    const tx = ar ? W - P - 44 : P + 44; ctx.fillStyle = "#0f1a19"; ctx.font = `700 44px ${body}`; ctx.fillText(L.find, tx, fy + 108);
-    ctx.font = `500 32px ${body}`; ctx.fillStyle = "#55615f"; ctx.direction = "ltr"; ctx.textAlign = ar ? "right" : "left"; ctx.fillText("ogbees.com/quiz", tx, fy + 164);
-    ctx.font = `500 22px ${body}`; ctx.fillText("[QR link + campaign tracking to be provided]", tx, fy + 210);
-    ctx.direction = ar ? "rtl" : "ltr"; ctx.textAlign = "start";
+    const fy = H - 290, fh = 220; ctx.fillStyle = "#ffffff"; rr(ctx, P, fy, W - 2*P, fh, 40); ctx.fill();
+    const qs = 170, qx = ar ? P + 30 : W - P - 30 - qs; qrPath(ctx, qx, fy + 25, qs);
+    const tx = ar ? W - P - 44 : P + 44; ctx.fillStyle = "#0f1a19"; ctx.font = `800 44px ${body}`; ctx.fillText(L.find + " 🐝", tx, fy + 92);
+    ctx.font = `600 32px ${body}`; ctx.fillStyle = "#6220d9"; LTR(); ctx.fillText("ogbees.com/quiz", tx, fy + 146);
+    ctx.font = `500 22px ${body}`; ctx.fillStyle = "#55615f"; ctx.fillText("[QR link + campaign tracking to be provided]", tx, fy + 190); NAT();
   }
   function cardBlob(){ return new Promise(res=>$("#qz-cv").toBlob(res, "image/png")); }
   function fileName(){ return T[lang].file + "-" + TYPES[result].name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") + ".png"; }
@@ -8828,26 +8978,39 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
   $("#qz-ans").addEventListener("click", e=>{
     const b = e.target.closest(".qz-a"); if(!b || busy) return; busy = true;
     const i = +b.dataset.i; answers[step] = i;
-    $("#qz-ans").querySelectorAll(".qz-a").forEach(x=>x.classList.toggle("sel", x === b));
+    $("#qz-ans").querySelectorAll(".qz-a").forEach(x=>x.classList.toggle("sel", x === b)); $("#qz-ans").classList.add("picked");
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches) burst(b);
+    const hx = $("#qz-hexs").children[step]; if(hx){ hx.className = "qz-hex done"; hx.textContent = QEM[step][i]; }
+    setTimeout(()=>{ $("#qz-qwrap").classList.add("out"); }, 380);
     setTimeout(()=>{ busy = false;
       if(step < QS.length - 1){ step++; render(true); }
       else { answers.length = QS.length; result = pick(answers.map((a,q)=>QS[q].a[a][0])); step = "result"; render(true); top(); }
-    }, 260);
+    }, 660);
   });
-  $("#qz-save").addEventListener("click", async ()=>{ download(await cardBlob()); });
-  $("#qz-share").addEventListener("click", async ()=>{
+  const SHARE_URL = "https://ogbees.com/#quiz";
+  const shareText = ()=>lang === "ar" ? `أنا ${TYPES[result].name} 🐝 أي نوع صانع محتوى أنت؟ اكتشف نوع نحلتك:` : `I'm ${TYPES[result].name} 🐝 What kind of creator are you? Find your Bee type:`;
+  const sh = $("#qz-sh"), shBtn = $("#qz-share");
+  const toggleSh = open=>{ sh.hidden = !open; shBtn.setAttribute("aria-expanded", open); };
+  shBtn.addEventListener("click", async e=>{ e.stopPropagation();
     const blob = await cardBlob(), file = new File([blob], fileName(), {type:"image/png"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:TYPES[result].name}); $("#qz-stat").textContent = T[lang].shared; }
-      catch(err){ if(err && err.name !== "AbortError") download(blob); }
-    } else download(blob);
-  });
-  $("#qz-app").addEventListener("click", ()=>{
-    if(!window.ogbGo){ location.hash = "#creators"; return; }
-    ogbGo("creators", "cr-download");
-    /* the smooth scroller can still hold the shorter quiz page height for a moment and stop early: re-aim once it has measured the new page */
-    [700, 1500].forEach(ms=>setTimeout(()=>{ const t = document.getElementById("cr-download"); if(t && /creators$/.test(location.hash) && Math.abs(t.getBoundingClientRect().top - 90) > 60) ogbScrollTo("cr-download"); }, ms));
-  });
+    $("#qz-shn").hidden = !(navigator.canShare && navigator.canShare({files:[file]}));
+    toggleSh(sh.hidden); });
+  document.addEventListener("click", e=>{ if(!sh.hidden && !e.target.closest(".qz-shw")) toggleSh(false); });
+  addEventListener("keydown", e=>{ if(e.key === "Escape" && !sh.hidden) toggleSh(false); });
+  $("#qz-shn").addEventListener("click", async ()=>{ const blob = await cardBlob(), file = new File([blob], fileName(), {type:"image/png"});
+    try{ await navigator.share({files:[file], title:TYPES[result].name, text:shareText() + " " + SHARE_URL}); $("#qz-stat").textContent = T[lang].shared; toggleSh(false); }catch(err){} });
+  sh.addEventListener("click", async e=>{ const a = e.target.closest("[data-sh]"); if(!a) return; e.preventDefault(); const k = a.dataset.sh, u = encodeURIComponent(SHARE_URL), tx = encodeURIComponent(shareText());
+    const links = {wa:`https://wa.me/?text=${tx}%20${u}`, x:`https://twitter.com/intent/tweet?text=${tx}&url=${u}`, fb:`https://www.facebook.com/sharer/sharer.php?u=${u}`, tg:`https://t.me/share/url?url=${u}&text=${tx}`, li:`https://www.linkedin.com/sharing/share-offsite/?url=${u}`};
+    if(links[k]){ open(links[k], "_blank", "noopener,width=640,height=640"); toggleSh(false); return; }
+    if(k === "copy"){ try{ await navigator.clipboard.writeText(shareText() + " " + SHARE_URL); $("#qz-stat").textContent = lang === "ar" ? "تم نسخ الرابط." : "Link copied."; }catch(err){ $("#qz-stat").textContent = SHARE_URL; } toggleSh(false); return; }
+    if(k === "story"){ download(await cardBlob()); $("#qz-stat").textContent = lang === "ar" ? "تم حفظ البطاقة. أضفها إلى قصتك على Instagram أو TikTok أو Snapchat." : "Card saved. Add it to your story on Instagram, TikTok or Snapchat."; toggleSh(false); } });
+  $("#qz-save").addEventListener("click", async ()=>{ download(await cardBlob()); });
+  /* answer keys A-D / 1-4 */
+  addEventListener("keydown", e=>{ if(root.hidden || typeof step !== "number" || e.metaKey || e.ctrlKey || e.altKey) return; const k = "abcd".indexOf(e.key.toLowerCase()), n = "1234".indexOf(e.key), i = k >= 0 ? k : n;
+    if(i >= 0){ const b = $("#qz-ans").querySelectorAll(".qz-a")[i]; b && b.click(); } });
+  /* story card tilts with the pointer */
+  const cvw = $("#qz-cvw"); if(matchMedia("(hover:hover) and (pointer:fine)").matches) { cvw.addEventListener("pointermove", e=>{ const r = cvw.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; const c = $("#qz-cv"); c.style.setProperty("--ry", (x*16).toFixed(1) + "deg"); c.style.setProperty("--rx", (-y*12).toFixed(1) + "deg"); });
+    cvw.addEventListener("pointerleave", ()=>{ const c = $("#qz-cv"); c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg"); }); }
   $("#qz-retake").addEventListener("click", ()=>{ answers = []; result = -1; step = "intro"; render(true); top(); });
 
 
@@ -8867,6 +9030,108 @@ html[dir="rtl"] .qz-btn .vs-ar{display:inline-block;transform:scaleX(-1)}
 })();</script>
 </div>
 
+<style>
+/* ===== Legal pages: Privacy & Cancellation, Terms of Service (prefix lg-) ===== */
+.lg-v{background:#f9f7f4}
+.lg-hero{position:relative;padding:max(130px,9.6vw) 0 clamp(40px,4vw,64px);background:radial-gradient(60% 80% at 85% 0%,rgba(226,110,229,.28),transparent 70%),linear-gradient(180deg,#f9f7f4 0%,var(--lilac) 100%);overflow:hidden}
+.lg-hero::after{content:"";position:absolute;right:-6%;top:12%;width:clamp(220px,28vw,420px);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(98,32,217,.18);pointer-events:none}
+.lg-hero-in{position:relative;z-index:1}
+.lg-h1{margin:16px 0 0;font-size:clamp(56px,8vw,140px);line-height:.86;color:var(--violet-deep)}
+.lg-h1 b{display:block}.lg-h1 i{display:block;color:var(--violet)}
+html[lang="ar"] .lg-h1{font-size:clamp(38px,5vw,84px);line-height:1.25}
+.lg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(20px,2.4vw,32px)}
+.lg-chip{display:inline-flex;align-items:center;padding:8px 13px 7px;border-radius:999px;background:#fff;color:var(--violet-deep);font-weight:700;font-size:13px;box-shadow:0 8px 20px -14px rgba(73,16,139,.5)}
+.lg-chip.lm{background:var(--chartreuse);color:var(--jungle);box-shadow:none}
+.lg-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lg-jump a{display:inline-flex;align-items:center;gap:10px;padding:12px 18px 11px;border-radius:999px;background:var(--violet-deep);color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:background .25s,transform .3s var(--spring)}
+.lg-jump a:nth-child(2){background:#fff;color:var(--violet-deep)}
+.lg-jump a:hover{transform:translateY(-2px);background:var(--violet);color:#fff}
+.lg-jump small{font-family:var(--f-mono);font-size:11px;padding:3px 7px 2px;border-radius:6px;background:var(--chartreuse);color:var(--jungle)}
+
+.lg-body{padding:clamp(40px,5vw,80px) 0 clamp(72px,8vw,130px)}
+.lg-g{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.lg-toc{position:sticky;top:110px}
+.lg-toc-in{display:grid;gap:18px}
+.lg-toct{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+html[lang="ar"] .lg-toct{text-transform:none;letter-spacing:0;font-size:13px}
+.lg-tocg{display:grid;gap:6px}
+.lg-toch{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;color:var(--violet-deep);text-decoration:none}
+html[lang="ar"] .lg-toch{font-family:"Alexandria",sans-serif;text-transform:none;font-size:18px}
+.lg-tocg ol{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px;border-inline-start:2px solid rgba(73,16,139,.12)}
+.lg-tocg ol a{display:flex;gap:10px;padding:6px 12px;margin-inline-start:-2px;border-inline-start:2px solid transparent;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;line-height:1.3;transition:color .2s,border-color .2s,background .2s}
+.lg-tocg ol a span:first-child{font-family:var(--f-mono);font-size:11px;padding-top:2px;opacity:.7}
+.lg-tocg ol a:hover{color:var(--violet)}
+.lg-tocg ol a.on{color:var(--violet-deep);border-color:var(--violet);background:rgba(98,32,217,.06)}
+.lg-ask{padding:18px;border-radius:18px;background:var(--violet-deep);color:#fff}
+.lg-ask b{display:block;font-size:16px}
+.lg-ask p{margin:6px 0 10px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.8)}
+.lg-ask a{color:var(--chartreuse);font-weight:700;font-size:14px}
+.lg-other{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:14px 16px;border-radius:16px;background:#fff;text-decoration:none;color:var(--violet-deep);box-shadow:0 10px 24px -18px rgba(73,16,139,.5);transition:transform .3s var(--spring)}
+.lg-other small{grid-column:1;font-size:11px;color:var(--muted);font-weight:700}
+.lg-other b{grid-column:1;font-size:15px}
+.lg-other span{grid-row:1/3;grid-column:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--chartreuse);color:var(--jungle);font-weight:900}
+html[dir="rtl"] .lg-other span{transform:scaleX(-1)}
+.lg-other:hover{transform:translateY(-3px)}
+
+.lg-doc{display:grid;gap:14px;min-width:0}
+.lg-dochd{padding:4px 0 14px;scroll-margin-top:110px}
+.lg-dochd+.lg-sec{margin-top:4px}
+.lg-sec+.lg-dochd{margin-top:clamp(44px,5vw,80px);padding-top:clamp(28px,3vw,44px);border-top:2px dashed rgba(73,16,139,.18)}
+.lg-dochd h2{margin:0;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,5vw,84px);line-height:.9;color:var(--violet-deep)}
+html[lang="ar"] .lg-dochd h2{font-family:"Alexandria",sans-serif;text-transform:none;font-size:clamp(30px,3vw,48px);line-height:1.3}
+.lg-upd{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 12px 6px;border-radius:10px;background:#fff;font-size:13px;font-weight:600;color:var(--muted)}
+.lg-upd i{width:8px;height:8px;border-radius:50%;background:var(--guppie);box-shadow:0 0 0 3px rgba(0,255,115,.25)}
+.lg-lead{margin:14px 0 0;max-width:46em;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ink);font-weight:500}
+.lg-sec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,26px);padding:clamp(20px,2.4vw,32px);border-radius:22px;background:#fff;box-shadow:0 1px 0 rgba(15,26,25,.05);scroll-margin-top:110px;transition:box-shadow .3s,transform .3s}
+.lg-sec:hover{box-shadow:0 20px 40px -30px rgba(73,16,139,.5)}
+.lg-n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--lilac);color:var(--violet-deep);font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:22px}
+.lg-sb{min-width:0}
+.lg-sb h3{margin:8px 0 12px;font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(24px,2vw,32px);line-height:1;color:var(--violet-deep)}
+html[lang="ar"] .lg-sb h3{font-family:"Alexandria",sans-serif;text-transform:none;font-size:clamp(19px,1.5vw,23px);line-height:1.4;margin-top:6px}
+.lg-sb p{margin:0 0 10px;font-size:16px;line-height:1.65;color:var(--ink);max-width:52em}
+.lg-sb>*:last-child{margin-bottom:0}
+.lg-ul{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:9px}
+.lg-ul li,.lg-tkc li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5}
+.lg-sb svg{flex:none;width:20px;height:20px;margin-top:2px;padding:4px;border-radius:50%;background:var(--violet);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lg-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.lg-kvi{padding:14px;border-radius:14px;background:var(--alice)}
+.lg-kvi b{display:block;font-size:14px;color:var(--violet-deep);margin-bottom:4px}
+.lg-kvi p{margin:0;font-size:14px;line-height:1.5}
+.lg-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.lg-fact{display:flex;align-items:baseline;gap:8px;padding:10px 14px 9px;border-radius:14px;background:var(--chartreuse);color:var(--jungle);font-weight:700;font-size:14px}
+.lg-fact b{font-family:"GT America Compressed","Alexandria",sans-serif;font-weight:900;font-size:30px;line-height:.9}
+.lg-tkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.lg-tkc{padding:16px;border-radius:16px;background:var(--alice)}
+.lg-tkc.lg-no{background:#fff0f4}
+.lg-tkc h4{margin:0 0 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--violet-deep)}
+html[lang="ar"] .lg-tkc h4{text-transform:none;letter-spacing:0;font-size:14px}
+.lg-tkc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lg-tkc li{font-size:14px}
+.lg-tkc.lg-no svg{background:var(--pink)}
+.lg-tkc.lg-no h4{color:#a3003a}
+.lg-note{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#eaffd0;color:var(--jungle);font-weight:700}
+.lg-note svg{background:var(--jungle)!important}
+.lg-a{color:var(--violet);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lg-cts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.lg-ct{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:16px;background:var(--alice);color:var(--ink);text-decoration:none;transition:background .25s,transform .3s var(--spring)}
+.lg-ct:hover{background:var(--lilac);transform:translateY(-2px)}
+.lg-ct i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--violet)}
+.lg-ct i svg{width:20px;height:20px;margin:0;padding:0;background:none;stroke:#fff;stroke-width:2;fill:none}
+.lg-ct small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.lg-ct b{display:block;font-size:15px;color:var(--violet-deep)}
+@media (max-width:1000px){.lg-g{grid-template-columns:1fr}.lg-toc{position:static}.lg-tocg ol{display:none}.lg-toc-in{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.lg-toct{grid-column:1/-1}}
+@media (max-width:760px){.lg-kv,.lg-tkgrid{grid-template-columns:1fr}.lg-sec{grid-template-columns:1fr}.lg-n{width:40px;height:40px;font-size:19px}}
+/* round 2: no yellow in the hero, small stickers, weight-hover headline */
+.lg-chip.lm{background:var(--violet-deep);color:#fff}
+.lg-jump small{background:rgba(255,255,255,.2);color:#fff}
+.lg-jump a:nth-child(2) small{background:var(--lilac);color:var(--violet-deep)}
+.lg-hero::after{display:none}
+.lg-stk{position:absolute;inset:0;z-index:2;pointer-events:none}
+.lg-stk>*{pointer-events:auto}
+.lg-h1 .wt{--wd:62}
+@media (max-width:900px){.lg-stk{display:none}}
+</style>
+<script>window.__arx = Object.assign(window.__arx || {}, {"lg.lab": "قانوني", "lg.pv.h": "<b>الخصوصية</b> <i>وسياسة الإلغاء</i>", "lg.oth.terms": "شروط الخدمة", "lg.also": "اقرأ أيضًا", "lg.toc": "المحتويات", "lg.q.h": "لديك سؤال؟", "lg.q.p": "فريقنا يرد على أسئلتك حول الخصوصية والشروط والإلغاء.", "lg.pp.name": "سياسة الخصوصية", "lg.pp.upd": "آخر تحديث: 1 مارس 2025", "lg.pp.in0": "تلتزم OG BEES بحماية خصوصيتك. توضّح سياسة الخصوصية هذه كيف نجمع معلوماتك الشخصية ونستخدمها ونفصح عنها. باستخدامك موقعنا https://ogbees.com والنطاقات الفرعية التابعة له، فإنك توافق على سياسة الخصوصية هذه وعلى شروط الخدمة الخاصة بنا.", "lg.pp.1.t": "المعلومات التي نجمعها", "lg.pp.1.1": "نجمع المعلومات الشخصية عند زيارتك لموقعنا، أو تواصلك معنا، أو حجزك اجتماعًا، أو ردّك على الاستبيانات، أو إجرائك مدفوعات عبر الإنترنت. وقد تشمل:", "lg.pp.1.2.0.k": "البيانات الشخصية", "lg.pp.1.2.0.v": "الاسم، واسم المستخدم، ورقم الهاتف، والبريد الإلكتروني، والمسمى الوظيفي، والعمر.", "lg.pp.1.2.1.k": "بيانات الفوترة", "lg.pp.1.2.1.v": "عنوان الفوترة، وبيانات بطاقة الخصم أو الائتمان.", "lg.pp.1.2.2.k": "البيانات التقنية", "lg.pp.1.2.2.v": "عنوان IP، ونوع الجهاز، ونوع المتصفح.", "lg.pp.2.t": "كيف نستخدم معلوماتك", "lg.pp.2.1": "نستخدم المعلومات التي نجمعها من أجل:", "lg.pp.2.2.0": "تخصيص تجربتك وتحسين خدمة العملاء.", "lg.pp.2.2.1": "إتمام المعاملات وإدارة طلبات الخدمة.", "lg.pp.2.2.2": "إرسال التحديثات المهمة أو العروض أو النشرات البريدية.", "lg.pp.2.2.3": "إجراء الاستبيانات وتطوير منصتنا.", "lg.pp.3.t": "التواصل عبر البريد الإلكتروني", "lg.pp.3.1": "بإرسالك بريدك الإلكتروني، فإنك توافق على تلقي رسائل منا، بما في ذلك المحتوى الترويجي. ويمكنك إلغاء الاشتراك في أي وقت.", "lg.pp.4.t": "أمان البيانات", "lg.pp.4.1": "نتخذ تدابير معقولة لحماية بياناتك الشخصية، ومع ذلك لا يوجد نظام آمن بنسبة 100%. وإذا اقتضى القانون ذلك، يكون سوء السلوك المتعمَّد هو معيار الالتزام.", "lg.pp.5.t": "مزوّدو الخدمات من الأطراف الثالثة", "lg.pp.5.1": "قد نشارك بياناتك مع شركاء موثوقين لتشغيل الموقع ومعالجة المدفوعات وتقديم الخدمات.", "lg.pp.6.t": "القانون الحاكم", "lg.pp.6.1": "تخضع سياسة الخصوصية هذه لقوانين جمهورية مصر العربية.", "lg.pp.7.t": "سياسة ملفات تعريف الارتباط", "lg.pp.7.1": "نستخدم ملفات تعريف الارتباط (الكوكيز) لتحسين تجربتك وتتبّع استخدام الموقع وتخصيص المحتوى. ويمكنك تعطيلها من إعدادات متصفحك.", "lg.pp.8.t": "أمان المدفوعات", "lg.pp.8.1": "تُحفظ جميع بيانات الدفع بشكل آمن ومحمي بالتشفير.", "lg.pp.9.t": "تحديثات سياسة الخصوصية", "lg.pp.9.1": "قد نحدّث هذه السياسة من وقت لآخر، وسننشر أي تغييرات هنا.", "lg.pp.10.t": "تواصل معنا", "lg.pp.10.1": "لأي استفسار، تواصل معنا عبر:", "lg.ct.email": "البريد الإلكتروني", "lg.ct.email2": "البريد الإلكتروني", "lg.ct.form": "نموذج التواصل", "lg.cp.name": "سياسة الإلغاء", "lg.cp.in0": "نتفهّم أن الخطط قد تتغيّر. فيما يلي سياسة الإلغاء الخاصة بنا، حرصًا على الوضوح والعدالة.", "lg.cp.1.t": "الإلغاء من جانب العميل", "lg.cp.1.1.0": "لإلغاء خدمة، أرسل طلبًا مكتوبًا عبر البريد الإلكتروني قبل تاريخ البدء بـ 10 أيام على الأقل.", "lg.cp.1.1.1": "قد يترتب على الإلغاء بعد هذه المدة رسوم إلغاء بنسبة 50% من إجمالي تكلفة الخدمة.", "lg.cp.1.2.0": "أيام إشعار كتابي", "lg.cp.1.2.1": "رسوم بعدها", "lg.cp.2.t": "الإلغاء من جانب OG Bees", "lg.cp.2.1.0": "نحتفظ بالحق في إلغاء الخدمات إذا تجاوز تأخر العميل 10 أيام بسبب عدم الرد أو نقص المعلومات.", "lg.cp.2.1.1": "إذا كانت المنتجات التي يقدّمها العميل غير مناسبة للمشروع، يجوز لنا إلغاء الخدمة.", "lg.cp.2.1.2": "لا تُرَد أي مبالغ مقابل العمل المنجز أو الوقت المستغرق في المشروع.", "lg.cp.3.t": "العربون غير القابل للاسترداد", "lg.cp.3.1": "تتطلب بعض الخدمات عربونًا غير قابل للاسترداد لتأكيد الحجز، ولا يُرَد هذا العربون ما لم يُنص على خلاف ذلك في الاتفاقية.", "lg.cp.4.t": "استرداد المبالغ", "lg.cp.4.1.0": "تتم معالجة المبالغ المستردة، إن وُجدت، خلال 14 يوم عمل من تأكيد الإلغاء.", "lg.cp.4.1.1": "لاستفسارات الاسترداد، تواصل معنا عبر support@ogbees.com.", "lg.cp.4.2.0": "يوم عمل للمعالجة", "lg.c.law": "تخضع لقوانين مصر", "lg.c.ts": "حُدّثت في 22 أبريل 2026", "lg.ts.h": "<b>شروط</b> <i>الخدمة</i>", "lg.oth.privacy": "سياسة الخصوصية والإلغاء", "lg.ts.name": "شروط الخدمة", "lg.ts.upd": "آخر تحديث: 22 أبريل 2026", "lg.ts.in0": "مرحبًا بك في OG BEES. تنظّم شروط الخدمة هذه (“الشروط”) وصولك إلى منصتنا واستخدامك لها، بما في ذلك موقعنا https://ogbees.com وأي تطبيقات أو خدمات أو نطاقات فرعية مرتبطة به (ويُشار إليها مجتمعةً بـ “المنصة”).", "lg.ts.in1": "باستخدامك OG BEES فإنك توافق على هذه الشروط. وإذا لم توافق عليها، يُرجى عدم استخدام المنصة.", "lg.ts.1.t": "استخدام المنصة", "lg.ts.1.1": "توفّر OG BEES منصة تربط صنّاع المحتوى بالعلامات التجارية للتعاون والتحليلات وإدارة الحملات.", "lg.ts.1.2.0": "تقديم معلومات دقيقة وكاملة", "lg.ts.1.2.1": "استخدام المنصة وفقًا لجميع القوانين المعمول بها", "lg.ts.1.2.2": "عدم إساءة الاستخدام أو محاولة الوصول غير المصرّح به", "lg.ts.2.t": "تسجيل الحساب", "lg.ts.2.1": "لاستخدام بعض الميزات، يجب عليك إنشاء حساب.", "lg.ts.2.2.0": "الحفاظ على سرية الحساب", "lg.ts.2.2.1": "تتحمّل مسؤولية جميع الأنشطة التي تتم من خلال حسابك", "lg.ts.2.2.2": "تقديم بيانات دقيقة ومحدّثة", "lg.ts.3.t": "الربط مع TikTok واستخدام البيانات", "lg.ts.3.1": "تتيح OG BEES للمستخدمين ربط حساباتهم على TikTok للتحقق والتحليلات.", "lg.ts.3.2.0.h": "البيانات التي نصل إليها", "lg.ts.3.2.0.0": "معلومات الملف الأساسية (الاسم المعروض، والصورة الرمزية، وopen_id)", "lg.ts.3.2.0.1": "الإحصاءات العامة (المتابعون، والإعجابات، وعدد الفيديوهات)", "lg.ts.3.2.0.2": "أداء الفيديوهات (المشاهدات، والإعجابات، والتعليقات، والمشاركات)", "lg.ts.3.2.1.h": "الغرض من الاستخدام", "lg.ts.3.2.1.0": "التحقق من ملكية الحساب", "lg.ts.3.2.1.1": "تحليل الأداء", "lg.ts.3.2.1.2": "تصنيف صنّاع المحتوى وترتيبهم", "lg.ts.3.2.1.3": "مطابقة صنّاع المحتوى مع العلامات التجارية", "lg.ts.3.2.2.h": "القيود", "lg.ts.3.2.2.0": "لا ننشر أي محتوى نيابةً عنك", "lg.ts.3.2.2.1": "لا نعدّل أي محتوى ولا نحذفه", "lg.ts.3.2.2.2": "لا نصل إلى البيانات الخاصة أو الرسائل", "lg.ts.3.2.2.3": "كل الوصول للقراءة فقط", "lg.ts.3.3": "الامتثال: نلتزم بسياسات المطوّرين الخاصة بـ TikTok.", "lg.ts.4.t": "الملكية الفكرية", "lg.ts.4.1": "جميع المحتويات والمواد مملوكة لـ OG BEES أو للجهات المرخِّصة لها.", "lg.ts.5.t": "المدفوعات والخدمات", "lg.ts.5.1.0": "سيتم إبلاغك بالأسعار بوضوح", "lg.ts.6.t": "سياسة الإلغاء والاسترداد", "lg.ts.6.1.a": "تخضع جميع حالات الإلغاء لـ ", "lg.ts.6.1.l": "سياسة الإلغاء", "lg.ts.7.t": "حدود المسؤولية", "lg.ts.7.1.0": "لسنا مسؤولين عن الأضرار غير المباشرة", "lg.ts.7.1.1": "لا نتحمّل مسؤولية فقدان البيانات أو الإيرادات", "lg.ts.8.t": "خدمات الأطراف الثالثة", "lg.ts.8.1": "نتكامل مع خدمات مثل TikTok.", "lg.ts.8.2.0": "لسنا مسؤولين عن توفّر خدمات الأطراف الثالثة", "lg.ts.8.2.1": "قد تتغيّر واجهات البرمجة (APIs) أو السياسات", "lg.ts.9.t": "إنهاء الخدمة", "lg.ts.9.1.0": "يجوز لنا تعليق الحسابات المخالفة للشروط", "lg.ts.9.1.1": "يجوز لنا إلغاء الوصول في أي وقت", "lg.ts.10.t": "القانون الحاكم", "lg.ts.10.1": "تخضع هذه الشروط لقوانين جمهورية مصر العربية.", "lg.ts.11.t": "التحديثات", "lg.ts.11.1": "يجوز لنا تحديث هذه الشروط في أي وقت.", "lg.ts.12.t": "تواصل معنا", "lg.ct.web": "الموقع الإلكتروني"});</script>
 <div class="view" data-view="soon" hidden>
   <section class="wrap soon">
     <span class="lab" data-t="soon.eyebrow">In the next build</span>
