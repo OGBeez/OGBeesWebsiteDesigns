@@ -1929,6 +1929,8 @@ html[lang="ar"] .cap.pin .cap-d{font-size:clamp(20px,1.8vw,28px);line-height:1.6
 .hd-ctas .hd-btn{flex-shrink:0}
 .hd-btn .hd-chev{margin-left:8px;transition:transform .3s var(--ease)}
 .hd-dd{position:relative}
+/* invisible bridge over the gap between the button and its menu, so moving the cursor down keeps it open */
+.hd-menu::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px}
 .hd-menu{position:absolute;top:calc(100% + 12px);left:50%;width:360px;transform:translate(-50%,-8px) scale(.97);opacity:0;pointer-events:none;background:#fff;border-radius:16px;padding:8px;box-shadow:0 24px 48px -12px rgba(12,17,29,.35);transition:opacity .25s,transform .35s var(--ease);z-index:20;text-align:left}
 .hd-ctas{display:flex;gap:16px;justify-content:center}
 .hd-avs{display:flex}
@@ -9934,7 +9936,7 @@ addEventListener("resize", ()=>measureWeight(250)); document.fonts && document.f
   const close = x=>{ x.classList.remove("hd-open","open"); x.querySelector("button").setAttribute("aria-expanded", "false"); };
   dds.forEach(dd=>{ const b = dd.querySelector("button");
     b.addEventListener("click", e=>{ e.stopPropagation(); const o = fine || !dd.classList.contains("hd-open"); dds.forEach(close); if(o){ dd.classList.add("hd-open","open"); b.setAttribute("aria-expanded", "true"); } });
-    if(fine){ dd.addEventListener("mouseenter", ()=>{ dds.forEach(close); dd.classList.add("hd-open","open"); b.setAttribute("aria-expanded", "true"); }); dd.addEventListener("mouseleave", ()=>close(dd)); }
+    if(fine){ let tm; dd.addEventListener("mouseenter", ()=>{ clearTimeout(tm); dds.forEach(close); dd.classList.add("hd-open","open"); b.setAttribute("aria-expanded", "true"); }); dd.addEventListener("mouseleave", ()=>{ clearTimeout(tm); tm = setTimeout(()=>close(dd), 220); }); }
     dd.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>close(dd))); });
   document.addEventListener("click", ()=>dds.forEach(close)); addEventListener("keydown", e=>{ if(e.key === "Escape") dds.forEach(close); }); })();
 /* header nav menus (fondation.canadiens.com top bar): hover a link that has a menu -> the white card grows with its links; leaving the card closes it */
