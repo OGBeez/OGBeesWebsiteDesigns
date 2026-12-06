@@ -1978,6 +1978,8 @@ html[lang="ar"] .btn>span,html[lang="ar"] .sbtn>span{padding:12px 16px 10px!impo
 /* ===== header nav = fondation.canadiens.com top bar (owner, 24 Nov), desktop only. Measured: white card 55px tall, radius 13.5, padding 0 14 0 25, gap 25,
    links 16px / 500; hovering a link with a menu grows the card down to show its links (26px) and a small link at the bottom; the other links fade, the open one is underlined ===== */
 .nv-panel{display:none}
+/* mega menu turned off (owner, 6 Dec): links only */
+.hdr .nav .nv-panel{display:none!important}
 @media (min-width:1121px){
   .hdr-in{align-items:start}
   .hdr-in>.logo,.hdr-r{min-height:55px;display:flex;align-items:center}
@@ -9959,7 +9961,7 @@ addEventListener("resize", ()=>measureWeight(250)); document.fonts && document.f
     dd.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>close(dd))); });
   document.addEventListener("click", ()=>dds.forEach(close)); addEventListener("keydown", e=>{ if(e.key === "Escape") dds.forEach(close); }); })();
 /* header nav menus (fondation.canadiens.com top bar): hover a link that has a menu -> the white card grows with its links; leaving the card closes it */
-(function(){ const nav = document.getElementById("nav"); if(!nav) return; const desk = matchMedia("(min-width:1121px)"), panel = nav.querySelector(".nv-panel"); let t = 0;
+(function(){ return; /* owner, 6 Dec: plain header links, no mega menu */ const nav = document.getElementById("nav"); if(!nav) return; const desk = matchMedia("(min-width:1121px)"), panel = nav.querySelector(".nv-panel"); let t = 0;
   const close = ()=>{ nav.classList.remove("nv-open"); nav.querySelectorAll("a.nv-on").forEach(a=>a.classList.remove("nv-on")); panel.setAttribute("aria-hidden", "true"); };
   const open = a=>{ clearTimeout(t); const k = a.dataset.sub; nav.querySelectorAll(".nv-g").forEach(g=>g.classList.toggle("on", g.dataset.g === k)); nav.querySelectorAll("a[data-sub]").forEach(x=>x.classList.toggle("nv-on", x === a)); nav.classList.add("nv-open"); panel.setAttribute("aria-hidden", "false"); };
   nav.querySelectorAll(":scope > a").forEach(a=>a.addEventListener("mouseenter", ()=>{ if(!desk.matches) return; a.dataset.sub ? open(a) : (t = setTimeout(close, 120)); }));
