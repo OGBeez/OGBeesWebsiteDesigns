@@ -3397,6 +3397,7 @@ html[lang="ar"] .cr-st b,html[lang="ar"] .cr-pop-bq b{font-family:"Alexandria",s
 .cr-t-qz:hover .cr-tl-bees i{transform:translateY(-4px) rotate(-8deg)}
 .cr-t-qz:hover .cr-tl-bees i:nth-child(2){transition-delay:.04s}.cr-t-qz:hover .cr-tl-bees i:nth-child(3){transition-delay:.08s}.cr-t-qz:hover .cr-tl-bees i:nth-child(4){transition-delay:.12s}
 .cr-ctas .cr-dd-qz>.hd-btn{cursor:pointer}
+.cr-gp .cr-ctas .cr-faqbtn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
 [data-view="creators"] .cr-hero.cr-gph{padding-top:0}
 .cr-gp{background:var(--guppie);color:var(--violet-deep);padding:max(112px,8.4vw) 0 clamp(64px,7vw,112px);margin-bottom:clamp(36px,4vw,64px);min-height:min(100svh,980px);display:flex;align-items:center}
 .cr-gp>.wrap{width:100%}
@@ -7870,7 +7871,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 "cr.st1.q":"[اقتباس قصير عن أول حملة مع OG Bees وما الذي تغيّر بعدها.]","cr.st2.q":"[اقتباس قصير عن الدفع في الموعد والعمل مع علامات يحبها.]","cr.st3.q":"[اقتباس قصير عن الملاحظات التي حسّنت فيديوهاتها.]",
 "cr.st.n":"[اسم صانع المحتوى]","cr.st1.m":"جمال · القاهرة","cr.st2.m":"طعام · الإسكندرية","cr.st3.m":"لايف ستايل · الجيزة","cr.st.c":"[N] حملة",
 "cr.st.note":"نموذج تصميم: لا نعرض إلا صنّاع المحتوى الذين وافقوا على الظهور.",
-"cr.fq.h1":"أسئلة","cr.fq.h2":"صنّاع المحتوى","cr.fq.p":"لم تجد إجابتك؟ تواصل مع فريق صنّاع المحتوى وسنرد عليك.","cr.fq.go":"تواصل معنا",
+"cr.fq.h1":"أسئلة","cr.fq.h2":"صنّاع المحتوى","cr.fq.p":"لم تجد إجابتك؟ تواصل مع فريق صنّاع المحتوى وسنرد عليك.","cr.fq.go":"تواصل معنا","cr.cta.faq":"أسئلة صنّاع المحتوى",
 "cr.fq0":"هل أحتاج عددًا كبيرًا من المتابعين؟","cr.fa0":"لا. في حملات UGC تهمّنا جودة الفيديو وأسلوبك أكثر من عدد المتابعين. بعض حملات Activation تطلب حدًا أدنى، ويظهر ذلك في البريف.",
 "cr.fq1":"هل الانضمام مجاني؟","cr.fa1":"نعم. التحميل والتسجيل والتقديم على الحملات مجانية تمامًا.",
 "cr.fq2":"كيف أستلم مستحقاتي؟","cr.fa2":"تُدفع المستحقات بعد اعتماد الفيديو في الموعد المذكور في الحملة، وتتابع حالة الدفع من التطبيق. [طرق الدفع تؤكدها الإدارة المالية.]",
@@ -7894,6 +7895,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
         <div class="hd-menu cr-menu cr-menu-qz" role="menu">
           <a class="hd-tile cr-tile cr-t-qz" role="menuitem" href="#quiz" data-route="quiz"><span class="hd-tl-top"><span class="cr-tl-bees" aria-hidden="true"><i style="--c:var(--violet)">🎬</i><i style="--c:var(--pink)">⚡</i><i style="--c:var(--sky)">🔍</i><i style="--c:var(--guppie)">☕</i></span><span class="hd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><small class="cr-tl-q" data-t="cr.t.qzs">Not sure what kind of creator you are?</small><b data-t="cr.t.qzh">Find your Bee type</b><small><span class="hd-pill" data-t="cr.t.qzp">5 quick questions</span></small></a>
         </div></div>
+      <a class="hd-btn hd-white cr-faqbtn" href="#creators" onclick="if(window.ogbScrollTo){ogbScrollTo('cr-faq');return false}" data-t="cr.cta.faq">Creator FAQ</a>
     </div>
     <p class="mono terms" data-t="cr.terms">1,000+ creators · Egypt &amp; MENA · Paid on time</p>
   </div>
@@ -8104,7 +8106,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 </section>
 
 <!-- 9. CREATOR FAQ -->
-<section class="sec fq2 cr-faq">
+<section class="sec fq2 cr-faq" id="cr-faq">
   <div class="wrap fq2-w">
     <div class="fq2-l"><span class="lab" data-t="f.eyebrow">FAQ</span><h2 class="fq2-h"><b data-t="cr.fq.h1">Creator</b> <i data-t="cr.fq.h2">Questions</i></h2>
       <p class="fq2-p" data-t="cr.fq.p">Didn't find your answer? Contact the creator team and we'll get back to you.</p>
