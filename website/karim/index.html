@@ -4174,7 +4174,7 @@ html[lang="ar"] .cr-qzs .cr-qz2-l .cr-h2{font-family:"Alexandria",sans-serif;fon
 .cr-qzs .cr-qz2 .cr-qz-meta span{font:500 13px/1 var(--f-body);color:var(--muted)!important;padding:0 10px}
 .cr-qzs .cr-qz2 .cr-qz-meta span:first-child{padding-inline-start:0}
 @media (max-width:900px){.cr-qzs .cr-qz2-l .cr-h2{font-size:min(11.2vw,46px)!important;line-height:.9}.cr-qzs .cr-qz2 .cr-qz-meta span{font-size:12px;padding:0 7px}}
-.cr-faq button.btn{border:0;font:inherit;cursor:pointer}
+.cr-faq :is(button,a).btn{border:0;font:inherit;cursor:pointer}
 /* Missing out section: FOMO + download */
 .mo-card{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--lilac);border-radius:20px;padding:clamp(28px,4.5vw,72px);overflow:hidden}
 .mo-l .cr-h2{margin:14px 0 0}
@@ -7870,7 +7870,7 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 "cr.st1.q":"[اقتباس قصير عن أول حملة مع OG Bees وما الذي تغيّر بعدها.]","cr.st2.q":"[اقتباس قصير عن الدفع في الموعد والعمل مع علامات يحبها.]","cr.st3.q":"[اقتباس قصير عن الملاحظات التي حسّنت فيديوهاتها.]",
 "cr.st.n":"[اسم صانع المحتوى]","cr.st1.m":"جمال · القاهرة","cr.st2.m":"طعام · الإسكندرية","cr.st3.m":"لايف ستايل · الجيزة","cr.st.c":"[N] حملة",
 "cr.st.note":"نموذج تصميم: لا نعرض إلا صنّاع المحتوى الذين وافقوا على الظهور.",
-"cr.fq.h1":"أسئلة","cr.fq.h2":"صنّاع المحتوى","cr.fq.p":"لم تجد إجابتك؟ حمّل التطبيق وتواصل مع فريق صنّاع المحتوى من داخله.",
+"cr.fq.h1":"أسئلة","cr.fq.h2":"صنّاع المحتوى","cr.fq.p":"لم تجد إجابتك؟ تواصل مع فريق صنّاع المحتوى وسنرد عليك.","cr.fq.go":"تواصل معنا",
 "cr.fq0":"هل أحتاج عددًا كبيرًا من المتابعين؟","cr.fa0":"لا. في حملات UGC تهمّنا جودة الفيديو وأسلوبك أكثر من عدد المتابعين. بعض حملات Activation تطلب حدًا أدنى، ويظهر ذلك في البريف.",
 "cr.fq1":"هل الانضمام مجاني؟","cr.fa1":"نعم. التحميل والتسجيل والتقديم على الحملات مجانية تمامًا.",
 "cr.fq2":"كيف أستلم مستحقاتي؟","cr.fa2":"تُدفع المستحقات بعد اعتماد الفيديو في الموعد المذكور في الحملة، وتتابع حالة الدفع من التطبيق. [طرق الدفع تؤكدها الإدارة المالية.]",
@@ -8114,8 +8114,8 @@ html[lang="ar"] .cr-sm{font-family:"Alexandria",sans-serif;font-weight:800;font-
 <section class="sec fq2 cr-faq">
   <div class="wrap fq2-w">
     <div class="fq2-l"><span class="lab" data-t="f.eyebrow">FAQ</span><h2 class="fq2-h"><b data-t="cr.fq.h1">Creator</b> <i data-t="cr.fq.h2">Questions</i></h2>
-      <p class="fq2-p" data-t="cr.fq.p">Didn't find your answer? Download the app and message the creator team from inside it.</p>
-      <button type="button" class="btn" data-cr-dl><span class="ab"><em>→</em></span><span data-t="cr.qc.go">Get the app</span></button></div>
+      <p class="fq2-p" data-t="cr.fq.p">Didn't find your answer? Contact the creator team and we'll get back to you.</p>
+      <a class="btn" href="mailto:support@ogbees.com?subject=Creator%20question"><span class="ab"><em>→</em></span><span data-t="cr.fq.go">Contact us</span></a></div>
     <div class="faq" id="cr-faq">
       <div class="fq open"><button aria-expanded="true" aria-controls="cr-fa0"><span data-t="cr.fq0">Do I need a lot of followers?</span><span class="pm2" aria-hidden="true"></span></button><div class="a" id="cr-fa0" role="region"><div><p data-t="cr.fa0">No. For UGC campaigns we care about your video quality and style more than follower count. Some Activation campaigns ask for a minimum, and the brief says so.</p></div></div></div>
       <div class="fq"><button aria-expanded="false" aria-controls="cr-fa1"><span data-t="cr.fq1">Is it free to join?</span><span class="pm2" aria-hidden="true"></span></button><div class="a" id="cr-fa1" role="region"><div><p data-t="cr.fa1">Yes. Downloading, signing up and applying to campaigns are completely free.</p></div></div></div>
