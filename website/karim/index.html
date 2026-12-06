@@ -4274,6 +4274,11 @@ html[lang="ar"] .d2-h{font-family:"Alexandria",sans-serif;font-size:clamp(40px,4
 @media (min-width:981px){html[dir="rtl"] .cr-gp .cr-vcol{right:auto;left:0}}
 /* For Creators hero: overlapping photo cards, different sizes and tilts */
 .cr-gp .cr-clg{overflow:visible;display:flex;align-items:center;justify-content:center}
+/* collage ends on the page's content edge (same line as the header's Menu) */
+@media (min-width:981px){
+  .cr-gp .cr-vcol.cr-clg{right:max(20px,calc((100% - 1360px) / 2 + 20px));width:min(36vw,560px);justify-content:flex-end;padding-inline-end:16px}
+  html[dir="rtl"] .cr-gp .cr-vcol.cr-clg{right:auto;left:max(20px,calc((100% - 1360px) / 2 + 20px));padding-inline-end:25px}
+}
 .cr-clg-in{position:relative;width:min(92%,calc((100svh - 150px)*.78));aspect-ratio:3/4}
 .cr-cc{position:absolute;display:block;overflow:hidden;aspect-ratio:2/3;background:#e9e4f5;border:clamp(5px,.5vw,8px) solid #fff;border-radius:clamp(16px,1.6vw,24px);box-shadow:0 30px 60px -24px rgba(15,26,25,.45),0 6px 16px -8px rgba(15,26,25,.25);rotate:var(--r);animation:crFl 8s ease-in-out infinite;animation-delay:var(--d);transition:scale .35s var(--ease),rotate .35s var(--ease),box-shadow .35s;cursor:default}
 /* the hovered card comes to the front */
