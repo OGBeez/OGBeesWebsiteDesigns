@@ -2386,7 +2386,7 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 .svc-new{position:absolute;z-index:6;top:10px;right:-8px;background:var(--pink);color:#fff;font:900 14px/1 "GT America Compressed","Alexandria",sans-serif;text-transform:uppercase;padding:6px 9px 4px;border-radius:6px;rotate:8deg}
 /* What we offer: Campaigns / Add-ons tabs (straight, same-size cards) */
 #offer .of{width:min(1320px,100%);display:flex;flex-direction:column;align-items:center;gap:clamp(24px,2.6vw,40px);margin-top:clamp(8px,1vw,16px)}
-#offer .svc-wrap{padding-bottom:96px}
+#offer .svc-wrap{padding-bottom:156px}
 #offer .of-swbar{position:sticky;bottom:max(0px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;margin-top:-88px;padding-bottom:24px;pointer-events:none}
 #offer .of-tabs,.et-sw{pointer-events:auto;position:relative;display:inline-grid!important;grid-template-columns:1fr 1fr;gap:0;padding:5px;border-radius:999px;background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 14px 34px -18px rgba(73,16,139,.55),0 6px 24px rgba(73,16,139,.08)!important}
 #offer .of-tabs::before{content:"";position:absolute;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:999px;background:var(--violet-deep);transition:transform .45s var(--spring,cubic-bezier(.22,1,.36,1))}
@@ -2797,6 +2797,17 @@ html.ftr-under,html.ftr-under body{background:#f9f7f4!important}
 .f2-ch{color:var(--violet-deep)}
 .f2-ch i{color:var(--violet)}
 .f2 .ci-btn:not(.lime){--bb:var(--bt-ink);--bc:#fff;--hb:var(--bt-lime);--hc:var(--bt-ink)}
+/* Mobile + tablet pass */
+@media (max-width:1100px){#offer .of-swbar.inl{position:static;margin:0;padding:0;order:-1}#offer .svc-wrap{padding-bottom:clamp(40px,8vw,72px)}
+.hd-crl,#offer .of-pk,.bk-link.bk-demo{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+.ct-note a{display:inline-block;padding-block:12px;margin-block:-12px}
+
+.d2-spk,.cr-rec i,.cap-stk .sx path{animation:none!important}
+.va-quote small,[data-view^="case"] li>small,.ab-cap,.wk-tags span{font-size:12px!important}}
+@media (max-width:640px){#offer .of-grid,#offer .of-xg{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:16px 16px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#offer .of-grid::-webkit-scrollbar,#offer .of-xg::-webkit-scrollbar{display:none}
+#offer .of-grid>*,#offer .of-xg>*{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -10409,7 +10420,7 @@ __ltBuild(); __ltLayout(); document.fonts && document.fonts.ready.then(()=>{ __l
    all 60 pieces (emoji + 1 in 6 lettering stickers) are built once at load, so nothing is created at trigger time; they start together,
    spread evenly over 0.45s, rise from under the page to above it in 1.1-1.7s (ease-in) with a sideways wobble; transform-only animations */
 (function(){ const box = document.getElementById("emoRain"), tpl = document.getElementById("emoTpl"); if(!box || reduce) { window.__emoRain = ()=>{}; return; }
-  const E = ["🔥","😍","🐝","🍯","💜","✨","🚀","📈","🎬","🙌"], R = (a, b)=>Math.floor(Math.random()*(b - a + 1)) + a, N = 60; let pool = null, done = false;
+  const E = ["🔥","😍","🐝","🍯","💜","✨","🚀","📈","🎬","🙌"], R = (a, b)=>Math.floor(Math.random()*(b - a + 1)) + a, N = innerWidth < 700 ? 30 : 60; let pool = null, done = false;
   const build = ()=>{ if(pool) return; const st = tpl ? [...tpl.querySelectorAll(".lt")] : []; pool = [];
     for(let n = 0; n < N; n++){ const el = document.createElement("div"), sticker = n % 6 === 3 && st.length;
       el.className = "emr"; el.style.left = (R(0, 20)*5) + "%";
@@ -10471,4 +10482,4 @@ function startLenis(){ if(reduce || lenis || !window.Lenis) return; lenis = new 
 const h0 = parseHash(); route = h0.r; setLang(h0.l);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="startLenis()"></script>
-<script>(function(){var ims=document.querySelectorAll(".d2-real img[data-scr]");if(!ims.length)return;ims.forEach(function(im){var src=document.querySelector('#cr-deck figure[data-i="'+im.dataset.scr+'"] img');if(src)im.src=src.src});if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var k=0;setInterval(function(){ims[k].classList.remove("on");k=(k+1)%ims.length;ims[k].classList.add("on")},3200)})();</script>
+<script>(function(){var ims=document.querySelectorAll(".d2-real img[data-scr]");if(!ims.length)return;ims.forEach(function(im){var src=document.querySelector('#cr-deck figure[data-i="'+im.dataset.scr+'"] img');if(src)im.src=src.src});if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var k=0;setInterval(function(){ims[k].classList.remove("on");k=(k+1)%ims.length;ims[k].classList.add("on")},3200)})();</script><script>(function(){const bar=document.querySelector("#offer .of-swbar"),of=document.getElementById("ofr");if(!bar||!of)return;const home=bar.parentNode,mq=matchMedia("(max-width:1100px)");const f=()=>{if(mq.matches){bar.classList.add("inl");of.prepend(bar)}else{bar.classList.remove("inl");home.appendChild(bar)}};f();mq.addEventListener("change",f)})();</script>
