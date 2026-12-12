@@ -9761,7 +9761,14 @@ function setRouteUI(){
   document.querySelectorAll("a[data-route]").forEach(a=>a.setAttribute("href", hashFor(a.dataset.route)));
   /* lettering stickers measure their text to fit the viewBox: ones built while their page was hidden measured 0 (huge text), so rebuild once the page is visible */
   requestAnimationFrame(()=>{ if(window.__ltBuild){ __ltBuild(); window.__ltLayout && __ltLayout(); } if(window.__stStk) __stStk(); });
+  offerMove(vw);
 }
+/* Case Studies uses the same "Pick your campaign" section as Home (owner): the one #offer section moves into Case Studies while it is open, keeping that page's own heading */
+function offerMove(vw){ const of = document.getElementById("offer"), ow = document.getElementById("ow-svc"); if(!of || !ow) return;
+  if(!of.__home){ of.__home = document.createComment("offer"); of.parentNode.insertBefore(of.__home, of); of.__hT = of.querySelector(".svc-title"); of.__wT = ow.querySelector(".svc-title"); }
+  const tr = el=>{ el.querySelectorAll("[data-t]").forEach(x=>{ const k = x.dataset.t; x.textContent = lang==="ar" ? (AR[k] ?? EN[k]) : EN[k]; }); el.querySelectorAll("[data-th]").forEach(x=>{ const k = x.dataset.th; x.innerHTML = lang==="ar" ? (AR[k] ?? EN[k]) : EN[k]; }); };
+  if(vw === "work"){ if(of.nextSibling !== ow){ ow.parentNode.insertBefore(of, ow); of.__hT.replaceWith(of.__wT); tr(of.__wT); } ow.hidden = true; of.classList.add("of-in-work"); }
+  else if(of.classList.contains("of-in-work")){ of.__wT.replaceWith(of.__hT); tr(of.__hT); ow.querySelector(".svc-wrap").prepend(of.__wT); of.__home.parentNode.insertBefore(of, of.__home.nextSibling); ow.hidden = false; of.classList.remove("of-in-work"); } }
 function go(){ const {l,r} = parseHash(); if(r.startsWith("wk-")) return; route = r; if(l!==lang) setLang(l); else setRouteUI(); closeMenu(); lenis ? lenis.scrollTo(0,{immediate:true}) : scrollTo(0,0); requestAnimationFrame(onScroll); setTimeout(()=>dispatchEvent(new Event("resize")), 80); }
 addEventListener("hashchange", go);
 /* hero stickers: one at a time (sometimes 2–3 overlap in time) at random free spots, never over the headline, text, buttons or photos */
