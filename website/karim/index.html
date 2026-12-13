@@ -7286,6 +7286,87 @@ html[lang="ar"] .cs-next strong{font-family:"Cairo",sans-serif;text-transform:no
 @media (max-width:640px){.cs-vt{width:34vw;margin-inline:-4vw}.cs-rgrid,.cs-vgrid,.cs-steps{grid-template-columns:1fr}.cs-tot{grid-template-columns:1fr}.cs-tot div{border-inline-end:0;border-bottom:1px solid var(--line)}
  .cs-quote{grid-template-columns:1fr}.cs-qm{font-size:var(--fs-h1);height:.5em}.cs-bars{height:200px;gap:8px}.cs-vc .cs-vt{aspect-ratio:4/4.6}.cs-tab{padding:11px 14px 10px;font-size:var(--fs-p5)}.cs-next .cs-arr{width:44px;height:44px}.cs-brand{font-size:clamp(var(--fs-h5),15vw,var(--fs-h3))}html[lang="ar"] .cs-brand{font-size:clamp(var(--fs-h9),9vw,var(--fs-h5))}.cs-hvids{padding-top:12px}}
 @media (prefers-reduced-motion:reduce){.cs-rc,.cs-bar i{animation:none}.cs-vt.on .cs-pb i{animation:none;width:40%}.cs-stk .hs-st{transition:none}}
+
+/* ===== Case study rebuild (editorial, Dec 2026): big brand, creator strip, label + text rows, colour band, results table ===== */
+.cx-hero{padding:max(120px,9vw) 0 0;background:var(--cs-cr)}
+.cx-brand{margin:clamp(22px,2.6vw,36px) 0 0;font-family:var(--cs-c);font-weight:900;font-size:clamp(64px,13vw,200px);line-height:.82;letter-spacing:-.02em;text-transform:uppercase;color:var(--violet);overflow-wrap:anywhere}
+.cx-brand i{font-style:normal;font-weight:300;color:var(--cs-ink);font-size:.34em;letter-spacing:-.005em;margin-inline-start:.25em;white-space:nowrap}
+.cx-sub{margin:14px 0 0;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h9),3vw,var(--fs-h5));line-height:1;color:var(--cs-ink)}
+.cx-strip{display:flex;align-items:flex-end;gap:10px;height:clamp(260px,30vw,440px);margin-top:clamp(36px,4vw,64px)}
+.cx-strip>*{flex:1 1 0;min-width:0;height:var(--sh,80%);border-radius:16px;overflow:hidden;position:relative}
+.cx-strip .cs-vt{width:auto;margin:0;rotate:0deg!important;translate:none!important;aspect-ratio:auto;border-radius:16px}
+.cx-strip .cs-vt .ph,.cx-strip>.ph{border:0;border-radius:16px}
+.cx-strip>.ph{display:block}
+.cx-strip .cs-vt:hover,.cx-strip .cs-vt.on{scale:1;filter:brightness(1.05)}
+.cx-facts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:20px 0 26px;margin-top:20px;border-top:1px solid rgba(15,26,25,.14)}
+.cx-facts ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 32px}
+.cx-facts li{display:grid;gap:4px}
+.cx-facts small{font:600 var(--fs-p6)/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cx-facts b{font-weight:700;font-size:var(--fs-p4);color:var(--cs-ink)}
+html[lang="ar"] .cx-facts small{letter-spacing:0;text-transform:none}
+.cx-sec{padding-top:clamp(80px,9vw,150px)}
+.cx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,120px);align-items:start}
+.cx-lab{margin:0 0 14px;font-family:"GT America Expanded","Cairo",sans-serif;font-weight:800;font-size:var(--fs-p5);line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:var(--cs-ink)}
+.cx-lab em{font-style:normal;color:var(--violet)}
+html[lang="ar"] .cx-lab{font-family:"Cairo",sans-serif;letter-spacing:0;font-size:var(--fs-p4)}
+.cx-h{margin:0;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h8),4.4vw,var(--fs-h3));line-height:.98;letter-spacing:-.01em;color:var(--cs-ink)}
+html[lang="ar"] .cx-h{font-family:"Cairo",sans-serif;font-weight:500;font-size:clamp(var(--fs-h10),3vw,var(--fs-h6));line-height:1.35;letter-spacing:0}
+.cx-p,.cx-r>p{margin:0;max-width:34em;font-size:clamp(var(--fs-p4),1.25vw,var(--fs-p3));line-height:1.55;color:var(--cs-ink)}
+.cx-p+.cx-p{margin-top:16px}
+html[lang="ar"] .cx-p,html[lang="ar"] .cx-r>p{line-height:1.9}
+.cx-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px;align-items:start;margin-top:clamp(56px,6vw,96px);max-width:960px}
+.cx-pair .ph{display:block;border-radius:16px;aspect-ratio:4/5}
+.cx-pair .ph+.ph{aspect-ratio:3/4;margin-top:0;width:86%}
+.cx-pair.r{margin-inline-start:auto}
+.cx-band{margin-top:clamp(80px,9vw,150px);background:var(--cc,var(--chartreuse));padding-block:clamp(72px,9vw,150px)}
+.cx-band p{margin:0 auto;max-width:22em;text-align:center;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h8),4.6vw,var(--fs-h2));line-height:1.08;color:var(--cs-ink)}
+.cx-band mark{display:inline-block;background:var(--cs-ink);color:#fff;font-weight:900;text-transform:uppercase;padding:.04em .2em 0;margin-inline:.08em;border-radius:6px;line-height:1;vertical-align:.04em}
+html[lang="ar"] .cx-band p{font-family:"Cairo",sans-serif;font-weight:500;font-size:clamp(var(--fs-h10),3.2vw,var(--fs-h5));line-height:1.6}
+.cx-steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(15,26,25,.14)}
+.cx-steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 16px;padding:20px 0;border-bottom:1px solid rgba(15,26,25,.14)}
+.cx-steps b{grid-row:span 2;font-family:var(--cs-c);font-weight:300;font-size:var(--fs-h9);line-height:1;color:var(--violet)}
+.cx-steps h3{margin:0;font-weight:700;font-size:var(--fs-p3);line-height:1.3}
+.cx-steps p{margin:0;font-size:var(--fs-p4);line-height:1.5;color:var(--muted)}
+html[lang="ar"] .cx-steps p{line-height:1.85}
+.cx-vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(36px,4vw,64px);align-items:end}
+.cx-vg .cs-vc:nth-child(2){padding-bottom:clamp(40px,6vw,96px)}
+.cx-vg .cs-vc .cs-vt{border-radius:16px}
+.cx-res{margin-top:clamp(80px,9vw,150px);padding-block:clamp(72px,8vw,130px);background:var(--violet-deep);color:#fff}
+.cx-res .cx-lab{color:#fff}.cx-res .cx-lab em{color:var(--chartreuse)}
+.cx-res .cs-tabs{margin:22px 0 0}
+.cx-res .cs-rgrid{display:block;border-top:1px solid rgba(255,255,255,.22)}
+.cx-res .cs-rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:22px 0 24px;border-radius:0;background:none;border-bottom:1px solid rgba(255,255,255,.22)}
+.cx-res .cs-rc b{font-weight:300;font-size:clamp(var(--fs-h7),5.4vw,var(--fs-h1));line-height:.9;color:var(--chartreuse)}
+.cx-res .cs-rc span{margin:0;font-size:var(--fs-p3);color:rgba(255,255,255,.88)}
+.cx-note{margin:18px 0 0!important;font-size:var(--fs-p5)!important;color:rgba(255,255,255,.7)!important}
+.cx-learn{border-top:1px solid rgba(15,26,25,.14)}
+.cx-learn .cs-ln{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:baseline;min-height:0;padding:22px 0 24px;border-radius:0;background:none;border-bottom:1px solid rgba(15,26,25,.14)}
+.cx-learn .cs-ln b{font-weight:300;font-size:clamp(var(--fs-h8),4.6vw,var(--fs-h2));color:var(--violet)}
+.cx-learn .cs-ln p{margin:0;padding:0;font-size:var(--fs-p3);color:var(--cs-ink)}
+.cx-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(28px,3vw,44px)}
+.cx-card{display:block;text-decoration:none;color:var(--cs-ink)}
+.cx-card .ph{display:block;aspect-ratio:4/5;border-radius:16px;transition:transform .5s var(--spring)}
+.cx-card:hover .ph{transform:scale(.98)}
+.cx-card strong{display:block;margin-top:14px;font-family:var(--cs-c);font-weight:900;font-size:var(--fs-h10);line-height:1;text-transform:uppercase}
+.cx-card span{display:block;margin-top:4px;font-family:var(--cs-c);font-weight:300;font-size:var(--fs-p2);line-height:1.1;color:var(--muted)}
+.cx-card small{display:inline-block;margin-bottom:8px;padding:5px 9px 4px;border-radius:999px;background:var(--chartreuse);color:var(--jungle);font:700 var(--fs-p6)/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+html[lang="ar"] .cx-card span{font-family:"Cairo",sans-serif;font-weight:500;font-size:var(--fs-p4);line-height:1.6}
+html[lang="ar"] .cx-card small{letter-spacing:0;text-transform:none}
+.cx-talk{padding-block:clamp(80px,9vw,150px) clamp(64px,7vw,110px)}
+.cx-tbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:end;padding:clamp(32px,5vw,80px);border-radius:20px;background:var(--violet);color:#fff}
+.cx-th{margin:0;font-family:var(--cs-c);font-size:clamp(var(--fs-h5),7vw,120px);line-height:.86;text-transform:uppercase}
+.cx-th b{display:block;font-weight:900}.cx-th i{display:block;font-style:normal;font-weight:300;color:var(--chartreuse)}
+html[lang="ar"] .cx-th{font-family:"Cairo",sans-serif;text-transform:none;font-size:clamp(var(--fs-h9),4vw,var(--fs-h4));line-height:1.3}
+.cx-tp{margin:20px 0 0;max-width:30em;font-size:clamp(var(--fs-p4),1.3vw,var(--fs-p2));line-height:1.5;color:rgba(255,255,255,.9)}
+html[lang="ar"] .cx-tp{line-height:1.9}
+.cx-tbox .hd-crl{color:#fff}
+.cx-steps .cs-st{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 16px;min-height:0;padding:20px 0;border-radius:0;background:none!important;color:var(--cs-ink)!important;border-bottom:1px solid rgba(15,26,25,.14)}
+.cx-steps .cs-st h3{margin:0;padding:0;font-family:var(--f-body);font-weight:700;font-size:var(--fs-p3);line-height:1.3;text-transform:none;color:var(--cs-ink)}
+.cx-steps .cs-st p{color:var(--muted)}
+.cx-steps .cs-st b{color:var(--violet)!important;background:none!important}
+html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
+@media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/14;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
+@media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
 <script>window.__arx = Object.assign(window.__arx || {}, {
 "cs.back": "جميع قصص النجاح",
@@ -7305,74 +7386,69 @@ html[lang="ar"] .cs-next strong{font-family:"Cairo",sans-serif;text-transform:no
 "cs.set.go": "ابدأ بهذه الخطة",
 "cs.set.book": "احجز مكالمة مدتها 30 دقيقة",
 "cs.set.rcp": "الخطة باختصار",
+"cs.how.t": "إزاي عملناها","cs.vid.t": "الهوكس اللي نجحت","cs.more": "شوف شغل تاني",
 "cs.samp": "بيانات تجريبية: أسماء العلامات والأرقام والفيديوهات أمثلة حتى توافق كل علامة على النشر."
 });</script>
 
-<section class="cs-hero" id="cs-top"><div class="cs-w">
-  <a class="cs-back" href="#work" data-route="work"><span class="cs-arr" aria-hidden="true">←</span><span data-t="cs.back">All case studies</span></a>
-  <div class="cs-hgrid">
-    <div>
-      <div class="cs-tags" id="csTags"></div>
-      <h1 class="cs-brand" id="csBrand"></h1>
-      <p class="cs-tagline" id="csTagline"></p>
-      <ul class="cs-chips" id="csChips"></ul>
-      <div class="cs-head" id="csHead"></div>
-      <div class="cs-hctas hd-ctas">
-        <a class="hd-btn" href="#audit" data-route="audit" data-t="cs.set.go">Start with this setup</a>
-        <a class="hd-crl" href="#book" data-route="book"><span data-t="cta.call2">Already know what you need? Book a call</span><i aria-hidden="true">→</i></a>
-      </div>
-    </div>
-    <div class="cs-hvw">
-      <div class="cs-hvids" id="csHVids"></div>
-      <div class="cs-stk" id="csStk" aria-hidden="true"><span class="hs-st" data-i="0" style="--r:-7deg;--d:-1.0s;--sw:190px"><svg class="lt t-exp" data-en="real|results!" data-ar="نتائج|حقيقية!" data-x="spark" style="--f:var(--chartreuse);--o:var(--violet-deep);--c:var(--violet)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span><span class="hs-st" data-i="1" style="--r:6deg;--d:-2.3s;--sw:150px"><svg class="lt t-exp" data-en="proof!" data-ar="دليل!" data-x="" style="--f:var(--violet);--o:var(--chartreuse);--c:#fff"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span><span class="hs-st" data-i="2" style="--r:-4deg;--d:-3.6s;--sw:170px"><svg class="lt t-exp" data-en="sales ↑" data-ar="مبيعات ↑" data-x="spark" style="--f:var(--guppie);--o:var(--violet-deep);--c:var(--violet-deep)"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span><span class="hs-st" data-i="3" style="--r:8deg;--d:-4.9s;--sw:170px"><svg class="lt t-exp" data-en="goal|first" data-ar="الهدف|أولًا" data-x="heart" style="--f:var(--pink);--o:#ffb3cf;--c:#fff"><g class="hx"></g><text class="e"></text><text class="c"></text><text class="o"></text><text class="f"></text><g class="sx"></g></svg></span></div>
-    </div>
+<section class="cx-hero" id="cs-top">
+  <div class="cs-w">
+    <a class="cs-back" href="#work" data-route="work"><span class="cs-arr" aria-hidden="true">←</span><span data-t="cs.back">All case studies</span></a>
+    <h1 class="cx-brand" id="csBrand"></h1>
+    <p class="cx-sub" id="csTagline"></p>
   </div>
+  <div class="cs-w"><div class="cx-strip" id="csHVids"></div></div>
+  <div class="cs-w"><div class="cx-facts"><div class="cs-tags" id="csTags"></div><ul id="csChips"></ul></div></div>
+</section>
+
+<section class="cx-sec" id="cs-cst"><div class="cs-w" id="csCst"></div></section>
+
+<section class="cx-band" id="cs-band"><div class="cs-w"><p id="csHead"></p></div></section>
+
+<section class="cx-sec" id="cs-concept"><div class="cs-w" id="csConcept"></div></section>
+
+<section class="cx-sec" id="cs-how"><div class="cs-w cx-row">
+  <div class="cx-l"><p class="cx-lab" id="csHowLab"></p><h2 class="cx-h" data-t="cs.how.t">How we did it</h2></div>
+  <div class="cx-r"><p class="cx-p" data-t="cs.how.p">Four steps, from the first idea to scaling the winning videos.</p><ol class="cx-steps" id="csSteps"></ol></div>
 </div></section>
 
-<section class="cs-sec" id="cs-cst"><div class="cs-w">
-  <div class="cs-hrow"><h2 class="cs-h wk-h" data-th="cs.cst.h"><b>The challenge</b> <i>And how we cracked it</i></h2></div>
-  <div class="cs-cst" id="csCst"></div>
-</div></section>
-
-<section class="cs-sec" id="cs-how"><div class="cs-w">
-  <div class="cs-hrow"><h2 class="cs-h wk-h" data-th="cs.how.h"><b>How we</b> <i>did it</i></h2><p data-t="cs.how.p">Four steps, from the first idea to scaling the winning videos.</p></div>
-  <ol class="cs-steps" id="csSteps"></ol>
-</div></section>
-
-<section class="cs-res" id="cs-res"><div class="cs-w">
-  <div class="cs-hrow"><h2 class="cs-h wk-h" data-th="cs.res.h"><b>The results</b> <i>in numbers</i></h2><p data-t="cs.res.p">Costs show only as % change or an index (Before = 100), never amounts.</p></div>
-  <div class="cs-tabs" role="tablist" id="csTabs">
-    <button type="button" class="cs-tab" role="tab" data-tab="reach" aria-selected="false" data-t="cs.tab.reach">Reach</button>
-    <button type="button" class="cs-tab" role="tab" data-tab="eng" aria-selected="false" data-t="cs.tab.eng">Engagement</button>
-    <button type="button" class="cs-tab" role="tab" data-tab="biz" aria-selected="true" data-t="cs.tab.biz">Business impact</button>
-  </div>
-  <div role="tabpanel" id="csPanel"></div>
-</div></section>
-
-<section class="cs-sec" id="cs-vids"><div class="cs-w">
-  <div class="cs-hrow"><h2 class="cs-h wk-h" data-th="cs.vid.h"><b>Top</b> <i>videos</i></h2><p data-t="cs.vid.p">The three most-watched videos of the campaign, and the hook each one opened with.</p></div>
-  <div class="cs-vgrid" id="csVids"></div>
+<section class="cx-sec" id="cs-vids"><div class="cs-w">
+  <div class="cx-row"><div class="cx-l"><p class="cx-lab" id="csVidLab"></p><h2 class="cx-h" data-t="cs.vid.t">The hooks that worked</h2></div>
+  <div class="cx-r"><p class="cx-p" data-t="cs.vid.p">The three most-watched videos of the campaign, and the hook each one opened with.</p></div></div>
+  <div class="cx-vg" id="csVids"></div>
   <div class="cs-tot" id="csTot"></div>
 </div></section>
 
-<section class="cs-sec" id="cs-learn"><div class="cs-w">
-  <div class="cs-hrow"><h2 class="cs-h wk-h" data-th="cs.learn.h"><b>What we</b> <i>learned</i></h2></div>
-  <div class="cs-lgrid" id="csLearn"></div>
-  <figure class="cs-quote" id="csQuote"></figure>
+<section class="cx-res" id="cs-res"><div class="cs-w cx-row">
+  <div class="cx-l"><p class="cx-lab" id="csResLab"></p>
+    <div class="cs-tabs" role="tablist" id="csTabs">
+      <button type="button" class="cs-tab" role="tab" data-tab="reach" aria-selected="false" data-t="cs.tab.reach">Reach</button>
+      <button type="button" class="cs-tab" role="tab" data-tab="eng" aria-selected="false" data-t="cs.tab.eng">Engagement</button>
+      <button type="button" class="cs-tab" role="tab" data-tab="biz" aria-selected="true" data-t="cs.tab.biz">Business impact</button>
+    </div></div>
+  <div class="cx-r"><div role="tabpanel" id="csPanel"></div><p class="cx-note" data-t="cs.res.p">Costs show only as % change or an index (Before = 100), never amounts.</p></div>
 </div></section>
 
-<section class="cs-sec cs-setup" id="cs-setup"><div class="cs-w">
-  <div class="cs-sbox">
+<section class="cx-sec" id="cs-learn"><div class="cs-w cx-row">
+  <div class="cx-l"><p class="cx-lab" id="csLearnLab"></p></div>
+  <div class="cx-r"><div class="cx-learn" id="csLearn"></div><figure class="cs-quote" id="csQuote"></figure></div>
+</div></section>
+
+<section class="cx-sec" id="cs-more"><div class="cs-w">
+  <h2 class="cx-h" data-t="cs.more">Explore the work</h2>
+  <div class="cx-more" id="csMore"></div>
+</div></section>
+
+<section class="cx-talk cs-setup" id="cs-setup"><div class="cs-w">
+  <div class="cx-tbox">
     <div>
-      <h2 class="cs-h wk-h" data-th="cs.set.h"><b>Get this</b> <i>setup</i></h2>
-      <p class="cs-sp" data-t="cs.set.p">Same goal, same playbook, built for your brand. We start with a free audit of your accounts, then propose the plan.</p>
+      <h2 class="cx-th" data-th="cs.set.h"><b>Get this</b> <i>setup</i></h2>
+      <p class="cx-tp" data-t="cs.set.p">Same goal, same playbook, built for your brand. We start with a free audit of your accounts, then propose the plan.</p>
       <div class="cs-btns hd-ctas">
         <a class="hd-btn" href="#audit" data-route="audit" data-t="cs.set.go">Start with this setup</a>
         <a class="hd-crl" href="#book" data-route="book"><span data-t="cta.call2">Already know what you need? Book a call</span><i aria-hidden="true">→</i></a>
       </div>
     </div>
     <div class="cs-rcp"><h3 data-t="cs.set.rcp">The recipe</h3><ul id="csRecipe"></ul></div>
-    <a class="cs-next" id="csNext" href="#case-glow"></a>
   </div>
   <p class="cs-samp" data-t="cs.samp">Sample data: brand names, numbers and videos are placeholders until each brand approves publishing.</p>
 </div></section>
@@ -7619,6 +7695,13 @@ var hashOf = function(r){ return "#" + (lang === "ar" ? "ar-" : "") + r; };
 var PLAY = '<span class="cs-pl" aria-hidden="true"><svg class="py" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span><span class="cs-pb"><i></i></span>';
 function tile(v, extra){ return '<button type="button" class="cs-vt" aria-pressed="false" aria-label="' + H(UI.play) + ' · ' + esc(T([v[2], v[3]])) + '"' + (extra || "") + '><i class="ph ' + v[0] + '"></i><span class="cs-v" dir="ltr">' + esc(v[1]) + '</span>' + PLAY + '</button>'; }
 function show(el, on){ if(el) el.hidden = !on; }
+/* editorial rows: a label with one accent word, a short heading (first sentence) and the rest as body */
+var LAB = { ch:[["The","challenge"],["التحدي",""]], ta:[["Spot","the audience"],["الجمهور المستهدف",""]], so:[["Shape","the concept"],["الفكرة",""]],
+  how:[["Scale","the impact"],["التنفيذ",""]], vid:[["Top","videos"],["أفضل الفيديوهات",""]], res:[["The","results"],["النتائج",""]], learn:[["What we","learned"],["ماذا تعلّمنا",""]] };
+function lab(l){ var x = lang === "ar" ? l[1] : l[0]; return (x[0] ? '<em>' + esc(x[0]) + '</em>' + (x[1] ? ' ' : '') : '') + esc(x[1]); }
+function split(t){ var m = t.match(/^(.+?[.!?؟])\s+(.+)$/); return m ? [m[1], m[2]] : [t, ""]; }
+function row(l, x){ var p = split(T(x)); return '<div class="cx-row"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h">' + esc(p[0]) + '</h2></div><div class="cx-r">' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div></div>'; }
+function pair(a, b, cls){ return '<div class="cx-pair' + cls + '" aria-hidden="true"><i class="ph ' + a + '"></i><i class="ph ' + b + '"></i></div>'; }
 
 function renderPanel(c){
   var P = $("csPanel"), rows = c[tab] || [], h = "";
@@ -7642,17 +7725,23 @@ function render(id){
   stopAll();
   /* hero */
   $("csTags").innerHTML = '<span class="cs-tag dk">' + H(UI.tag) + '</span><span class="cs-tag g">' + H(c.goalT || GOAL[c.goal]) + '</span>' + (c.real ? '' : '<span class="cs-tag s">' + H(UI.samp) + '</span>'); document.querySelectorAll(".cs-samp").forEach(function(n){ n.hidden = !!c.real; });
-  $("csBrand").innerHTML = '<b dir="ltr">' + esc(c.brand) + '</b> <i dir="ltr">× OG Bees</i>';
+  $("csBrand").innerHTML = '<span dir="ltr">' + esc(c.brand) + '</span><i dir="ltr">× OG Bees</i>';
   $("csTagline").textContent = T(c.tagline); show($("csTagline"), !!c.tagline);
   $("csChips").innerHTML = [[UI.goal, c.goalT || GOAL[c.goal]], [UI.ind, IND[c.ind]], [UI.type, c.type], [UI.dur, c.dur], [UI.yr, c.yr]].filter(function(p){ return p[1]; }).map(function(p){ return '<li><small>' + H(p[0]) + '</small><b>' + H(p[1]) + '</b></li>'; }).join("");
-  var hd = $("csHead"); hd.classList.toggle("dkt", !!c.dk);
-  hd.innerHTML = '<small>' + H(UI.head) + '</small><p>' + H(c.main) + (c.after ? '<span>' + H(c.after) + '</span>' : '') + '</p>';
-  var rs = [-6, 3, -2];
-  $("csHVids").innerHTML = (c.vids || []).map(function(v, i){ return tile(v, ' style="--r:' + rs[i] + 'deg"'); }).join(""); show($("csHVids"), c.vids && c.vids.length);
+  /* colour band: the headline result, brand boxed */
+  $("csHead").innerHTML = '<mark dir="ltr">' + esc(c.brand) + '</mark> ' + H(c.main) + (c.after ? ' ' + H(c.after) : '') + '.';
+  /* creator strip: campaign photo + the three videos, staggered heights */
+  var vs = c.vids || [], SH = ["64%", "88%", "100%", "76%"];
+  var k1 = Math.max(0, ORDER.indexOf(id)), SP = function(n){ return "sp" + ((k1 * 4 + n) % 11); };
+  $("csHVids").innerHTML = '<i class="ph ' + (vs[0] && vs[0][0] === c.ph ? SP(3) : c.ph) + '" style="--sh:' + SH[0] + '"></i>' + vs.map(function(v, i){ return tile(v, ' style="--sh:' + SH[i + 1] + '"'); }).join("");
   /* challenge · solution · target */
   var cst = [[UI.ch, c.ch], [UI.so, c.so], [UI.ta, c.ta]].filter(function(p){ return p[1]; });
-  $("csCst").innerHTML = cst.map(function(p, i){ return '<article class="cs-cc"><small dir="ltr">0' + (i + 1) + '</small><h3>' + H(p[0]) + '</h3><p>' + H(p[1]) + '</p></article>'; }).join("");
-  show($("cs-cst"), cst.length);
+  var vp = function(i, f){ return vs[i] ? vs[i][0] : f; };
+  $("csCst").innerHTML = (c.ch ? row(LAB.ch, c.ch) : "") + pair(SP(0), SP(1), "") + (c.ta ? row(LAB.ta, c.ta) : "");
+  show($("cs-cst"), !!(c.ch || c.ta));
+  $("csConcept").innerHTML = c.so ? row(LAB.so, c.so) + pair(SP(2), vp(1, c.ph), " r") : "";
+  show($("cs-concept"), !!c.so);
+  $("csHowLab").innerHTML = lab(LAB.how); $("csVidLab").innerHTML = lab(LAB.vid); $("csResLab").innerHTML = lab(LAB.res); $("csLearnLab").innerHTML = lab(LAB.learn);
   /* how */
   $("csSteps").innerHTML = (c.steps || []).map(function(s, i){ return '<li class="cs-st"><b dir="ltr">0' + (i + 1) + '</b><h3>' + H(c.stepH ? c.stepH[i] : UI.s[i]) + '</h3><p>' + H(s) + '</p></li>'; }).join("");
   show($("cs-how"), c.steps && c.steps.length);
@@ -7670,9 +7759,10 @@ function render(id){
   /* setup: recipe + next case (loops) */
   $("csRecipe").innerHTML = (c.recipe || []).map(function(r){ return '<li>' + H(r) + '</li>'; }).join("");
   show($("csRecipe").parentNode, c.recipe && c.recipe.length);
-  var nid = ORDER[(ORDER.indexOf(id) + 1) % ORDER.length], n = CASES[nid], nx = $("csNext");
-  nx.setAttribute("href", hashOf("case-" + nid)); nx.dataset.route = "case-" + nid;
-  nx.innerHTML = '<span><small>' + H(UI.next) + '</small><strong><span dir="ltr">' + esc(n.brand) + '</span> · ' + H(n.main) + '</strong></span><span class="cs-arr" aria-hidden="true">→</span>';
+  /* explore the work: the next cases in Our Work order (first card = next case, loops) */
+  var k0 = ORDER.indexOf(id);
+  $("csMore").innerHTML = [1, 2, 3].map(function(d){ var nid = ORDER[(k0 + d) % ORDER.length], n = CASES[nid];
+    return '<a class="cx-card"' + (d === 1 ? ' id="csNext"' : '') + ' href="' + hashOf("case-" + nid) + '" data-route="case-' + nid + '">' + (d === 1 ? '<small>' + H(UI.next) + '</small>' : '') + '<i class="ph ' + n.ph + '"></i><strong dir="ltr">' + esc(n.brand) + '</strong><span>' + H(n.tagline || n.main) + '</span></a>'; }).join("");
   /* links rendered before the router ran: make sure they carry the right language */
   V.querySelectorAll("a[data-route]").forEach(function(a){ a.setAttribute("href", hashOf(a.dataset.route)); });
 }
