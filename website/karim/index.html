@@ -7414,6 +7414,29 @@ html[dir="rtl"] .cx-stk{right:auto;left:var(--cs-pad)}
 @media (max-width:900px){.cx-mos{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.cx-mos-l{height:clamp(360px,90vw,520px)}.cx-mos>.ph,.cx-mos>.cx-im{aspect-ratio:4/5}}
 /* case study: once scrolled, the header gets a solid light band so page content never shows behind the logo and menu */
 html:has([data-view="case"]:not([hidden])) .hdr.stuck::before{opacity:1;background:rgba(249,247,244,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* results as a stats row under the top videos (Case Studies "why UGC works" style) */
+#csTot{display:none!important}
+.cx-stats{margin-top:clamp(64px,7vw,112px)}
+.cx-stats.solo{margin-top:0}
+.cx-shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-bottom:clamp(24px,2.8vw,40px)}
+.cx-shead .cx-lab{margin:0}
+.cx-stats .cs-tabs{margin:0}
+.cx-stats .cs-tab{color:var(--cs-ink);box-shadow:inset 0 0 0 1.5px rgba(15,26,25,.25)}
+.cx-stats .cs-tab[aria-selected="true"]{background:var(--violet);color:#fff;box-shadow:none}
+.csth .cx-stats .cs-tab[aria-selected="true"]{background:var(--t-bg);color:var(--t-acc)}
+.cx-stats .cs-rgrid{display:flex;flex-wrap:wrap;gap:32px 0;border:0}
+.cx-stats .cs-rc{flex:1 1 0;min-width:0;display:grid;align-content:start;justify-items:start;gap:0;padding:0 clamp(20px,2.8vw,40px);border:0;border-radius:0;background:none;animation:none}
+.cx-stats .cs-rc:first-child{padding-inline-start:0}
+.cx-stats .cs-rc+.cs-rc{border-inline-start:1px solid rgba(73,16,139,.4)}
+.csth .cx-stats .cs-rc+.cs-rc{border-inline-start-color:color-mix(in srgb,var(--t-bg) 45%,transparent)}
+.cx-stats .cs-rc b{font-family:"GT America Compressed","Cairo",sans-serif;font-weight:300;font-size:clamp(var(--fs-h4),9vw,var(--fs-display,138px));line-height:.95;letter-spacing:-.01em;color:var(--violet);unicode-bidi:isolate}
+.csth .cx-stats .cs-rc b{color:var(--t-bg)}
+.cx-stats .cs-rc span{margin-top:16px;font-size:clamp(var(--fs-p4),1.9vw,var(--fs-h10));line-height:1.15;text-transform:uppercase;letter-spacing:-.01em;max-width:9em;color:var(--violet-deep);font-weight:500}
+.csth .cx-stats .cs-rc span{color:var(--t-bg)}
+html[lang="ar"] .cx-stats .cs-rc b{font-family:"Cairo",sans-serif;font-weight:200}
+html[lang="ar"] .cx-stats .cs-rc span{text-transform:none;line-height:1.5}
+.cx-stats .cx-note{margin-top:clamp(24px,2.8vw,40px)!important;color:var(--muted)!important}
+@media (max-width:700px){.cx-stats .cs-rc{flex:0 0 50%;padding-inline:16px}.cx-stats .cs-rc:nth-child(odd){padding-inline-start:0;border-inline-start:0}}
 @media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/16;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
 @media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
@@ -7465,18 +7488,19 @@ html:has([data-view="case"]:not([hidden])) .hdr.stuck::before{opacity:1;backgrou
   <div class="cx-row"><div class="cx-l"><p class="cx-lab" id="csVidLab"></p><h2 class="wk-h cx-big" data-th="cs.vid.h2"><b>The hooks</b> <i>that worked</i></h2></div>
   <div class="cx-r"><p class="cx-p" data-t="cs.vid.p">The three most-watched videos of the campaign, and the hook each one opened with.</p></div></div>
   <div class="cx-vg" id="csVids"></div>
-  <div class="cs-tot" id="csTot"></div>
-</div></section>
-
-<section class="cx-res" id="cs-res"><div class="cs-w cx-row">
-  <div class="cx-l"><p class="cx-lab" id="csResLab"></p>
-    <div class="cs-tabs" role="tablist" id="csTabs">
+  <div class="cx-stats" id="cs-res">
+    <div class="cx-shead"><p class="cx-lab" id="csResLab"></p><div class="cs-tabs" role="tablist" id="csTabs">
       <button type="button" class="cs-tab" role="tab" data-tab="reach" aria-selected="false" data-t="cs.tab.reach">Reach</button>
       <button type="button" class="cs-tab" role="tab" data-tab="eng" aria-selected="false" data-t="cs.tab.eng">Engagement</button>
       <button type="button" class="cs-tab" role="tab" data-tab="biz" aria-selected="true" data-t="cs.tab.biz">Business impact</button>
     </div></div>
-  <div class="cx-r"><div role="tabpanel" id="csPanel"></div><p class="cx-note" data-t="cs.res.p">Costs show only as % change or an index (Before = 100), never amounts.</p></div>
+    <div role="tabpanel" id="csPanel"></div>
+    <p class="cx-note" data-t="cs.res.p">Costs show only as % change or an index (Before = 100), never amounts.</p>
+  </div>
+  <div class="cs-tot" id="csTot" hidden></div>
 </div></section>
+
+
 
 <section class="cx-sec" id="cs-learn"><div class="cs-w cx-row">
   <div class="cx-l"><p class="cx-lab" id="csLearnLab"></p></div>
@@ -7810,7 +7834,7 @@ function render(id){
   /* top videos */
   $("csVids").innerHTML = (c.vids || []).map(function(v, i){ return '<div class="cs-vc">' + tile(v).replace('</button>', '<span class="cs-rk" dir="ltr">' + (i + 1) + '</span></button>') + '<small><span dir="ltr">' + esc(v[1]) + '</span> ' + H(UI.views) + ' · ' + H(UI.hook) + '</small><h3>' + H([v[2], v[3]]) + '</h3></div>'; }).join("");
   $("csTot").innerHTML = (c.tots || c.tot) ? (c.tots || [[c.tot[0], UI.tv], [c.tot[1], UI.tw], [c.tot[2], UI.ts]]).map(function(t){ return '<div><b dir="ltr">' + esc(t[0]) + '</b><span>' + H(t[1]) + '</span></div>'; }).join("") : "";
-  show($("csTot"), !!(c.tots || c.tot)); show($("cs-vids"), c.vids && c.vids.length);
+  show($("csTot"), !!(c.tots || c.tot)); var hv = !!(c.vids && c.vids.length), hr = !!(c.reach || c.eng || c.biz); show($("cs-vids"), hv || hr); V.querySelectorAll("#cs-vids > .cs-w > .cx-row, #csVids").forEach(function(n){ n.hidden = !hv; }); $("cs-res").classList.toggle("solo", !hv);
   /* learnings + quote (quote only with permission) */
   $("csLearn").innerHTML = (c.learn || []).map(function(l, i){ return '<article class="cs-ln" style="--lc:' + LC[i % 3] + '"><b dir="ltr">' + esc(l[0]) + '</b><p>' + H(l[1]) + '</p></article>'; }).join("");
   var q = $("csQuote");
