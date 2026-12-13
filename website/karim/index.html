@@ -7448,6 +7448,16 @@ html[lang="ar"] .cx-stats .cs-rc span{text-transform:none;line-height:1.5}
 html[lang="ar"] .cx-ins-g p{line-height:1.9}
 .cx-stats .cs-quote{margin-top:clamp(32px,3.4vw,48px)}
 @media (max-width:700px){.cx-ins-g{grid-template-columns:1fr}}
+/* Explore the work: Our Work case cards, three across */
+.cx-more.cx-wk{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
+.cx-wk .wk-fc{--tb:50px}
+.cx-wk .wk-im{aspect-ratio:16/10}
+.cx-wk .wk-n{font-size:clamp(var(--fs-h10),2.2vw,var(--fs-h8))!important}
+.cx-wk .wk-s{white-space:normal}
+.cx-nx{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:6px 10px 5px;border-radius:999px;background:var(--chartreuse);color:var(--jungle);font:700 var(--fs-p6)/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+html[lang="ar"] .cx-nx{letter-spacing:0;text-transform:none}
+@media (max-width:1000px){.cx-more.cx-wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cx-more.cx-wk{grid-template-columns:1fr}}
 @media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/16;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
 @media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
@@ -7856,7 +7866,14 @@ function render(id){
   show($("csRecipe").parentNode, c.recipe && c.recipe.length);
   /* explore the work: the next cases in Our Work order (first card = next case, loops) */
   var k0 = ORDER.indexOf(id);
-  $("csMore").innerHTML = [1, 2, 3].map(function(d){ var nid = ORDER[(k0 + d) % ORDER.length], n = CASES[nid];
+  /* reuse the real Our Work case cards (same component), first one marked "Next case"; fall back to simple cards */
+  var src = document.querySelector('[data-view="work"]');
+  var clones = [1, 2, 3].map(function(d){ var nid = ORDER[(k0 + d) % ORDER.length], card = src && src.querySelector('.wk-fc[data-case="' + nid + '"]'); if(!card) return null;
+    var k = card.cloneNode(true); k.removeAttribute("hidden"); k.classList.remove("rv"); k.style.removeProperty("opacity"); k.style.removeProperty("transform"); k.setAttribute("href", hashOf("case-" + nid)); k.dataset.route = "case-" + nid;
+    if(d === 1){ k.id = "csNext"; var nx = document.createElement("small"); nx.className = "cx-nx"; nx.textContent = T(UI.next); var im = k.querySelector(".wk-im"); if(im) im.appendChild(nx); }
+    return k; });
+  if(clones.every(Boolean)){ var mo = $("csMore"); mo.innerHTML = ""; mo.classList.add("cx-wk"); clones.forEach(function(k){ mo.appendChild(k); }); }
+  else $("csMore").innerHTML = [1, 2, 3].map(function(d){ var nid = ORDER[(k0 + d) % ORDER.length], n = CASES[nid];
     return '<a class="cx-card"' + (d === 1 ? ' id="csNext"' : '') + ' href="' + hashOf("case-" + nid) + '" data-route="case-' + nid + '">' + (d === 1 ? '<small>' + H(UI.next) + '</small>' : '') + '<i class="ph ' + n.ph + '"></i><strong dir="ltr">' + esc(n.brand) + '</strong><span>' + H(n.tagline || n.main) + '</span></a>'; }).join("");
   /* links rendered before the router ran: make sure they carry the right language */
   V.querySelectorAll("a[data-route]").forEach(function(a){ a.setAttribute("href", hashOf(a.dataset.route)); });
