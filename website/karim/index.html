@@ -7403,13 +7403,17 @@ html[dir="rtl"] .cx-stk{right:auto;left:var(--cs-pad)}
 @media (max-width:900px){.cx-stk{display:none}}
 /* concept: four images of different heights on the left, one big image on the right, 8px gaps */
 .cx-mos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;height:clamp(440px,48vw,680px);margin-top:clamp(56px,6vw,96px)}
-.cx-mos .ph,.cx-mos img{display:block;border-radius:16px;min-height:0}
-.cx-mos img{width:100%;height:100%;object-fit:cover}
+.cx-mos .ph,.cx-mos .cx-im{display:block;border-radius:16px;min-height:0;min-width:0;overflow:hidden}
+.cx-mos .cx-im{background-size:cover;background-position:center}
 .cx-mos-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:0}
 .cx-mos-l>div{display:grid;gap:8px;min-height:0}
-.cx-mos-l>div:first-child{grid-template-rows:62fr 38fr}
-.cx-mos-l>div:last-child{grid-template-rows:36fr 64fr}
-@media (max-width:900px){.cx-mos{grid-template-columns:1fr;height:auto}.cx-mos-l{height:clamp(360px,90vw,520px)}.cx-mos>.ph{aspect-ratio:4/5}}
+.cx-mos-l{grid-template-rows:minmax(0,1fr)}
+.cx-mos-l>div:first-child{grid-template-rows:minmax(0,62fr) minmax(0,38fr)}
+.cx-mos-l>div:last-child{grid-template-rows:minmax(0,36fr) minmax(0,64fr)}
+.cx-mos{grid-template-rows:minmax(0,1fr)}
+@media (max-width:900px){.cx-mos{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.cx-mos-l{height:clamp(360px,90vw,520px)}.cx-mos>.ph,.cx-mos>.cx-im{aspect-ratio:4/5}}
+/* case study: once scrolled, the header gets a solid light band so page content never shows behind the logo and menu */
+html:has([data-view="case"]:not([hidden])) .hdr.stuck::before{opacity:1;background:rgba(249,247,244,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/16;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
 @media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
@@ -7751,7 +7755,7 @@ function lab(l){ var x = lang === "ar" ? l[1] : l[0]; return (x[0] ? '<em>' + es
 function split(t){ var m = t.match(/^(.+?[.!?؟])\s+(.+)$/); return m ? [m[1], m[2]] : [t, ""]; }
 function row(l, x){ var p = split(T(x)); return '<div class="cx-row"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h">' + esc(p[0]) + '</h2></div><div class="cx-r">' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div></div>'; }
 function mosaic(a, big, own){ var i = function(k){ return '<i class="ph ' + k + '"></i>'; };
-  if(own){ var j = 0, im = function(src){ return '<img src="' + src + '" alt="' + esc(own.alt[j++] || "") + '" loading="lazy">'; };
+  if(own){ var j = 0, im = function(src){ return '<span class="cx-im" role="img" aria-label="' + esc(own.alt[j++] || "") + '" style="background-image:url(' + src + ')"></span>'; };
     return '<div class="cx-mos"><div class="cx-mos-l"><div>' + im(own.l[0]) + im(own.l[1]) + '</div><div>' + im(own.l[2]) + im(own.l[3]) + '</div></div>' + im(own.big) + '</div>'; }
   return '<div class="cx-mos" aria-hidden="true"><div class="cx-mos-l"><div>' + i(a[0]) + i(a[1]) + '</div><div>' + i(a[2]) + i(a[3]) + '</div></div>' + i(big) + '</div>'; }
 function pair(a, cls){ return '<div class="cx-pair' + cls + '" aria-hidden="true">' + a.map(function(k){ return '<i class="ph ' + k + '"></i>'; }).join("") + '</div>'; }
