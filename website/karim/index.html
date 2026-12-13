@@ -7437,6 +7437,15 @@ html[lang="ar"] .cx-stats .cs-rc b{font-family:"Cairo",sans-serif;font-weight:20
 html[lang="ar"] .cx-stats .cs-rc span{text-transform:none;line-height:1.5}
 .cx-stats .cx-note{margin-top:clamp(24px,2.8vw,40px)!important;color:var(--muted)!important}
 @media (max-width:700px){.cx-stats .cs-rc{flex:0 0 50%;padding-inline:16px}.cx-stats .cs-rc:nth-child(odd){padding-inline-start:0;border-inline-start:0}}
+/* "What we learned" lives inside the results now */
+.cx-ins{margin-top:clamp(40px,4.4vw,64px);padding-top:clamp(20px,1.7vw,24px);border-top:1px solid rgba(15,26,25,.12)}
+.cx-ins .cx-lab{margin:0 0 16px}
+.cx-ins-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(28px,6vw,80px)}
+.cx-ins-g p{margin:0;font-size:var(--fs-p3);line-height:1.5;color:var(--cs-ink);max-width:34em}
+.cx-ins-g b{font-weight:800;color:var(--violet)}.csth .cx-ins-g b{color:var(--t-bg)}
+html[lang="ar"] .cx-ins-g p{line-height:1.9}
+.cx-stats .cs-quote{margin-top:clamp(32px,3.4vw,48px)}
+@media (max-width:700px){.cx-ins-g{grid-template-columns:1fr}}
 @media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/16;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
 @media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
@@ -7495,17 +7504,14 @@ html[lang="ar"] .cx-stats .cs-rc span{text-transform:none;line-height:1.5}
       <button type="button" class="cs-tab" role="tab" data-tab="biz" aria-selected="true" data-t="cs.tab.biz">Business impact</button>
     </div></div>
     <div role="tabpanel" id="csPanel"></div>
+    <div class="cx-ins" id="csInsW"><p class="cx-lab" id="csLearnLab"></p><div class="cx-ins-g" id="csLearn"></div></div>
+    <figure class="cs-quote" id="csQuote"></figure>
     <p class="cx-note" data-t="cs.res.p">Costs show only as % change or an index (Before = 100), never amounts.</p>
   </div>
   <div class="cs-tot" id="csTot" hidden></div>
 </div></section>
 
 
-
-<section class="cx-sec" id="cs-learn"><div class="cs-w cx-row">
-  <div class="cx-l"><p class="cx-lab" id="csLearnLab"></p></div>
-  <div class="cx-r"><div class="cx-learn" id="csLearn"></div><figure class="cs-quote" id="csQuote"></figure></div>
-</div></section>
 
 <section class="cx-sec" id="cs-more"><div class="cs-w">
   <h2 class="cx-h" data-t="cs.more">Explore the work</h2>
@@ -7836,7 +7842,10 @@ function render(id){
   $("csTot").innerHTML = (c.tots || c.tot) ? (c.tots || [[c.tot[0], UI.tv], [c.tot[1], UI.tw], [c.tot[2], UI.ts]]).map(function(t){ return '<div><b dir="ltr">' + esc(t[0]) + '</b><span>' + H(t[1]) + '</span></div>'; }).join("") : "";
   show($("csTot"), !!(c.tots || c.tot)); var hv = !!(c.vids && c.vids.length), hr = !!(c.reach || c.eng || c.biz); show($("cs-vids"), hv || hr); V.querySelectorAll("#cs-vids > .cs-w > .cx-row, #csVids").forEach(function(n){ n.hidden = !hv; }); $("cs-res").classList.toggle("solo", !hv);
   /* learnings + quote (quote only with permission) */
-  $("csLearn").innerHTML = (c.learn || []).map(function(l, i){ return '<article class="cs-ln" style="--lc:' + LC[i % 3] + '"><b dir="ltr">' + esc(l[0]) + '</b><p>' + H(l[1]) + '</p></article>'; }).join("");
+  /* learnings sit inside the results: the sentence, with its figure only when it isn't already a result number */
+  var rn = [].concat(c.reach || [], c.eng || [], c.biz || []).map(function(r){ return r[0]; });
+  $("csLearn").innerHTML = (c.learn || []).map(function(l){ return '<p>' + (rn.indexOf(l[0]) < 0 ? '<b dir="ltr">' + esc(l[0]) + '</b> ' : '') + H(l[1]) + '</p>'; }).join("");
+  show($("csInsW"), c.learn && c.learn.length);
   var q = $("csQuote");
   q.innerHTML = c.quote ? '<span class="cs-qm" aria-hidden="true">“</span><div><blockquote>' + H(c.quote.t) + '</blockquote><figcaption><b dir="ltr">' + esc(c.quote.n) + '</b><span>' + H(c.quote.r) + '</span><em class="cs-perm">' + H(UI.perm) + '</em></figcaption></div>' : "";
   show(q, !!c.quote); show($("cs-learn"), (c.learn && c.learn.length) || c.quote);
