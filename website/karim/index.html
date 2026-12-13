@@ -7390,6 +7390,14 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 .cx-stk .hs-st{width:var(--sw)!important;pointer-events:auto;filter:drop-shadow(0 10px 16px rgba(0,30,20,.35))}
 html[dir="rtl"] .cx-stk{right:auto;left:var(--cs-pad)}
 @media (max-width:900px){.cx-stk{display:none}}
+/* concept: four images of different heights on the left, one big image on the right, 8px gaps */
+.cx-mos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;height:clamp(440px,48vw,680px);margin-top:clamp(56px,6vw,96px)}
+.cx-mos .ph{display:block;border-radius:16px;min-height:0}
+.cx-mos-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:0}
+.cx-mos-l>div{display:grid;gap:8px;min-height:0}
+.cx-mos-l>div:first-child{grid-template-rows:62fr 38fr}
+.cx-mos-l>div:last-child{grid-template-rows:36fr 64fr}
+@media (max-width:900px){.cx-mos{grid-template-columns:1fr;height:auto}.cx-mos-l{height:clamp(360px,90vw,520px)}.cx-mos>.ph{aspect-ratio:4/5}}
 @media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/16;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
 @media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
@@ -7728,6 +7736,8 @@ var LAB = { ch:[["The","challenge"],["التحدي",""]], ta:[["Spot","the audie
 function lab(l){ var x = lang === "ar" ? l[1] : l[0]; return (x[0] ? '<em>' + esc(x[0]) + '</em>' + (x[1] ? ' ' : '') : '') + esc(x[1]); }
 function split(t){ var m = t.match(/^(.+?[.!?؟])\s+(.+)$/); return m ? [m[1], m[2]] : [t, ""]; }
 function row(l, x){ var p = split(T(x)); return '<div class="cx-row"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h">' + esc(p[0]) + '</h2></div><div class="cx-r">' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div></div>'; }
+function mosaic(a, big){ var i = function(k){ return '<i class="ph ' + k + '"></i>'; };
+  return '<div class="cx-mos" aria-hidden="true"><div class="cx-mos-l"><div>' + i(a[0]) + i(a[1]) + '</div><div>' + i(a[2]) + i(a[3]) + '</div></div>' + i(big) + '</div>'; }
 function pair(a, cls){ return '<div class="cx-pair' + cls + '" aria-hidden="true">' + a.map(function(k){ return '<i class="ph ' + k + '"></i>'; }).join("") + '</div>'; }
 
 function renderPanel(c){
@@ -7769,7 +7779,7 @@ function render(id){
   var vp = function(i, f){ return vs[i] ? vs[i][0] : f; };
   $("csCst").innerHTML = (c.ch ? row(LAB.ch, c.ch) : "") + pair([SP(0), SP(1), SP(5), SP(6)], "") + (c.ta ? row(LAB.ta, c.ta) : "");
   show($("cs-cst"), !!(c.ch || c.ta));
-  $("csConcept").innerHTML = c.so ? row(LAB.so, c.so) + pair([SP(2), vp(1, c.ph), SP(7), SP(8)], " r") : "";
+  $("csConcept").innerHTML = c.so ? row(LAB.so, c.so) + mosaic([SP(2), vp(1, c.ph), SP(7), SP(8)], SP(9)) : "";
   show($("cs-concept"), !!c.so);
   $("csHowLab").innerHTML = lab(LAB.how); $("csVidLab").innerHTML = lab(LAB.vid); $("csResLab").innerHTML = lab(LAB.res); $("csLearnLab").innerHTML = lab(LAB.learn);
   /* how */
