@@ -7344,7 +7344,9 @@ html[lang="ar"] .cx-steps p{line-height:1.85}
 .cx-learn .cs-ln b{font-weight:300;font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));color:var(--violet)}
 .cx-learn .cs-ln p{margin:0;padding:0;font-size:var(--fs-p3);color:var(--cs-ink)}
 .cx-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(28px,3vw,44px)}
-.cx-card{display:block;text-decoration:none;color:var(--cs-ink)}
+.cx-card{display:block;position:relative;text-decoration:none;color:var(--cs-ink);align-self:start}
+.cx-card small{position:absolute;top:14px;inset-inline-start:14px;z-index:1;margin:0!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.cx-more{align-items:start}
 .cx-card .ph{display:block;aspect-ratio:4/5;border-radius:16px;transition:transform .5s var(--spring)}
 .cx-card:hover .ph{transform:scale(.98)}
 .cx-card strong{display:block;margin-top:14px;font-family:var(--cs-c);font-weight:900;font-size:var(--fs-h10);line-height:1;text-transform:uppercase}
