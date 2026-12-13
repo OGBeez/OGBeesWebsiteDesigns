@@ -6245,7 +6245,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.ag.t":"للوكالات خطة خاصة بها.",
 "au.ag.p":"على الأرجح تدير علامات تجارية كثيرة، لذلك لا تناسبك هذه الأسئلة. احجز مكالمة بدلًا من ذلك — سنراجع علاماتك معًا ونعرض عليك عروضنا وباقاتنا الخاصة بالوكالات.",
 "au.ag.chip":"باقات خاصة للوكالات",
-"au.book":"احجز موعدًا",
+"au.book":"اطلب مكالمة",
 "au.imbrand":"أنا علامة تجارية",
 "au.back":"→ رجوع",
 "au.next":"التالي",
@@ -6265,10 +6265,10 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.c.tbd":"النوع لم يُحدَّد بعد",
 "au.c.edit":"تعديل: {x}",
 "au.done.t":"انتهيت — شكرًا على إجاباتك.",
-"au.done.p":"احجز مكالمة مدتها 30 دقيقة — يتم تأكيدها فورًا. ستُرسل إجاباتك مع الحجز، ليطّلع عليها مدير حسابك قبل الاجتماع.",
+"au.done.p":"اختر حملتك وأرسل بياناتك. سنتصل بك خلال 24 ساعة، وسيكون مدير حسابك قد اطّلع على إجاباتك.",
 "au.done.c1":"✓ أجبت عن 8 من 8",
-"au.done.c2":"30 دقيقة · Google Meet",
-"au.done.c3":"تأكيد فوري"
+"au.done.c2":"نتصل بك خلال 24 ساعة",
+"au.done.c3":"مجانًا ودون أي التزام"
 });</script>
 <section class="au-hero" id="au-top">
   <div class="au-phs" aria-hidden="true"><i class="ph ph18" style="--x:2.5;--y:24;--w:12.5;--s:0.16;--i:0"></i><i class="ph ph23" style="--x:10.5;--y:50;--w:11.5;--s:0.28;--i:1"></i><i class="ph sp6" style="--x:85;--y:22;--w:12.5;--s:0.2;--i:2"></i><i class="ph ph27" style="--x:77;--y:50;--w:11.5;--s:0.1;--i:3"></i></div>
@@ -6395,14 +6395,14 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     "au.title":"Tell us about your campaign before we meet.","au.home":"Back to home","au.prev":"Previous","au.prevl":"← Previous","au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
     "au.brand":"A brand","au.brand.s":"I'm planning content for my own brand","au.agency":"An agency","au.agency.s":"I manage several client brands",
     "au.ag.t":"Agencies get their own plan.","au.ag.p":"You probably manage many brands, so these questions don't fit. Book a call instead — we'll go through your brands together and show you our agency deals and special packages.",
-    "au.ag.chip":"Agency packages","au.book":"Book a meeting","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next","au.finish":"Finish","au.over":"Start over",
+    "au.ag.chip":"Agency packages","au.book":"Request a call","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next","au.finish":"Finish","au.over":"Start over",
     "au.qn":"Question {n} of {t}","au.prog":"{n} of {t} answered","au.skip":"Skip","au.c.ag":"Agency brief","au.c.agsub":"{x} client brands",
     "au.i.t":"Last step: who should we talk to?","au.i.h":"So we can send your answers and prepare for the call. You can skip this too.","au.i.fn":"First name","au.i.ln":"Last name","au.i.co":"Company / brand name","au.i.ag":"Agency name","au.i.em":"Business email","au.i.ph":"Phone / WhatsApp","au.i.go":"Continue",
     "au.done.n":"✓ {n} of {t} answered","au.prog.all":"All answered",
     "au.c.head":"OGB · Your answers","au.c.logo":"Logo","au.c.draft":"Drafting…","au.c.ready":"Ready for your call",
     "au.c.empty.t":"Your campaign","au.c.empty.s":"Answer the questions to fill this in","au.c.title":"{x} campaign","au.c.chip":"Draft","au.c.tbd":"Type TBD","au.c.edit":"Edit: {x}",
-    "au.done.t":"All done — thanks for your answers.","au.done.p":"Book a 30-minute call — it's confirmed instantly. Your answers go with your booking, so your account manager reads them before you meet.",
-    "au.done.c1":"✓ 8 of 8 answered","au.done.c2":"30 min · Google Meet","au.done.c3":"Confirmed instantly"
+    "au.done.t":"All done — thanks for your answers.","au.done.p":"Pick your campaign and send your details. We'll call you within 24 hours, and your account manager will have read your answers first.",
+    "au.done.c1":"✓ 8 of 8 answered","au.done.c2":"We call within 24 hours","au.done.c3":"Free, no commitment"
   };
   const L = ()=> document.documentElement.lang==="ar" ? 1 : 0;
   const t = (k, x)=>{ let s = L() ? ((window.__arx||{})[k] ?? EN[k]) : EN[k]; if(x) for(const p in x) s = s.replace("{"+p+"}", x[p]); return s; };
@@ -6778,17 +6778,16 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.cx.done":"تم إلغاء موعدك. يمكنك حجز موعد جديد في أي وقت.","bk.dead":"هذا الموعد لم يعد قائمًا.","bk.again":"احجز موعدًا جديدًا",
 "bk.samp":"بيانات تجريبية: المواعيد المتاحة والمضيفون يُولَّدون في المتصفح حتى يتم ربط إعدادات التقويم. لا يُرسل أي شيء.","bk.demo":"عرض حالة «محجوز بالكامل»","bk.demo.off":"إخفاء حالة «محجوز بالكامل»"
 });</script>
-<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"عرّفنا بنفسك وبما تحتاجه، ثم اختر موعدًا لمكالمة مجانية مدتها 30 دقيقة.","bk2.fa":"التحليل المجاني","bk2.fah":"لست مستعدًا للحجز؟ أجب عن بعض الأسئلة السريعة أولًا، ويمكنك تخطي أي سؤال.","bk.f.co2":"اسم الشركة / العلامة التجارية","bk.f.ag2":"اسم الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر."});</script><section class="ct bk2"><div class="ct-in">
+<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"عرّفنا بنفسك وبالحملة التي تريدها، وسنتصل بك خلال 24 ساعة.","bk2.fa":"التحليل المجاني","bk2.fah":"تريد إخبارنا بالمزيد أولًا؟ أجب عن بعض الأسئلة السريعة، ويمكنك تخطي أي سؤال.","bk.f.co2":"اسم الشركة / العلامة التجارية","bk.f.ag2":"اسم الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد»."});</script><section class="ct bk2"><div class="ct-in">
  <div class="ct-grid bk2-grid">
   <div class="ct-side bk2-side">
     <h1 class="ct-h" data-th="ct.h"><span class="ct-l">Let’s</span> <span class="ct-l">talk</span></h1>
-    <p class="ct-p" data-t="bk2.p">Tell us who you are and what you need. Then pick a time for a free 30-minute call.</p>
-    <div class="ct-cta"><a class="bt bt-lg bt-pri" href="#audit" data-route="audit" data-au-who="ask" data-t="bk2.fa">Free audit</a><p class="ct-hint" data-t="bk2.fah">Not ready to book? Answer a few quick questions first. You can skip any of them.</p></div>
+    <p class="ct-p" data-t="bk2.p">Tell us who you are and which campaign you want. We'll call you within 24 hours.</p>
+    <div class="ct-cta"><a class="bt bt-lg bt-pri" href="#audit" data-route="audit" data-au-who="ask" data-t="bk2.fa">Free audit</a><p class="ct-hint" data-t="bk2.fah">Want to tell us more first? Answer a few quick questions. You can skip any of them.</p></div>
     <div class="ct-notes">
       <ul class="bk-info">
-      <li><em><svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg></em><span data-t="bk.i1">Google Meet — link sent by email</span></li>
-      <li><em><svg class="bk-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></em><span class="bk-tz"></span></li>
-      <li><em><svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em><span data-t="bk.i3">Confirmed instantly — free, no commitment</span></li>
+      <li><em><svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></em><span data-t="bk.c1">We'll call you within 24 hours</span></li>
+      <li><em><svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em><span data-t="bk.c2">Free, no commitment</span></li>
   </ul>
       <p class="ct-note"><span data-t="ct.mail">Or email us at</span> <a href="mailto:support@ogbees.com" dir="ltr">support@ogbees.com</a></p>
     </div>
@@ -6796,8 +6795,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   <div class="bk2-main">
   <ol class="bk-steps">
     <li data-s="2"><b>1</b><span data-t="bk.st2">Your details</span></li>
-    <li data-s="1"><b>2</b><span data-t="bk.st1">Date &amp; time</span></li>
-    <li data-s="3"><b>3</b><span data-t="bk.st3">Confirmed</span></li>
+    <li data-s="3"><b>2</b><span data-t="bk.st3c">We call you</span></li>
   </ol>
   <div class="bk-fa" hidden></div>
   <div class="bk-rm" hidden><span data-t="bk.fa.rm">Your Free Audit answers were removed — they're for one brand.</span><button type="button" class="bk-link bk-rm-edit" data-act="edit" data-t="bk.fa.edit">Edit answers</button></div>
@@ -6812,7 +6810,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
       <div class="ct-f" data-f="company"><label for="bk-co"><span class="bk-lco" data-t="bk.f.co2">Company / brand name</span><span class="bk-lag" hidden data-t="bk.f.ag2">Agency name</span><i>*</i></label><input id="bk-co" name="company" autocomplete="organization" required><p class="ct-err" hidden></p></div>
       <div class="bk2-2">
         <div class="ct-f" data-f="email"><label for="bk-email"><span data-t="ct.f.em">Business email</span><i>*</i></label><input id="bk-email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" required><p class="ct-err" hidden></p></div>
-        <div class="ct-f" data-f="phone"><label for="bk-phone" data-t="ct.f.ph">Phone / WhatsApp</label><input id="bk-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+20 1XX XXX XXXX"></div>
+        <div class="ct-f" data-f="phone"><label for="bk-phone"><span data-t="ct.f.ph">Phone / WhatsApp</span><i>*</i></label><input id="bk-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+20 1XX XXX XXXX" required><p class="ct-err" hidden></p></div>
       </div>
       <div class="ct-f" data-f="title"><label for="bk-jt" data-t="ct.f.jt">Job title</label><input id="bk-jt" name="title" autocomplete="organization-title"></div>
       <div class="bk2-2" data-ag hidden>
@@ -6820,14 +6818,11 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
         <div class="ct-f" data-f="brands"><label for="bk-brands" data-t="bk.f.brands">Which brand(s) is this for?</label><input id="bk-brands" name="brands"></div>
       </div>
       <div class="ct-f" data-f="industry"><label for="bk-ind"><span class="bk-lco" data-t="bk.f.ind">Industry</span><span class="bk-lag" hidden data-t="bk.f.ind.ag">Your clients' main industry</span></label><select id="bk-ind" name="industry"></select></div>
-      <div class="bk2-2">
-        <div class="ct-f" data-f="interest"><label for="bk-int" data-t="bk.f.int">What are you interested in?</label><select id="bk-int" name="interest"><option value="" data-t="bk.o.pick">Choose…</option><option value="ugc" data-t="bk.o.ugc">UGC videos for my ads &amp; socials</option><option value="activation" data-t="bk.o.act">Creator activation on their channels</option><option value="both" data-t="bk.o.both">Both</option><option value="unsure" data-t="bk.o.unsure">Not sure yet</option></select></div>
-        <div class="ct-f" data-f="videos"><label for="bk-vid" data-t="bk.f.vid">How many videos are you thinking?</label><select id="bk-vid" name="videos"><option value="" data-t="bk.o.pick">Choose…</option><option value="1-5" data-t="bk.v.1">1–5 videos</option><option value="6-15" data-t="bk.v.2">6–15 videos</option><option value="16-30" data-t="bk.v.3">16–30 videos</option><option value="30+" data-t="bk.v.4">30+ videos</option><option value="unsure" data-t="bk.v.0">Not sure yet</option></select></div>
-      </div>
+      <fieldset class="ct-f bk-camp" data-f="camp"><legend><span data-t="bk.f.camp">Which campaign do you want?</span><i>*</i></legend><div class="bk-cg"></div><p class="ct-err" hidden></p></fieldset>
       <div class="ct-f" data-f="notes"><label for="bk-notes" data-t="bk.f.notes">Anything we should know?</label><textarea id="bk-notes" name="notes"></textarea></div>
       <div class="ct-hp" aria-hidden="true"><label for="bk-web">Website</label><input id="bk-web" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="bk-bad" hidden data-t="bk.e.bot">We couldn't confirm your booking. Please try again in a little while, or email us at [hello@ogbees.com].</p>
-      <div class="ct-sub"><p data-t="bk.req2">* Required. You'll pick a time next.</p><button type="submit" class="bt bt-lg bt-pri bk-go" data-t="bk.go2">Next: pick a time</button></div>
+      <div class="ct-sub"><p data-t="bk.req3">* Required. We'll call you within 24 hours.</p><button type="submit" class="bt bt-lg bt-pri bk-go" data-t="bk.go3">Send request</button></div>
     </form>
     <div class="bk-s1">
       <div class="bk-rs" hidden></div><div class="bk-who" hidden></div>
@@ -6838,7 +6833,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     </div>
     <div class="bk-s3" hidden></div>
   </div>
-  <p class="bk-samp"><span data-t="bk.samp">Sample data: free times and hosts are generated in your browser until Calendar settings are connected. Nothing is sent.</span> <button type="button" class="bk-link bk-demo" data-act="demo"></button></p>
+  <p class="bk-samp ct-samp" data-t="ct.samp">Sample form: nothing is sent until the form is connected.</p>
   </div>
  </div>
 </div></section>
@@ -6858,6 +6853,20 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 .bk2 .bk-sum{margin-bottom:4px}
 .bk-who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:20px;padding:14px 18px;border-radius:14px;background:#f3f5f5;font-size:var(--fs-p4)}
 .bk-who b{font-weight:700}
+.bk-camp{border:0;margin:0;padding:0;min-width:0}
+.bk-camp legend{padding:0;margin-bottom:8px;font:900 clamp(var(--fs-p3),1.45vw,var(--fs-p2))/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
+.bk-camp legend i{font-style:normal;color:#e0245e;margin-inline-start:2px}
+.bk-cg{display:grid;gap:14px}
+.bk-cgh{margin:0 0 6px;font-size:var(--fs-p5);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--violet-deep)}
+.bk-cr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bk-pk{display:grid;gap:2px;padding:12px 14px;text-align:start;border:1.5px solid rgba(15,26,25,.14);border-radius:10px;background:#f3f5f5;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.bk-pk b{font-weight:700;font-size:var(--fs-p4);line-height:1.25}
+.bk-pk span{font-size:var(--fs-p5);opacity:.7}
+.bk-pk:hover{border-color:var(--violet)}
+.bk-pk[aria-checked="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.bk-pk[aria-checked="true"] span{opacity:.85}
+.bk-camp.bad .bk-pk{border-color:#e0245e}
 /* time step: the calendar needs the full width */
 .bk2.bk-wide .bk2-side{display:none}
 .bk2.bk-wide .bk2-grid{grid-template-columns:minmax(0,1fr)}
@@ -6889,6 +6898,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     "bk.i2":"Times shown in Cairo time ({o})","bk.min":"{n} min",
     "bk.disc":"Discovery call","bk.disc.d":"Intro & fit","bk.strat":"Campaign strategy","bk.strat.d":"Plan your next campaign",
     "bk.conf":"Confirm","bk.as2":"Booking as {n} · {c}","bk.edit2":"Edit details","bk.o.pick":"Choose…",
+    "bk.ok2.t":"Thanks, {n}! We'll call you within 24 hours.","bk.ok2.p":"Someone from our team will call {p} to plan your campaign. A copy of your request is on its way to {e}.","bk.d.camp":"Campaign","bk.d.call":"Call","bk.d.call.v":"Within 24 hours","bk.again2":"Send another request","bk.e.camp":"Please pick a campaign, or \"Not sure yet\".",
     "bk.prev":"Previous month","bk.next":"Next month",
     "bk.sel":"Select a date","bk.tz.l":"Time zone","bk.org":"OG Bees","bk.pick":"Pick a time","bk.fa.on":"Free Audit answers attached","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
     "bk.full":"We're fully booked for {t} right now. Email us at [hello@ogbees.com] and we'll find a time for you.","bk.email":"Email us","bk.try":"Try {t}","bk.subj":"Meeting request — {t}",
@@ -6956,8 +6966,16 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   const fDay = day => { const x = ymd(day), l = L(); return l ? `${WDF[1][x.w]}، ${x.d} ${MON[1][x.m]}` : `${WDF[0][x.w]}, ${MON[0][x.m]} ${x.d}`; };
   const fDT = (day,m) => fDay(day) + (L() ? "، " : ", ") + fTime(m);
 
+  /* ---- campaigns the client can pick (same packages as the Packages section) ---- */
+  const CAMPS = [
+    {g:["UGC","UGC"], o:[["starter","The Starter","باقة Starter"],["growth","The Growth","باقة Growth"],["premium","The Premium","باقة Premium"]]},
+    {g:["Micro-influencers","مؤثرون صغار"], o:[["inf10","10 micro-influencers","10 مؤثرين صغار"],["inf20","20 micro-influencers","20 مؤثرًا صغيرًا"]]},
+    {g:["Activation","التفعيل"], o:[["spark","The Spark","باقة Spark"],["buzz","The Buzz","باقة Buzz"],["spotlight","The Spotlight","باقة Spotlight"]]},
+    {g:["","" ], o:[["unsure","Not sure yet — help me choose","لست متأكدًا بعد — ساعدوني في الاختيار"]]}
+  ];
+  const campName = id => { for(const c of CAMPS){ const o = c.o.find(x=>x[0]===id); if(o) return o[1+L()]; } return ""; };
   /* ---- state ---- */
-  const st = {step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
+  const st = {camp:null, step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
   let lastHand = null;
   function setView(day){ const x = ymd(day==null ? C.today : day); st.vy = x.y; st.vm = x.m; }
   setView(firstFree(st.type));
@@ -6966,13 +6984,11 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 
   function render(){
     const l = L();
-    $(".bk-tz").textContent = t("bk.i2", {o: C.off});
     /* order on screen: details (2) -> date & time (1) -> confirmed (3) */
     const ORD = {2:1, 1:2, 3:3};
     V.querySelectorAll(".bk-steps li").forEach(li=>{ const s = +li.dataset.s; li.classList.toggle("on", s===st.step); li.classList.toggle("bk-done", ORD[s]<ORD[st.step]); });
     $(".bk-s1").hidden = st.step!==1; form.hidden = st.step!==2; $(".bk-s3").hidden = st.step!==3;
     $(".bk2").classList.toggle("bk-wide", st.step!==2);
-    $(".bk-demo").textContent = st.demoFull ? t("bk.demo.off") : t("bk.demo");
     renderFA();
     if(st.step===1) renderS1(); else if(st.step===2) renderS2(); else renderS3();
   }
@@ -7058,6 +7074,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     F("company").placeholder = ag ? t("bk.ph.ag") : t("bk.ph.co");
     F("brands").placeholder = t("bk.ph.brands"); F("notes").placeholder = t("bk.ph.notes");
     $(".bk-bad").hidden = !st.bot;
+    $(".bk-cg").innerHTML = CAMPS.map(c=>`<div>${c.g[0] ? `<p class="bk-cgh">${esc(c.g[L()])}</p>` : ""}<div class="bk-cr" role="radiogroup">${c.o.map(o=>`<button type="button" class="bk-pk" role="radio" data-camp="${o[0]}" aria-checked="${st.camp===o[0]}"><b>${esc(o[1+L()])}</b></button>`).join("")}</div></div>`).join("");
     validate();
   }
   function errOf(n){
@@ -7068,12 +7085,12 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   }
   function validate(){
     let ok = true;
-    ["client","fname","lname","company","email"].forEach(n=>{
-      const e = n==="client" ? (st.client ? "" : t("bk.ctm")) : errOf(n), box = form.querySelector(`[data-f="${n}"]`), p = box.querySelector(".ct-err");
+    ["client","fname","lname","company","email","phone","camp"].forEach(n=>{
+      const e = n==="client" ? (st.client ? "" : t("bk.ctm")) : n==="camp" ? (st.camp ? "" : t("bk.e.camp")) : errOf(n), box = form.querySelector(`[data-f="${n}"]`), p = box.querySelector(".ct-err");
       if(e) ok = false;
       const show = e && st.touched[n];
       box.classList.toggle("bad", !!show); p.hidden = !show; p.textContent = show ? e : "";
-      F(n).setAttribute("aria-invalid", show ? "true" : "false");
+      if(n!=="camp") F(n).setAttribute("aria-invalid", show ? "true" : "false");
     });
     return ok;
   }
@@ -7084,20 +7101,11 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     return "https://calendar.google.com/calendar/render?" + q.toString();
   }
   function renderS3(){
-    const b = st.bk, s3 = $(".bk-s3"), dt = fDT(b.day, b.min), work = (L() ? "#ar-" : "#") + "work";
-    if(st.cancelled){
-      s3.innerHTML = `<div class="bk-ok-ic x">${CK.replace('d="M5 12.5l4.5 4.5L19 7.5"','d="M6 6l12 12M18 6L6 18"')}</div><h2 class="bk-big">${esc(t("bk.cx.done"))}</h2>
-        <div class="bk-dead">${esc(t("bk.dead"))}</div>
-        <div class="bk-acts"><button type="button" class="bt bt-md bt-pri" data-act="again">${esc(t("bk.again"))}</button><a class="bk-link" href="${work}">${esc(t("bk.explore"))}</a></div>`;
-      return;
-    }
-    s3.innerHTML = (st.msg ? `<p class="bk-note-ok" role="status">${esc(st.msg==="rs" ? t("bk.ok.rs",{d:dt}) : "")}</p>` : "") +
-      `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok.t",{n:b.first}))}</h2>
-      <p class="bk-lead">${esc(t("bk.ok.p",{t:tName(b.type), d:dt, h:b.host, e:b.email}))}</p>
-      <div class="bk-dl"><div><span>${esc(t("bk.d.type"))}</span><strong>${esc(tName(b.type))}</strong></div><div><span>${esc(t("bk.d.when"))}</span><strong>${esc(dt)}</strong></div><div><span>${esc(t("bk.d.host"))}</span><strong>${esc(b.host)}</strong></div><div><span>${esc(t("bk.d.where"))}</span><strong>${esc(t("bk.d.meet"))}</strong></div><div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
-      <p class="bk-man">${esc(t("bk.man"))} <code>${esc(t("bk.man.v"))}</code></p>
-      <div class="bk-acts"><a class="bt bt-md bt-pri" href="${esc(gcal())}" target="_blank" rel="noopener">${esc(t("bk.gcal"))}</a><button type="button" class="bt bt-md bt-sec" data-act="resched">${esc(t("bk.resch"))}</button><button type="button" class="bt bt-md bt-sec" data-act="cx">${esc(t("bk.cancel"))}</button><a class="bk-link" href="${work}">${esc(t("bk.explore"))}</a></div>` +
-      (st.cx ? `<div class="bk-cx"><p>${esc(t("bk.cx.q",{d:dt}))}</p><label for="bk-cxr">${esc(t("bk.cx.r"))}</label><textarea id="bk-cxr"></textarea><div class="bk-acts"><button type="button" class="bt bt-md bt-sec" data-act="cx-yes">${esc(t("bk.cx.yes"))}</button><button type="button" class="bt bt-md bt-pri" data-act="cx-no">${esc(t("bk.cx.keep"))}</button></div></div>` : "");
+    const b = st.bk, s3 = $(".bk-s3");
+    s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok2.t",{n:b.first}))}</h2>
+      <p class="bk-lead">${esc(t("bk.ok2.p",{p:b.phone, e:b.email}))}</p>
+      <div class="bk-dl"><div><span>${esc(t("bk.d.camp"))}</span><strong>${esc(campName(b.camp))}</strong></div><div><span>${esc(t("bk.d.call"))}</span><strong>${esc(t("bk.d.call.v"))}</strong></div><div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
+      <div class="bk-acts"><button type="button" class="bt bt-md bt-sec" data-act="again">${esc(t("bk.again2"))}</button><a class="bk-link" href="${(L() ? "#ar-" : "#") + "work"}">${esc(t("bk.explore"))}</a></div>`;
   }
   const sb = V.querySelector("#bk-start"); if(sb) sb.addEventListener("click", e=>{ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("bk-panel"); });
   const top = ()=> window.scrollTo({top:0, behavior:"smooth"});
@@ -7114,12 +7122,13 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     render();
   }
   V.addEventListener("click", e=>{
-    const el = e.target.closest("[data-type],[data-day],[data-min],[data-client],[data-act]"); if(!el || !V.contains(el)) return;
+    const el = e.target.closest("[data-type],[data-day],[data-min],[data-client],[data-camp],[data-act]"); if(!el || !V.contains(el)) return;
     const d = el.dataset;
     if(d.type){ if(!el.disabled) pickType(d.type); return; }
     if(d.day){ st.day = +d.day; st.slot = null; render(); return; }
     if(d.min){ st.slot = +d.min; render(); return; }
     if(d.client){ if(!st.preset) setClient(d.client); return; }
+    if(d.camp){ st.camp = d.camp; st.touched.camp = true; render(); return; }
     switch(d.act){
       case "prev": st.vm--; if(st.vm<0){ st.vm = 11; st.vy--; } render(); break;
       case "next": st.vm++; if(st.vm>11){ st.vm = 0; st.vy++; } render(); break;
@@ -7137,30 +7146,22 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
       case "cx": st.cx = !st.cx; st.msg = ""; render(); break;
       case "cx-no": st.cx = false; render(); break;
       case "cx-yes": { const b = st.bk; booked.delete(b.type+"|"+b.day+"|"+b.min); st.cancelled = true; st.cx = false; render(); top(); break; }
-      case "again": st.bk = null; st.cancelled = false; st.msg = ""; st.step = 2; st.day = null; st.slot = null; setView(firstFree(st.type)); render(); top(); break;
+      case "again": st.bk = null; st.camp = null; st.touched = {}; form.reset(); st.step = 2; st.day = null; st.slot = null; setView(firstFree(st.type)); render(); top(); break;
       case "demo": st.demoFull = !st.demoFull; if(st.demoFull && st.type==="disc"){ st.day = null; st.slot = null; } render(); break;
     }
   });
   form.addEventListener("change", e=>{ if(e.target.name==="client"){ st.touched.client = true; if(!st.preset) setClient(e.target.value); } });
   form.addEventListener("input", e=>{ if(e.target.name in {name:1,company:1,email:1} && st.touched[e.target.name]) validate(); else validate(); });
-  form.addEventListener("focusout", e=>{ const n = e.target.name; if(n==="fname"||n==="lname"||n==="company"||n==="email"){ if(e.target.value.trim()) st.touched[n] = true; validate(); } });
+  form.addEventListener("focusout", e=>{ const n = e.target.name; if(n==="fname"||n==="lname"||n==="company"||n==="email"||n==="phone"){ if(e.target.value.trim()) st.touched[n] = true; validate(); } });
   form.addEventListener("submit", e=>{
     e.preventDefault();
-    ["client","fname","lname","company","email"].forEach(n=>st.touched[n] = true);
-    if(!validate()){ const bad = form.querySelector(".ct-f.bad input,.ct-f.bad select"); if(bad) bad.focus(); return; }
+    ["client","fname","lname","company","email","phone","camp"].forEach(n=>st.touched[n] = true);
+    if(!validate()){ render(); const bad = form.querySelector(".ct-f.bad input,.ct-f.bad select,.bk-camp.bad .bk-pk"); if(bad) bad.focus(); return; }
     if(F("website").value){ st.bot = true; render(); return; }      /* hidden bot field (reCAPTCHA v3 + rate limit run on the server) */
     st.bot = false;
-    st.step = 1; if(st.day==null) setView(firstFree(st.type)); render(); top();
+    st.bk = {camp:st.camp, first:F("fname").value.trim(), email:F("email").value.trim(), phone:F("phone").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
+    st.step = 3; render(); top();
   });
-  function book(){
-    if(!validate()){ st.step = 2; render(); top(); return; }
-    if(!slots(st.type, st.day).includes(st.slot)){ st.step = 1; render(); return; }
-    const ty = TYPES.find(x=>x.id===st.type);
-    const host = ty.hosts.slice().sort((a,b)=>load[a]-load[b])[0]; load[host]++;
-    booked.add(st.type+"|"+st.day+"|"+st.slot);
-    st.bk = {type:st.type, day:st.day, min:st.slot, host, first: F("fname").value.trim().split(/\s+/)[0], email: F("email").value.trim(), client: st.client, attached: !!(st.attached && st.answers)};
-    st.step = 3; st.cancelled = false; st.cx = false; st.msg = ""; render(); top();
-  }
   addEventListener("ogb:route", e=>{
     if(!e.detail || e.detail.route!=="book") return;
     /* coming from the Free Audit: skip the booking hero and land on the time slots */
