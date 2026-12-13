@@ -9710,12 +9710,14 @@ html[lang="ar"] .lg-tkc h4{text-transform:none;letter-spacing:0;font-size:var(--
 .ct-h .wt{font-weight:400;--wd:62}
 html[lang="ar"] .ct-h{font-family:"Cairo",sans-serif;font-weight:800;font-size:clamp(var(--fs-h4),7.5vw,124px);line-height:1.1}
 @media (prefers-reduced-motion:reduce){.ct-h .ct-l{animation:none}}
-.ct-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.ct-hint{margin:0;font-size:var(--fs-p4);line-height:1.4;opacity:.7;max-width:30ch}
+.ct-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.ct-hint{margin:0;font-size:var(--fs-p4);line-height:1.45;opacity:.7;max-width:24ch}
 .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);margin-top:0;align-items:start}
-.ct-side{position:sticky;top:120px;display:grid;gap:clamp(32px,4vw,64px)}
+.ct-side{position:sticky;top:120px;display:grid;gap:0}
+/* rhythm: heading + intro as one group, then the action, then contacts set apart by a rule (spacing tokens 32 / 40 / 64) */
+.ct-side .ct-p{margin-top:clamp(24px,2.2vw,32px)}.ct-side .ct-cta{margin-top:clamp(32px,2.8vw,40px)}.ct-side .ct-notes{margin-top:clamp(48px,4.4vw,64px);padding-top:clamp(20px,1.7vw,24px);border-top:1px solid rgba(15,26,25,.12)}
 .ct-p{margin:0;font:400 clamp(var(--fs-p2),1.7vw,var(--fs-p1))/1.4 var(--f-body);letter-spacing:-.01em;max-width:30ch}
-.ct-notes{display:grid;gap:14px}
+.ct-notes{display:grid;gap:8px;max-width:30em}
 .ct-note{margin:0;font-size:var(--fs-p3);line-height:1.5;letter-spacing:-.01em}
 .ct-note a{color:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:color .2s}
 .ct-note a:hover{color:var(--violet)}
@@ -9743,7 +9745,7 @@ html[dir="rtl"] .ct-f input[dir="ltr"]{text-align:right}
 .ct-ok h2{margin:0;font:900 clamp(var(--fs-h7),4vw,var(--fs-h4))/.9 var(--f-display);text-transform:uppercase;color:var(--violet)}
 html[lang="ar"] .ct-ok h2{line-height:1.2}
 .ct-ok p{margin:0;font-size:var(--fs-p3);line-height:1.5}
-@media (max-width:900px){.ct-grid{grid-template-columns:1fr}.ct-side{position:static;gap:28px}.ct-p{max-width:none}}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr}.ct-side{position:static}.ct-p{max-width:none}.ct-side .ct-notes{margin-top:32px}}
 @media (max-width:700px){.ct-sub .bt{width:100%;justify-content:center}}
 </style>
 <script>(function(){
