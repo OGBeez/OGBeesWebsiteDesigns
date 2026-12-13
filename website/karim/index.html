@@ -4500,13 +4500,13 @@ html[lang="ar"] .et-big{font-family:"Cairo",sans-serif;font-size:clamp(var(--fs-
 .wk-ft{width:auto!important;min-width:34%;display:flex;align-items:center;padding-inline:24px 6px;z-index:1;transition:background .35s}
 .wk-ft::after{transition:background .35s}
 .wk-tags{position:static!important;height:auto!important;max-width:none!important;overflow:visible!important;display:flex;gap:0;white-space:nowrap}
-.wk-tags span{all:unset;font:700 var(--fs-p6)/1 var(--f-body,inherit);letter-spacing:.08em;text-transform:uppercase;color:rgba(15,26,25,.6);transition:color .35s}
+.wk-tags span{all:unset;font:700 var(--fs-p6)/1 var(--f-body,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);transition:color .35s}
 .wk-tags span+span::before{content:"·";margin-inline:8px;opacity:.6}
 html[lang="ar"] .wk-tags span{letter-spacing:0;font-size:var(--fs-p5)}
 .wk-fb{transition:background .35s,box-shadow .35s}
 .wk-n,.wk-s{transition:color .35s}
 .wk-fc:hover .wk-ft,.wk-fc:hover .wk-ft::after,.wk-fc:hover .wk-fb,.wk-fc:focus-visible .wk-ft,.wk-fc:focus-visible .wk-ft::after,.wk-fc:focus-visible .wk-fb{background:var(--ac)}
-.wk-fc:hover .wk-tags span,.wk-fc:focus-visible .wk-tags span{background:none!important;color:var(--at)!important;opacity:.85}
+.wk-fc:hover .wk-tags span,.wk-fc:focus-visible .wk-tags span{background:none!important;color:var(--at)!important;opacity:1}
 .wk-fc:hover .wk-n,.wk-fc:focus-visible .wk-n{color:var(--at)}
 .wk-fc:hover .wk-s,.wk-fc:focus-visible .wk-s{color:var(--at);opacity:.8}
 .wk-fc:hover .wk-ar,.wk-fc:focus-visible .wk-ar{background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
@@ -4915,7 +4915,7 @@ window.OGB_CASES = [
   {hidden:1, name:"Richbake", color:"pink", goal:"ads", ind:"food", link:"case-bites", img:"cv6", views:"860K", tags:[["wk.g.ads", "Better ads"], ["wk.i.food", "Food & beverage"]], result:["wk.bites.main", "\u221230% cost per click"]},
   {hidden:1, name:"Ziko", color:"sky", goal:"visits", ind:"restaurants", link:"case-burger", img:"cv1", views:"1.6M", tags:[["wk.g.visits", "Drive visits"], ["wk.i.restaurants", "Restaurants"]], result:["wk.burger.main", "+42% branch visits"]}
 ];
-window.OGB_TEXT_ON = {pink:"#fff", orchid:"var(--violet-deep)", sky:"var(--ink)", guppie:"var(--ink)"};
+window.OGB_TEXT_ON = {pink:"#fff", orchid:"var(--ink)", sky:"var(--ink)", guppie:"var(--ink)"};
 window.ogbCaseCard = function(c){
   var esc = function(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
   var arw = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
