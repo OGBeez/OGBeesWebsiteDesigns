@@ -7291,10 +7291,10 @@ html[lang="ar"] .cs-next strong{font-family:"Cairo",sans-serif;text-transform:no
 .cx-hero{padding:max(120px,9vw) 0 0;background:var(--cs-cr)}
 .cx-brand{margin:clamp(22px,2.6vw,36px) 0 0;font-family:var(--cs-c);font-weight:900;font-size:clamp(64px,13vw,200px);line-height:.82;letter-spacing:-.02em;text-transform:uppercase;color:var(--violet);overflow-wrap:anywhere}
 .cx-brand i{font-style:normal;font-weight:300;color:var(--cs-ink);font-size:.34em;letter-spacing:-.005em;margin-inline-start:.25em;white-space:nowrap}
-.cx-sub{margin:14px 0 0;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h9),3vw,var(--fs-h5));line-height:1;color:var(--cs-ink)}
-.cx-strip{display:flex;align-items:flex-end;gap:10px;height:clamp(260px,30vw,440px);margin-top:clamp(36px,4vw,64px)}
-.cx-strip>*{flex:1 1 0;min-width:0;height:var(--sh,80%);border-radius:16px;overflow:hidden;position:relative}
-.cx-strip .cs-vt{width:auto;margin:0;rotate:0deg!important;translate:none!important;aspect-ratio:auto;border-radius:16px}
+.cx-sub{margin:14px 0 0;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h9),2.8vw,var(--fs-h6));line-height:1;color:var(--cs-ink)}
+.cx-strip{display:flex;align-items:flex-start;gap:10px;margin-top:clamp(36px,4vw,64px)}
+.cx-strip>*{flex:1 1 0;min-width:0;aspect-ratio:9/16;margin-top:var(--oy,0px);border-radius:16px;overflow:hidden;position:relative}
+.cx-strip .cs-vt{width:auto;margin:0 0 0;margin-top:var(--oy,0px);rotate:0deg!important;translate:none!important;aspect-ratio:9/16;border-radius:16px}
 .cx-strip .cs-vt .ph,.cx-strip>.ph{border:0;border-radius:16px}
 .cx-strip>.ph{display:block}
 .cx-strip .cs-vt:hover,.cx-strip .cs-vt.on{scale:1;filter:brightness(1.05)}
@@ -7304,22 +7304,22 @@ html[lang="ar"] .cs-next strong{font-family:"Cairo",sans-serif;text-transform:no
 .cx-facts small{font:600 var(--fs-p6)/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .cx-facts b{font-weight:700;font-size:var(--fs-p4);color:var(--cs-ink)}
 html[lang="ar"] .cx-facts small{letter-spacing:0;text-transform:none}
-.cx-sec{padding-top:clamp(80px,9vw,150px)}
+.cx-sec{padding-top:clamp(80px,9vw,128px)}
 .cx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,120px);align-items:start}
 .cx-lab{margin:0 0 14px;font-family:"GT America Expanded","Cairo",sans-serif;font-weight:800;font-size:var(--fs-p5);line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:var(--cs-ink)}
 .cx-lab em{font-style:normal;color:var(--violet)}
 html[lang="ar"] .cx-lab{font-family:"Cairo",sans-serif;letter-spacing:0;font-size:var(--fs-p4)}
-.cx-h{margin:0;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h8),4.4vw,var(--fs-h3));line-height:.98;letter-spacing:-.01em;color:var(--cs-ink)}
+.cx-h{margin:0;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));line-height:.98;letter-spacing:-.01em;color:var(--cs-ink)}
 html[lang="ar"] .cx-h{font-family:"Cairo",sans-serif;font-weight:500;font-size:clamp(var(--fs-h10),3vw,var(--fs-h6));line-height:1.35;letter-spacing:0}
 .cx-p,.cx-r>p{margin:0;max-width:34em;font-size:clamp(var(--fs-p4),1.25vw,var(--fs-p3));line-height:1.55;color:var(--cs-ink)}
 .cx-p+.cx-p{margin-top:16px}
 html[lang="ar"] .cx-p,html[lang="ar"] .cx-r>p{line-height:1.9}
-.cx-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px;align-items:start;margin-top:clamp(56px,6vw,96px);max-width:960px}
+.cx-pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start;margin-top:clamp(56px,6vw,96px)}
 .cx-pair .ph{display:block;border-radius:16px;aspect-ratio:4/5}
-.cx-pair .ph+.ph{aspect-ratio:3/4;margin-top:0;width:86%}
-.cx-pair.r{margin-inline-start:auto}
+.cx-pair .ph:nth-child(2){aspect-ratio:3/4;margin-top:clamp(32px,5vw,80px)}.cx-pair .ph:nth-child(3){aspect-ratio:3/4;margin-top:clamp(12px,2vw,28px)}.cx-pair .ph:nth-child(4){margin-top:clamp(48px,7vw,104px)}
+.cx-pair.r .ph:nth-child(1){margin-top:clamp(48px,7vw,104px)}.cx-pair.r .ph:nth-child(4){margin-top:0}
 .cx-band{margin-top:clamp(80px,9vw,150px);background:var(--cc,var(--chartreuse));padding-block:clamp(72px,9vw,150px)}
-.cx-band p{margin:0 auto;max-width:22em;text-align:center;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h8),4.6vw,var(--fs-h2));line-height:1.08;color:var(--cs-ink)}
+.cx-band p{margin:0 auto;max-width:22em;text-align:center;font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));line-height:1.08;color:var(--cs-ink)}
 .cx-band mark{display:inline-block;background:var(--cs-ink);color:#fff;font-weight:900;text-transform:uppercase;padding:.04em .2em 0;margin-inline:.08em;border-radius:6px;line-height:1;vertical-align:.04em}
 html[lang="ar"] .cx-band p{font-family:"Cairo",sans-serif;font-weight:500;font-size:clamp(var(--fs-h10),3.2vw,var(--fs-h5));line-height:1.6}
 .cx-steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(15,26,25,.14)}
@@ -7336,12 +7336,12 @@ html[lang="ar"] .cx-steps p{line-height:1.85}
 .cx-res .cs-tabs{margin:22px 0 0}
 .cx-res .cs-rgrid{display:block;border-top:1px solid rgba(255,255,255,.22)}
 .cx-res .cs-rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:22px 0 24px;border-radius:0;background:none;border-bottom:1px solid rgba(255,255,255,.22)}
-.cx-res .cs-rc b{font-weight:300;font-size:clamp(var(--fs-h7),5.4vw,var(--fs-h1));line-height:.9;color:var(--chartreuse)}
+.cx-res .cs-rc b{font-weight:300;font-size:clamp(var(--fs-h7),5vw,var(--fs-h3));line-height:.9;color:var(--chartreuse)}
 .cx-res .cs-rc span{margin:0;font-size:var(--fs-p3);color:rgba(255,255,255,.88)}
 .cx-note{margin:18px 0 0!important;font-size:var(--fs-p5)!important;color:rgba(255,255,255,.7)!important}
 .cx-learn{border-top:1px solid rgba(15,26,25,.14)}
 .cx-learn .cs-ln{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:baseline;min-height:0;padding:22px 0 24px;border-radius:0;background:none;border-bottom:1px solid rgba(15,26,25,.14)}
-.cx-learn .cs-ln b{font-weight:300;font-size:clamp(var(--fs-h8),4.6vw,var(--fs-h2));color:var(--violet)}
+.cx-learn .cs-ln b{font-weight:300;font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));color:var(--violet)}
 .cx-learn .cs-ln p{margin:0;padding:0;font-size:var(--fs-p3);color:var(--cs-ink)}
 .cx-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(28px,3vw,44px)}
 .cx-card{display:block;text-decoration:none;color:var(--cs-ink)}
@@ -7354,7 +7354,7 @@ html[lang="ar"] .cx-card span{font-family:"Cairo",sans-serif;font-weight:500;fon
 html[lang="ar"] .cx-card small{letter-spacing:0;text-transform:none}
 .cx-talk{padding-block:clamp(80px,9vw,150px) clamp(64px,7vw,110px)}
 .cx-tbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:end;padding:clamp(32px,5vw,80px);border-radius:20px;background:var(--violet);color:#fff}
-.cx-th{margin:0;font-family:var(--cs-c);font-size:clamp(var(--fs-h5),7vw,120px);line-height:.86;text-transform:uppercase}
+.cx-th{margin:0;font-family:var(--cs-c);font-size:clamp(var(--fs-h5),6.7vw,var(--fs-h1));line-height:.86;text-transform:uppercase}
 .cx-th b{display:block;font-weight:900}.cx-th i{display:block;font-style:normal;font-weight:300;color:var(--chartreuse)}
 html[lang="ar"] .cx-th{font-family:"Cairo",sans-serif;text-transform:none;font-size:clamp(var(--fs-h9),4vw,var(--fs-h4));line-height:1.3}
 .cx-tp{margin:20px 0 0;max-width:30em;font-size:clamp(var(--fs-p4),1.3vw,var(--fs-p2));line-height:1.5;color:rgba(255,255,255,.9)}
@@ -7365,7 +7365,10 @@ html[lang="ar"] .cx-tp{line-height:1.9}
 .cx-steps .cs-st p{color:var(--muted)}
 .cx-steps .cs-st b{color:var(--violet)!important;background:none!important}
 html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
-@media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/14;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
+#cs-how .cx-l{position:sticky;top:clamp(96px,9vw,128px)}
+.cx-big{color:var(--cs-ink)}.cx-big i{color:var(--violet)}
+@media (max-width:900px){#cs-how .cx-l{position:static}.cx-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-strip>*{flex:0 0 42%;margin-top:0!important;height:auto!important}}
+@media (max-width:900px){.cx-row,.cx-tbox{grid-template-columns:1fr}.cx-strip{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cx-strip>*{flex:0 0 46%;height:auto!important;aspect-ratio:9/16;scroll-snap-align:start}.cx-vg,.cx-more{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-vg .cs-vc:nth-child(2){padding-bottom:0}}
 @media (max-width:600px){.cx-brand{font-size:clamp(56px,19vw,96px)}.cx-brand i{display:block;margin:.2em 0 0;font-size:.4em}.cx-vg,.cx-more{grid-template-columns:1fr}.cx-res .cs-rc,.cx-learn .cs-ln{grid-template-columns:1fr;gap:6px}.cx-pair{grid-template-columns:1fr 1fr}}
 </style>
 <script>window.__arx = Object.assign(window.__arx || {}, {
@@ -7386,7 +7389,7 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 "cs.set.go": "ابدأ بهذه الخطة",
 "cs.set.book": "احجز مكالمة مدتها 30 دقيقة",
 "cs.set.rcp": "الخطة باختصار",
-"cs.how.t": "إزاي عملناها","cs.vid.t": "الهوكس اللي نجحت","cs.more": "شوف شغل تاني",
+"cs.how.t": "إزاي عملناها","cs.vid.h2": "<b>الهوكس</b> <i>اللي نجحت</i>","cs.vid.t": "الهوكس اللي نجحت","cs.more": "شوف شغل تاني",
 "cs.samp": "بيانات تجريبية: أسماء العلامات والأرقام والفيديوهات أمثلة حتى توافق كل علامة على النشر."
 });</script>
 
@@ -7412,7 +7415,7 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 </div></section>
 
 <section class="cx-sec" id="cs-vids"><div class="cs-w">
-  <div class="cx-row"><div class="cx-l"><p class="cx-lab" id="csVidLab"></p><h2 class="cx-h" data-t="cs.vid.t">The hooks that worked</h2></div>
+  <div class="cx-row"><div class="cx-l"><p class="cx-lab" id="csVidLab"></p><h2 class="wk-h cx-big" data-th="cs.vid.h2"><b>The hooks</b> <i>that worked</i></h2></div>
   <div class="cx-r"><p class="cx-p" data-t="cs.vid.p">The three most-watched videos of the campaign, and the hook each one opened with.</p></div></div>
   <div class="cx-vg" id="csVids"></div>
   <div class="cs-tot" id="csTot"></div>
@@ -7701,7 +7704,7 @@ var LAB = { ch:[["The","challenge"],["التحدي",""]], ta:[["Spot","the audie
 function lab(l){ var x = lang === "ar" ? l[1] : l[0]; return (x[0] ? '<em>' + esc(x[0]) + '</em>' + (x[1] ? ' ' : '') : '') + esc(x[1]); }
 function split(t){ var m = t.match(/^(.+?[.!?؟])\s+(.+)$/); return m ? [m[1], m[2]] : [t, ""]; }
 function row(l, x){ var p = split(T(x)); return '<div class="cx-row"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h">' + esc(p[0]) + '</h2></div><div class="cx-r">' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div></div>'; }
-function pair(a, b, cls){ return '<div class="cx-pair' + cls + '" aria-hidden="true"><i class="ph ' + a + '"></i><i class="ph ' + b + '"></i></div>'; }
+function pair(a, cls){ return '<div class="cx-pair' + cls + '" aria-hidden="true">' + a.map(function(k){ return '<i class="ph ' + k + '"></i>'; }).join("") + '</div>'; }
 
 function renderPanel(c){
   var P = $("csPanel"), rows = c[tab] || [], h = "";
@@ -7731,15 +7734,15 @@ function render(id){
   /* colour band: the headline result, brand boxed */
   $("csHead").innerHTML = '<mark dir="ltr">' + esc(c.brand) + '</mark> ' + H(c.main) + (c.after ? ' ' + H(c.after) : '') + '.';
   /* creator strip: campaign photo + the three videos, staggered heights */
-  var vs = c.vids || [], SH = ["64%", "88%", "100%", "76%"];
+  var vs = c.vids || [], SH = ["0px", "clamp(24px,5vw,72px)", "clamp(8px,1.6vw,24px)", "clamp(36px,7vw,104px)"];
   var k1 = Math.max(0, ORDER.indexOf(id)), SP = function(n){ return "sp" + ((k1 * 4 + n) % 11); };
-  $("csHVids").innerHTML = '<i class="ph ' + (vs[0] && vs[0][0] === c.ph ? SP(3) : c.ph) + '" style="--sh:' + SH[0] + '"></i>' + vs.map(function(v, i){ return tile(v, ' style="--sh:' + SH[i + 1] + '"'); }).join("");
+  $("csHVids").innerHTML = '<i class="ph ' + (vs[0] && vs[0][0] === c.ph ? SP(3) : c.ph) + '" style="--oy:' + SH[0] + '"></i>' + vs.map(function(v, i){ return tile(v, ' style="--oy:' + SH[i + 1] + '"'); }).join("");
   /* challenge · solution · target */
   var cst = [[UI.ch, c.ch], [UI.so, c.so], [UI.ta, c.ta]].filter(function(p){ return p[1]; });
   var vp = function(i, f){ return vs[i] ? vs[i][0] : f; };
-  $("csCst").innerHTML = (c.ch ? row(LAB.ch, c.ch) : "") + pair(SP(0), SP(1), "") + (c.ta ? row(LAB.ta, c.ta) : "");
+  $("csCst").innerHTML = (c.ch ? row(LAB.ch, c.ch) : "") + pair([SP(0), SP(1), SP(5), SP(6)], "") + (c.ta ? row(LAB.ta, c.ta) : "");
   show($("cs-cst"), !!(c.ch || c.ta));
-  $("csConcept").innerHTML = c.so ? row(LAB.so, c.so) + pair(SP(2), vp(1, c.ph), " r") : "";
+  $("csConcept").innerHTML = c.so ? row(LAB.so, c.so) + pair([SP(2), vp(1, c.ph), SP(7), SP(8)], " r") : "";
   show($("cs-concept"), !!c.so);
   $("csHowLab").innerHTML = lab(LAB.how); $("csVidLab").innerHTML = lab(LAB.vid); $("csResLab").innerHTML = lab(LAB.res); $("csLearnLab").innerHTML = lab(LAB.learn);
   /* how */
