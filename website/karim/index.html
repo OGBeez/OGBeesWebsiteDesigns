@@ -7795,6 +7795,7 @@ function pair(a, cls){ return '<div class="cx-pair' + cls + '" aria-hidden="true
 function renderPanel(c){
   var P = $("csPanel"), rows = c[tab] || [], h = "";
   V.querySelectorAll(".cs-tab").forEach(function(b){ var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; b.hidden = !(c[b.dataset.tab] && c[b.dataset.tab].length); });
+  var tb = $("csTabs"); if(tb) tb.hidden = [].filter.call(tb.querySelectorAll(".cs-tab"), function(b){ return !b.hidden; }).length < 2; /* a single tab is just a label: hide the switch */
   h += '<div class="cs-rgrid">' + rows.map(function(r){ return '<div class="cs-rc"><b dir="ltr">' + esc(r[0]) + '</b><span>' + H([r[1], r[2]]) + '</span></div>'; }).join("") + '</div>';
   if(tab === "biz" && c.idx){
     var v = c.idx.v, last = v[v.length - 1], d = last - 100, lab = function(i){ return i === 0 ? T(UI.bef) : T(UI.wk) + " " + (i * 2); };
