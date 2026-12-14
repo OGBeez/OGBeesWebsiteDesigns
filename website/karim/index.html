@@ -6165,6 +6165,9 @@ html[dir="rtl"] .au-btns a.hd-btn .ring-stk{right:auto;left:calc(100% + .25em)}
 @media (max-width:700px){.au-btns a.hd-btn .ring-stk{display:none}}
 
 html.au-noftr #ftr{display:none!important}
+/* Book page: the footer just follows the page, no curtain reveal */
+html:has([data-view="book"]:not([hidden])) .f2{position:relative!important}
+html:has([data-view="book"]:not([hidden])) main{margin-bottom:0!important;background:none!important}
 html.au-noftr main{margin-bottom:0!important;background:none!important}
 
 [data-view="audit"] .au-btns .hd-btn.hd-white{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
@@ -6778,7 +6781,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.cx.done":"تم إلغاء موعدك. يمكنك حجز موعد جديد في أي وقت.","bk.dead":"هذا الموعد لم يعد قائمًا.","bk.again":"احجز موعدًا جديدًا",
 "bk.samp":"بيانات تجريبية: المواعيد المتاحة والمضيفون يُولَّدون في المتصفح حتى يتم ربط إعدادات التقويم. لا يُرسل أي شيء.","bk.demo":"عرض حالة «محجوز بالكامل»","bk.demo.off":"إخفاء حالة «محجوز بالكامل»"
 });</script>
-<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"عرّفنا بنفسك وبالحملة التي تريدها، وسنتصل بك خلال 24 ساعة.","bk2.fa":"التحليل المجاني","bk2.fah":"أخبرنا المزيد أولًا: أسئلة سريعة، وتخطَّ ما تشاء.","bk.f.co2":"اسم الشركة / العلامة التجارية","bk.f.ag2":"اسم الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد»."});</script><section class="ct bk2"><div class="ct-in">
+<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"عرّفنا بنفسك وبالحملة التي تريدها، وسنتصل بك خلال 24 ساعة.","bk2.fa":"التحليل المجاني","bk2.fah":"أخبرنا المزيد أولًا: أسئلة سريعة، وتخطَّ ما تشاء.","bk.f.co2":"اسم الشركة / العلامة التجارية","bk.f.ag2":"اسم الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد».","bk.f.add":"إضافات (اختياري)","bk.d.add":"الإضافات","bk.what":"ما هذه الباقة","bk.unsure.d":"لا تعرف أيها يناسبك؟ اختر هذا الخيار وسنساعدك على الاختيار خلال المكالمة.","bk.x1p":"500 ج.م / فيديو","bk.x2p":"1,500 ج.م / منشور","bk.x3p":"2,000 ج.م / منشور","bk.x4p":"3,000 ج.م / صانع محتوى","bk.x5p":"10,000 ج.م / فيديو","bk.x6p":"15,000 ج.م / مؤثر"});</script><section class="ct bk2"><div class="ct-in">
  <div class="ct-grid bk2-grid">
   <div class="ct-side bk2-side">
     <h1 class="ct-h" data-th="ct.h"><span class="ct-l">Let’s</span> <span class="ct-l">talk</span></h1>
@@ -6814,6 +6817,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
       </div>
       <div class="ct-f" data-f="industry"><label for="bk-ind"><span class="bk-lco" data-t="bk.f.ind">Industry</span><span class="bk-lag" hidden data-t="bk.f.ind.ag">Your clients' main industry</span></label><select id="bk-ind" name="industry"></select></div>
       <fieldset class="ct-f bk-camp" data-f="camp"><legend><span data-t="bk.f.camp">Which campaign do you want?</span><i>*</i></legend><div class="bk-cg"></div><p class="ct-err" hidden></p></fieldset>
+      <fieldset class="ct-f bk-camp bk-ax" data-f="addons"><legend data-t="bk.f.add">Add-ons (optional)</legend><div class="bk-al"></div></fieldset>
       <div class="ct-f" data-f="notes"><label for="bk-notes" data-t="bk.f.notes">Anything we should know?</label><textarea id="bk-notes" name="notes"></textarea></div>
       <div class="ct-hp" aria-hidden="true"><label for="bk-web">Website</label><input id="bk-web" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="bk-bad" hidden data-t="bk.e.bot">We couldn't confirm your booking. Please try again in a little while, or email us at [hello@ogbees.com].</p>
@@ -6867,6 +6871,31 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
 .bk-pk[aria-checked="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
 .bk-pk[aria-checked="true"] span{opacity:.85}
 .bk-camp.bad .bk-pk{border-color:#e0245e}
+.bk-pkw{position:relative}
+.bk-pkw .bk-pk{width:100%;height:100%;padding-inline-end:38px}
+.bk-i{position:absolute;inset-block-start:50%;inset-inline-end:10px;translate:0 -50%;display:grid;place-items:center;width:22px;height:22px;color:var(--violet-deep);cursor:help;outline:none}
+.bk-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.bk-pk[aria-checked="true"]+.bk-i{color:#fff}
+.bk-tip{position:absolute;z-index:20;inset-block-end:calc(100% + 10px);inset-inline-start:50%;translate:-50% 0;width:260px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff;font:400 var(--fs-p5)/1.4 var(--f-body);text-align:start;box-shadow:0 18px 40px -12px rgba(15,26,25,.5);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+html[dir="rtl"] .bk-tip{translate:50% 0}
+.bk-i:hover .bk-tip,.bk-i:focus .bk-tip,.bk-i:focus-visible .bk-tip{opacity:1;visibility:visible;transform:none}
+.bk-tip p{margin:0}.bk-tip p+p,.bk-tip ul{margin-top:6px}
+.bk-tip ul{padding-inline-start:16px;margin-bottom:0}
+.bk-tip .bk-tp{font-weight:700;color:var(--bt-lime,#e9ff00)}
+.bk-cr>.bk-pkw:nth-child(3n) .bk-tip{inset-inline-start:auto;inset-inline-end:-10px;translate:0 0}
+.bk-ax legend{margin-bottom:10px}
+.bk-al{display:grid;gap:8px}
+.bk-ar{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid rgba(15,26,25,.14);border-radius:10px;background:#f3f5f5}
+.bk-ar .bk-i{position:relative;inset:auto;translate:none;flex:none}
+.bk-at{flex:1;display:grid;gap:2px;min-width:0}
+.bk-at b{font-weight:700;font-size:var(--fs-p4);line-height:1.25}
+.bk-at span{font-size:var(--fs-p5);opacity:.7}
+.bk-ar .bk-tip{inset-inline-start:auto;inset-inline-end:-6px;translate:0 0;inset-block-end:calc(100% + 6px)}
+.bk-sw{flex:none;width:46px;height:26px;border:0;border-radius:99px;background:rgba(15,26,25,.22);padding:3px;cursor:pointer;transition:background .2s}
+.bk-sw i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.bk-sw[aria-checked="true"]{background:var(--ink)}
+.bk-sw[aria-checked="true"] i{transform:translateX(20px)}
+html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
 /* time step: the calendar needs the full width */
 .bk2.bk-wide .bk2-side{display:none}
 .bk2.bk-wide .bk2-grid{grid-template-columns:minmax(0,1fr)}
@@ -6899,6 +6928,7 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
     "bk.disc":"Discovery call","bk.disc.d":"Intro & fit","bk.strat":"Campaign strategy","bk.strat.d":"Plan your next campaign",
     "bk.conf":"Confirm","bk.as2":"Booking as {n} · {c}","bk.edit2":"Edit details","bk.o.pick":"Choose…",
     "bk.ok2.t":"Thanks, {n}! We'll call you within 24 hours.","bk.ok2.p":"Someone from our team will call {p} to plan your campaign. A copy of your request is on its way to {e}.","bk.d.camp":"Campaign","bk.d.call":"Call","bk.d.call.v":"Within 24 hours","bk.again2":"Send another request","bk.e.camp":"Please pick a campaign, or \"Not sure yet\".",
+    "bk.f.add":"Add-ons (optional)","bk.d.add":"Add-ons","bk.unsure.d":"Not sure which fits? Pick this and we'll help you choose on the call.","bk.x1p":"500 EGP / video","bk.x2p":"1,500 EGP / post","bk.x3p":"2,000 EGP / post","bk.x4p":"3,000 EGP / creator","bk.x5p":"10,000 EGP / video","bk.x6p":"15,000 EGP / influencer",
     "bk.prev":"Previous month","bk.next":"Next month",
     "bk.sel":"Select a date","bk.tz.l":"Time zone","bk.org":"OG Bees","bk.pick":"Pick a time","bk.fa.on":"Free Audit answers attached","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
     "bk.full":"We're fully booked for {t} right now. Email us at [hello@ogbees.com] and we'll find a time for you.","bk.email":"Email us","bk.try":"Try {t}","bk.subj":"Meeting request — {t}",
@@ -6973,9 +7003,19 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
     {g:["Activation","التفعيل"], o:[["spark","The Spark","باقة Spark"],["buzz","The Buzz","باقة Buzz"],["spotlight","The Spotlight","باقة Spotlight"]]},
     {g:["","" ], o:[["unsure","Not sure yet — help me choose","لست متأكدًا بعد — ساعدوني في الاختيار"]]}
   ];
+  const PK = {starter:"gp.starter", growth:"gp.growth", premium:"gp.premium", inf10:"pq.i1", inf20:"pq.i2", spark:"pq.a1", buzz:"pq.a2", spotlight:"pq.a3"};
+  /* package text is read from the Packages section, so it is always the same words (and the same language) */
+  const dom = k => { const e = document.querySelector('#packages [data-t="'+k+'"]'); return e ? e.textContent.trim() : ""; };
+  const pkTip = id => {
+    if(id==="unsure") return `<p>${esc(t("bk.unsure.d"))}</p>`;
+    const k = PK[id], feats = [1,2,3,4,5,6].map(i=>dom(k+".f"+i)).filter(Boolean), d = dom(k+".d"), p = dom(k+".p");
+    return `${d ? `<p><b>${esc(d)}</b></p>` : ""}${feats.length ? `<ul>${feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` : ""}${p ? `<p class="bk-tp">${esc(p)}</p>` : ""}`;
+  };
+  const ADD = ["x1","x2","x3","x4","x5","x6"];
+  const addTxt = (x, k) => { const e = document.querySelector('#ofP2 [data-t="of.'+x+'.'+k+'"]'); return e ? e.textContent.trim() : ""; };
   const campName = id => { for(const c of CAMPS){ const o = c.o.find(x=>x[0]===id); if(o) return o[1+L()]; } return ""; };
   /* ---- state ---- */
-  const st = {camp:null, step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
+  const st = {addons:new Set(), camp:null, step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
   let lastHand = null;
   function setView(day){ const x = ymd(day==null ? C.today : day); st.vy = x.y; st.vm = x.m; }
   setView(firstFree(st.type));
@@ -7074,7 +7114,8 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
     F("company").placeholder = ag ? t("bk.ph.ag") : t("bk.ph.co");
     F("brands").placeholder = t("bk.ph.brands"); F("notes").placeholder = t("bk.ph.notes");
     $(".bk-bad").hidden = !st.bot;
-    $(".bk-cg").innerHTML = CAMPS.map(c=>`<div>${c.g[0] ? `<p class="bk-cgh">${esc(c.g[L()])}</p>` : ""}<div class="bk-cr" role="radiogroup">${c.o.map(o=>`<button type="button" class="bk-pk" role="radio" data-camp="${o[0]}" aria-checked="${st.camp===o[0]}"><b>${esc(o[1+L()])}</b></button>`).join("")}</div></div>`).join("");
+    $(".bk-cg").innerHTML = CAMPS.map(c=>`<div>${c.g[0] ? `<p class="bk-cgh">${esc(c.g[L()])}</p>` : ""}<div class="bk-cr" role="radiogroup">${c.o.map(o=>`<div class="bk-pkw"><button type="button" class="bk-pk" role="radio" data-camp="${o[0]}" aria-checked="${st.camp===o[0]}"><b>${esc(o[1+L()])}</b></button><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip">${pkTip(o[0])}</span></span></div>`).join("")}</div></div>`).join("");
+    $(".bk-al").innerHTML = ADD.map(x=>`<div class="bk-ar"><div class="bk-at"><b>${esc(addTxt(x,"t"))}</b><span>${esc(t("bk."+x+"p"))}</span></div><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p><b>${esc(addTxt(x,"d"))}</b></p><p>${esc(addTxt(x,"w"))}</p></span></span><button type="button" class="bk-sw" role="switch" data-add="${x}" aria-checked="${st.addons.has(x)}" aria-label="${esc(addTxt(x,"t"))}"><i></i></button></div>`).join("");
     validate();
   }
   function errOf(n){
@@ -7104,7 +7145,7 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
     const b = st.bk, s3 = $(".bk-s3");
     s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok2.t",{n:b.first}))}</h2>
       <p class="bk-lead">${esc(t("bk.ok2.p",{p:b.phone, e:b.email}))}</p>
-      <div class="bk-dl"><div><span>${esc(t("bk.d.camp"))}</span><strong>${esc(campName(b.camp))}</strong></div><div><span>${esc(t("bk.d.call"))}</span><strong>${esc(t("bk.d.call.v"))}</strong></div><div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
+      <div class="bk-dl"><div><span>${esc(t("bk.d.camp"))}</span><strong>${esc(campName(b.camp))}</strong></div>${b.addons.length ? `<div><span>${esc(t("bk.d.add"))}</span><strong>${esc(b.addons.map(x=>addTxt(x,"t")).join(L() ? "، " : ", "))}</strong></div>` : ""}<div><span>${esc(t("bk.d.call"))}</span><strong>${esc(t("bk.d.call.v"))}</strong></div><div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
       <div class="bk-acts"><button type="button" class="bt bt-md bt-sec" data-act="again">${esc(t("bk.again2"))}</button><a class="bk-link" href="${(L() ? "#ar-" : "#") + "work"}">${esc(t("bk.explore"))}</a></div>`;
   }
   const sb = V.querySelector("#bk-start"); if(sb) sb.addEventListener("click", e=>{ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("bk-panel"); });
@@ -7122,12 +7163,13 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
     render();
   }
   V.addEventListener("click", e=>{
-    const el = e.target.closest("[data-type],[data-day],[data-min],[data-client],[data-camp],[data-act]"); if(!el || !V.contains(el)) return;
+    const el = e.target.closest("[data-type],[data-day],[data-min],[data-client],[data-camp],[data-add],[data-act]"); if(!el || !V.contains(el)) return;
     const d = el.dataset;
     if(d.type){ if(!el.disabled) pickType(d.type); return; }
     if(d.day){ st.day = +d.day; st.slot = null; render(); return; }
     if(d.min){ st.slot = +d.min; render(); return; }
     if(d.client){ if(!st.preset) setClient(d.client); return; }
+    if(d.add){ st.addons.has(d.add) ? st.addons.delete(d.add) : st.addons.add(d.add); render(); return; }
     if(d.camp){ st.camp = d.camp; st.touched.camp = true; render(); return; }
     switch(d.act){
       case "prev": st.vm--; if(st.vm<0){ st.vm = 11; st.vy--; } render(); break;
@@ -7146,7 +7188,7 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
       case "cx": st.cx = !st.cx; st.msg = ""; render(); break;
       case "cx-no": st.cx = false; render(); break;
       case "cx-yes": { const b = st.bk; booked.delete(b.type+"|"+b.day+"|"+b.min); st.cancelled = true; st.cx = false; render(); top(); break; }
-      case "again": st.bk = null; st.camp = null; st.touched = {}; form.reset(); st.step = 2; st.day = null; st.slot = null; setView(firstFree(st.type)); render(); top(); break;
+      case "again": st.bk = null; st.camp = null; st.addons = new Set(); st.touched = {}; form.reset(); st.step = 2; st.day = null; st.slot = null; setView(firstFree(st.type)); render(); top(); break;
       case "demo": st.demoFull = !st.demoFull; if(st.demoFull && st.type==="disc"){ st.day = null; st.slot = null; } render(); break;
     }
   });
@@ -7159,7 +7201,7 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
     if(!validate()){ render(); const bad = form.querySelector(".ct-f.bad input,.ct-f.bad select,.bk-camp.bad .bk-pk"); if(bad) bad.focus(); return; }
     if(F("website").value){ st.bot = true; render(); return; }      /* hidden bot field (reCAPTCHA v3 + rate limit run on the server) */
     st.bot = false;
-    st.bk = {camp:st.camp, first:F("fname").value.trim(), email:F("email").value.trim(), phone:F("phone").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
+    st.bk = {addons:[...st.addons], camp:st.camp, first:F("fname").value.trim(), email:F("email").value.trim(), phone:F("phone").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
     st.step = 3; render(); top();
   });
   addEventListener("ogb:route", e=>{
