@@ -4916,9 +4916,9 @@ html.ftr-under main [data-view="work"] .lift,[data-view="work"] .ow-meas.lift{ba
    Text keys (data-t) are translated by the site's Arabic dictionary. */
 /* AR for the content-doc edits */ window.__arx = Object.assign(window.__arx || {}, {"wk.lead": "أكثر من 400 علامة تجارية تثق بنا. هذه هي النتائج الحقيقية لحملاتهم.", "wk.hb1.l": "مشاهدة لإطلاق هاتف", "wk.hb2.l": "مشاهدة في موسم رمضان", "wk.hb3.l": "تكلفة النقرة", "wk.hb4.l": "حملة مع علامة واحدة", "wk.in0.h": "من المتسوقين يثقون في محتوى UGC أكثر من إعلانات العلامات", "wk.in1.h": "معدل نقر أعلى من المحتوى الإعلاني التقليدي", "wk.in2.h": "تحويلات أعلى على المواقع مع UGC", "wk.in3.h": "تكلفة اكتساب عميل أقل مع إعلانات UGC", "wk.rb.res": "موسم رمضان، ⁦20⁩ فيديو", "wk.hz.res": "⁦21⁩ فئة منزلية", "wk.op.res": "بدعم إعلانات مدفوعة", "wk.ra.res": "⁦−30%⁩ تكلفة النقرة · ⁦+80%⁩ تحويلات", "cr.n3.n": "24 ساعة", "cr.fq5": "كم أكسب من الحملة الواحدة؟", "cr.fa5": "تبدأ الحملات للمبتدئين من 1,500 جنيه للفيديو. ويمكن لصنّاع المحتوى أصحاب الخبرة أن يكسبوا أكثر بكثير، حسب العلامة ونوع المحتوى."});
 window.OGB_CASES = [
-  {name:"Rabbit", color:"sky", goal:"launch trust", ind:"food", link:"case-rabbit", img:"ph19", views:"9.9M+", tags:[["wk.g.launch", "Launch"], ["wk.i.food", "Food & beverage"]], result:["wk.rb.res", "Ramadan season, 20 videos"]},
-  {name:"Homzmart", color:"guppie", goal:"trust visits", ind:"home", link:"case-homzmart", img:"ph27", views:"1.5M+", tags:[["wk.g.trust", "Build trust"], ["wk.i.home", "Home & furniture"]], result:["wk.hz.res", "21 home categories"]},
-  {name:"OPPO", color:"orchid", goal:"launch", ind:"electronics", link:"case-oppo", img:"ph25", views:"33.3M", tags:[["wk.g.launch", "Launch"], ["wk.i.electronics", "Electronics"]], result:["wk.op.res", "Pushed by paid ads"]},
+  {name:"Rabbit", color:"sky", goal:"launch trust", ind:"food", link:"case-rabbit", img:"ph19", cover:"media/cover-rabbit.webp", views:"9.9M+", tags:[["wk.g.launch", "Launch"], ["wk.i.food", "Food & beverage"]], result:["wk.rb.res", "Ramadan season, 20 videos"]},
+  {name:"Homzmart", color:"guppie", goal:"trust visits", ind:"home", link:"case-homzmart", img:"ph27", cover:"media/cover-homzmart.webp", views:"1.5M+", tags:[["wk.g.trust", "Build trust"], ["wk.i.home", "Home & furniture"]], result:["wk.hz.res", "21 home categories"]},
+  {name:"OPPO", color:"orchid", goal:"launch", ind:"electronics", link:"case-oppo", img:"ph25", cover:"media/cover-oppo.webp", views:"33.3M", tags:[["wk.g.launch", "Launch"], ["wk.i.electronics", "Electronics"]], result:["wk.op.res", "Pushed by paid ads"]},
   {name:"Raw African", color:"pink", goal:"launch ads", ind:"beauty", link:"case-rawafrican", img:"ph22", views:"", tags:[["wk.g.ads", "Better ads"], ["wk.i.beauty", "Beauty"]], result:["wk.ra.res", "\u221230% CPC · +80% conversion"]},
   {hidden:1, name:"Ahmadna", color:"orchid", goal:"ads", ind:"food", link:"case-bites", img:"cv7", views:"860K", tags:[["wk.g.ads", "Better ads"], ["wk.i.food", "Food & beverage"]], result:["wk.bites.main", "\u221230% cost per click"]},
   {hidden:1, name:"Almentor", color:"pink", goal:"launch", ind:"apps", link:"case-app", img:"cv8", views:"3.1M", tags:[["wk.g.launch", "Launch"], ["wk.i.apps", "Apps"]], result:["wk.app.main", "+120K installs"]},
@@ -4942,7 +4942,7 @@ window.ogbCaseCard = function(c){
   var slug = c.link.replace(/^case-/, "");
   return '<a class="wk-fc" href="#'+c.link+'" data-route="'+c.link+'" data-case="'+slug+'" data-goal="'+c.goal+'" data-ind="'+c.ind+'" style="--ac:var(--'+c.color+');--at:'+(OGB_TEXT_ON[c.color]||"var(--ink)")+'">'
     + '<span class="wk-ft"><span class="wk-tags">'+tags+'</span></span>'
-    + '<span class="wk-fb"><span class="wk-im"><i class="ph '+c.img+'"></i></span>'
+    + '<span class="wk-fb"><span class="wk-im"><i class="ph '+c.img+'"'+(c.cover ? ' style="background-image:url('+c.cover+')"' : '')+'></i></span>'
     + '<span class="wk-mt"><span class="wk-tx"><span class="wk-n" dir="ltr">'+esc(c.name)+'</span>'
     + '<span class="wk-s">'+(c.views ? '<span dir="ltr">'+c.views+'</span> <span data-t="wk.views">views</span> · ' : '')+'<span data-t="'+c.result[0]+'">'+esc(c.result[1])+'</span></span></span>'
     + '<span class="wk-ar" aria-hidden="true">'+arw+'</span></span></span></a>';
@@ -7687,6 +7687,8 @@ html[lang="ar"] .cx-ins-g p{line-height:1.9}
 .cx-more.cx-wk{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
 .cx-wk .wk-fc{--tb:50px}
 .cx-wk .wk-im{aspect-ratio:16/10}
+/* case covers are square artworks: show them whole */
+.wk-im{aspect-ratio:1/1!important}
 .cx-wk .wk-n{font-size:clamp(var(--fs-h10),2.2vw,var(--fs-h8))!important}
 .cx-wk .wk-s{white-space:normal}
 .cx-nx{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:6px 10px 5px;border-radius:999px;background:var(--chartreuse);color:var(--jungle);font:700 var(--fs-p6)/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
