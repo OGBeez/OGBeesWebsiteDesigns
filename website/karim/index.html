@@ -7158,7 +7158,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
       <li class="${st.slot!=null?"on":""}"><svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(st.slot!=null ? fDT(st.day, st.slot) : (st.day!=null ? fDay(st.day) + " · " + t("bk.pick") : t("bk.sel")))}</li>
       <li>${ic(3)}${esc(tx(3))}</li></ul>
       <p>${esc(t("bk."+st.type+".d"))}</p>
-      ${fa ? `<div class="bk-sfa"><b>${CK.replace("<svg","<svg class=\"bk-ic\"")}${esc(t("bk.fa.on"))}</b><span><button type="button" class="bk-link" data-act="edit">${esc(t("bk.fa.edit"))}</button><button type="button" class="bk-link" data-act="drop">${esc(t("bk.fa.drop"))}</button></span></div>` : ""}`;
+      ${fa ? `<div class="bk-sfa"><b>${CK.replace("<svg","<svg class=\"bk-ic\"")}${esc(t("bk.fa.on"))}</b><span><button type="button" class="bk-link" data-act="edit">${esc(t("bk.fa.edit"))}</button></span></div>` : ""}`;
   }
   function renderS2(){
     $(".bk-sum").hidden = st.slot==null;
