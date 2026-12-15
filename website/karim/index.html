@@ -1828,7 +1828,8 @@ html[lang="ar"] .stmt.imp .stmt-t.imp-h{font-family:"Cairo",sans-serif;font-size
 @keyframes gc-twk{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.7) rotate(45deg)}}
 
 
-@media (max-width:1100px){.gc-cr .gc-wrap{grid-template-columns:1fr}
+@media (max-width:1100px){.gc-cr .gc-wrap{grid-template-columns:1fr;gap:0}
+.gc-cr .gc-wrap>div:first-child{display:contents}.gc-cr .gc-trio{order:1;margin-top:40px}.gc-cr .gc-wrap .gc-cta{order:2;justify-self:start;margin-top:40px}
 .gc-deco,.gc-pillf,.gc-stk,.gc-spk{display:none}}
 @media (prefers-reduced-motion:reduce){.gc-sec{transform:none!important}}
 
@@ -2619,6 +2620,14 @@ html[lang="ar"] .tsx-h{font-family:"Cairo",sans-serif!important;font-size:clamp(
 /* testimonials head CTA: same block as the Videos CTA (text above, violet button, small line under) (owner) */
 .tsx-head{align-items:flex-end}
 .tsx-head .tsx-cta{flex:0 0 min(380px,40%)}
+/* section arrows next to the CTA (they drive the card row; the old arrows over the cards are retired) */
+.tsx-arw{display:flex;gap:10px;margin-top:6px}
+.tsx-ab{width:48px;height:48px;border:0;border-radius:50%;background:var(--violet-deep);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+.tsx-ab:hover{background:var(--violet)}.tsx-ab svg{width:20px;height:20px}
+.tsx-ab:disabled{opacity:.3;cursor:default;background:var(--violet-deep)}
+html[dir="rtl"] .tsx-ab svg{transform:scaleX(-1)}
+.tsx-wrap .tsx-nav{display:none!important}
+@media (max-width:760px){.tsx-head{align-items:stretch}}
 @media (max-width:760px){.tsx-head .tsx-cta{flex-basis:auto}}
 /* FAQ: big headline like the Videos headline; violet button (green was hard to read on white) (owner) */
 .fq2-h{font-size:clamp(var(--fs-h5),7vw,120px)!important;line-height:.88!important}
@@ -3037,7 +3046,7 @@ html.ftr-under,html.ftr-under body{background:#f9f7f4!important}
     <div class="wrap">
       <div class="tsx">
         <div class="tsx-head"><div><span class="tsx-pill" data-t="tsx.eb">Testimonials</span><h3 class="tsx-h" data-th="tsx.h"><b>Brands that grew</b> <i>with OG Bees.</i></h3></div>
-          <div class="vs-cta tsx-cta"><p data-t="tsx.p2">See what real brands got from real creators. Tell us about your campaign and we'll plan yours together.</p><a class="bt bt-lg bt-pri" href="#book" data-route="book"><span data-t="cta.start">Start a campaign</span><span class="vs-ar" aria-hidden="true">→</span></a><small data-t="tsx.s2">3-min brief · then a free 30-min call</small></div></div>
+          <div class="vs-cta tsx-cta"><p data-t="tsx.p2">See what real brands got from real creators. Tell us about your campaign and we'll plan yours together.</p><a class="bt bt-lg bt-pri" href="#book" data-route="book"><span data-t="cta.start">Start a campaign</span><span class="vs-ar" aria-hidden="true">→</span></a><small data-t="tsx.s2">3-min brief · then a free 30-min call</small><div class="tsx-arw"><button class="tsx-ab prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="tsx-ab next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
         <div class="tsx-wrap" id="tsxVp"><div class="tsx-vp"><div class="tsx-track" id="tsxTr"><article class="tx"><div><div class="tx-hd"><i class="tx-av" style="background:var(--violet)">A</i><div class="tx-who"><b>[Name]</b><span>[Title], [Company]</span></div><span class="tx-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></span></div><p class="tx-q"><b>“[Short headline quote]</b> [Client testimonial, two or three lines about the result they got.]”</p></div><div class="tx-ft"><span class="tx-st" aria-label="5 stars">★★★★★</span><span class="tx-dt">[Date]</span></div></article><article class="tx"><div><div class="tx-hd"><i class="tx-av" style="background:var(--orchid)">A</i><div class="tx-who"><b>[Name]</b><span>[Title], [Company]</span></div><span class="tx-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.8 4 4v3.2c-1.5 0-2.9-.4-4-1.1V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3H16z"/></svg></span></div><p class="tx-q"><b>“[Short headline quote]</b> [Client testimonial, two or three lines about the result they got.]”</p></div><div class="tx-ft"><span class="tx-st" aria-label="5 stars">★★★★★</span><span class="tx-dt">[Date]</span></div></article><article class="tx"><div><div class="tx-hd"><i class="tx-av" style="background:var(--jungle)">B</i><div class="tx-who"><b>[Name]</b><span>[Title], [Company]</span></div><span class="tx-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></span></div><p class="tx-q"><b>“[Short headline quote]</b> [Client testimonial, two or three lines about the result they got.]”</p></div><div class="tx-ft"><span class="tx-st" aria-label="5 stars">★★★★★</span><span class="tx-dt">[Date]</span></div></article><article class="tx"><div><div class="tx-hd"><i class="tx-av" style="background:var(--pink)">B</i><div class="tx-who"><b>[Name]</b><span>[Title], [Company]</span></div><span class="tx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span></div><p class="tx-q"><b>“[Short headline quote]</b> [Client testimonial, two or three lines about the result they got.]”</p></div><div class="tx-ft"><span class="tx-st" aria-label="5 stars">★★★★★</span><span class="tx-dt">[Date]</span></div></article></div></div>
           <button class="tsx-nav prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button class="tsx-nav next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -6257,7 +6266,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.next":"التالي",
 "au.finish":"إنهاء",
 "au.over":"ابدأ من جديد",
-"au.qn":"سؤال {n} من {t}","au.skip":"تخطي","au.c.ag":"ملخص الوكالة","au.c.agsub":"{x} علامات لعملائكم","au.i.t":"الخطوة الأخيرة: مع من نتحدث؟","au.i.h":"لنرسل إجاباتك ونستعد للمكالمة. يمكنك تخطي هذه الخطوة أيضًا.","au.i.fn":"الاسم الأول","au.i.ln":"اسم العائلة","au.i.co":"اسم الشركة / العلامة التجارية","au.i.ag":"اسم الوكالة","au.i.em":"البريد الإلكتروني للعمل","au.i.ph":"الهاتف / واتساب","au.i.go":"متابعة","au.done.n":"✓ أجبت عن {n} من {t}",
+"au.qn":"سؤال {n} من {t}","au.skip":"تخطي","au.pick":"اختر موعد الاجتماع","au.c.ag":"ملخص الوكالة","au.c.agsub":"{x} علامات لعملائكم","au.i.t":"الخطوة الأخيرة: مع من نتحدث؟","au.i.h":"لنرسل إجاباتك ونستعد للمكالمة. يمكنك تخطي هذه الخطوة أيضًا.","au.i.fn":"الاسم الأول","au.i.ln":"اسم العائلة","au.i.co":"اسم الشركة / العلامة التجارية","au.i.ag":"اسم الوكالة","au.i.em":"البريد الإلكتروني للعمل","au.i.ph":"الهاتف / واتساب","au.i.go":"متابعة","au.done.n":"✓ أجبت عن {n} من {t}",
 "au.prog":"أجبت عن {n} من {t}",
 "au.prog.all":"تمت الإجابة عن كل الأسئلة",
 "au.c.head":"OGB · إجاباتك",
@@ -6271,9 +6280,9 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.c.tbd":"النوع لم يُحدَّد بعد",
 "au.c.edit":"تعديل: {x}",
 "au.done.t":"انتهيت — شكرًا على إجاباتك.",
-"au.done.p":"اختر حملتك وأرسل بياناتك. سنتصل بك خلال 24 ساعة، وسيكون مدير حسابك قد اطّلع على إجاباتك.",
+"au.done.p":"اختر موعدًا لمكالمة مدتها 30 دقيقة. تُرسل إجاباتك مع الحجز، ليطّلع عليها مدير حسابك قبل الاجتماع.",
 "au.done.c1":"✓ أجبت عن 8 من 8",
-"au.done.c2":"نتصل بك خلال 24 ساعة",
+"au.done.c2":"30 دقيقة · Google Meet",
 "au.done.c3":"مجانًا ودون أي التزام"
 });</script>
 <section class="au-hero" id="au-top">
@@ -6402,13 +6411,13 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     "au.brand":"A brand","au.brand.s":"I'm planning content for my own brand","au.agency":"An agency","au.agency.s":"I manage several client brands",
     "au.ag.t":"Agencies get their own plan.","au.ag.p":"You probably manage many brands, so these questions don't fit. Book a call instead — we'll go through your brands together and show you our agency deals and special packages.",
     "au.ag.chip":"Agency packages","au.book":"Request a call","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next","au.finish":"Finish","au.over":"Start over",
-    "au.qn":"Question {n} of {t}","au.prog":"{n} of {t} answered","au.skip":"Skip","au.c.ag":"Agency brief","au.c.agsub":"{x} client brands",
+    "au.qn":"Question {n} of {t}","au.prog":"{n} of {t} answered","au.skip":"Skip","au.pick":"Pick a meeting time","au.c.ag":"Agency brief","au.c.agsub":"{x} client brands",
     "au.i.t":"Last step: who should we talk to?","au.i.h":"So we can send your answers and prepare for the call. You can skip this too.","au.i.fn":"First name","au.i.ln":"Last name","au.i.co":"Company / brand name","au.i.ag":"Agency name","au.i.em":"Business email","au.i.ph":"Phone / WhatsApp","au.i.go":"Continue",
     "au.done.n":"✓ {n} of {t} answered","au.prog.all":"All answered",
     "au.c.head":"OGB · Your answers","au.c.logo":"Logo","au.c.draft":"Drafting…","au.c.ready":"Ready for your call",
     "au.c.empty.t":"Your campaign","au.c.empty.s":"Answer the questions to fill this in","au.c.title":"{x} campaign","au.c.chip":"Draft","au.c.tbd":"Type TBD","au.c.edit":"Edit: {x}",
-    "au.done.t":"All done — thanks for your answers.","au.done.p":"Pick your campaign and send your details. We'll call you within 24 hours, and your account manager will have read your answers first.",
-    "au.done.c1":"✓ 8 of 8 answered","au.done.c2":"We call within 24 hours","au.done.c3":"Free, no commitment"
+    "au.done.t":"All done — thanks for your answers.","au.done.p":"Pick a time for a 30-minute call. Your answers go with your booking, so your account manager reads them before you meet.",
+    "au.done.c1":"✓ 8 of 8 answered","au.done.c2":"30 min · Google Meet","au.done.c3":"Free, no commitment"
   };
   const L = ()=> document.documentElement.lang==="ar" ? 1 : 0;
   const t = (k, x)=>{ let s = L() ? ((window.__arx||{})[k] ?? EN[k]) : EN[k]; if(x) for(const p in x) s = s.replace("{"+p+"}", x[p]); return s; };
@@ -6478,7 +6487,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   function doneHTML(){
     return `<div class="au-panel au-done"><div class="au-done-ic">${CK}</div><h2 class="au-q">${esc(t("au.done.t"))}</h2><p>${esc(t("au.done.p"))}</p>
       <div class="au-pills"><span>${esc(t("au.done.n",{n:count(),t:QS().length}))}</span><span>${esc(t("au.done.c2"))}</span><span>${esc(t("au.done.c3"))}</span></div>
-      <div class="au-acts"><button type="button" class="bt bt-md bt-pri" data-act="book">${esc(t("au.book"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="bt bt-md bt-sec" data-act="back">${esc(t("au.prev"))}</button></div></div>`;
+      <div class="au-acts"><button type="button" class="bt bt-md bt-pri" data-act="book">${esc(t("au.pick"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="bt bt-md bt-sec" data-act="back">${esc(t("au.prev"))}</button></div></div>`;
   }
   function qHTML(){
     const QQ = QS(), T = QQ.length, q = QQ[qi], l = L(), v = A[q.id], multi = q.pick!=="one", n = q.o.length;
@@ -6514,7 +6523,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     }
   }
   function toBook(type){
-    window.__ogbAudit = {type, answers: JSON.parse(JSON.stringify(A)), info: Object.assign({}, I)}; window.__bkDirect = 1;
+    window.__ogbAudit = {type, answers: JSON.parse(JSON.stringify(A)), info: Object.assign({}, I), meet: true}; window.__bkDirect = 1;
     if(window.ogbGo) ogbGo("book"); else location.hash = (L() ? "#ar-" : "#") + "book";
   }
   V.addEventListener("click", e=>{
@@ -6784,12 +6793,12 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.cx.done":"تم إلغاء موعدك. يمكنك حجز موعد جديد في أي وقت.","bk.dead":"هذا الموعد لم يعد قائمًا.","bk.again":"احجز موعدًا جديدًا",
 "bk.samp":"بيانات تجريبية: المواعيد المتاحة والمضيفون يُولَّدون في المتصفح حتى يتم ربط إعدادات التقويم. لا يُرسل أي شيء.","bk.demo":"عرض حالة «محجوز بالكامل»","bk.demo.off":"إخفاء حالة «محجوز بالكامل»"
 });</script>
-<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"احجز اجتماعًا مع فريقنا. عرّفنا بنفسك وبالحملة التي تريدها، وسنتصل بك خلال 24 ساعة.","bk2.bm":"احجز اجتماعًا","bk2.fa":"التحليل المجاني","bk2.fah":"أو <a href=\"#audit\" data-route=\"audit\" data-au-who=\"ask\">جرّب التحليل المجاني</a> أولًا. وتخطَّ أي سؤال.","bk.f.co2":"اسم الشركة / العلامة التجارية","bk.f.ag2":"اسم الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد».","bk.f.add":"إضافات (اختياري)","bk.d.add":"الإضافات","bk.what":"ما هذه الباقة","bk.unsure.d":"لا تعرف أيها يناسبك؟ اختر هذا الخيار وسنساعدك على الاختيار خلال المكالمة.","bk.x1p":"500 ج.م / فيديو","bk.x2p":"1,500 ج.م / منشور","bk.x3p":"2,000 ج.م / منشور","bk.x4p":"3,000 ج.م / صانع محتوى","bk.x5p":"10,000 ج.م / فيديو","bk.x6p":"15,000 ج.م / مؤثر"});</script><section class="ct bk2"><div class="ct-in">
+<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"احجز اجتماعًا مع فريقنا، أو أرسل بياناتك والحملة التي تريدها وسنتصل بك خلال 24 ساعة.","bk2.fah2":"أسئلة سريعة، ثم تختار الموعد. ويمكنك تخطي أي سؤال.","bk.conf2":"تأكيد الاجتماع","bk.need":"أضف بياناتك لتأكيد اجتماعك.","bk.tsel":"اختر نوع الحملة","bk2.bm":"احجز اجتماعًا","bk2.fa":"التحليل المجاني","bk2.fah":"أو <a href=\"#audit\" data-route=\"audit\" data-au-who=\"ask\">جرّب التحليل المجاني</a> أولًا. وتخطَّ أي سؤال.","bk.f.co2":"اسم الشركة / العلامة التجارية","bk.f.ag2":"اسم الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد».","bk.f.add":"إضافات (اختياري)","bk.d.add":"الإضافات","bk.what":"ما هذه الباقة","bk.unsure.d":"لا تعرف أيها يناسبك؟ اختر هذا الخيار وسنساعدك على الاختيار خلال المكالمة.","bk.x1p":"500 ج.م / فيديو","bk.x2p":"1,500 ج.م / منشور","bk.x3p":"2,000 ج.م / منشور","bk.x4p":"3,000 ج.م / صانع محتوى","bk.x5p":"10,000 ج.م / فيديو","bk.x6p":"15,000 ج.م / مؤثر"});</script><section class="ct bk2"><div class="ct-in">
  <div class="ct-grid bk2-grid">
   <div class="ct-side bk2-side">
     <h1 class="ct-h" data-th="ct.h"><span class="ct-l">Let’s</span> <span class="ct-l">talk</span></h1>
-    <p class="ct-p" data-t="bk2.p">Book a meeting with our team. Tell us who you are and which campaign you want, and we'll call you within 24 hours.</p>
-    <div class="ct-cta"><button type="button" class="bt bt-lg bt-pri" id="bk-book" data-t="bk2.bm">Book a meeting</button><p class="ct-hint" data-th="bk2.fah">Or <a href="#audit" data-route="audit" data-au-who="ask">take the free audit</a> first. Skip any question.</p></div>
+    <p class="ct-p" data-t="bk2.p">Book a meeting with our team, or send your details and the campaign you want, and we'll call you within 24 hours.</p>
+    <div class="ct-cta"><button type="button" class="bt bt-lg bt-pri" id="bk-book" data-t="bk2.bm">Book a meeting</button><p class="ct-hint" data-t="bk2.fah2">A few quick questions, then pick a time. Skip any question.</p></div>
     <div class="ct-notes">
       <ul class="bk-info">
       <li><em><svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></em><span data-t="bk.c1">We'll call you within 24 hours</span></li>
@@ -6803,7 +6812,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   <div class="bk-rm" hidden><span data-t="bk.fa.rm">Your Free Audit answers were removed — they're for one brand.</span><button type="button" class="bk-link bk-rm-edit" data-act="edit" data-t="bk.fa.edit">Edit answers</button></div>
   <div class="bk-panel" id="bk-panel">
     <form class="bk-s2 ct-form" novalidate autocomplete="on">
-      <div class="bk-sum" hidden><svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="bk-sum-t"></span><button type="button" class="bk-link" data-act="change" data-t="bk.change">Change</button></div>
+      <p class="bk-need" hidden></p><div class="bk-sum" hidden><svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="bk-sum-t"></span><button type="button" class="bk-link" data-act="change" data-t="bk.change">Change</button></div>
       <div class="ct-f" data-f="client"><label for="bk-cl"><span data-t="ct.f.iam">I am a…</span><i>*</i></label><select id="bk-cl" name="client" required><option value="" data-t="ct.o.pick">Please select</option><option value="brand" data-t="ct.o.brand">Brand</option><option value="agency" data-t="ct.o.agency">Agency</option></select><span class="bk-pre" hidden data-t="bk.pre">Picked in your Free Audit.</span><p class="ct-err" hidden></p></div>
       <div class="bk2-2">
         <div class="ct-f" data-f="fname"><label for="bk-fn"><span data-t="ct.f.fn">First name</span><i>*</i></label><input id="bk-fn" name="fname" autocomplete="given-name" required><p class="ct-err" hidden></p></div>
@@ -6874,6 +6883,19 @@ html[lang="ar"] .bk-camp legend{font:700 var(--fs-p4)/1.3 var(--f-body)}
 .bk-pk[aria-checked="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
 .bk-pk[aria-checked="true"] span{opacity:.85}
 .bk-camp.bad .bk-pk{border-color:#e0245e}
+.bk-tc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bk-tcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 12px;border:0;border-radius:6px;background:var(--c);color:#fff;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;box-shadow:0 0 0 0 var(--ink)}
+.bk-tcard:hover{transform:translateY(-2px)}
+.bk-tcard[aria-checked="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.bk-tc:has([aria-checked="true"]) .bk-tcard[aria-checked="false"]{opacity:.55}
+.bk-tph{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:3px;margin-bottom:4px}.bk-tph .ph{position:absolute;inset:0}
+.bk-tcard b{display:flex;flex-direction:column;align-items:center;font:900 clamp(var(--fs-p2),1.9vw,var(--fs-h10))/.9 "GT America Compressed","Cairo",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+html[lang="ar"] .bk-tcard b{font-family:"Cairo",sans-serif;font-weight:800;font-size:var(--fs-p3);line-height:1.2}
+.bk-tcard b .o-en{font-size:.6em}
+.bk-tcard small{font-size:var(--fs-p5);line-height:1.3;opacity:.9}
+.bk-tpk{margin-top:12px}.bk-uns{margin-top:10px;grid-template-columns:minmax(0,1fr)!important;max-width:320px}
+.bk-need{margin:0 0 4px;padding:12px 16px;border-radius:10px;background:var(--lilac);color:var(--violet-deep);font-weight:700;font-size:var(--fs-p4)}
+@media (max-width:600px){.bk-tc{grid-template-columns:minmax(0,1fr)}.bk-tcard{flex-direction:row;text-align:start;align-items:center;gap:12px}.bk-tph{width:96px;flex:none;margin:0}.bk-tcard b{align-items:flex-start}.bk-tcard small{display:none}}
 .bk-pkw{position:relative}
 .bk-pkw .bk-pk{width:100%;height:100%;padding-inline-end:38px}
 .bk-i{position:absolute;inset-block-start:50%;inset-inline-end:10px;translate:0 -50%;display:grid;place-items:center;width:22px;height:22px;color:var(--violet-deep);cursor:help;outline:none}
@@ -6932,6 +6954,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     "bk.conf":"Confirm","bk.as2":"Booking as {n} · {c}","bk.edit2":"Edit details","bk.o.pick":"Choose…",
     "bk.ok2.t":"Thanks, {n}! We'll call you within 24 hours.","bk.ok2.p":"Someone from our team will call {p} to plan your campaign. A copy of your request is on its way to {e}.","bk.d.camp":"Campaign","bk.d.call":"Call","bk.d.call.v":"Within 24 hours","bk.again2":"Send another request","bk.e.camp":"Please pick a campaign, or \"Not sure yet\".",
     "bk.f.add":"Add-ons (optional)","bk.d.add":"Add-ons","bk.unsure.d":"Not sure which fits? Pick this and we'll help you choose on the call.","bk.x1p":"500 EGP / video","bk.x2p":"1,500 EGP / post","bk.x3p":"2,000 EGP / post","bk.x4p":"3,000 EGP / creator","bk.x5p":"10,000 EGP / video","bk.x6p":"15,000 EGP / influencer",
+    "bk.conf2":"Confirm meeting","bk.i1":"Google Meet — link sent by email","bk.i3":"Confirmed instantly — free, no commitment","bk.need":"Add your details to confirm your meeting.","bk.tsel":"Pick a campaign type",
     "bk.prev":"Previous month","bk.next":"Next month",
     "bk.sel":"Select a date","bk.tz.l":"Time zone","bk.org":"OG Bees","bk.pick":"Pick a time","bk.fa.on":"Free Audit answers attached","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
     "bk.full":"We're fully booked for {t} right now. Email us at [hello@ogbees.com] and we'll find a time for you.","bk.email":"Email us","bk.try":"Try {t}","bk.subj":"Meeting request — {t}",
@@ -7016,7 +7039,14 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   };
   const ADD = ["x1","x2","x3","x4","x5","x6"];
   const addTxt = (x, k) => { const e = document.querySelector('#ofP2 [data-t="of.'+x+'.'+k+'"]'); return e ? e.textContent.trim() : ""; };
-  const campName = id => { for(const c of CAMPS){ const o = c.o.find(x=>x[0]===id); if(o) return o[1+L()]; } return ""; };
+  const TYPESC = [{id:"ugc", c:"var(--violet)", ph:"ph23", pk:["starter","growth","premium"]},{id:"inf", c:"var(--sky)", ph:"ph21", pk:["inf10","inf20"]},{id:"act", c:"var(--pink)", ph:"ph18", pk:["spark","buzz","spotlight"]}];
+  /* the type cards reuse the words (and language) of the Home campaign cards */
+  const ofc = (id, sel) => { const e = document.querySelector('#offer .of-c[data-g="'+id+'"] '+sel); return e ? e : null; };
+  const ctTitle = id => { const e = ofc(id,"h3"); return e ? e.innerHTML : id; };
+  const ctSub = id => { const e = ofc(id,".of-top p"); return e ? e.textContent.trim() : ""; };
+  const ctOf = camp => { const x = TYPESC.find(c=>c.id===camp || c.pk.includes(camp)); return x ? x.id : null; };
+  const campName = id => { const ty = TYPESC.find(c=>c.id===id); if(ty){ const e = ofc(id,"h3"); return e ? e.textContent.replace(/\s+/g," ").trim() : id; } return campName0(id); };
+  const campName0 = id => { for(const c of CAMPS){ const o = c.o.find(x=>x[0]===id); if(o) return o[1+L()]; } return ""; };
   /* ---- state ---- */
   const st = {addons:new Set(), camp:null, step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
   let lastHand = null;
@@ -7053,7 +7083,8 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     const l = L(), rs = st.mode==="resched";
     $(".bk-rs").hidden = !rs;
     const who = $(".bk-who"); who.hidden = rs;
-    if(!rs) who.innerHTML = `<span>${esc(t("bk.as2",{n:(F("fname").value.trim()+" "+F("lname").value.trim()).trim(), c:F("company").value.trim()}))}</span><button type="button" class="bk-link" data-act="details">${esc(t("bk.edit2"))}</button>`;
+    if(!rs && !F("fname").value.trim()) who.hidden = true;
+    else if(!rs) who.innerHTML = `<span>${esc(t("bk.as2",{n:(F("fname").value.trim()+" "+F("lname").value.trim()).trim(), c:F("company").value.trim()}))}</span><button type="button" class="bk-link" data-act="details">${esc(t("bk.edit2"))}</button>`;
     if(rs) $(".bk-rs").innerHTML = `<span>${esc(t("bk.rs",{d: fDT(st.bk.day, st.bk.min)}))}</span><button type="button" class="bk-link" data-act="keep">${esc(t("bk.rs.keep"))}</button>`;
     $(".bk-tl").innerHTML = TYPES.map(ty=>`<button type="button" class="bk-type" data-type="${ty.id}" aria-pressed="${ty.id===st.type}"${rs && ty.id!==st.type ? " disabled" : ""}><b>${esc(tName(ty.id))}</b><span>${esc(t("bk.min",{n:ty.len}))} · ${esc(t("bk."+ty.id+".d"))}</span></button>`).join("");
     const box = $(".bk-calbox");
@@ -7087,8 +7118,10 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
         : `<button type="button" class="bk-time" data-min="${m}" aria-pressed="false">${esc(fTime(m))}</button>`).join("")}</div>` : `<p class="bk-muted">${esc(t("bk.none"))}</p>`);
     }
     box.innerHTML = cal + `<div class="bk-times" aria-live="polite">${tm}</div>`;
-    const ic = i => { const e = V.querySelector(`.bk-info li:nth-child(${i}) em`); return e ? e.innerHTML : ""; };
-    const tx = i => { const e = V.querySelector(`.bk-info li:nth-child(${i}) span`); return e ? e.textContent : ""; };
+    /* summary icons and lines for a meeting (the page notes now talk about the call-back request) */
+    const IC = {1:'<svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>', 2:'<svg class="bk-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', 3:'<svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+    const ic = i => IC[i] || "";
+    const tx = i => t(i===1 ? "bk.i1" : "bk.i3");
     box.querySelector(".bk-cal").insertAdjacentHTML("beforeend", `<div class="bk-tzl"><b>${esc(t("bk.tz.l"))}</b><span>${ic(2)}${esc(t("bk.i2",{o:C.off}))}</span></div>`);
     /* left summary */
     const ty = TYPES.find(x=>x.id===st.type), fa = st.attached && st.answers && st.mode==="new";
@@ -7102,6 +7135,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   }
   function renderS2(){
     $(".bk-sum").hidden = st.slot==null;
+    $(".bk-need").hidden = !(st.meet && st.slot!=null); $(".bk-need").textContent = t("bk.need");
     if(st.slot!=null) $(".bk-sum-t").textContent = t("bk.sum", {t: tName(st.type), d: fDay(st.day), h: fTime(st.slot)});
     /* picked in the Free Audit: locked to that choice */
     if(st.preset) st.client = st.preset;
@@ -7117,7 +7151,14 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     F("company").placeholder = ag ? t("bk.ph.ag") : t("bk.ph.co");
     F("brands").placeholder = t("bk.ph.brands"); F("notes").placeholder = t("bk.ph.notes");
     $(".bk-bad").hidden = !st.bot;
-    $(".bk-cg").innerHTML = CAMPS.map(c=>`<div>${c.g[0] ? `<p class="bk-cgh">${esc(c.g[L()])}</p>` : ""}<div class="bk-cr" role="radiogroup">${c.o.map(o=>`<div class="bk-pkw"><button type="button" class="bk-pk" role="radio" data-camp="${o[0]}" aria-checked="${st.camp===o[0]}"><b>${esc(o[1+L()])}</b></button><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip">${pkTip(o[0])}</span></span></div>`).join("")}</div></div>`).join("");
+    const meetSlot = st.meet && st.slot!=null;
+    form.querySelector('[data-f="camp"]').hidden = st.meet; form.querySelector('[data-f="addons"]').hidden = st.meet;
+    $(".bk-go").textContent = meetSlot ? t("bk.conf2") : t("bk.go3");
+    const ct = ctOf(st.camp), IC = '<span class="bk-i" tabindex="0" role="img" aria-label="'+esc(t("bk.what"))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip">';
+    const pkChip = id => `<div class="bk-pkw"><button type="button" class="bk-pk" role="radio" data-camp="${id}" aria-checked="${st.camp===id}"><b>${esc(campName0(id))}</b></button>${IC}${pkTip(id)}</span></span></div>`;
+    $(".bk-cg").innerHTML = `<div class="bk-tc" role="radiogroup">${TYPESC.map(c=>`<button type="button" class="bk-tcard" data-camp="${c.id}" style="--c:${c.c}" aria-checked="${ct===c.id}" role="radio"><span class="bk-tph"><i class="ph ${c.ph}"></i></span><b>${ctTitle(c.id)}</b><small>${esc(ctSub(c.id))}</small></button>`).join("")}</div>`
+      + (ct ? `<div class="bk-cr bk-tpk">${TYPESC.find(c=>c.id===ct).pk.map(pkChip).join("")}</div>` : "")
+      + `<div class="bk-cr bk-uns">${pkChip("unsure")}</div>`;
     $(".bk-al").innerHTML = ADD.map(x=>`<div class="bk-ar"><div class="bk-at"><b>${esc(addTxt(x,"t"))}</b><span>${esc(t("bk."+x+"p"))}</span></div><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p><b>${esc(addTxt(x,"d"))}</b></p><p>${esc(addTxt(x,"w"))}</p></span></span><button type="button" class="bk-sw" role="switch" data-add="${x}" aria-checked="${st.addons.has(x)}" aria-label="${esc(addTxt(x,"t"))}"><i></i></button></div>`).join("");
     validate();
   }
@@ -7130,6 +7171,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   function validate(){
     let ok = true;
     ["client","fname","lname","company","email","phone","camp"].forEach(n=>{
+      if(st.meet && (n==="phone" || n==="camp")){ const bx = form.querySelector(`[data-f="${n}"]`); bx.classList.remove("bad"); const pe = bx.querySelector(".ct-err"); if(pe) pe.hidden = true; return; }
       const e = n==="client" ? (st.client ? "" : t("bk.ctm")) : n==="camp" ? (st.camp ? "" : t("bk.e.camp")) : errOf(n), box = form.querySelector(`[data-f="${n}"]`), p = box.querySelector(".ct-err");
       if(e) ok = false;
       const show = e && st.touched[n];
@@ -7146,6 +7188,11 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   }
   function renderS3(){
     const b = st.bk, s3 = $(".bk-s3");
+    if(b.kind==="meet"){ const dt = fDT(b.day, b.min), work = (L() ? "#ar-" : "#") + "work";
+      s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok.t",{n:b.first}))}</h2>
+      <p class="bk-lead">${esc(t("bk.ok.p",{t:tName(b.type), d:dt, h:b.host, e:b.email}))}</p>
+      <div class="bk-dl"><div><span>${esc(t("bk.d.type"))}</span><strong>${esc(tName(b.type))}</strong></div><div><span>${esc(t("bk.d.when"))}</span><strong>${esc(dt)}</strong></div><div><span>${esc(t("bk.d.host"))}</span><strong>${esc(b.host)}</strong></div><div><span>${esc(t("bk.d.where"))}</span><strong>${esc(t("bk.d.meet"))}</strong></div>${b.client ? `<div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>` : ""}${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
+      <div class="bk-acts"><a class="bt bt-md bt-pri" href="${esc(gcal())}" target="_blank" rel="noopener">${esc(t("bk.gcal"))}</a><a class="bk-link" href="${work}">${esc(t("bk.explore"))}</a></div>`; return; }
     s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok2.t",{n:b.first}))}</h2>
       <p class="bk-lead">${esc(t("bk.ok2.p",{p:b.phone, e:b.email}))}</p>
       <div class="bk-dl"><div><span>${esc(t("bk.d.camp"))}</span><strong>${esc(campName(b.camp))}</strong></div>${b.addons.length ? `<div><span>${esc(t("bk.d.add"))}</span><strong>${esc(b.addons.map(x=>addTxt(x,"t")).join(L() ? "، " : ", "))}</strong></div>` : ""}<div><span>${esc(t("bk.d.call"))}</span><strong>${esc(t("bk.d.call.v"))}</strong></div><div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
@@ -7153,7 +7200,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   }
   const sb = V.querySelector("#bk-start"); if(sb) sb.addEventListener("click", e=>{ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("bk-panel"); });
   const top = ()=> window.scrollTo({top:0, behavior:"smooth"});
-  const bm = V.querySelector("#bk-book"); if(bm) bm.addEventListener("click", ()=>{ const f = F("client"); f.scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>f.focus({preventScroll:true}), 350); });
+  const bm = V.querySelector("#bk-book"); if(bm) bm.addEventListener("click", ()=>{ window.__auWho = "ask"; if(window.ogbGo) ogbGo("audit"); else location.hash = (L() ? "#ar-" : "#") + "audit"; });
   function pickType(id){
     st.type = id; st.slot = null;
     const f = firstFree(id);
@@ -7174,7 +7221,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     if(d.min){ st.slot = +d.min; render(); return; }
     if(d.client){ if(!st.preset) setClient(d.client); return; }
     if(d.add){ st.addons.has(d.add) ? st.addons.delete(d.add) : st.addons.add(d.add); render(); return; }
-    if(d.camp){ st.camp = d.camp; st.touched.camp = true; render(); return; }
+    if(d.camp){ st.camp = (st.camp===d.camp && TYPESC.some(c=>c.pk.includes(d.camp))) ? ctOf(d.camp) : d.camp; st.touched.camp = true; render(); return; }
     switch(d.act){
       case "prev": st.vm--; if(st.vm<0){ st.vm = 11; st.vy--; } render(); break;
       case "next": st.vm++; if(st.vm>11){ st.vm = 0; st.vy++; } render(); break;
@@ -7192,7 +7239,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
       case "cx": st.cx = !st.cx; st.msg = ""; render(); break;
       case "cx-no": st.cx = false; render(); break;
       case "cx-yes": { const b = st.bk; booked.delete(b.type+"|"+b.day+"|"+b.min); st.cancelled = true; st.cx = false; render(); top(); break; }
-      case "again": st.bk = null; st.camp = null; st.addons = new Set(); st.touched = {}; form.reset(); st.step = 2; st.day = null; st.slot = null; setView(firstFree(st.type)); render(); top(); break;
+      case "again": st.bk = null; st.meet = false; st.needDet = false; st.camp = null; st.addons = new Set(); st.touched = {}; form.reset(); st.step = 2; st.day = null; st.slot = null; setView(firstFree(st.type)); render(); top(); break;
       case "demo": st.demoFull = !st.demoFull; if(st.demoFull && st.type==="disc"){ st.day = null; st.slot = null; } render(); break;
     }
   });
@@ -7205,9 +7252,19 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     if(!validate()){ render(); const bad = form.querySelector(".ct-f.bad input,.ct-f.bad select,.bk-camp.bad .bk-pk"); if(bad) bad.focus(); return; }
     if(F("website").value){ st.bot = true; render(); return; }      /* hidden bot field (reCAPTCHA v3 + rate limit run on the server) */
     st.bot = false;
+    if(st.meet && st.slot!=null){ book(); return; }
     st.bk = {addons:[...st.addons], camp:st.camp, first:F("fname").value.trim(), email:F("email").value.trim(), phone:F("phone").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
     st.step = 3; render(); top();
   });
+  /* meeting booked from the Free Audit: a time first, then the details if they were skipped */
+  function book(){
+    if(!validate()){ ["client","fname","lname","company","email"].forEach(n=>st.touched[n] = true); st.step = 2; st.needDet = true; render(); top(); return; }
+    if(!slots(st.type, st.day).includes(st.slot)){ st.step = 1; render(); return; }
+    const ty = TYPES.find(x=>x.id===st.type), host = ty.hosts.slice().sort((a,b)=>load[a]-load[b])[0]; load[host]++;
+    booked.add(st.type+"|"+st.day+"|"+st.slot);
+    st.bk = {kind:"meet", type:st.type, day:st.day, min:st.slot, host, first:F("fname").value.trim().split(/\s+/)[0], email:F("email").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
+    st.needDet = false; st.step = 3; render(); top();
+  }
   addEventListener("ogb:route", e=>{
     if(!e.detail || e.detail.route!=="book") return;
     /* coming from the Free Audit: skip the booking hero and land on the time slots */
@@ -7216,13 +7273,13 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     if(h && h!==lastHand){
       lastHand = h;
       if(st.step===3){ st.bk = null; st.cancelled = false; st.msg = ""; st.mode = "new"; }
-      st.step = 2;
+      st.meet = !!h.meet; st.step = st.meet ? 1 : 2; st.day = null; st.slot = null; if(st.meet) setView(firstFree(st.type));
       st.client = h.type || null; st.preset = h.type || null; st.ansType = h.type;
       st.answers = h.answers && Object.keys(h.answers).length ? h.answers : null; st.attached = !!st.answers; st.removed = false;
       /* the details given in the Free Audit fill the form */
       const I = h.info || {}; ["fname","lname","company","email","phone"].forEach(k=>{ if(I[k]) F(k).value = I[k]; });
       st.ind = h.answers && typeof h.answers.industry==="string" ? h.answers.industry : null;
-      const AN = h.answers || {}; if(AN.brands) F("nbrands").value = AN.brands; if(h.type==="brand" && AN.videos) F("videos").value = AN.videos; if(AN.campaign==="ugc"||AN.campaign==="activation") F("interest").value = AN.campaign;
+      const AN = h.answers || {}; if(AN.brands) F("nbrands").value = AN.brands;
     }
     render();
   });
@@ -10781,7 +10838,14 @@ __ltBuild(); __ltLayout(); document.fonts && document.fonts.ready.then(()=>{ __l
   const go = ()=>{ if(innerWidth < 761){ tr.style.transform = ""; return; } const step = cards[0].offsetWidth + 24, max = Math.max(0, Math.ceil((tr.scrollWidth - tr.parentElement.clientWidth)/step)); i = Math.max(0, Math.min(i, max));
     const x = Math.min(i*step, Math.max(0, tr.scrollWidth - tr.parentElement.clientWidth)), rtl = document.documentElement.dir === "rtl" ? 1 : -1; tr.style.transform = `translate3d(${(rtl*x).toFixed(1)}px,0,0)`;
     prev.disabled = i === 0; next.disabled = i >= max; vp.classList.toggle("end", i >= max); };
-  prev.addEventListener("click", ()=>{ i--; go(); }); next.addEventListener("click", ()=>{ i++; go(); }); addEventListener("resize", go); go(); })();
+  prev.addEventListener("click", ()=>{ i--; go(); sync(); }); next.addEventListener("click", ()=>{ i++; go(); sync(); }); addEventListener("resize", ()=>{ go(); sync(); });
+  /* arrows beside the CTA: on desktop they move the track like before, on phone they scroll the swipe row */
+  const ap = document.querySelector(".tsx-ab.prev"), an = document.querySelector(".tsx-ab.next"), sv = tr.parentElement;
+  const mob = ()=> innerWidth < 761, dirX = ()=> document.documentElement.dir === "rtl" ? -1 : 1;
+  function sync(){ if(!ap) return; if(mob()){ const max = sv.scrollWidth - sv.clientWidth, x = Math.abs(sv.scrollLeft); ap.disabled = x < 4; an.disabled = x >= max - 4; } else { ap.disabled = prev.disabled; an.disabled = next.disabled; } }
+  const move = d => { if(mob()) sv.scrollBy({left: d*dirX()*(cards[0].offsetWidth + 14), behavior:"smooth"}); else (d > 0 ? next : prev).click(); };
+  if(ap){ ap.addEventListener("click", ()=>move(-1)); an.addEventListener("click", ()=>move(1)); sv.addEventListener("scroll", sync, {passive:true}); }
+  go(); sync(); })();
 
 /* emoji rain when the footer is revealed for the first time (gethyped.nl initEmojiRain, tuned for smoothness):
    all 60 pieces (emoji + 1 in 6 lettering stickers) are built once at load, so nothing is created at trigger time; they start together,
