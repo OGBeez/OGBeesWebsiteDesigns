@@ -3081,8 +3081,8 @@ html.ftr-under,html.ftr-under body{background:#f9f7f4!important}
 
   <section class="gc-x gc-cr gc-sec" id="gcr">
   <div class="gc-big" aria-hidden="true">CREATORS</div>
-  <span class="gc-stk gc-deco" aria-hidden="true" style="--r:15deg;left:52%;top:88px;--fill:#ff397e;--sc:#f3f8ff;--sw:15px;font-size:var(--fs-h4);animation-delay:0s">Nour</span>
-  <span class="gc-stk gc-deco" aria-hidden="true" style="--r:-18deg;right:4%;top:500px;--fill:#d6ff61;--sc:#6220d9;--sw:15px;font-size:var(--fs-h4);animation-delay:-1s">Salma</span>
+  <span class="gc-stk gc-deco" aria-hidden="true" style="--r:15deg;left:52%;top:88px;--fill:#ff397e;--sc:#f3f8ff;--sw:15px;font-size:var(--fs-h4);animation-delay:0s">Dina</span>
+  <span class="gc-stk gc-deco" aria-hidden="true" style="--r:-18deg;right:4%;top:500px;--fill:#d6ff61;--sc:#6220d9;--sw:15px;font-size:var(--fs-h4);animation-delay:-1s">Aly</span>
   <span class="gc-spk" style="left:6%;top:40px;color:var(--pink);font-size:var(--fs-h6)">♥</span><span class="gc-spk" style="left:39%;top:520px;color:var(--chart);font-size:var(--fs-h5)">✦</span><span class="gc-spk" style="right:6%;top:80px;color:var(--pink);font-size:var(--fs-h9)">✦</span><span class="gc-spk" style="left:3%;top:560px;color:var(--chart);font-size:var(--fs-p1)">✦</span>
   <div class="gc-pillf gc-paid" style="left:47%;bottom:150px;padding-left:16px;--r:-6deg"><span data-t="gc.paid">💸 Paid on time</span></div>
   <div class="gc-wrap">
@@ -6204,6 +6204,21 @@ html.au-noftr main{margin-bottom:0!important;background:none!important}
 .au-info .au-ig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(22px,2.6vw,34px)}
 @media (max-width:600px){.au-info .au-ig{grid-template-columns:minmax(0,1fr)}}
 #au-form .au8-card{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px);min-height:calc(100svh - clamp(128px,11.2vw,156px))!important;padding:clamp(20px,2.6vw,40px)!important}
+/* desktop: the whole question fits one screen, no page scroll (answer cards and the summary flex to the height) */
+@media (min-width:901px){
+  #au-form .au8-card{height:calc(100svh - clamp(112px,9vw,124px));min-height:0!important;padding:clamp(18px,2vw,32px)!important;gap:clamp(10px,1.2vw,16px)}
+  #au-form .au8-g{flex:1;min-height:0;align-items:stretch}
+  #au-form .au8-main{min-height:0}
+  #au-form .au8-main>*{min-height:0}
+  #au-form .au8-ans{grid-auto-rows:minmax(0,1fr)!important;min-height:0}
+  #au-form .au8 .qz-a,#au-form .au8-ans .qz-a{min-height:0!important;overflow:hidden}
+  #au-form .au-side{min-height:0;overflow-y:auto;scrollbar-width:none}
+  #au-form .au-side::-webkit-scrollbar{display:none}
+  #au-form .au8-qt{font-size:clamp(var(--fs-h9),3vw,var(--fs-h5))}
+  @media (max-height:820px){#au-form .au8-intro,#au-form .au-note{display:none}}
+  #au-form.au8{padding-bottom:12px!important;margin-bottom:0!important;min-height:0!important}
+  #au-form .wrap{padding-bottom:0!important;margin-bottom:0!important}
+}
 .au8-top{flex:none}
 .au8-prog{flex:0 1 auto!important;display:flex!important;align-items:center;gap:14px!important}
 .au8-prog .qz-hex{width:38px;height:43px}
@@ -6290,8 +6305,8 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.c.chip":"مسودة",
 "au.c.tbd":"النوع لم يُحدَّد بعد",
 "au.c.edit":"تعديل: {x}",
-"au.done.t":"انتهيت — شكرًا على إجاباتك.",
-"au.done.p":"اختر موعدًا لمكالمة مدتها 30 دقيقة. تُرسل إجاباتك مع الحجز، ليطّلع عليها مدير حسابك قبل الاجتماع.",
+"au.done.t":"اختر الآن موعد مكالمتك.",
+"au.done.p":"مكالمة مجانية مدتها 30 دقيقة. تُرسل إجاباتك مع الحجز، ليطّلع عليها مدير حسابك قبل الاجتماع.",
 "au.done.c1":"✓ أجبت عن 8 من 8",
 "au.done.c2":"30 دقيقة · Google Meet",
 "au.done.c3":"مجانًا ودون أي التزام"
@@ -6427,7 +6442,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     "au.done.n":"✓ {n} of {t} answered","au.prog.all":"All answered",
     "au.c.head":"OGB · Your answers","au.c.logo":"Logo","au.c.draft":"Drafting…","au.c.ready":"Ready for your call",
     "au.c.empty.t":"Your campaign","au.c.empty.s":"Answer the questions to fill this in","au.c.title":"{x} campaign","au.c.chip":"Draft","au.c.tbd":"Type TBD","au.c.edit":"Edit: {x}",
-    "au.done.t":"All done — thanks for your answers.","au.done.p":"Pick a time for a 30-minute call. Your answers go with your booking, so your account manager reads them before you meet.",
+    "au.done.t":"Now pick a time for your call.","au.done.p":"It's a free 30-minute call. Your answers go with your booking, so your account manager reads them before you meet.",
     "au.done.c1":"✓ 8 of 8 answered","au.done.c2":"30 min · Google Meet","au.done.c3":"Free, no commitment"
   };
   const L = ()=> document.documentElement.lang==="ar" ? 1 : 0;
@@ -6496,7 +6511,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
       <div class="au-col" aria-hidden="true"><i class="ph ph12"></i><i class="ph ph15"></i><i class="ph ph21"></i><span class="au-chip"><em>✓</em>${esc(t("au.ag.chip"))}</span></div></div>`;
   }
   function doneHTML(){
-    return `<div class="au-panel au-done"><div class="au-done-ic">${CK}</div><h2 class="au-q">${esc(t("au.done.t"))}</h2><p>${esc(t("au.done.p"))}</p>
+    return `<div class="au-panel au-done"><h2 class="au-q">${esc(t("au.done.t"))}</h2><p>${esc(t("au.done.p"))}</p>
       <div class="au-pills"><span>${esc(t("au.done.n",{n:count(),t:QS().length}))}</span><span>${esc(t("au.done.c2"))}</span><span>${esc(t("au.done.c3"))}</span></div>
       <div class="au-acts"><button type="button" class="bt bt-md bt-pri" data-act="book">${esc(t("au.pick"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="bt bt-md bt-sec" data-act="back">${esc(t("au.prev"))}</button></div></div>`;
   }
@@ -6804,12 +6819,12 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.cx.done":"تم إلغاء موعدك. يمكنك حجز موعد جديد في أي وقت.","bk.dead":"هذا الموعد لم يعد قائمًا.","bk.again":"احجز موعدًا جديدًا",
 "bk.samp":"بيانات تجريبية: المواعيد المتاحة والمضيفون يُولَّدون في المتصفح حتى يتم ربط إعدادات التقويم. لا يُرسل أي شيء.","bk.demo":"عرض حالة «محجوز بالكامل»","bk.demo.off":"إخفاء حالة «محجوز بالكامل»"
 });</script>
-<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"احجز اجتماعًا مع فريقنا، أو أرسل بياناتك والحملة التي تريدها وسنتصل بك خلال 24 ساعة.","bk2.fah2":"أسئلة سريعة، ثم تختار الموعد. ويمكنك تخطي أي سؤال.","bk.conf2":"تأكيد الاجتماع","bk.need":"أضف بياناتك لتأكيد اجتماعك.","bk.tsel":"اختر نوع الحملة","bk2.bm":"احجز اجتماعًا","bk2.fa":"التحليل المجاني","bk2.fah":"أو <a href=\"#audit\" data-route=\"audit\" data-au-who=\"ask\">جرّب التحليل المجاني</a> أولًا. وتخطَّ أي سؤال.","bk.f.co2":"رابط موقع النشاط التجاري","bk.e.url":"اكتب رابط الموقع، مثل yourbrand.com","bk.f.ag2":"رابط موقع الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد».","bk.f.add":"إضافات (اختياري)","bk.d.add":"الإضافات","bk.what":"ما هذه الباقة","bk.unsure.d":"لا تعرف أيها يناسبك؟ اختر هذا الخيار وسنساعدك على الاختيار خلال المكالمة.","bk.x1p":"500 ج.م / فيديو","bk.x2p":"1,500 ج.م / منشور","bk.x3p":"2,000 ج.م / منشور","bk.x4p":"3,000 ج.م / صانع محتوى","bk.x5p":"10,000 ج.م / فيديو","bk.x6p":"15,000 ج.م / مؤثر"});</script><section class="ct bk2"><div class="ct-in">
+<script>window.__arx=Object.assign(window.__arx||{},{"bk2.p":"احجز اجتماعًا مع فريقنا، أو أرسل بياناتك والحملة التي تريدها وسنتصل بك خلال 24 ساعة.","bk2.fah2":"أسئلة سريعة، ثم تختار الموعد.","bk.conf2":"تأكيد الاجتماع","bk.need":"أضف بياناتك لتأكيد اجتماعك.","bk.tsel":"اختر نوع الحملة","bk2.bm":"احجز اجتماعًا","bk2.fa":"التحليل المجاني","bk2.fah":"أو <a href=\"#audit\" data-route=\"audit\" data-au-who=\"ask\">جرّب التحليل المجاني</a> أولًا. وتخطَّ أي سؤال.","bk.f.co2":"رابط موقع النشاط التجاري","bk.e.url":"اكتب رابط الموقع، مثل yourbrand.com","bk.f.ag2":"رابط موقع الوكالة","bk.f.nb":"كم علامة تجارية تديرون؟","bk.o.nb":"اختر…","bk.f.ind":"المجال","bk.f.ind.ag":"المجال الأساسي لعملائكم","bk.go2":"التالي: اختر موعدًا","bk.req2":"* حقول مطلوبة. ستختار الموعد في الخطوة التالية.","bk.conf":"تأكيد","bk.as2":"تحجز باسم {n} · {c}","bk.edit2":"تعديل البيانات","bk.fa.rm2":"تمت إزالة إجابات التحليل المجاني لأنها كانت لنوع عميل آخر.","bk.c1":"سنتصل بك خلال 24 ساعة","bk.c2":"مجانًا ودون أي التزام","bk.st3c":"نتصل بك","bk.f.camp":"أي حملة تريد؟","bk.req3":"* حقول مطلوبة. سنتصل بك خلال 24 ساعة.","bk.go3":"أرسل الطلب","bk.unsure":"لست متأكدًا بعد","bk.unsure.s":"ساعدوني في الاختيار","bk.ok2.t":"شكرًا يا {n}! سنتصل بك خلال 24 ساعة.","bk.ok2.p":"سيتصل بك أحد أفراد فريقنا على {p} للتخطيط لحملتك. ستصلك نسخة من طلبك على {e}.","bk.d.camp":"الحملة","bk.d.call":"المكالمة","bk.d.call.v":"خلال 24 ساعة","bk.again2":"إرسال طلب آخر","bk.e.camp":"يُرجى اختيار حملة، أو «لست متأكدًا بعد».","bk.f.add":"إضافات (اختياري)","bk.d.add":"الإضافات","bk.what":"ما هذه الباقة","bk.unsure.d":"لا تعرف أيها يناسبك؟ اختر هذا الخيار وسنساعدك على الاختيار خلال المكالمة.","bk.x1p":"500 ج.م / فيديو","bk.x2p":"1,500 ج.م / منشور","bk.x3p":"2,000 ج.م / منشور","bk.x4p":"3,000 ج.م / صانع محتوى","bk.x5p":"10,000 ج.م / فيديو","bk.x6p":"15,000 ج.م / مؤثر"});</script><section class="ct bk2"><div class="ct-in">
  <div class="ct-grid bk2-grid">
   <div class="ct-side bk2-side">
     <h1 class="ct-h" data-th="ct.h"><span class="ct-l">Let’s</span> <span class="ct-l">talk</span></h1>
     <p class="ct-p" data-t="bk2.p">Book a meeting with our team, or send your details and the campaign you want, and we'll call you within 24 hours.</p>
-    <div class="ct-cta"><button type="button" class="bt bt-lg bt-pri" id="bk-book" data-t="bk2.bm">Book a meeting</button><p class="ct-hint" data-t="bk2.fah2">A few quick questions, then pick a time. Skip any question.</p></div>
+    <div class="ct-cta"><button type="button" class="bt bt-lg bt-pri" id="bk-book" data-t="bk2.bm">Book a meeting</button><p class="ct-hint" data-t="bk2.fah2">Quick questions, then pick a time.</p></div>
     <div class="ct-notes">
       <ul class="bk-info">
       <li><em><svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></em><span data-t="bk.c1">We'll call you within 24 hours</span></li>
@@ -6868,7 +6883,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 .bk2 .bk-info{grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 8px}
 .bk2 .bk-info li{padding:0;border-radius:0;background:none!important;color:var(--ink)!important;font-weight:400;font-size:var(--fs-p3);line-height:1.45;gap:12px}
 .bk2 .bk-info em{width:32px;height:32px;border-radius:10px;background:var(--lilac)!important;color:var(--violet-deep)!important}
-.bk2 .ct-hint{max-width:19ch;flex:0 1 auto;min-width:0;text-wrap:balance}
+.bk2 .ct-hint{max-width:22ch;flex:0 1 auto;min-width:0;text-wrap:balance}
 .bk2 .ct-cta{flex-wrap:nowrap}
 @media (max-width:420px){.bk2 .ct-cta{flex-wrap:wrap}}
 .bk2 .bk-go,.bk2 .bk-go:disabled{--bb:var(--ink);--bc:var(--bt-lime,#e9ff00);--hb:var(--bt-lime,#e9ff00);--hc:var(--ink)}
