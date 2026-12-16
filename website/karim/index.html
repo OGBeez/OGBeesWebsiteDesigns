@@ -8105,7 +8105,7 @@ function pair(a, cls, loops){ return '<div class="cx-pair' + cls + '" aria-hidde
 /* audience strip: short muted loops cut from the case's own videos (GIF-like); concept: one still frame from a video */
 var LOOPS = { rabbit:["rabbit-a","rabbit-b","rabbit-c","rabbit-d"], homzmart:["homzmart-a","homzmart-b","homzmart-c","homzmart-d"], oppo:["oppo-a","oppo-b","oppo-c","oppo-d"] };
 var STILL = { rabbit:4, homzmart:4, oppo:4 };
-function concept(l, x, still, ph, id){ var p = split(T(x)); return '<div class="cx-row cx-cpt"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h"><mark class="cx-hl">' + esc(p[0]) + '</mark></h2>' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div><div class="cx-r">' + (still ? '<div class="cx-st4">' + Array.from({length:still}, function(_, i){ return '<span class="cx-still" role="img" aria-label="" style="background-image:url(media/still/' + id + '-' + (i + 1) + '.jpg)"></span>'; }).join('') + '</div>' : '<i class="ph cx-still ' + ph + '"></i>') + '</div></div>'; }
+function concept(l, x, still, ph, id){ var p = split(T(x)); return '<div class="cx-row cx-cpt"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h"><mark class="cx-hl">' + esc(p[0]) + '</mark></h2>' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div><div class="cx-r">' + (still ? '<div class="cx-st4">' + Array.from({length:still}, function(_, i){ return '<span class="cx-still" role="img" aria-label="" style="background-image:url(media/still/' + id + '-m' + (i + 1) + '.jpg)"></span>'; }).join('') + '</div>' : '<i class="ph cx-still ' + ph + '"></i>') + '</div></div>'; }
 
 function renderPanel(c){
   var P = $("csPanel"), rows = c[tab] || [], h = "";
