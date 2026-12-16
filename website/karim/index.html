@@ -7572,6 +7572,7 @@ html[lang="ar"] .cx-p,html[lang="ar"] .cx-r>p{line-height:1.9}
 .cx-cpt{align-items:center}
 .cx-hl{background:color-mix(in srgb,var(--t-acc,var(--chartreuse)) 75%,#fff);color:inherit;padding:0 .14em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cx-still{display:block;width:min(100%,380px);aspect-ratio:9/16;margin-inline-start:auto;border-radius:24px;background-size:cover;background-position:center;box-shadow:0 30px 60px -30px rgba(15,26,25,.45)}
+.cx-st4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,520px);margin-inline-start:auto}.cx-st4 .cx-still{width:100%;border-radius:18px;box-shadow:0 20px 40px -24px rgba(15,26,25,.4)}
 .cx-vg.n2{grid-template-columns:repeat(2,minmax(0,calc((100% - 20px)/3)));justify-content:center}
 .cs-vt.on .cs-v{opacity:0}
 .cx-pair .ph:nth-child(2){aspect-ratio:3/4;margin-top:clamp(32px,5vw,80px)}.cx-pair .ph:nth-child(3){aspect-ratio:3/4;margin-top:clamp(12px,2vw,28px)}.cx-pair .ph:nth-child(4){margin-top:clamp(48px,7vw,104px)}
@@ -8087,8 +8088,8 @@ function mosaic(a, big, own){ var i = function(k){ return '<i class="ph ' + k + 
 function pair(a, cls, loops){ return '<div class="cx-pair' + cls + '" aria-hidden="true">' + a.map(function(k, n){ var L = loops && loops[n]; return '<i class="ph ' + k + '">' + (L ? '<video class="cs-mv cs-loop" muted playsinline loop preload="none" poster="media/loop/' + L + '.jpg"><source src="media/loop/' + L + '.mp4" type="video/mp4"></video>' : '') + '</i>'; }).join("") + '</div>'; }
 /* audience strip: short muted loops cut from the case's own videos (GIF-like); concept: one still frame from a video */
 var LOOPS = { rabbit:["rabbit-a","rabbit-b","rabbit-c","rabbit-d"], homzmart:["homzmart-a","homzmart-b","homzmart-c","homzmart-d"], oppo:["oppo-a","oppo-b","oppo-c","oppo-d"] };
-var STILL = { rabbit:"media/still/rabbit.jpg", homzmart:"media/still/homzmart.jpg", oppo:"media/still/oppo.jpg" };
-function concept(l, x, still, ph){ var p = split(T(x)); return '<div class="cx-row cx-cpt"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h"><mark class="cx-hl">' + esc(p[0]) + '</mark></h2>' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div><div class="cx-r">' + (still ? '<span class="cx-still" role="img" aria-label="" style="background-image:url(' + still + ')"></span>' : '<i class="ph cx-still ' + ph + '"></i>') + '</div></div>'; }
+var STILL = { rabbit:4, homzmart:4, oppo:4 };
+function concept(l, x, still, ph, id){ var p = split(T(x)); return '<div class="cx-row cx-cpt"><div class="cx-l"><p class="cx-lab">' + lab(l) + '</p><h2 class="cx-h"><mark class="cx-hl">' + esc(p[0]) + '</mark></h2>' + (p[1] ? '<p class="cx-p">' + esc(p[1]) + '</p>' : '') + '</div><div class="cx-r">' + (still ? '<div class="cx-st4">' + Array.from({length:still}, function(_, i){ return '<span class="cx-still" role="img" aria-label="" style="background-image:url(media/still/' + id + '-' + (i + 1) + '.jpg)"></span>'; }).join('') + '</div>' : '<i class="ph cx-still ' + ph + '"></i>') + '</div></div>'; }
 
 function renderPanel(c){
   var P = $("csPanel"), rows = c[tab] || [], h = "";
@@ -8134,7 +8135,7 @@ function render(id){
   var vp = function(i, f){ return vs[i] ? vs[i][0] : f; };
   $("csCst").innerHTML = (c.ch || c.ta ? '<div class="cx-box">' + (c.ch ? row(LAB.ch, c.ch) : "") + (c.ta ? row(LAB.ta, c.ta) : "") + "</div>" : "") + pair([SP(0), SP(1), SP(5), SP(6)], "", LOOPS[id]);
   show($("cs-cst"), !!(c.ch || c.ta));
-  $("csConcept").innerHTML = c.so ? concept(LAB.so, c.so, STILL[id], vp(1, c.ph)) : "";
+  $("csConcept").innerHTML = c.so ? concept(LAB.so, c.so, STILL[id], vp(1, c.ph), id) : "";
   show($("cs-concept"), !!c.so);
   $("csHowLab").innerHTML = lab(LAB.how); $("csVidLab").innerHTML = lab(LAB.vid); $("csResLab").innerHTML = lab(LAB.res); $("csLearnLab").innerHTML = lab(LAB.learn);
   /* how */
