@@ -2595,7 +2595,10 @@ html[lang="ar"] .svp-pk .svp-q{font-family:"Cairo",sans-serif}
 @media (max-width:600px){
  .stmt.imp .st-logos{margin-bottom:36px!important}
  .stmt.imp .stmt-t.imp-h{margin-bottom:8px}
- .imp-nav{position:static!important;inset:auto!important;justify-content:center!important;gap:14px;margin-top:6px;pointer-events:auto}
+ /* owner, 16 Dec: arrows at the top right of the cards on phones */
+ .imp-sl{position:relative;padding-top:60px}
+ .imp-nav{position:absolute!important;inset:0 16px auto auto!important;justify-content:flex-end!important;gap:10px;margin:0;padding:0!important;pointer-events:auto;z-index:2}
+ html[dir="rtl"] .imp-nav{inset:0 16px auto auto!important}
  .imp-nav .imp-b{position:static!important;transform:none!important}
  .stmt.imp{padding-bottom:8px!important}
  .vsec{padding-top:40px!important}
