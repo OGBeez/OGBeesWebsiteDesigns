@@ -7411,6 +7411,16 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
 
 <div class="view" data-view="case" hidden>
 <style>
+/* owner, 16 Dec: case study section labels look like the site's labels (rotated pill) */
+[data-view="case"] .cx-lab{display:inline-block;width:auto;padding:7px 12px 6px;border-radius:8px;background:var(--t-bg,var(--violet-deep));color:#fff!important;transform:rotate(-1.5deg);font-family:var(--f-exp);font-weight:900;font-size:clamp(var(--fs-p6),1vw,var(--fs-p4));line-height:1.2;letter-spacing:.01em;text-transform:none;margin-bottom:16px}
+html body [data-view="case"] .cx-lab em,html body [data-view="case"] .cx-lab *{color:inherit!important}
+html[lang="ar"] [data-view="case"] .cx-lab{font-family:"Cairo",sans-serif;font-weight:800;letter-spacing:0;padding:5px 12px 7px}
+html [data-view="case"] .cx-res .cx-lab,html [data-view="case"] .cx-ins .cx-lab,html [data-view="case"] .cs-bv .cx-band .cx-lab,html [data-view="case"] .cx-res .cx-lab *,html [data-view="case"] .cx-ins .cx-lab *,html [data-view="case"] .cs-bv .cx-band .cx-lab *{color:var(--ink)!important}html [data-view="case"] .cx-res .cx-lab,html [data-view="case"] .cx-ins .cx-lab,html [data-view="case"] .cs-bv .cx-band .cx-lab{background:var(--chartreuse)}
+/* Our Work filters: the picked option reads white on purple */
+.ow-ddm .ow-chip[aria-pressed="true"]{color:#fff!important}
+</style>
+
+<style>
 /* Case Study template (OGBEES-189), About style. Prefix: cs- */
 [data-view="case"] [hidden]{display:none!important}
 [data-view="case"]{--cs-c:"GT America Compressed","Cairo",sans-serif;--cs-cr:#f9f7f4;--cs-ink:#0f1a19;--cs-pad:clamp(16px,2.8vw,40px);background:var(--cs-cr);color:var(--cs-ink)}
@@ -7651,6 +7661,8 @@ html[lang="ar"] .cx-p,html[lang="ar"] .cx-r>p{line-height:1.9}
 .cx-pair .cs-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .cx-cpt{align-items:center}
 .cx-hl{background:color-mix(in srgb,var(--t-acc,var(--chartreuse)) 75%,#fff);color:inherit;padding:0 .14em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Arabic: room between the highlighted lines so they never overlap */
+html[lang="ar"] .cx-cpt .cx-h{line-height:1.75}html[lang="ar"] .cx-hl{padding:.08em 0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice}
 .cx-still{display:block;width:min(100%,380px);aspect-ratio:9/16;margin-inline-start:auto;border-radius:24px;background-size:cover;background-position:center;box-shadow:0 30px 60px -30px rgba(15,26,25,.45)}
 .cx-st4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,520px);margin-inline-start:auto}.cx-st4 .cx-still{width:100%;aspect-ratio:4/5;background-position:center 35%;border-radius:18px;box-shadow:0 20px 40px -24px rgba(15,26,25,.4)}
 .cx-vg.n2{grid-template-columns:repeat(2,minmax(0,calc((100% - 20px)/3)));justify-content:center}
@@ -8198,7 +8210,7 @@ function render(id){
   var th = c.theme || null; V.classList.toggle("csth", !!th);
   /* result band in the colour the client shares with OG Bees (Homzmart purple = OG violet) */
   V.classList.toggle("cs-bv", !th && id === "homzmart");
-  if(th){ V.style.setProperty("--t-bg", th.bg); V.style.setProperty("--t-acc", th.acc); V.style.setProperty("--cc", th.acc); }
+  if(th){ V.style.setProperty("--t-bg", th.bg); V.style.setProperty("--t-acc", th.acc); V.style.setProperty("--cc", th.acc); } else { V.style.removeProperty("--t-bg"); V.style.removeProperty("--t-acc"); }
   $("csStkR").hidden = !(th && th.stk);
   $("csBrand").innerHTML = (th && th.logo ? '<img class="cx-logo" src="' + th.logo + '" alt="' + esc(c.brand) + '" width="900" height="234">' : '<span dir="ltr">' + esc(c.brand) + '</span>') + '<i dir="ltr">× OG Bees</i>';
   $("csTagline").textContent = T(c.tagline); show($("csTagline"), !!c.tagline);
