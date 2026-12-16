@@ -7631,6 +7631,11 @@ html[lang="ar"] [data-view="case"] .cx-big{font-size:clamp(var(--fs-h10),3vw,var
 .csth .cx-facts small{color:rgba(255,255,255,.65)}.csth .cx-facts b{color:#fff}
 .csth .cx-facts .cs-tag.dk{background:var(--t-acc);color:var(--t-bg)}.csth .cx-facts .cs-tag.g{background:#fff;color:var(--t-bg)}
 .csth .cx-lab em,.csth .cx-steps b,.csth .cx-learn .cs-ln b,.csth .cx-big i{color:var(--t-bg)!important}
+.cs-bv .cx-band{background:var(--violet)}
+.cs-bv .cx-band p{color:#fff}
+.cs-bv .cx-band mark{background:#fff;color:var(--violet)}
+#csHVids .cs-pl{display:none}
+html[lang="ar"] [data-view] .ow-h.wk-h{line-height:1.15!important}
 .csth .cx-band{background:var(--t-acc)}.csth .cx-band p{color:var(--t-bg)}.csth .cx-band mark{background:var(--t-bg);color:var(--t-acc)}
 .csth .cx-res{background:var(--t-bg)}.csth .cx-res .cs-rc b{color:var(--t-acc)}.csth .cx-res .cx-lab em{color:var(--t-acc)!important}
 .csth .cx-res .cs-tab[aria-selected="true"]{background:var(--t-acc);color:var(--t-bg)}
@@ -8084,6 +8089,8 @@ function render(id){
   /* hero */
   $("csTags").innerHTML = '<span class="cs-tag dk">' + H(UI.tag) + '</span><span class="cs-tag g">' + H(c.goalT || GOAL[c.goal]) + '</span>' + (c.real ? '' : '<span class="cs-tag s">' + H(UI.samp) + '</span>'); document.querySelectorAll(".cs-samp").forEach(function(n){ n.hidden = !!c.real; });
   var th = c.theme || null; V.classList.toggle("csth", !!th);
+  /* result band in the colour the client shares with OG Bees (Homzmart purple = OG violet) */
+  V.classList.toggle("cs-bv", !th && id === "homzmart");
   if(th){ V.style.setProperty("--t-bg", th.bg); V.style.setProperty("--t-acc", th.acc); V.style.setProperty("--cc", th.acc); }
   $("csStkR").hidden = !(th && th.stk);
   $("csBrand").innerHTML = (th && th.logo ? '<img class="cx-logo" src="' + th.logo + '" alt="' + esc(c.brand) + '" width="900" height="234">' : '<span dir="ltr">' + esc(c.brand) + '</span>') + '<i dir="ltr">× OG Bees</i>';
