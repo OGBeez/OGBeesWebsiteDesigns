@@ -9773,7 +9773,7 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
   let lang = document.documentElement.lang === "ar" ? "ar" : "en";
   const QEM = [["📖","🔥","🧪","☕"],["📦","🗓️","💅","✍️"],["🛠️","🎞️","💄","🎧"],["🌿","💬","🎉","💜"],["⚡","🎙️","🌅","📝"]];
   const BEM = ["🎬","⚡","🔍","☕"];
-  let step = "intro", answers = [], result = -1, busy = false;
+  let step = 0, answers = [], result = -1, busy = false;
 
   function pick(ans){
     const counts = [0,0,0,0]; ans.forEach(t=>counts[t]++);
@@ -9901,7 +9901,7 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
 
   /* ---------- events ---------- */
   $("#qz-start").addEventListener("click", ()=>{ answers = []; step = 0; render(true); top(); });
-  $("#qz-back").addEventListener("click", ()=>{ if(busy) return; step = step === 0 ? "intro" : step - 1; render(true); });
+  $("#qz-back").addEventListener("click", ()=>{ if(busy) return; if(step === 0){ if(history.length > 1) history.back(); else location.hash = (lang === "ar" ? "#ar-" : "#") + "creators"; return; } step = step - 1; render(true); });
   $("#qz-ans").addEventListener("click", e=>{
     const b = e.target.closest(".qz-a"); if(!b || busy) return; busy = true;
     const i = +b.dataset.i; answers[step] = i;
@@ -9938,7 +9938,7 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
   /* story card tilts with the pointer */
   const cvw = $("#qz-cvw"); if(matchMedia("(hover:hover) and (pointer:fine)").matches) { cvw.addEventListener("pointermove", e=>{ const r = cvw.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; const c = $("#qz-cv"); c.style.setProperty("--ry", (x*16).toFixed(1) + "deg"); c.style.setProperty("--rx", (-y*12).toFixed(1) + "deg"); });
     cvw.addEventListener("pointerleave", ()=>{ const c = $("#qz-cv"); c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg"); }); }
-  $("#qz-retake").addEventListener("click", ()=>{ answers = []; result = -1; step = "intro"; render(true); top(); });
+  $("#qz-retake").addEventListener("click", ()=>{ answers = []; result = -1; step = 0; render(true); top(); });
 
 
   /* stickers: one at a time, appear at a random free spot (never over text), vanish, next */
