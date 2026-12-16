@@ -7681,6 +7681,11 @@ html:has([data-view="case"]:not([hidden])) .hdr.stuck::before{opacity:1;backgrou
 .cx-stats .cs-rc:first-child{padding-inline-start:0}
 .cx-stats .cs-rc+.cs-rc{border-inline-start:1px solid rgba(73,16,139,.4)}
 .csth .cx-stats .cs-rc+.cs-rc{border-inline-start-color:color-mix(in srgb,var(--t-bg) 45%,transparent)}
+/* challenge + audience: one tinted block, the two rows clearly apart */
+.cx-box{padding:clamp(28px,4vw,64px);border-radius:28px;background:color-mix(in srgb,var(--t-acc,var(--violet)) 16%,#fff)}
+.cx-box .cx-row+.cx-row{margin-top:clamp(40px,5vw,72px);padding-top:clamp(40px,5vw,72px);border-top:1px solid color-mix(in srgb,var(--t-bg,var(--ink)) 22%,transparent)}
+/* results: each number centred over its label */
+.cx-stats .cs-rc{justify-items:center;text-align:center}
 .cx-stats .cs-rc b{font-family:"GT America Compressed","Cairo",sans-serif;font-weight:300;font-size:clamp(var(--fs-h4),9vw,var(--fs-display,138px));line-height:.95;letter-spacing:-.01em;color:var(--violet);unicode-bidi:isolate}
 .csth .cx-stats .cs-rc b{color:var(--t-bg)}
 .cx-stats .cs-rc span{margin-top:16px;font-size:clamp(var(--fs-p4),1.9vw,var(--fs-h10));line-height:1.15;text-transform:uppercase;letter-spacing:-.01em;max-width:9em;color:var(--violet-deep);font-weight:500}
@@ -8095,7 +8100,7 @@ function render(id){
   /* challenge · solution · target */
   var cst = [[UI.ch, c.ch], [UI.so, c.so], [UI.ta, c.ta]].filter(function(p){ return p[1]; });
   var vp = function(i, f){ return vs[i] ? vs[i][0] : f; };
-  $("csCst").innerHTML = (c.ch ? row(LAB.ch, c.ch) : "") + (c.ta ? row(LAB.ta, c.ta) : "") + pair([SP(0), SP(1), SP(5), SP(6)], "");
+  $("csCst").innerHTML = (c.ch || c.ta ? '<div class="cx-box">' + (c.ch ? row(LAB.ch, c.ch) : "") + (c.ta ? row(LAB.ta, c.ta) : "") + "</div>" : "") + pair([SP(0), SP(1), SP(5), SP(6)], "");
   show($("cs-cst"), !!(c.ch || c.ta));
   $("csConcept").innerHTML = c.so ? row(LAB.so, c.so) + mosaic([SP(2), vp(1, c.ph), SP(7), SP(8)], SP(9), c.theme && c.theme.mos) : "";
   show($("cs-concept"), !!c.so);
@@ -10809,9 +10814,12 @@ addEventListener("resize", ()=>measureWeight(250)); document.fonts && document.f
 window.__ltBuild = function(){ const ar = document.documentElement.lang === "ar", NS = "http://www.w3.org/2000/svg";
   const H = "M100 182C34 136 8 98 12 62 16 26 58 8 86 32 94 39 98 46 100 52 102 46 106 39 114 32 142 8 184 26 188 62 192 98 166 136 100 182Z", SP = "M100 0C108 62 138 92 200 100 138 108 108 138 100 200 92 138 62 108 0 100 62 92 92 62 100 0Z";
   document.querySelectorAll(".lt:not(.li)").forEach(svg=>{ const lines = (ar ? svg.dataset.ar : svg.dataset.en).split("|"), n = lines.length;
-    svg.querySelectorAll("text").forEach(t=>{ t.innerHTML = lines.map((l, i)=>`<tspan x="0" dy="${i ? (ar ? 1.12 : .9) : -(n - 1)*.45 + .35}em"></tspan>`).join(""); [...t.children].forEach((ts, i)=>ts.textContent = lines[i]); });
-    svg.querySelector("text.o").setAttribute("transform", "translate(6 8)");
-    const bb = svg.querySelector("text.f").getBBox(), edge = svg.classList.contains("nc") ? 22 : 44, hx = svg.querySelector(".hx"), sx = svg.querySelector(".sx"), ex = svg.dataset.x;
+    /* one <text> per line: Arabic lines in a single <text> get reordered by the bidi algorithm (lines swap and letters split) */
+    svg.querySelectorAll("text[data-ln]").forEach(t=>t.remove());
+    const st = ar ? 1.12 : .9, d0 = -(n - 1)*.45 + .35;
+    svg.querySelectorAll("text").forEach(t=>{ let prev = t; lines.forEach((l, i)=>{ const el = i ? t.cloneNode(false) : t; if(i){ el.setAttribute("data-ln", i); prev.after(el); prev = el; } el.innerHTML = `<tspan x="0" dy="${(d0 + i*st).toFixed(3)}em"></tspan>`; el.firstChild.textContent = l; }); });
+    svg.querySelectorAll("text.o").forEach(t=>t.setAttribute("transform", "translate(6 8)"));
+    const bb = [...svg.querySelectorAll("text.f")].map(t=>t.getBBox()).reduce((a, b)=>{ const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return {x, y, width: Math.max(a.x + a.width, b.x + b.width) - x, height: Math.max(a.y + a.height, b.y + b.height) - y}; }), edge = svg.classList.contains("nc") ? 22 : 44, hx = svg.querySelector(".hx"), sx = svg.querySelector(".sx"), ex = svg.dataset.x;
     let x0 = bb.x - edge, y0 = bb.y - edge, x1 = bb.x + bb.width + edge + 6, y1 = bb.y + bb.height + edge + 8; hx.innerHTML = ""; sx.innerHTML = "";
     if(ex === "heart"){ const sz = Math.max(bb.width*.95, bb.height*1.25), k = sz/200, cx = bb.x + bb.width/2 - 100*k, cy = bb.y + bb.height/2 - 92*k;
       hx.innerHTML = `<path class="he" d="${H}" transform="translate(${cx} ${cy}) scale(${k})"/><path class="hf" d="${H}" transform="translate(${cx} ${cy}) scale(${k})"/>`;
