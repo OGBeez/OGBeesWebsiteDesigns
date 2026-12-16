@@ -1190,6 +1190,7 @@ html[lang="ar"] .xp-sec .xp-head .sec-h h2{font-size:clamp(var(--fs-p1),2.4vw,va
 /* owner, 16 Dec, phones: the photo keeps its own column (text never runs over it), and the cards stack with plain CSS sticky instead of the scroll script, so scrolling is smooth */
 @media (max-width:760px){
   .xp-sec .xslide{position:sticky;top:calc(var(--xh0,200px) - 20px)}
+  .xp-sec .xp-head{background:var(--alice);margin-inline:-20px;padding-inline:20px;padding-bottom:10px}
   .xp-sec .xcard{will-change:auto}
   .ximg{width:32vw;top:auto!important;bottom:22px;right:20px}
   html[dir="rtl"] .ximg{right:auto;left:20px}
@@ -10772,7 +10773,8 @@ addEventListener("resize", ()=>measureWeight(250)); document.fonts && document.f
    each card is held just under it for one viewport while the next card scrolls over it; the held card turns by a random -5..5deg,
    scales to 0.7 and tips back 40deg on X (power1.in) and fades out over the last quarter (power1.inOut) */
 (function(){ const sec = document.getElementById("how"), head = sec && sec.querySelector(".xp-head"), slides = [...document.querySelectorAll(".xslide")]; if(!slides.length) return;
-  const pinBox = sec.querySelector(".xp-pin"); if(pinBox && slides.length > 1){ const tail = document.createElement("div"); tail.className = "xlist xtail"; tail.appendChild(slides[slides.length - 1]); pinBox.after(tail); }
+  /* phones: the last card stays in the pinned list so it covers the others, then everything scrolls on together */
+  const pinBox = sec.querySelector(".xp-pin"); if(pinBox && slides.length > 1 && !matchMedia("(max-width:760px)").matches){ const tail = document.createElement("div"); tail.className = "xlist xtail"; tail.appendChild(slides[slides.length - 1]); pinBox.after(tail); }
   slides.forEach((sl, i)=>sl.style.zIndex = i + 1);
   let H0 = 0; const size = ()=>{ const top = parseFloat(getComputedStyle(head).top) || 0; H0 = Math.round(top + head.offsetHeight + 16); sec.style.setProperty("--xh0", H0 + "px"); };
   size(); addEventListener("resize", size); document.fonts && document.fonts.ready.then(size);
