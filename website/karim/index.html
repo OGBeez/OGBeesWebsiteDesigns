@@ -6259,6 +6259,13 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 .au8 .au-hint{margin:8px 0 0}
 .au8-ans{flex:1;grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important;grid-auto-rows:minmax(clamp(108px,15vh,190px),1fr);gap:12px!important;margin-top:clamp(16px,2vw,26px)}
 .au8 .qz-a{min-height:0!important;gap:10px;padding:16px!important}
+.au8-qs .au8 .qz-a,.au8-qs.au8 .qz-a{padding:20px!important;gap:22px}
+.au8-qs .au8-ans,#au-form.au8-qs .au8-ans{flex:0 0 auto;grid-auto-rows:clamp(150px,15vw,220px)!important}
+@media (min-width:901px){#au-form.au8-qs .au8-card{height:auto;min-height:calc(100svh - clamp(112px,9vw,124px))!important}}
+.au8-qs .qz-a .qz-em{font-size:clamp(var(--fs-h8),3vw,var(--fs-h5))}
+.au8-qs .qz-a .qz-l{top:16px;inset-inline-end:16px;width:34px;height:34px}
+.au8-qs .qz-at b{font-size:clamp(var(--fs-p4),1.3vw,var(--fs-p2))}
+.au8-qs .au8-foot{margin-top:auto;padding-top:16px}
 .au8 .qz-a:nth-child(4n+1){--tb:#f4dcf6;--tr:-1deg}.au8 .qz-a:nth-child(4n+2){--tb:#e5f6ff;--tr:1deg}
 .au8 .qz-a:nth-child(4n+3){--tb:#eaffd0;--tr:-.6deg}.au8 .qz-a:nth-child(4n+4){--tb:#ffe6ee;--tr:1.2deg}
 .au8 .qz-a .qz-em{font-size:clamp(var(--fs-h9),2.6vw,var(--fs-h6))}
@@ -6481,7 +6488,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   let who = "brand";     /* brand | agency: decides the question set */
   let screen = "who";    /* who | q | info | done */
   const QS = ()=> who==="agency" ? QA : Q;
-  let qi = 0, advT = 0;
+  let qi = 0, advT = 0, advT2 = 0, busy = false;
   const $ = s => V.querySelector(s);
   const stage = $(".au-stage"), form = $("#au-form"), hero = $(".au-hero"), side = $(".au-side"), card = $(".au-card"), prog = $(".au8-prog"), intro = $(".au8-intro");
   const EMO = {brands:["🐝","🐝🐝","🍯","🏭"],industries:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],need:["🎞️","📣","🔎","🎬"],label:["🕶️","🤝","🤔"],often:["🧪","📅","♾️","🤔"],goal:["🚀","🤝","📍","🎬","📈","🤔"],industry:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],concept:["📦","🎟️","🏪"],campaign:["🎞️","📣","🤔"],platforms:["🎵","📸","▶️","💸"],vibe:["🛋️","🌆","☕","🏋️","💡","🌙"],role:["🧐","🎁","🛠️","☀️","✨","🎭"],videos:["🧪","🎬","🎥","♾️"]}; const EMOA = {videos:["🧪","🎬","🎥","♾️"]};;
@@ -6496,10 +6503,11 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   const label = (q)=>{ const v = A[q.id]; if(!answered(q)) return "—"; const l = L(); return (Array.isArray(v) ? v : [v]).map(id=>opt(q,id).t[l]).join(l ? "، " : ", "); };
 
   function render(){
-    clearTimeout(advT);
+    clearTimeout(advT); clearTimeout(advT2); busy = false;
     const brandSteps = screen==="q" || screen==="info" || screen==="done";
     intro.hidden = screen !== "q";
-    prog.hidden = !brandSteps; side.hidden = !brandSteps; form.classList.toggle("au8-solo", !brandSteps);
+    /* questions use the full width, like the Bee quiz; the answers card comes back on the last steps */
+    prog.hidden = !brandSteps; side.hidden = !brandSteps || screen==="q"; form.classList.toggle("au8-solo", !brandSteps || screen==="q"); form.classList.toggle("au8-qs", screen==="q");
     $(".au8-eb").textContent = t("au.title"); $(".au8-bk").textContent = t("au.home");
     if(brandSteps){ renderProg(); renderCard(); }
     stage.innerHTML = screen==="who" ? whoHTML() : screen==="info" ? infoHTML() : screen==="done" ? doneHTML() : qHTML();
@@ -6508,7 +6516,8 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     const n = count(), T = QS().length;
     prog.querySelector(".qz-pl").textContent = n===T ? t("au.prog.all") : t("au.prog", {n, t:T});
     const hx = prog.querySelector(".qz-hexs");
-    hx.innerHTML = QS().map((q,i)=>`<span class="qz-hex${screen==="q"&&i===qi ? " now" : answered(q) ? " done" : ""}"></span>`).join("");
+    const emo = q=>{ const v = A[q.id], id = Array.isArray(v) ? v[0] : v, k = q.o.findIndex(o=>o.id===id); return k > -1 && EMO[q.id] ? EMO[q.id][k] : ""; };
+    hx.innerHTML = QS().map((q,i)=>answered(q) ? `<span class="qz-hex done">${emo(q)}</span>` : `<span class="qz-hex${screen==="q"&&i===qi ? " now" : ""}"></span>`).join("");
     hx.setAttribute("aria-valuenow", n);
   }
   function renderCard(){
@@ -6562,15 +6571,24 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   function toQ(i){ screen = "q"; qi = i; render(); keepInView(); }
   function keepInView(){ if(scrollY > 10) window.scrollTo({top:0, behavior:"smooth"}); }
   function next(){ if(qi < QS().length-1) toQ(qi+1); else { screen = "info"; render(); keepInView(); } }
+  function burst(b){ const pr = b.offsetParent; if(!pr || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r = b.getBoundingClientRect(), pb = pr.getBoundingClientRect();
+    for(let k=0;k<8;k++){ const sp = document.createElement("span"); sp.className = "qz-burst"; sp.textContent = ["🐝","✨","💛","💜"][k%4]; const a = Math.PI*2*k/8;
+      sp.style.left = (r.left - pb.left + r.width/2) + "px"; sp.style.top = (r.top - pb.top + r.height/2) + "px"; sp.style.setProperty("--dx", Math.cos(a)*90 + "px"); sp.style.setProperty("--dy", Math.sin(a)*70 + "px"); sp.style.setProperty("--rot", (Math.random()*180) + "deg");
+      pr.appendChild(sp); setTimeout(()=>sp.remove(), 850); } }
+  /* picking an answer works like the Bee quiz: the card fills, a small burst, the others fade, then the next question slides in */
   function pick(id){
-    const q = QS()[qi];
+    const q = QS()[qi], ans = stage.querySelector(".au8-ans"); if(!ans || busy) return;
+    const btns = [...ans.querySelectorAll("[data-o]")], b = btns.find(x=>x.dataset.o===id); if(!b) return;
+    const mark = arr=>btns.forEach(x=>{ const on = arr.includes(x.dataset.o); x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
     if(q.pick==="one"){
-      A[q.id] = id; render();
-      advT = setTimeout(next, 280);
+      busy = true; A[q.id] = id; mark([id]); ans.classList.add("picked"); burst(b); renderProg(); renderCard();
+      advT = setTimeout(()=>{ const w = stage.querySelector(".qz-qwrap"); if(w) w.classList.add("out"); }, 380);
+      advT2 = setTimeout(()=>{ busy = false; next(); }, 660);
     } else {
       let arr = (A[q.id] || []).slice(); const k = arr.indexOf(id);
-      if(k > -1) arr.splice(k,1); else { arr.push(id); if(q.pick==="two" && arr.length > 2) arr.shift(); }
-      A[q.id] = arr; render();
+      if(k > -1) arr.splice(k,1); else { arr.push(id); if(q.pick==="two" && arr.length > 2) arr.shift(); burst(b); }
+      A[q.id] = arr; mark(arr); renderProg(); renderCard();
+      const nb = stage.querySelector('[data-act="next"]'); if(nb) nb.disabled = !answered(q);
     }
   }
   function toBook(type){
