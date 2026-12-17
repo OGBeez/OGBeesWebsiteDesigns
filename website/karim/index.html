@@ -2467,6 +2467,19 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer #ofP1 .of-c{border-radius:24px}#offer #ofP1 .of-c .of-bd{border-radius:16px}
 @media (min-width:641px){#offer #ofP1 .of-c[data-g="inf"]{order:1}#offer #ofP1 .of-c[data-g="ugc"]{order:2}#offer #ofP1 .of-c[data-g="act"]{order:3}}
 #offer .of-c .of-tag{display:none!important}
+/* package info icon + tooltip */
+#offer #ofP1 .of-pkc{grid-template-columns:20px minmax(0,1fr) auto 22px}
+@media (max-width:640px){#offer #ofP1 .of-pkc{gap:2px 10px;padding-inline:12px;grid-template-columns:18px minmax(0,1fr) 22px;grid-template-areas:"rd tx pi" "rd pp pi"}#offer #ofP1 .of-pkc .of-rd{grid-area:rd}#offer #ofP1 .of-pkc>span:nth-child(2){grid-area:tx}#offer #ofP1 .of-pkc .of-pp{grid-area:pp;margin-top:4px}#offer #ofP1 .of-pkc .of-pi{grid-area:pi}#offer .of-tip{width:230px}}
+#offer .of-tip ul{list-style:none;padding:0}#offer .of-tip li{padding-inline-start:14px;font-size:var(--fs-p5);line-height:1.4}#offer .of-tip li::before{width:6px;height:6px;top:.55em;background:var(--chartreuse)}
+#offer .of-pi{position:relative;display:grid;place-items:center;width:22px;height:22px;color:var(--violet-deep);cursor:help}
+#offer .of-pi>svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#offer .of-tip{position:absolute;z-index:30;bottom:calc(100% + 10px);inset-inline-end:-10px;width:260px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff;text-align:start;font:400 var(--fs-p5)/1.4 var(--f-body);box-shadow:0 18px 40px -12px rgba(15,26,25,.5);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none;white-space:normal}
+#offer .of-tip::after{content:"";position:absolute;top:100%;inset-inline-end:16px;border:7px solid transparent;border-top-color:var(--ink)}
+#offer .of-tip b{display:block;font-weight:700;margin-bottom:6px}
+#offer .of-tip ul{margin:0;padding-inline-start:16px;display:grid;gap:2px}
+#offer .of-tip em{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--chartreuse)}
+#offer .of-pi:hover .of-tip,#offer .of-pkc:focus-visible .of-tip{opacity:1;visibility:visible;transform:none}
+#offer #ofP1 .of-c{overflow:visible}
 #offer .of-c .of-st{margin-top:4px!important}
 #offer .of-c .of-st{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:clamp(18px,1.8vw,28px)}
 #offer .of-c .of-st b{font:900 clamp(var(--fs-h8),3vw,var(--fs-h5))/.9 "GT America Compressed","Cairo",sans-serif;letter-spacing:-.01em}
@@ -7209,7 +7222,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   const campName0 = id => { for(const c of CAMPS){ const o = c.o.find(x=>x[0]===id); if(o) return o[1+L()]; } return ""; };
   /* the Free Audit asks for a package and add-ons with the same names and prices */
   window.__bkInfo = { unsure: ()=>campName0("unsure"),
-    types: ()=>TYPESC.map(c=>({id:c.id, t:campName(c.id), s:ctSub(c.id), pk:c.pk.map(p=>({id:p, t:campName0(p), d:dom(PK[p]+".d"), f:dom(PK[p]+".f1"), p:dom(PK[p]+".p")}))})),
+    types: ()=>TYPESC.map(c=>({id:c.id, t:campName(c.id), s:ctSub(c.id), pk:c.pk.map(p=>({id:p, t:campName0(p), d:dom(PK[p]+".d"), f:dom(PK[p]+".f1"), fs:[1,2,3,4,5,6].map(i=>dom(PK[p]+".f"+i)).filter(Boolean), p:dom(PK[p]+".p")}))})),
     adds: ()=>ADD.map(x=>({id:x, t:addTxt(x,"t"), d:addTxt(x,"d"), p:t("bk."+x+"p")})) };
   /* ---- state ---- */
   const st = {addons:new Set(), camp:null, step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
@@ -10503,7 +10516,7 @@ window.ogbGo = function(r, anchor){ window.__ogbAnchor = anchor || ""; const h =
       const bd = card.querySelector(".of-bd"), cta = bd && bd.querySelector(".of-b"); if(!cta) return;
       let box = bd.querySelector(".of-pks"); if(!box){ box = document.createElement("div"); box.className = "of-pks"; box.setAttribute("role", "radiogroup"); bd.insertBefore(box, cta); }
       box.setAttribute("aria-label", ty.t.replace(/\s+/g, " "));
-      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id] ? (pick[ty.id]===k.id ? 0 : -1) : (k===ty.pk[0] ? 0 : -1)}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span><span class="of-pp">${k.p || ""}</span></button>`).join("");
+      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-describedby="of-tip-${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id] ? (pick[ty.id]===k.id ? 0 : -1) : (k===ty.pk[0] ? 0 : -1)}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span><span class="of-pp">${k.p || ""}</span><span class="of-pi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="of-tip" id="of-tip-${k.id}" role="tooltip">${k.d ? `<b>${k.d}</b>` : ""}${k.fs && k.fs.length ? `<ul>${k.fs.map(x=>`<li>${x}</li>`).join("")}</ul>` : ""}${k.p ? `<em>${k.p}</em>` : ""}</span></span></button>`).join("");
       card.classList.add("has-pks"); gate(card); }); };
   /* "Start a campaign" stays off until a package is picked */
   const gate = card=>{ const a = card.querySelector(".of-b a"); if(!a) return; const on = !!pick[card.dataset.g]; a.classList.toggle("is-off", !on); if(on){ a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); } else { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; } };
