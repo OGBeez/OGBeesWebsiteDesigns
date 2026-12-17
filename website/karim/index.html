@@ -2467,6 +2467,8 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer #ofP1 .of-c{border-radius:24px}#offer #ofP1 .of-c .of-bd{border-radius:16px}
 @media (min-width:641px){#offer #ofP1 .of-c[data-g="inf"]{order:1}#offer #ofP1 .of-c[data-g="ugc"]{order:2}#offer #ofP1 .of-c[data-g="act"]{order:3}}
 #offer .of-c .of-tag{display:none!important}
+/* owner, 17 Dec: the campaign name leads the card; its line, then the stat */
+#offer #ofP1 .of-c .of-top h3{order:1;margin-top:0!important}#offer #ofP1 .of-c .of-top p{order:2}#offer #ofP1 .of-c .of-top .of-st{order:3;margin-top:clamp(14px,1.4vw,22px)!important;padding-top:clamp(12px,1.2vw,18px);border-top:1px solid rgba(255,255,255,.35);width:100%}
 /* package info icon + tooltip */
 #offer #ofP1 .of-pkc{grid-template-columns:20px minmax(0,1fr) auto 22px}
 @media (max-width:640px){#offer #ofP1 .of-pkc{gap:2px 10px;padding-inline:12px;grid-template-columns:18px minmax(0,1fr) 22px;grid-template-areas:"rd tx pi" "rd pp pi"}#offer #ofP1 .of-pkc .of-rd{grid-area:rd}#offer #ofP1 .of-pkc>span:nth-child(2){grid-area:tx}#offer #ofP1 .of-pkc .of-pp{grid-area:pp;margin-top:4px}#offer #ofP1 .of-pkc .of-pi{grid-area:pi}#offer .of-tip{width:230px}}
