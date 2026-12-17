@@ -2459,6 +2459,8 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer .of-pk:hover{color:var(--violet)}
 /* owner, 17 Dec: the packages sit inside each campaign card as radio cards; the pick goes with "Start a campaign" */
 #offer .of-c.has-pks .of-pr,#offer .of-c.has-pks .of-pk{display:none}
+#offer .of-b .hd-btn.is-off{opacity:.38;filter:grayscale(.6);pointer-events:none;cursor:not-allowed}
+#offer .of-b:has(.is-off){cursor:not-allowed}
 #offer .of-pks{display:grid;gap:8px;margin-top:auto;padding-top:4px;border:0;padding-inline:0;min-width:0}
 #offer .of-pkc{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:11px 12px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-align:start;cursor:pointer;font:inherit;transition:border-color .2s,background .2s,transform .2s var(--ease)}
 #offer .of-pkc:hover{border-color:var(--c);transform:translateY(-1px)}
@@ -10443,13 +10445,14 @@ window.ogbGo = function(r, anchor){ window.__ogbAnchor = anchor || ""; const h =
   const build = ()=>{ const B = window.__bkInfo; if(!B) return; const T = B.types();
     document.querySelectorAll("#offer .of-c[data-g]").forEach(card=>{ const ty = T.find(x=>x.id===card.dataset.g); if(!ty || !ty.pk.length) return;
       const bd = card.querySelector(".of-bd"), cta = bd && bd.querySelector(".of-b"); if(!cta) return;
-      if(!(ty.id in pick)) pick[ty.id] = ty.pk[Math.min(1, ty.pk.length - 1)].id;
       let box = bd.querySelector(".of-pks"); if(!box){ box = document.createElement("div"); box.className = "of-pks"; box.setAttribute("role", "radiogroup"); bd.insertBefore(box, cta); }
       box.setAttribute("aria-label", ty.t.replace(/\s+/g, " "));
-      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id]===k.id ? 0 : -1}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span><span class="of-pp">${k.p || ""}</span></button>`).join("");
-      card.classList.add("has-pks"); }); };
-  document.addEventListener("click", e=>{ const b = e.target.closest("#offer .of-pkc"); if(b){ const card = b.closest(".of-c"); pick[card.dataset.g] = b.dataset.pkid; card.querySelectorAll(".of-pkc").forEach(x=>{ const on = x===b; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; }); return; }
-    const go = e.target.closest("#offer .of-c .of-b a"); if(go){ const card = go.closest(".of-c"); if(card && pick[card.dataset.g]) window.__bkPick = pick[card.dataset.g]; } }, true);
+      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id] ? (pick[ty.id]===k.id ? 0 : -1) : (k===ty.pk[0] ? 0 : -1)}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span><span class="of-pp">${k.p || ""}</span></button>`).join("");
+      card.classList.add("has-pks"); gate(card); }); };
+  /* "Start a campaign" stays off until a package is picked */
+  const gate = card=>{ const a = card.querySelector(".of-b a"); if(!a) return; const on = !!pick[card.dataset.g]; a.classList.toggle("is-off", !on); if(on){ a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); } else { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; } };
+  document.addEventListener("click", e=>{ const b = e.target.closest("#offer .of-pkc"); if(b){ const card = b.closest(".of-c"); pick[card.dataset.g] = b.dataset.pkid; card.querySelectorAll(".of-pkc").forEach(x=>{ const on = x===b; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; }); gate(card); return; }
+    const go = e.target.closest("#offer .of-c .of-b a"); if(go){ const card = go.closest(".of-c"); if(card && card.classList.contains("has-pks") && !pick[card.dataset.g]){ e.preventDefault(); e.stopImmediatePropagation(); return; } if(card && pick[card.dataset.g]) window.__bkPick = pick[card.dataset.g]; } }, true);
   document.addEventListener("keydown", e=>{ const b = e.target.closest && e.target.closest("#offer .of-pkc"); if(!b || !/^Arrow/.test(e.key)) return; const all = [...b.parentNode.children], i = all.indexOf(b), d = (e.key==="ArrowDown" || e.key==="ArrowRight") ? 1 : -1, n = all[(i + d + all.length) % all.length]; n.click(); n.focus(); e.preventDefault(); });
   addEventListener("ogb:route", ()=>setTimeout(build, 30)); setTimeout(build, 0);
 })();
