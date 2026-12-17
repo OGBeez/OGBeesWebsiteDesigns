@@ -6923,6 +6923,8 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
   <div class="bk-panel" id="bk-panel">
     <form class="bk-s2 ct-form" novalidate autocomplete="on">
       <p class="bk-need" hidden></p><div class="bk-sum" hidden><svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="bk-sum-t"></span><button type="button" class="bk-link" data-act="change" data-t="bk.change">Change</button></div>
+      <fieldset class="ct-f bk-camp" data-f="camp"><legend><span data-t="bk.f.camp">Which campaign do you want?</span><i>*</i></legend><div class="bk-cg"></div><p class="ct-err" hidden></p></fieldset>
+      <fieldset class="ct-f bk-camp bk-ax" data-f="addons"><legend data-t="bk.f.add">Add-ons (optional)</legend><div class="bk-al"></div></fieldset>
       <div class="ct-f" data-f="client"><label for="bk-cl"><span data-t="ct.f.iam">I am a…</span><i>*</i></label><select id="bk-cl" name="client" required><option value="" data-t="ct.o.pick">Please select</option><option value="brand" data-t="ct.o.brand">Brand</option><option value="agency" data-t="ct.o.agency">Agency</option></select><span class="bk-pre" hidden data-t="bk.pre">Picked in your Free Audit.</span><p class="ct-err" hidden></p></div>
       <div class="bk2-2">
         <div class="ct-f" data-f="fname"><label for="bk-fn"><span data-t="ct.f.fn">First name</span><i>*</i></label><input id="bk-fn" name="fname" autocomplete="given-name" required><p class="ct-err" hidden></p></div>
@@ -6938,8 +6940,6 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
         <div class="ct-f" data-f="brands"><label for="bk-brands" data-t="bk.f.brands">Which brand(s) is this for?</label><input id="bk-brands" name="brands"></div>
       </div>
       <div class="ct-f" data-f="industry"><label for="bk-ind"><span class="bk-lco" data-t="bk.f.ind">Industry</span><span class="bk-lag" hidden data-t="bk.f.ind.ag">Your clients' main industry</span></label><select id="bk-ind" name="industry"></select></div>
-      <fieldset class="ct-f bk-camp" data-f="camp"><legend><span data-t="bk.f.camp">Which campaign do you want?</span><i>*</i></legend><div class="bk-cg"></div><p class="ct-err" hidden></p></fieldset>
-      <fieldset class="ct-f bk-camp bk-ax" data-f="addons"><legend data-t="bk.f.add">Add-ons (optional)</legend><div class="bk-al"></div></fieldset>
       <div class="ct-f" data-f="notes"><label for="bk-notes" data-t="bk.f.notes">Anything we should know?</label><textarea id="bk-notes" name="notes"></textarea></div>
       <div class="ct-hp" aria-hidden="true"><label for="bk-web">Website</label><input id="bk-web" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="bk-bad" hidden data-t="bk.e.bot">We couldn't confirm your booking. Please try again in a little while, or email us at [hello@ogbees.com].</p>
