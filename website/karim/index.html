@@ -2463,6 +2463,11 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer .of-c .of-ph{display:none}
 #offer .of-c .of-top{position:relative;align-items:flex-start;justify-content:flex-start;text-align:start;gap:8px;min-height:0;padding:clamp(18px,1.6vw,26px) clamp(12px,1.2vw,18px) clamp(20px,1.8vw,28px);border-radius:4px;background:none}
 @media (min-width:641px){#offer #ofP1 .of-grid{grid-template-rows:auto auto;row-gap:0}#offer #ofP1 .of-c{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}}
+/* owner, 17 Dec: rounder cards, UGC in the middle, no tag pills */
+#offer #ofP1 .of-c{border-radius:24px}#offer #ofP1 .of-c .of-bd{border-radius:16px}
+@media (min-width:641px){#offer #ofP1 .of-c[data-g="inf"]{order:1}#offer #ofP1 .of-c[data-g="ugc"]{order:2}#offer #ofP1 .of-c[data-g="act"]{order:3}}
+#offer .of-c .of-tag{display:none!important}
+#offer .of-c .of-st{margin-top:4px!important}
 #offer .of-c .of-st{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:clamp(18px,1.8vw,28px)}
 #offer .of-c .of-st b{font:900 clamp(var(--fs-h8),3vw,var(--fs-h5))/.9 "GT America Compressed","Cairo",sans-serif;letter-spacing:-.01em}
 #offer .of-c .of-st span{font:700 var(--fs-p6)/1.2 var(--f-body);letter-spacing:.1em;text-transform:uppercase;opacity:.92;max-width:16em}
