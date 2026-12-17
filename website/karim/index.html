@@ -2469,6 +2469,10 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer .of-c .of-tag{display:none!important}
 /* owner, 17 Dec: no stat lines on the campaign cards */
 html body #offer .of-c .of-top .of-st{display:none!important}
+/* owner, 17 Dec: "Most booked" on The Premium */
+#offer .of-pkc .of-hot{position:absolute;top:-9px;inset-inline-end:12px;padding:3px 9px 2px;border-radius:999px;background:var(--chartreuse);color:var(--ink);font:800 10px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 10px -4px rgba(15,26,25,.35);pointer-events:none}
+html[lang="ar"] #offer .of-pkc .of-hot{letter-spacing:0;font-size:11px;padding:2px 10px 4px}
+#offer .of-pkc:has(.of-hot){margin-top:6px}
 /* owner, 17 Dec: the campaign name leads the card; its line, then the stat */
 #offer #ofP1 .of-c .of-top h3{order:1;margin-top:0!important}#offer #ofP1 .of-c .of-top p{order:2}#offer #ofP1 .of-c .of-top .of-st{order:3;margin-top:clamp(14px,1.4vw,22px)!important;padding-top:clamp(12px,1.2vw,18px);border-top:1px solid rgba(255,255,255,.35);width:100%}
 /* package info icon + tooltip */
@@ -10546,7 +10550,7 @@ window.ogbGo = function(r, anchor){ window.__ogbAnchor = anchor || ""; const h =
       const bd = card.querySelector(".of-bd"), cta = bd && bd.querySelector(".of-b"); if(!cta) return;
       let box = bd.querySelector(".of-pks"); if(!box){ box = document.createElement("div"); box.className = "of-pks"; box.setAttribute("role", "radiogroup"); bd.insertBefore(box, cta); }
       box.setAttribute("aria-label", ty.t.replace(/\s+/g, " "));
-      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-describedby="of-tip-${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id] ? (pick[ty.id]===k.id ? 0 : -1) : (k===ty.pk[0] ? 0 : -1)}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span><span class="of-pp">${k.p || ""}</span><span class="of-pi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="of-tip" id="of-tip-${k.id}" role="tooltip">${k.d ? `<b>${k.d}</b>` : ""}${k.fs && k.fs.length ? `<ul>${k.fs.map(x=>`<li>${x}</li>`).join("")}</ul>` : ""}${k.p ? `<em>${k.p}</em>` : ""}</span></span></button>`).join("");
+      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-describedby="of-tip-${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id] ? (pick[ty.id]===k.id ? 0 : -1) : (k===ty.pk[0] ? 0 : -1)}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span>${k.id==="premium" ? `<span class="of-hot">${document.documentElement.lang==="ar" ? "الأكثر حجزًا" : "Most booked"}</span>` : ""}<span class="of-pp">${k.p || ""}</span><span class="of-pi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="of-tip" id="of-tip-${k.id}" role="tooltip">${k.d ? `<b>${k.d}</b>` : ""}${k.fs && k.fs.length ? `<ul>${k.fs.map(x=>`<li>${x}</li>`).join("")}</ul>` : ""}${k.p ? `<em>${k.p}</em>` : ""}</span></span></button>`).join("");
       card.classList.add("has-pks"); gate(card); }); };
   /* "Start a campaign" stays off until a package is picked */
   const gate = card=>{ const a = card.querySelector(".of-b a"); if(!a) return; const on = !!pick[card.dataset.g]; a.classList.toggle("is-off", !on); if(on){ a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); } else { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; } };
