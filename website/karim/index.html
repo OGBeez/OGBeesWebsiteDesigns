@@ -7909,9 +7909,9 @@ html[lang="ar"] .cx-nx{letter-spacing:0;text-transform:none}
 
 <section class="cx-sec" id="cs-cst"><div class="cs-w" id="csCst"></div></section>
 
-<section class="cx-band" id="cs-band"><div class="cs-w"><p id="csHead"></p></div></section>
-
 <section class="cx-sec" id="cs-concept"><div class="cs-w" id="csConcept"></div></section>
+
+<section class="cx-band" id="cs-band"><div class="cs-w"><p id="csHead"></p></div></section>
 
 <section class="cx-sec" id="cs-how"><div class="cs-w cx-row">
   <div class="cx-l"><p class="cx-lab" id="csHowLab"></p><h2 class="cx-h" data-t="cs.how.t">How we did it</h2></div>
@@ -8261,7 +8261,7 @@ function render(id){
   /* challenge · solution · target */
   var cst = [[UI.ch, c.ch], [UI.so, c.so], [UI.ta, c.ta]].filter(function(p){ return p[1]; });
   var vp = function(i, f){ return vs[i] ? vs[i][0] : f; };
-  $("csCst").innerHTML = (c.ch || c.ta ? '<div class="cx-box">' + (c.ch ? row(LAB.ch, c.ch) : "") + (c.ta ? row(LAB.ta, c.ta) : "") + "</div>" : "") + pair([SP(0), SP(1), SP(5), SP(6)], "", LOOPS[id]);
+  $("csCst").innerHTML = (c.ch || c.ta ? '<div class="cx-box">' + (c.ch ? row(LAB.ch, c.ch) : "") + (c.ta ? row(LAB.ta, c.ta) : "") + "</div>" : "");  /* owner, 17 Dec: the four-shorts row after the challenge/audience box is removed from every case */
   show($("cs-cst"), !!(c.ch || c.ta));
   $("csConcept").innerHTML = c.so ? concept(LAB.so, c.so, STILL[id], vp(1, c.ph), id) : "";
   show($("cs-concept"), !!c.so);
