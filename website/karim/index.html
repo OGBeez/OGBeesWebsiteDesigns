@@ -2467,11 +2467,39 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer #ofP1 .of-c{border-radius:24px}#offer #ofP1 .of-c .of-bd{border-radius:16px}
 @media (min-width:641px){#offer #ofP1 .of-c[data-g="inf"]{order:1}#offer #ofP1 .of-c[data-g="ugc"]{order:2}#offer #ofP1 .of-c[data-g="act"]{order:3}}
 #offer .of-c .of-tag{display:none!important}
+/* owner, 17 Dec: no stat lines on the campaign cards */
+html body #offer .of-c .of-top .of-st{display:none!important}
 /* owner, 17 Dec: the campaign name leads the card; its line, then the stat */
 #offer #ofP1 .of-c .of-top h3{order:1;margin-top:0!important}#offer #ofP1 .of-c .of-top p{order:2}#offer #ofP1 .of-c .of-top .of-st{order:3;margin-top:clamp(14px,1.4vw,22px)!important;padding-top:clamp(12px,1.2vw,18px);border-top:1px solid rgba(255,255,255,.35);width:100%}
 /* package info icon + tooltip */
 #offer #ofP1 .of-pkc{grid-template-columns:20px minmax(0,1fr) auto 22px}
-@media (max-width:640px){#offer #ofP1 .of-pkc{gap:2px 10px;padding-inline:12px;grid-template-columns:18px minmax(0,1fr) 22px;grid-template-areas:"rd tx pi" "rd pp pi"}#offer #ofP1 .of-pkc .of-rd{grid-area:rd}#offer #ofP1 .of-pkc>span:nth-child(2){grid-area:tx}#offer #ofP1 .of-pkc .of-pp{grid-area:pp;margin-top:4px}#offer #ofP1 .of-pkc .of-pi{grid-area:pi}#offer .of-tip{width:230px}}
+/* owner, 17 Dec: shorter campaign cards on phones */
+@media (max-width:640px){
+  #offer #ofP1 .of-c{padding:10px}
+  #offer #ofP1 .of-c .of-top{padding:12px 8px 14px;gap:4px}
+  #offer #ofP1 .of-c .of-top h3{font-size:var(--fs-h8)}
+  #offer #ofP1 .of-c .of-top p{font-size:var(--fs-p5)}
+  #offer #ofP1 .of-c .of-top .of-st{margin-top:10px!important;padding-top:10px;flex-wrap:nowrap;align-items:center}
+  #offer #ofP1 .of-c .of-st b{font-size:var(--fs-h9)}
+  #offer #ofP1 .of-c .of-st span{font-size:10px;letter-spacing:.08em}
+  #offer #ofP1 .of-bd{padding:14px 12px;gap:10px}
+  #offer #ofP1 .of-bd ul{gap:4px;font-size:var(--fs-p5);line-height:1.35}
+  #offer #ofP1 .of-pks{gap:6px}
+  #offer #ofP1 .of-pkc{gap:8px;padding:8px 10px 7px;grid-template-columns:18px minmax(0,1fr) auto 20px}
+  #offer #ofP1 .of-pkc[aria-checked="true"]{padding:7.5px 9.5px 6.5px}
+  #offer #ofP1 .of-pkc b{font-size:var(--fs-p5)}
+  #offer #ofP1 .of-pkc small{font-size:11px}
+  #offer #ofP1 .of-pkc{grid-template-areas:"rd nm pp pi" "rd ds ds pi";row-gap:1px}
+  #offer #ofP1 .of-pkc>span:nth-child(2){display:contents}
+  #offer #ofP1 .of-pkc .of-rd{grid-area:rd}#offer #ofP1 .of-pkc b{grid-area:nm}#offer #ofP1 .of-pkc small{grid-area:ds;margin-top:0}#offer #ofP1 .of-pkc .of-pp{grid-area:pp}#offer #ofP1 .of-pkc .of-pi{grid-area:pi}
+  html body #offer #ofP1 .of-pkc .of-pp{font-size:17px}
+  html[lang="ar"] body #offer #ofP1 .of-pkc .of-pp{font-size:14px}
+  #offer #ofP1 .of-pks{margin-top:0;padding-top:0}#offer #ofP1 .of-b{margin-top:auto}
+  html[lang="ar"] #offer #ofP1 .of-c .of-top p{font-size:var(--fs-p6)}
+  html[lang="ar"] #offer #ofP1 .of-bd ul{font-size:var(--fs-p6)}
+  #offer #ofP1 .of-b .hd-btn{height:46px;font-size:var(--fs-p2)}
+  #offer .of-tip{width:220px}
+}
 #offer .of-tip ul{list-style:none;padding:0}#offer .of-tip li{padding-inline-start:14px;font-size:var(--fs-p5);line-height:1.4}#offer .of-tip li::before{width:6px;height:6px;top:.55em;background:var(--chartreuse)}
 #offer .of-pi{position:relative;display:grid;place-items:center;width:22px;height:22px;color:var(--violet-deep);cursor:help}
 #offer .of-pi>svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
