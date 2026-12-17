@@ -7105,6 +7105,13 @@ html[lang="ar"] .bk-tcard b{font-family:"Cairo",sans-serif;font-weight:800;font-
 .bk-i{position:absolute;inset-block-start:50%;inset-inline-end:10px;translate:0 -50%;display:grid;place-items:center;width:22px;height:22px;color:var(--violet-deep);cursor:help;outline:none}
 .bk-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .bk-pk[aria-checked="true"]+.bk-i{color:#fff}
+/* owner, 17 Dec: selected = green frame + a check at the top corner (not colour alone) */
+[data-view="book"] .bk-tcard[aria-checked="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px #00c85a!important}
+[data-view="book"] .bk-tcard[aria-checked="true"]::after,[data-view="book"] .bk-pk[aria-checked="true"]::after{content:"";position:absolute;top:-11px;inset-inline-end:-11px;width:26px;height:26px;border-radius:50%;background:var(--guppie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230f1a19' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 0 0 3px #fff,0 4px 10px -4px rgba(15,26,25,.4);z-index:2}
+[data-view="book"] .bk-pk{position:relative}
+[data-view="book"] .bk-pk[aria-checked="true"]{background:color-mix(in srgb,var(--guppie) 10%,#fff)!important;border:2px solid #00c85a!important;color:var(--ink)!important}
+[data-view="book"] .bk-pk[aria-checked="true"] span{opacity:1}
+[data-view="book"] .bk-pk[aria-checked="true"]+.bk-i{color:var(--violet-deep)!important}
 .bk-tip{position:absolute;z-index:20;inset-block-end:calc(100% + 10px);inset-inline-start:50%;translate:-50% 0;width:260px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff;font:400 var(--fs-p5)/1.4 var(--f-body);text-align:start;box-shadow:0 18px 40px -12px rgba(15,26,25,.5);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
 html[dir="rtl"] .bk-tip{translate:50% 0}
 .bk-i:hover .bk-tip,.bk-i:focus .bk-tip,.bk-i:focus-visible .bk-tip{opacity:1;visibility:visible;transform:none}
