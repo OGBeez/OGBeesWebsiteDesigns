@@ -2457,6 +2457,20 @@ html[lang="ar"] .vsec .va-pol{bottom:4%}
 #offer .of-b{display:flex;width:100%;z-index:auto}#offer .of-b .hd-btn{width:100%;justify-content:center}#offer .of-xf .of-b{width:auto}
 #offer .of-pk{appearance:none;border:0;background:none;cursor:pointer;align-self:center;padding:2px 4px;color:var(--violet-deep);font:700 var(--fs-p5)/1.2 var(--f-body,inherit);text-decoration:underline;text-underline-offset:3px}
 #offer .of-pk:hover{color:var(--violet)}
+/* owner, 17 Dec: the packages sit inside each campaign card as radio cards; the pick goes with "Start a campaign" */
+#offer .of-c.has-pks .of-pr,#offer .of-c.has-pks .of-pk{display:none}
+#offer .of-pks{display:grid;gap:8px;margin-top:auto;padding-top:4px;border:0;padding-inline:0;min-width:0}
+#offer .of-pkc{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:11px 12px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-align:start;cursor:pointer;font:inherit;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+#offer .of-pkc:hover{border-color:var(--c);transform:translateY(-1px)}
+#offer .of-pkc:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+#offer .of-pkc .of-rd{width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);display:grid;place-items:center;transition:border-color .2s}
+#offer .of-pkc .of-rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);scale:0;transition:scale .25s var(--spring,ease)}
+#offer .of-pkc[aria-checked="true"]{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:10.5px 11.5px 9.5px}
+#offer .of-pkc[aria-checked="true"] .of-rd{border-color:var(--c)}#offer .of-pkc[aria-checked="true"] .of-rd::after{scale:1}
+#offer .of-pkc b{display:block;font:700 var(--fs-p4)/1.2 var(--f-body,inherit)}
+#offer .of-pkc small{display:block;margin-top:2px;font:400 var(--fs-p6)/1.3 var(--f-body,inherit);color:color-mix(in srgb,var(--ink) 65%,transparent)}
+#offer .of-pkc .of-pp{font:900 var(--fs-p2)/1 "GT America Compressed","Cairo",sans-serif;white-space:nowrap}
+html[lang="ar"] #offer .of-pkc .of-pp{font-family:"Cairo",sans-serif;font-weight:800;font-size:var(--fs-p4)}
 #offer .of-lead{margin:0 auto clamp(18px,1.8vw,28px);max-width:40em;text-align:center;font:400 var(--fs-p3)/1.5 var(--f-body,inherit);color:color-mix(in srgb,var(--ink) 80%,transparent)}
 #offer .of-xg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,24px)}
 #offer .of-x{position:relative;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:6px;padding:clamp(20px,1.8vw,28px);border-top:6px solid var(--violet)}
@@ -7163,7 +7177,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   const campName0 = id => { for(const c of CAMPS){ const o = c.o.find(x=>x[0]===id); if(o) return o[1+L()]; } return ""; };
   /* the Free Audit asks for a package and add-ons with the same names and prices */
   window.__bkInfo = { unsure: ()=>campName0("unsure"),
-    types: ()=>TYPESC.map(c=>({id:c.id, t:campName(c.id), s:ctSub(c.id), pk:c.pk.map(p=>({id:p, t:campName0(p), d:dom(PK[p]+".d"), p:dom(PK[p]+".p")}))})),
+    types: ()=>TYPESC.map(c=>({id:c.id, t:campName(c.id), s:ctSub(c.id), pk:c.pk.map(p=>({id:p, t:campName0(p), d:dom(PK[p]+".d"), f:dom(PK[p]+".f1"), p:dom(PK[p]+".p")}))})),
     adds: ()=>ADD.map(x=>({id:x, t:addTxt(x,"t"), d:addTxt(x,"d"), p:t("bk."+x+"p")})) };
   /* ---- state ---- */
   const st = {addons:new Set(), camp:null, step:2, type:"disc", day:null, slot:null, vy:0, vm:0, client:null, preset:null, attached:false, answers:null, removed:false, mode:"new", bk:null, cancelled:false, cx:false, msg:"", demoFull:false, touched:{}, bot:false};
@@ -7411,6 +7425,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
       const AN = h.answers || {}; if(AN.brands) F("nbrands").value = AN.brands;
       if(AN.pkg){ st.camp = AN.pkg; st.touched.camp = true; } if(Array.isArray(AN.adds)) st.addons = new Set(AN.adds);
     }
+    if(window.__bkPick){ if(st.step===3){ st.bk = null; st.cancelled = false; st.msg = ""; st.mode = "new"; } st.meet = false; st.step = 2; st.camp = window.__bkPick; st.touched.camp = true; window.__bkPick = null; }
     render();
   });
   render();
@@ -10423,6 +10438,21 @@ addEventListener("hashchange", go);
 /* ogb router helpers (data-ogb-router="1"): pages listen to "ogb:route" {route, lang}; ogbGo(route, anchorId) opens a page and scrolls to a section */
 window.ogbScrollTo = function(id, tries){ const t = id && document.getElementById(id); if(!t) return; const L = (typeof lenis !== "undefined" && lenis) ? lenis : null; if(L && L.resize) L.resize(); const y = t.getBoundingClientRect().top + scrollY - 90; L ? L.scrollTo(y) : scrollTo({top:y, behavior:"smooth"}); tries = tries || 0; if(tries < 3) setTimeout(()=>{ const r = t.getBoundingClientRect().top; if(Math.abs(r - 90) > 40) ogbScrollTo(id, tries + 1); }, 700); };
 window.ogbGo = function(r, anchor){ window.__ogbAnchor = anchor || ""; const h = hashFor(r); if(location.hash === h){ window.__ogbAnchor = ""; ogbScrollTo(anchor); } else location.hash = h; };
+/* Home campaign cards: packages as radio cards (same names and prices as the Packages section and the Book form) */
+(function(){ const pick = {};
+  const build = ()=>{ const B = window.__bkInfo; if(!B) return; const T = B.types();
+    document.querySelectorAll("#offer .of-c[data-g]").forEach(card=>{ const ty = T.find(x=>x.id===card.dataset.g); if(!ty || !ty.pk.length) return;
+      const bd = card.querySelector(".of-bd"), cta = bd && bd.querySelector(".of-b"); if(!cta) return;
+      if(!(ty.id in pick)) pick[ty.id] = ty.pk[Math.min(1, ty.pk.length - 1)].id;
+      let box = bd.querySelector(".of-pks"); if(!box){ box = document.createElement("div"); box.className = "of-pks"; box.setAttribute("role", "radiogroup"); bd.insertBefore(box, cta); }
+      box.setAttribute("aria-label", ty.t.replace(/\s+/g, " "));
+      box.innerHTML = ty.pk.map(k=>`<button type="button" class="of-pkc" role="radio" data-pkid="${k.id}" aria-checked="${pick[ty.id]===k.id}" tabindex="${pick[ty.id]===k.id ? 0 : -1}"><span class="of-rd" aria-hidden="true"></span><span><b dir="auto">${k.t}</b>${(k.f || k.d) ? `<small>${k.f || k.d}</small>` : ""}</span><span class="of-pp">${k.p || ""}</span></button>`).join("");
+      card.classList.add("has-pks"); }); };
+  document.addEventListener("click", e=>{ const b = e.target.closest("#offer .of-pkc"); if(b){ const card = b.closest(".of-c"); pick[card.dataset.g] = b.dataset.pkid; card.querySelectorAll(".of-pkc").forEach(x=>{ const on = x===b; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; }); return; }
+    const go = e.target.closest("#offer .of-c .of-b a"); if(go){ const card = go.closest(".of-c"); if(card && pick[card.dataset.g]) window.__bkPick = pick[card.dataset.g]; } }, true);
+  document.addEventListener("keydown", e=>{ const b = e.target.closest && e.target.closest("#offer .of-pkc"); if(!b || !/^Arrow/.test(e.key)) return; const all = [...b.parentNode.children], i = all.indexOf(b), d = (e.key==="ArrowDown" || e.key==="ArrowRight") ? 1 : -1, n = all[(i + d + all.length) % all.length]; n.click(); n.focus(); e.preventDefault(); });
+  addEventListener("ogb:route", ()=>setTimeout(build, 30)); setTimeout(build, 0);
+})();
 function ogbFire(){ dispatchEvent(new CustomEvent("ogb:route", {detail:{route, lang}})); if(window.__ogbAnchor){ const a = window.__ogbAnchor; window.__ogbAnchor = ""; setTimeout(()=>ogbScrollTo(a), 260); } }
 addEventListener("hashchange", ()=>setTimeout(ogbFire, 30)); addEventListener("load", ()=>setTimeout(ogbFire, 30));
 document.documentElement.setAttribute("data-ogb-router","1");
