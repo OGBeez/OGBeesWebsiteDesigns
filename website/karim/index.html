@@ -7054,6 +7054,16 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
 .bk2.bk-wide .bk2-grid{grid-template-columns:minmax(0,1fr)}
 .bk2.bk-wide .bk-panel{padding:clamp(20px,2.4vw,32px);border:1px solid rgba(15,26,25,.12);border-radius:24px}
 @media (max-width:900px){.bk2 .ct-grid{grid-template-columns:minmax(0,1fr);gap:40px}.bk2 .ct-side{position:static}}
+/* owner, 17 Dec, phones and tablets: Let's launch, then the campaign picker and form, then Book a meeting and the rest */
+@media (max-width:900px){
+  .bk2-grid{display:flex!important;flex-direction:column;gap:0!important}
+  .bk2-grid>.bk2-side{display:contents}
+  .bk2-side>.ct-h{order:0}
+  .bk2-grid>.bk2-main{order:1;margin-top:28px}
+  .bk2-side>.ct-p{order:2;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+  .bk2-side>.ct-cta{order:3}
+  .bk2-side>.ct-notes{order:4}
+}
 @media (max-width:600px){.bk2-2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>(function(){
