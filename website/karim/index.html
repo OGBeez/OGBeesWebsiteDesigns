@@ -1191,6 +1191,10 @@ html[lang="ar"] .xp-sec .xp-head .sec-h h2{font-size:clamp(var(--fs-p1),2.4vw,va
 @media (max-width:760px){
   .xp-sec .xslide{position:sticky;top:calc(var(--xh0,200px) - 20px)}
   .xp-sec .xp-head{background:var(--alice);margin-inline:-20px;padding-inline:20px;padding-bottom:10px}
+  /* the heading lets go at the same moment as the stacked cards, so the whole section scrolls away together */
+  .xp-sec{--xh:max(360px,calc((100svh - var(--xh0,220px) - 16px)*.85))}
+  .xp-sec .xp-head{margin-bottom:calc(var(--xh) + var(--xadj,16px))}
+  .xp-sec .xp-pin>.xlist{margin-top:calc(-1 * (var(--xh) + var(--xadj,16px)))}
   .xp-sec .xcard{will-change:auto}
   .ximg{width:32vw;top:auto!important;bottom:22px;right:20px}
   html[dir="rtl"] .ximg{right:auto;left:20px}
