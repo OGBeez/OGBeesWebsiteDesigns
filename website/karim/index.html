@@ -7904,25 +7904,23 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 .cx-steps.jr li>b{opacity:.35;scale:.85;filter:grayscale(1);transition:opacity .4s var(--ease),scale .55s cubic-bezier(.34,1.56,.64,1),filter .4s}
 .cx-steps.jr li.on>b{opacity:1;scale:1;filter:none}
 .cx-steps.jr li.cur>b{animation:jrLand .9s ease-out}
-#cs-how .jr-card{margin:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.95fr);gap:clamp(16px,2.4vw,40px);align-items:center}
-#cs-how .jr-ph{width:100%;height:auto;max-height:min(100%,640px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:color-mix(in srgb,#7b2ff7 10%,#fff);box-shadow:0 28px 60px -28px rgba(15,26,25,.45);rotate:-2deg}
-#cs-how .jr-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#cs-how .jr-card{margin:0;min-height:0;display:flex;align-items:center;padding-inline-start:clamp(0px,3vw,48px);border-inline-start:2px solid color-mix(in srgb,#7b2ff7 14%,transparent)}
 #cs-how .jr-card figcaption{min-width:0}
 #cs-how .jr-k{display:flex;align-items:baseline;gap:6px}
-#cs-how .jr-k b{font-family:var(--cs-c);font-weight:300;font-size:var(--fs-h7);line-height:1;color:#7b2ff7}
-#cs-how .jr-k i{font-style:normal;font-size:var(--fs-p4);color:var(--muted)}
-#cs-how .jr-card h3{margin:14px 0 10px;font-weight:700;font-size:var(--fs-h10);line-height:1.15;color:var(--cs-ink)}
-#cs-how .jr-card p{margin:0;font-size:var(--fs-p3);line-height:1.5;color:var(--muted)}
+#cs-how .jr-k b{font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h5),9vw,160px);line-height:.85;color:#7b2ff7}
+#cs-how .jr-k i{font-style:normal;font-size:var(--fs-p2);color:var(--muted)}
+#cs-how .jr-card h3{margin:clamp(14px,2vw,28px) 0 14px;font-weight:700;font-size:clamp(var(--fs-h10),3.2vw,var(--fs-h5));line-height:1.1;color:var(--cs-ink)}
+#cs-how .jr-card p{margin:0;max-width:22em;font-size:clamp(var(--fs-p3),1.5vw,var(--fs-p1));line-height:1.5;color:var(--muted)}
 html[lang="ar"] #cs-how .jr-card h3{font-family:"Cairo",sans-serif;line-height:1.4}
 html[lang="ar"] #cs-how .jr-card p{line-height:1.85}
-#cs-how .jr-dots{display:flex;gap:6px;margin-top:22px}
-#cs-how .jr-dots i{width:24px;height:4px;border-radius:2px;background:color-mix(in srgb,#7b2ff7 18%,transparent);transition:background .3s}
+#cs-how .jr-dots{display:flex;gap:8px;margin-top:clamp(22px,3vw,40px)}
+#cs-how .jr-dots i{width:40px;height:5px;border-radius:2px;background:color-mix(in srgb,#7b2ff7 18%,transparent);transition:background .3s}
 #cs-how .jr-dots i.on{background:#7b2ff7}
-#cs-how .jr-card.sw .jr-ph{animation:jrPop .65s cubic-bezier(.3,1.35,.5,1)}
-#cs-how .jr-card.sw figcaption>*{animation:jrUp .5s var(--ease) both}
+#cs-how .jr-card.sw .jr-k b{animation:jrPop .6s cubic-bezier(.3,1.35,.5,1) both}
+#cs-how .jr-card.sw figcaption>:not(.jr-k){animation:jrUp .5s var(--ease) both}
 #cs-how .jr-card.sw figcaption>h3{animation-delay:.06s}
 #cs-how .jr-card.sw figcaption>p{animation-delay:.12s}
-@keyframes jrPop{0%{opacity:0;transform:scale(.85) rotate(-6deg) translateY(18px)}100%{opacity:1;transform:none}}
+@keyframes jrPop{0%{opacity:0;transform:scale(.7) translateY(18px)}100%{opacity:1;transform:none}}
 @keyframes jrUp{from{opacity:0;translate:0 14px}}
 @media (max-width:900px){
  #cs-how .jr-stage{height:calc(100svh + var(--jn,4) * 55svh)}
@@ -7931,11 +7929,10 @@ html[lang="ar"] #cs-how .jr-card p{line-height:1.85}
  #cs-how .cx-jw{flex:none;height:150px;min-height:0;margin:6px 0 0}
  .cx-steps.jr li>b{width:44px!important;height:44px!important;font-size:var(--fs-p2)!important}
  #cs-how .jr-ship{width:48px;height:48px;margin:-38px 0 0 -24px}
- #cs-how .jr-card{grid-template-columns:44% minmax(0,1fr);align-items:start;gap:14px}
- #cs-how .jr-ph{height:auto;width:100%;max-height:100%;border-radius:18px}
- #cs-how .jr-k b{font-size:var(--fs-h9)}
- #cs-how .jr-card h3{font-size:var(--fs-p2);margin:8px 0 6px}
- #cs-how .jr-card p{font-size:var(--fs-p4)}
+ #cs-how .jr-card{align-items:flex-start;padding:18px 0 0;border:0;border-top:2px solid color-mix(in srgb,#7b2ff7 14%,transparent)}
+ #cs-how .jr-k b{font-size:var(--fs-h3)}
+ #cs-how .jr-card h3{font-size:var(--fs-h9);margin:12px 0 10px}
+ #cs-how .jr-card p{font-size:var(--fs-p2)}
  #cs-how .jr-dots{margin-top:14px}
 }
 #cs-how .cx-steps.jr li>b{background:#7b2ff7!important;color:#fff!important;box-shadow:0 0 0 6px color-mix(in srgb,#7b2ff7 22%,transparent)!important}
@@ -11408,17 +11405,15 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
 <script id="csVoyage">/* owner, 18 Dec: How we did it as a pinned map: the mascot lands on each step and the photo card changes */
 (function(){ const ol = document.getElementById("csSteps"), sec = document.getElementById("cs-how"); if(!ol || !sec) return;
   const row = sec.querySelector(".cx-row"), stage = document.createElement("div"); stage.className = "jr-stage";
-  stage.innerHTML = '<div class="jr-pin cs-w"><div class="jr-left"></div><figure class="jr-card" aria-live="polite"><div class="jr-ph"><img alt="" decoding="async"></div><figcaption><span class="jr-k"><b dir="ltr"></b><i dir="ltr"></i></span><h3></h3><p></p><span class="jr-dots" aria-hidden="true"></span></figcaption></figure></div>';
-  sec.appendChild(stage); const left = stage.querySelector(".jr-left"), card = stage.querySelector(".jr-card"), img = card.querySelector("img");
+  stage.innerHTML = '<div class="jr-pin cs-w"><div class="jr-left"></div><figure class="jr-card" aria-live="polite"><figcaption><span class="jr-k"><b dir="ltr"></b><i dir="ltr"></i></span><h3></h3><p></p><span class="jr-dots" aria-hidden="true"></span></figcaption></figure></div>';
+  sec.appendChild(stage); const left = stage.querySelector(".jr-left"), card = stage.querySelector(".jr-card");
   row && [row.querySelector(".cx-l"), row.querySelector(".cx-p")].forEach(x=>x && left.appendChild(x)); row && (row.style.display = "none");
   const wrap = document.createElement("div"); wrap.className = "cx-jw"; left.appendChild(wrap); wrap.appendChild(ol); ol.classList.add("jr");
-  const GEN = ["brief", "match", "review", "report"]; let shown = -1;
-  img.addEventListener("error", ()=>{ if(img.src.indexOf("/still/") > -1) img.src = "media/steps/" + GEN[(+img.dataset.i || 0) % 4] + ".webp"; });
+  let shown = -1;
   const pad = v=>(v < 10 ? "0" : "") + v;
-  const show = i=>{ const li = [...ol.children], l = li[i]; if(!l || i === shown) return; shown = i; const v = ol.closest("[data-cs]"), cs = v ? v.dataset.cs : "";
+  const show = i=>{ const li = [...ol.children], l = li[i]; if(!l || i === shown) return; shown = i;
     card.querySelector(".jr-k b").textContent = pad(i + 1); card.querySelector(".jr-k i").textContent = "/ " + pad(li.length);
     card.querySelector("h3").textContent = (l.querySelector("h3") || {}).textContent || ""; card.querySelector("p").textContent = (l.querySelector("p") || {}).textContent || "";
-    img.dataset.i = i; img.alt = card.querySelector("h3").textContent; img.src = cs ? "media/still/" + cs + "-m" + (i % 4 + 1) + ".jpg" : "media/steps/" + GEN[i % 4] + ".webp";
     card.querySelector(".jr-dots").innerHTML = li.map((_, k)=>'<i' + (k <= i ? ' class="on"' : '') + '></i>').join("");
     li.forEach((x, k)=>x.classList.toggle("cur", k === i)); card.classList.remove("sw"); void card.offsetWidth; card.classList.add("sw"); };
   const NS = "http://www.w3.org/2000/svg", RM = matchMedia("(prefers-reduced-motion: reduce)");
