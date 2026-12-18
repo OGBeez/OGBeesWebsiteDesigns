@@ -7924,9 +7924,9 @@ html[lang="ar"] #cs-how .jr-card p{line-height:1.85}
 @keyframes jrUp{from{opacity:0;translate:0 14px}}
 @media (max-width:900px){
  #cs-how .jr-stage{height:calc(100svh + var(--jn,4) * 55svh)}
- #cs-how .jr-pin{--pt:82px;height:calc(100svh - var(--pt) - 8px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px}
+ #cs-how .jr-pin{--pt:82px;height:calc(100svh - var(--pt) - 8px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
  #cs-how .jr-left .cx-p{display:none}
- #cs-how .cx-jw{flex:none;height:150px;min-height:0;margin:6px 0 0}
+ #cs-how .cx-jw{flex:1;min-height:150px;margin:40px 0 6px}
  .cx-steps.jr li>b{width:44px!important;height:44px!important;font-size:var(--fs-p2)!important}
  #cs-how .jr-ship{width:48px;height:48px;margin:-38px 0 0 -24px}
  #cs-how .jr-card{align-items:flex-start;padding:18px 0 0;border:0;border-top:2px solid color-mix(in srgb,#7b2ff7 14%,transparent)}
@@ -11427,7 +11427,8 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   let svg, path, rev, L = [], tot = 0, dirty = 1, q = 0, W = 0;
   const layout = li=>{ const mob = innerWidth <= 900, n = li.length, rtl = getComputedStyle(ol).direction === "rtl"; let sd = 7; (li[0].textContent || "").split("").forEach(c=>{ sd = (sd * 31 + c.charCodeAt(0)) % 233280; });
     const r = ()=>{ sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, st = n > 1 ? n - 1 : 1;
-    li.forEach((l, i)=>{ let x, y; if(mob){ x = 9 + i * (82 / st) + (r() - .5) * 6; y = (i % 2 ? 70 : 34) + (r() - .5) * 12; } else { x = i % 2 ? 62 + r() * 22 : 12 + r() * 20; y = 15 + i * (76 / st) + (r() - .5) * 5; }
+    const mr = wrap.getBoundingClientRect(), wide = mob && mr.height < mr.width * .75;
+    li.forEach((l, i)=>{ let x, y; if(wide){ x = 9 + i * (82 / st) + (r() - .5) * 6; y = (i % 2 ? 76 : 44) + (r() - .5) * 10; } else { x = i % 2 ? 62 + r() * 22 : 12 + r() * 20; y = 15 + i * (76 / st) + (r() - .5) * 5; }
       if(rtl) x = 100 - x; l.style.setProperty("--x", x.toFixed(1) + "%"); l.style.setProperty("--y", y.toFixed(1) + "%"); });
     stage.style.setProperty("--jn", n); };
   const build = ()=>{ setMascot(); const li = [...ol.children]; if(!li.length || !ol.offsetParent) return; dirty = 0; W = innerWidth; layout(li); shown = -1;
