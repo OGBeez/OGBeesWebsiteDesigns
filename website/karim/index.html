@@ -7909,7 +7909,15 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 #cs-how .jr-ship svg{width:100%;height:100%;display:block;transform-origin:50% 80%}
 #cs-how .jr-ship.dock svg{animation:jrBob 2.4s ease-in-out infinite}
 @keyframes jrBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1px) scale(1.03,.97)}}
-@media (prefers-reduced-motion:reduce){#cs-how .jr-ship.dock svg,.cx-steps.jr li.on>b{animation:none}}
+/* bees buzzing around the rabbit */
+#cs-how .jr-bee{position:absolute;left:50%;top:42%;width:25px;height:21px;margin:-10px 0 0 -12px;animation:jrOrbit var(--d) linear var(--dl) infinite var(--dir)}
+#cs-how .jr-bee svg{width:100%;height:100%;animation:jrBuzz .5s ease-in-out infinite alternate}
+#cs-how .jr-bee .w{transform-box:fill-box;transform-origin:50% 100%;animation:jrFlap .09s linear infinite alternate}
+#cs-how .jr-ship.dock .jr-bee svg{animation:jrBuzz .5s ease-in-out infinite alternate}
+@keyframes jrOrbit{from{transform:rotate(0deg) translateX(var(--r)) rotate(0deg) scaleY(1)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+@keyframes jrBuzz{to{translate:0 -4px}}
+@keyframes jrFlap{to{scale:1 .45}}
+@media (prefers-reduced-motion:reduce){#cs-how .jr-bee,#cs-how .jr-bee svg,#cs-how .jr-bee .w{animation:none}#cs-how .jr-bee{transform:translate(var(--r),-20px)}#cs-how .jr-ship.dock svg,.cx-steps.jr li.on>b{animation:none}}
 .cx-big{color:var(--cs-ink)}
 [data-view="case"] .cx-big{font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));line-height:.9}
 html[lang="ar"] [data-view="case"] .cx-big{font-size:clamp(var(--fs-h10),3vw,var(--fs-h6));line-height:1.3}.cx-big i{color:var(--violet)}
@@ -11357,6 +11365,8 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const NS = "http://www.w3.org/2000/svg", RM = matchMedia("(prefers-reduced-motion: reduce)");
   const ship = document.createElement("div"); ship.className = "jr-ship"; ship.setAttribute("aria-hidden", "true");
   ship.innerHTML = '<svg viewBox="0 0 64 64"><ellipse cx="34.5" cy="12" rx="3.4" ry="11" transform="rotate(-14 34.5 12)" fill="currentColor"/><ellipse cx="34.5" cy="13" rx="1.4" ry="7.5" transform="rotate(-14 34.5 13)" fill="#ff9fbf"/><ellipse cx="41.5" cy="11" rx="3.4" ry="11" transform="rotate(9 41.5 11)" fill="currentColor"/><ellipse cx="41.5" cy="12" rx="1.4" ry="7.5" transform="rotate(9 41.5 12)" fill="#ff9fbf"/><circle cx="13" cy="41" r="5.5" fill="#fff" stroke="currentColor" stroke-width="2"/><ellipse cx="27" cy="42" rx="14.5" ry="11.5" fill="currentColor"/><ellipse cx="21" cy="52.5" rx="9.5" ry="4" fill="currentColor"/><circle cx="41" cy="29" r="9.5" fill="currentColor"/><circle cx="44.2" cy="26.8" r="1.8" fill="#fff"/><circle cx="49.8" cy="30.5" r="1.5" fill="#ff9fbf"/><path d="M43 35.5l4.6-4 12.4 17.8z" fill="#ff7a1a"/><path d="M47.5 37.5l2 -1.6M51 42.5l2-1.6" stroke="#c94f00" stroke-width="1.2" stroke-linecap="round"/><path d="M45 33.5c-2.5-4-2-7.5 0-9.5M46 32.8c.5-4.5 3-6.8 6.5-7.2M46.2 33c3-2.6 6.4-2.8 8.6-1.6" fill="none" stroke="#22b14c" stroke-width="2" stroke-linecap="round"/><ellipse cx="42" cy="46.5" rx="3.6" ry="4.6" fill="currentColor"/></svg>';
+  const BEE = '<svg viewBox="0 0 22 18"><ellipse class="w" cx="8" cy="5" rx="4" ry="5" fill="#fff" fill-opacity=".85" stroke="#0f1a19" stroke-width=".9"/><ellipse class="w" cx="13" cy="5" rx="3.6" ry="4.6" fill="#fff" fill-opacity=".85" stroke="#0f1a19" stroke-width=".9"/><ellipse cx="11" cy="11.5" rx="7.5" ry="5" fill="#ffc21a" stroke="#0f1a19" stroke-width="1"/><path d="M9 7v9M13 7v9" stroke="#0f1a19" stroke-width="1.8"/><circle cx="17" cy="10.5" r=".9" fill="#0f1a19"/><path d="M3.6 12l-2.4.8" stroke="#0f1a19" stroke-width="1.2" stroke-linecap="round"/></svg>';
+  ship.insertAdjacentHTML("beforeend", [["38px","2.6s","0s",""],["50px","3.6s","-1.2s","reverse"],["28px","2.1s","-.6s",""]].map(b=>'<i class="jr-bee" style="--r:' + b[0] + ';--d:' + b[1] + ';--dl:' + b[2] + ';--dir:' + (b[3] || "normal") + '">' + BEE + '</i>').join(""));
   wrap.appendChild(ship);
   let svg, path, rev, L = [], tot = 0, dirty = 1, q = 0, W = 0;
   const layout = li=>{ const mob = innerWidth <= 720, H = mob ? 300 : 380, w = mob ? 84 : 42; let sd = 7; (li[0].textContent || "").split("").forEach(c=>{ sd = (sd * 31 + c.charCodeAt(0)) % 233280; });
