@@ -7904,7 +7904,7 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 .cx-steps.jr li>b{opacity:.35;scale:.85;filter:grayscale(1);transition:opacity .4s var(--ease),scale .55s cubic-bezier(.34,1.56,.64,1),filter .4s}
 .cx-steps.jr li.on>b{opacity:1;scale:1;filter:none}
 .cx-steps.jr li.cur>b{animation:jrLand .9s ease-out}
-#cs-how .jr-card{margin:0;min-height:0;display:flex;align-items:center;padding-inline-start:clamp(0px,3vw,48px);border-inline-start:2px solid color-mix(in srgb,#7b2ff7 14%,transparent)}
+#cs-how .jr-card{margin:0;min-height:0;display:flex;align-items:center;justify-content:flex-start;text-align:start}
 #cs-how .jr-card figcaption{min-width:0}
 #cs-how .jr-k{display:flex;align-items:baseline;gap:6px}
 #cs-how .jr-k b{font-family:var(--cs-c);font-weight:300;font-size:clamp(var(--fs-h5),9vw,160px);line-height:.85;color:#7b2ff7}
@@ -7929,7 +7929,7 @@ html[lang="ar"] #cs-how .jr-card p{line-height:1.85}
  #cs-how .cx-jw{flex:1;min-height:150px;margin:40px 0 6px}
  .cx-steps.jr li>b{width:44px!important;height:44px!important;font-size:var(--fs-p2)!important}
  #cs-how .jr-ship{width:48px;height:48px;margin:-38px 0 0 -24px}
- #cs-how .jr-card{align-items:flex-start;padding:18px 0 0;border:0;border-top:2px solid color-mix(in srgb,#7b2ff7 14%,transparent)}
+ #cs-how .jr-card{align-items:flex-start;padding:12px 0 0}
  #cs-how .jr-k b{font-size:var(--fs-h3)}
  #cs-how .jr-card h3{font-size:var(--fs-h9);margin:12px 0 10px}
  #cs-how .jr-card p{font-size:var(--fs-p2)}
@@ -11424,7 +11424,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const BEE = '<svg viewBox="0 0 22 18"><ellipse class="w" cx="8" cy="5" rx="4" ry="5" fill="#fff" fill-opacity=".85" stroke="#0f1a19" stroke-width=".9"/><ellipse class="w" cx="13" cy="5" rx="3.6" ry="4.6" fill="#fff" fill-opacity=".85" stroke="#0f1a19" stroke-width=".9"/><ellipse cx="11" cy="11.5" rx="7.5" ry="5" fill="#ffc21a" stroke="#0f1a19" stroke-width="1"/><path d="M9 7v9M13 7v9" stroke="#0f1a19" stroke-width="1.8"/><circle cx="17" cy="10.5" r=".9" fill="#0f1a19"/><path d="M3.6 12l-2.4.8" stroke="#0f1a19" stroke-width="1.2" stroke-linecap="round"/></svg>';
   ship.insertAdjacentHTML("beforeend", [["38px","2.6s","0s",""],["50px","3.6s","-1.2s","reverse"],["28px","2.1s","-.6s",""]].map(b=>'<i class="jr-bee" style="--r:' + b[0] + ';--d:' + b[1] + ';--dl:' + b[2] + ';--dir:' + (b[3] || "normal") + '">' + BEE + '</i>').join(""));
   wrap.appendChild(ship);
-  let svg, path, rev, L = [], tot = 0, dirty = 1, q = 0, W = 0;
+  let svg, path, rev, L = [], tot = 0, dirty = 1, q = 0, W = 0, OFF = 42;
   const layout = li=>{ const mob = innerWidth <= 900, n = li.length, rtl = getComputedStyle(ol).direction === "rtl"; let sd = 7; (li[0].textContent || "").split("").forEach(c=>{ sd = (sd * 31 + c.charCodeAt(0)) % 233280; });
     const r = ()=>{ sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, st = n > 1 ? n - 1 : 1;
     const mr = wrap.getBoundingClientRect(), wide = mob && mr.height < mr.width * .75;
@@ -11433,10 +11433,10 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     stage.style.setProperty("--jn", n); };
   const build = ()=>{ setMascot(); const li = [...ol.children]; if(!li.length || !ol.offsetParent) return; dirty = 0; W = innerWidth; layout(li); shown = -1;
     svg && svg.remove(); const o = ol.getBoundingClientRect(), rtl = getComputedStyle(ol).direction === "rtl";
-    const pts = li.map(l=>{ const b = l.querySelector("b").getBoundingClientRect(); return [b.left + b.width / 2 - o.left, b.top - o.top - (innerWidth <= 900 ? 8 : 14)]; });
+    const pts = li.map(l=>{ const b = l.querySelector("b").getBoundingClientRect(); return [b.left + b.width / 2 - o.left, b.top + b.height / 2 - o.top]; }); OFF = innerWidth <= 900 ? 30 : 42;
     const all = pts.length > 1 ? pts : [pts[0], [pts[0][0] + 1, pts[0][1]]]; let d = "M" + all[0]; const segs = [];
-    for(let i = 1; i < all.length; i++){ const A = all[i-1], B = all[i], dx = B[0] - A[0], dy = B[1] - A[1], bend = (i % 2 ? 1 : -1) * Math.min(120, Math.max(o.width, o.height) * .1);
-      const c = Math.abs(dy) >= Math.abs(dx) ? "C" + [A[0] + bend, A[1] + dy * .55] + " " + [B[0] - bend * .4, B[1] - dy * .6] + " " + B : "C" + [A[0] + dx * .55, A[1] - Math.abs(bend) * .5] + " " + [B[0] - dx * .6, B[1] - Math.abs(bend) * .5] + " " + B; d += c; segs.push("M" + A + c); }
+    for(let i = 1; i < all.length; i++){ const A = all[i-1], B = all[i], Z = all[i-2] || [2 * A[0] - B[0], A[1] - (B[1] - A[1])], C = all[i+1] || [2 * B[0] - A[0], B[1] + (B[1] - A[1])], T = .22; /* smooth curve through the centres: in on one side, out the other */
+      const c = "C" + [A[0] + (B[0] - Z[0]) * T, A[1] + (B[1] - Z[1]) * T] + " " + [B[0] - (C[0] - A[0]) * T, B[1] - (C[1] - A[1]) * T] + " " + B; d += c; segs.push("M" + A + c); }
     svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "jr-svg"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("viewBox", "0 0 " + o.width + " " + o.height);
     const id = "jrm" + Math.random().toString(36).slice(2, 7);
     svg.innerHTML = '<defs><mask id="' + id + '" maskUnits="userSpaceOnUse"><path d="' + d + '" style="stroke:#fff;stroke-width:8;stroke-dasharray:none;opacity:1"/></mask></defs><path class="jr-bg" d="' + d + '"/><path class="jr-fg" d="' + d + '" mask="url(#' + id + ')"/>';
@@ -11452,7 +11452,8 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     rev.style.strokeDashoffset = (tot - l).toFixed(1);
     const dx = B.x - A.x, flip = dx < -.2, ang = dock ? 0 : Math.max(-28, Math.min(28, Math.atan2(B.y - A.y, Math.abs(dx) + .001) * 57.3 * .3));
     const hop = dock || p >= 1 || RM.matches ? 0 : -Math.abs(Math.sin(l / 46 * Math.PI)) * 14;
-    ship.style.transform = "translate(" + P.x.toFixed(1) + "px," + (P.y + hop).toFixed(1) + "px) rotate(" + (flip ? -ang : ang).toFixed(1) + "deg) scaleX(" + (flip ? -1 : 1) + ")";
+    const near = Math.max(0, 1 - Math.min(l - L[k], L[k+1] - l) / 70), off = 6 + (OFF - 6) * (dock ? 1 : near * near);
+    ship.style.transform = "translate(" + P.x.toFixed(1) + "px," + (P.y - off + hop).toFixed(1) + "px) rotate(" + (flip ? -ang : ang).toFixed(1) + "deg) scaleX(" + (flip ? -1 : 1) + ")";
     const dk = dock || p >= 1; if(dk && !ship.classList.contains("dock")){ ship.classList.add("land"); clearTimeout(ship._t); ship._t = setTimeout(()=>ship.classList.remove("land"), 520); } ship.classList.toggle("dock", dk);
     const at = u < 0 ? 0 : (dk ? k + 1 : k); li.forEach((x, i)=>x.classList.toggle("on", i <= at)); show(at); };
   const tick = ()=>{ if(!q) q = requestAnimationFrame(run); };
