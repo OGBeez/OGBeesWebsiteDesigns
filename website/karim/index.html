@@ -2832,6 +2832,28 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .hdr.hdr-auto .nav.nv-open>a::after{background:var(--violet)!important}
 .hdr.hdr-auto .nav.nv-open .nv-panel a:hover{color:var(--violet)!important}
 
+/* OG Bees mascot stickers (owner, 18 Dec): one die-cut bee per place, pops in when its section shows, floats, wiggles on hover; decorative only */
+.mz{position:absolute;z-index:3;width:var(--mw,140px);height:auto;pointer-events:auto;filter:drop-shadow(0 10px 18px rgba(15,26,25,.22));rotate:var(--mr,6deg);opacity:0;scale:.4;transition:opacity .35s ease,scale .6s cubic-bezier(.34,1.56,.64,1);user-select:none;-webkit-user-drag:none}
+.mz.in{opacity:1;scale:1;animation:mzFloat 4.5s ease-in-out .6s infinite}
+@keyframes mzFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (hover:hover) and (pointer:fine){.mz.in:hover{animation:mzWig .5s ease-in-out}}
+@keyframes mzWig{0%,100%{rotate:var(--mr,6deg)}25%{rotate:calc(var(--mr,6deg) - 9deg)}75%{rotate:calc(var(--mr,6deg) + 9deg)}}
+@media (prefers-reduced-motion:reduce){.mz{transition:none}.mz.in{animation:none}}
+.mz-host{position:relative}
+.mz-hyped{--mw:clamp(96px,10vw,160px);--mr:8deg;top:clamp(36px,5vw,80px);inset-inline-end:clamp(12px,6vw,110px)}
+.mz-onbrand{--mw:clamp(100px,10vw,170px);--mr:-7deg;top:-40px;inset-inline-end:2%}
+.mz-approved{--mw:clamp(90px,9vw,150px);--mr:6deg;top:-20%;inset-inline-end:-4%}
+.mz-bestie{--mw:clamp(110px,11vw,180px);--mr:-6deg;top:26%;inset-inline-start:49%}
+.mz-creators{--mw:clamp(120px,12vw,200px);--mr:5deg;top:0;inset-inline-end:3%}
+.mz-bzz{--mw:clamp(84px,7vw,110px);--mr:-8deg;top:-28px;inset-inline-start:240px}
+@media (max-width:900px){.mz-bzz{top:-60px;inset-inline-start:auto;inset-inline-end:0}}
+@media (max-width:900px){
+ .mz-hyped{--mw:66px;top:-6px;inset-inline-end:8px}
+ .mz-onbrand{--mw:76px;top:-72px;inset-inline-end:14px}
+ .mz-approved{--mw:76px;top:4%;inset-inline-end:auto;inset-inline-start:calc(100% + 6px)}
+ .mz-bestie{--mw:96px;top:auto;bottom:-12px;inset-inline-start:auto;inset-inline-end:8px}
+ .mz-creators{display:none}
+}
 /* touch screens: the hero headline plays a weight wave on its own (owner) */
 .js .hero-h.chs.chwave .ch,.js .intro-on .hero-h.chs.chwave .ch{animation:chWI 5.2s ease-in-out infinite;animation-delay:calc(var(--ci,0)*55ms)}
 .js .hero-h.chs.chwave b .ch,.js .intro-on .hero-h.chs.chwave b .ch,.js .hero-h.chs.chwave .rot .ch,.js .intro-on .hero-h.chs.chwave .rot .ch{animation-name:chWB}
@@ -11471,4 +11493,13 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const tick = ()=>{ if(!q) q = requestAnimationFrame(run); };
   addEventListener("scroll", tick, {passive:true}); addEventListener("resize", ()=>{ dirty = 1; tick(); }); addEventListener("ogb:route", ()=>setTimeout(()=>{ dirty = 1; run(); }, 80));
   new MutationObserver(()=>{ dirty = 1; tick(); }).observe(ol, {childList:true}); document.fonts && document.fonts.ready.then(()=>{ dirty = 1; tick(); }); tick(); })();
+</script>
+<script id="ogMascots">/* OG Bees mascot stickers at their places (owner, 18 Dec) */
+(function(){ const PL = [
+  ["#offer", "hyped", "mz-hyped"], ["#why .sheet > .wrap", "onbrand", "mz-onbrand"], ["[data-view=\"book\"] .ct-h", "approved", "mz-approved"],
+  ["#cr-top", "bestie", "mz-bestie"], ["#wk-top .ow-top", "creators", "mz-creators"], ["#ftr .f2-brand", "bzz", "mz-bzz"] ];
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.35}) : null;
+  PL.forEach(([sel, f, c])=>{ const host = document.querySelector(sel); if(!host || host.querySelector(".mz")) return; host.classList.add("mz-host");
+    const im = new Image(); im.src = "media/mascot/" + f + ".webp"; im.alt = ""; im.className = "mz " + c; im.setAttribute("aria-hidden", "true"); im.decoding = "async"; im.loading = "lazy"; im.draggable = false;
+    host.appendChild(im); io ? io.observe(im) : im.classList.add("in"); }); })();
 </script>
