@@ -7889,14 +7889,27 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 .cx-steps li b,.cx-steps .cs-st b{width:56px;height:56px;border-radius:50%;display:grid!important;place-items:center;background:var(--violet)!important;color:#fff!important;font-size:var(--fs-h10)!important;line-height:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--violet) 16%,transparent)}
 .csth .cx-steps li b,.csth .cx-steps .cs-st b{background:var(--t-bg)!important;color:var(--t-acc)!important;box-shadow:0 0 0 6px color-mix(in srgb,var(--t-bg) 16%,transparent)}
 .cx-steps li h3{padding-top:6px!important}
-/* owner, 18 Dec: steps reveal on scroll, the dashed line draws down to the next number (remove this block + the csStepsAnim script to undo) */
-.cx-steps.st-anim li::before{transform:scaleY(var(--f,0));transform-origin:top;transition:transform .12s linear}
-.cx-steps.st-anim li>b{opacity:0;scale:.6;transition:opacity .45s var(--ease),scale .5s cubic-bezier(.34,1.56,.64,1)}
-.cx-steps.st-anim li>h3,.cx-steps.st-anim li>p{opacity:0;translate:0 14px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
-.cx-steps.st-anim li>p{transition-delay:.08s}
-.cx-steps.st-anim li.on>b{opacity:1;scale:1}
-.cx-steps.st-anim li.on>h3,.cx-steps.st-anim li.on>p{opacity:1;translate:0 0}
-@media (prefers-reduced-motion:reduce){.cx-steps.st-anim li::before{transform:none}.cx-steps.st-anim li>*{opacity:1!important;scale:1!important;translate:none!important}}
+/* owner, 18 Dec: "How we did it" as a voyage: a boat sails island to island while scrolling (remove this block + the csVoyage script to undo) */
+#cs-how .cx-jw{--jc:var(--violet);position:relative;margin-top:clamp(24px,4vw,56px)}
+.cx-steps.jr{position:relative;height:var(--jh,auto);margin:0!important}
+.csth #cs-how .cx-jw,#cs-how.csth .cx-jw,.csth .cx-jw{--jc:var(--t-bg)}
+.cx-steps.jr li{position:absolute!important;inset-inline-start:var(--x);top:var(--y);width:var(--w);padding:0!important;z-index:1}
+.cx-steps.jr li::before{display:none}
+.cx-steps.jr li>b{opacity:.25;scale:.8;filter:grayscale(1);transition:opacity .4s var(--ease),scale .55s cubic-bezier(.34,1.56,.64,1),filter .4s}
+.cx-steps.jr li>h3,.cx-steps.jr li>p{opacity:0;translate:0 14px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
+.cx-steps.jr li>p{transition-delay:.08s}
+.cx-steps.jr li.on>b{opacity:1;scale:1;filter:none;animation:jrLand .9s ease-out}
+.cx-steps.jr li.on>h3,.cx-steps.jr li.on>p{opacity:1;translate:0 0}
+@keyframes jrLand{0%{box-shadow:0 0 0 6px color-mix(in srgb,var(--jc) 16%,transparent),0 0 0 0 color-mix(in srgb,var(--jc) 45%,transparent)}100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--jc) 16%,transparent),0 0 0 26px transparent}}
+#cs-how .jr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+#cs-how .jr-svg path{fill:none;stroke:var(--jc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 11}
+#cs-how .jr-svg .jr-bg{opacity:.2}
+#cs-how .jr-svg .jr-fg{stroke-width:3.5;stroke-dasharray:2 10}
+#cs-how .jr-ship{position:absolute;left:0;top:0;width:64px;height:64px;margin:-50px 0 0 -32px;z-index:2;pointer-events:none;color:var(--jc);will-change:transform}
+#cs-how .jr-ship svg{width:100%;height:100%;display:block;transform-origin:50% 80%}
+#cs-how .jr-ship.dock svg{animation:jrBob 2.4s ease-in-out infinite}
+@keyframes jrBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){#cs-how .jr-ship.dock svg,.cx-steps.jr li.on>b{animation:none}}
 .cx-big{color:var(--cs-ink)}
 [data-view="case"] .cx-big{font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));line-height:.9}
 html[lang="ar"] [data-view="case"] .cx-big{font-size:clamp(var(--fs-h10),3vw,var(--fs-h6));line-height:1.3}.cx-big i{color:var(--violet)}
@@ -11338,12 +11351,43 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" onload="startLenis()"></script>
 <script>(function(){var ims=document.querySelectorAll(".d2-real img[data-scr]");if(!ims.length)return;ims.forEach(function(im){var src=document.querySelector('#cr-deck figure[data-i="'+im.dataset.scr+'"] img');if(src)im.src=src.src});if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var k=0;setInterval(function(){ims[k].classList.remove("on");k=(k+1)%ims.length;ims[k].classList.add("on")},3200)})();</script><script>(function(){const bar=document.querySelector("#offer .of-swbar"),of=document.getElementById("ofr");if(!bar||!of)return;const home=bar.parentNode,mq=matchMedia("(max-width:1100px)");const f=()=>{if(mq.matches){bar.classList.add("inl");of.prepend(bar)}else{bar.classList.remove("inl");home.appendChild(bar)}};f();mq.addEventListener("change",f)})();</script>
-<script id="csStepsAnim">/* owner, 18 Dec: How we did it steps appear one by one while scrolling */
-(function(){ const ol = document.getElementById("csSteps"); if(!ol) return; ol.classList.add("st-anim"); let q = 0;
-  const run = ()=>{ q = 0; const li = [...ol.children]; if(!li.length || !ol.offsetParent) return; const y = innerHeight * .62;
-    li.forEach((l, i)=>{ const b = l.querySelector("b"); if(!b) return; const r = b.getBoundingClientRect(); l.classList.toggle("on", r.top < y);
-      const n = li[i+1] && li[i+1].querySelector("b"); if(n){ const a = r.bottom, z = n.getBoundingClientRect().top; l.style.setProperty("--f", Math.max(0, Math.min(1, (y - a) / Math.max(1, z - a))).toFixed(3)); } }); };
+<script id="csVoyage">/* owner, 18 Dec: How we did it as a voyage, the boat lands on each step while scrolling */
+(function(){ const ol = document.getElementById("csSteps"), sec = document.getElementById("cs-how"); if(!ol || !sec) return;
+  const wrap = document.createElement("div"); wrap.className = "cs-w cx-jw"; sec.appendChild(wrap); wrap.appendChild(ol); ol.classList.add("jr");
+  const NS = "http://www.w3.org/2000/svg", RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const ship = document.createElement("div"); ship.className = "jr-ship"; ship.setAttribute("aria-hidden", "true");
+  ship.innerHTML = '<svg viewBox="0 0 52 52"><path d="M26 6v28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M28 8l14 22H28z" fill="currentColor"/><path d="M24 12L13 30h11z" fill="currentColor" opacity=".55"/><path d="M7 35h38l-6 9H13z" fill="currentColor"/><path d="M4 48c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg>';
+  wrap.appendChild(ship);
+  let svg, path, rev, L = [], tot = 0, dirty = 1, q = 0, W = 0;
+  const layout = li=>{ const mob = innerWidth <= 720, H = mob ? 300 : 380, w = mob ? 84 : 42; let sd = 7; (li[0].textContent || "").split("").forEach(c=>{ sd = (sd * 31 + c.charCodeAt(0)) % 233280; });
+    let last = 0; const r = ()=>{ sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+    li.forEach((l, i)=>{ const x = mob ? (i % 2 ? 9 + r() * 7 : r() * 5) : (i % 2 ? 50 + r() * 8 : 2 + r() * 16), y = (mob ? 110 : 140) + i * H + r() * (mob ? 30 : 90);
+      l.style.setProperty("--x", x.toFixed(1) + "%"); l.style.setProperty("--y", y.toFixed(0) + "px"); l.style.setProperty("--w", w + "%"); last = y; });
+    ol.style.setProperty("--jh", (last + (mob ? 190 : 170)) + "px"); };
+  const build = ()=>{ const li = [...ol.children]; if(!li.length || !ol.offsetParent) return; dirty = 0; W = innerWidth; layout(li);
+    svg && svg.remove(); const o = ol.getBoundingClientRect(), rtl = getComputedStyle(ol).direction === "rtl";
+    const pts = li.map(l=>{ const b = l.querySelector("b").getBoundingClientRect(); return [b.left + b.width / 2 - o.left, b.top - o.top - 14]; });
+    const all = [[rtl ? o.width * .82 : o.width * .18, 8], ...pts]; let d = "M" + all[0]; const segs = [];
+    for(let i = 1; i < all.length; i++){ const A = all[i-1], B = all[i], dy = B[1] - A[1], bend = (i % 2 ? 1 : -1) * Math.min(140, o.width * .12);
+      const c = "C" + [A[0] + bend, A[1] + dy * .55] + " " + [B[0] - bend * .4, B[1] - dy * .6] + " " + B; d += c; segs.push("M" + A + c); }
+    svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "jr-svg"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("viewBox", "0 0 " + o.width + " " + o.height);
+    const id = "jrm" + Math.random().toString(36).slice(2, 7);
+    svg.innerHTML = '<defs><mask id="' + id + '" maskUnits="userSpaceOnUse"><path d="' + d + '" style="stroke:#fff;stroke-width:8;stroke-dasharray:none;opacity:1"/></mask></defs><path class="jr-bg" d="' + d + '"/><path class="jr-fg" d="' + d + '" mask="url(#' + id + ')"/>';
+    wrap.insertBefore(svg, ol); path = svg.querySelector(".jr-fg"); rev = svg.querySelector("mask path"); tot = path.getTotalLength();
+    L = [0]; segs.forEach(sg=>{ const t = document.createElementNS(NS, "path"); t.setAttribute("d", sg); svg.appendChild(t); L.push(L[L.length-1] + t.getTotalLength()); t.remove(); });
+    rev.style.strokeDasharray = tot + " " + tot; };
+  const run = ()=>{ q = 0; if(dirty || W !== innerWidth) build(); if(!svg || !ol.offsetParent) return;
+    const li = [...ol.children], n = L.length - 1, o = ol.getBoundingClientRect();
+    let p = (innerHeight * .58 - o.top) / Math.max(1, o.height - 60); p = RM.matches ? 1 : Math.max(0, Math.min(1, p));
+    let k = Math.min(n - 1, Math.floor(p * n)), f = p >= 1 ? 1 : p * n - k; const dock = f >= .72;
+    f = dock ? 1 : f / .72; f = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    const l = Math.min(tot, L[k] + (L[k+1] - L[k]) * f), P = path.getPointAtLength(l), A = path.getPointAtLength(Math.max(0, l - 3)), B = path.getPointAtLength(Math.min(tot, l + 3));
+    rev.style.strokeDashoffset = (tot - l).toFixed(1);
+    const dx = B.x - A.x, flip = dx < -.2, ang = dock ? 0 : Math.max(-28, Math.min(28, Math.atan2(B.y - A.y, Math.abs(dx) + .001) * 57.3 * .5));
+    ship.style.transform = "translate(" + P.x.toFixed(1) + "px," + P.y.toFixed(1) + "px) rotate(" + (flip ? -ang : ang).toFixed(1) + "deg) scaleX(" + (flip ? -1 : 1) + ")";
+    ship.classList.toggle("dock", dock || p >= 1);
+    li.forEach((x, i)=>x.classList.toggle("on", i < k || (i === k && (dock || p >= 1)))); };
   const tick = ()=>{ if(!q) q = requestAnimationFrame(run); };
-  addEventListener("scroll", tick, {passive:true}); addEventListener("resize", tick); addEventListener("ogb:route", ()=>setTimeout(run, 60));
-  new MutationObserver(tick).observe(ol, {childList:true}); tick(); })();
+  addEventListener("scroll", tick, {passive:true}); addEventListener("resize", ()=>{ dirty = 1; tick(); }); addEventListener("ogb:route", ()=>setTimeout(()=>{ dirty = 1; run(); }, 80));
+  new MutationObserver(()=>{ dirty = 1; tick(); }).observe(ol, {childList:true}); document.fonts && document.fonts.ready.then(()=>{ dirty = 1; tick(); }); tick(); })();
 </script>
