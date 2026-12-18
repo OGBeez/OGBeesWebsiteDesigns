@@ -222,7 +222,7 @@ html[lang="ar"] .new{font-family:var(--f-body);letter-spacing:0}
 .fm-ct{display:grid;gap:4px;font:500 clamp(var(--fs-p4),1.6vw,var(--fs-p1))/1.3 var(--f-body)}
 .fm-cta{margin-inline:auto clamp(12px,2vw,28px);white-space:nowrap;align-self:center}
 .fm-cta2{display:none}
-@media (max-width:760px){html #fm a.fm-cta{display:none!important}.fm{grid-template-rows:auto auto auto 1fr}.fm-bot{align-self:end}.fm-cta2{display:flex;align-items:center;justify-content:center;width:100%;margin-top:28px;padding:20px 24px 17px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font:900 clamp(var(--fs-h10),7vw,var(--fs-h8))/1 "GTC Q","GT America Compressed","Cairo",sans-serif;text-transform:uppercase;letter-spacing:-.005em}.fm-cta2:active{transform:scale(.98)}html[lang="ar"] .fm-cta2{font-family:"Cairo",sans-serif;font-weight:800;text-transform:none;padding:16px 24px 18px}}
+@media (max-width:760px){html #fm a.fm-cta{display:none!important}.fm{grid-template-rows:auto auto 1fr auto}.fm-bot{align-self:end;margin-top:22px}.fm-cta2{align-self:end;display:flex;align-items:center;justify-content:center;width:100%;margin-top:28px;padding:20px 24px 17px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font:900 clamp(var(--fs-h10),7vw,var(--fs-h8))/1 "GTC Q","GT America Compressed","Cairo",sans-serif;text-transform:uppercase;letter-spacing:-.005em}.fm-cta2:active{transform:scale(.98)}html[lang="ar"] .fm-cta2{font-family:"Cairo",sans-serif;font-weight:800;text-transform:none;padding:16px 24px 18px}}
 @media (max-width:420px){.fm-cta{padding-inline:12px!important}}
 .fm-ct a{color:#fff;text-decoration:none}.fm-ct a:hover{color:var(--guppie)}
 .fm-lab{font-size:var(--fs-p5);letter-spacing:.08em;text-transform:uppercase;color:var(--guppie)}
@@ -1803,7 +1803,7 @@ html[lang="ar"] .stmt.imp .stmt-t.imp-h{font-family:"Cairo",sans-serif;font-size
 .cap-grid>.cap-sub{margin-bottom:clamp(8px,1.5vw,20px)}
 .cap-wrap{margin-top:0}
 .cap.pin .cap-stk{top:0}
-@media (max-width:990px){.cap.pin>.cap-grid{padding-block:76px 20px;gap:14px}.cap-ul{height:clamp(220px,62vw,300px)}.cap-stk{width:min(300px,62vw)}.cap-content{min-height:6em}}
+@media (max-width:990px){.cap.pin>.cap-grid{padding-block:76px 20px;gap:14px}.cap-ul{height:clamp(220px,62vw,300px)}.cap-stk{width:100%;aspect-ratio:1/.46}.cap-content{min-height:6em}}
 
 /* ===== "For creators" section from Gamal's home (owner, 23 Nov: last Home section instead of The OG-Hive), classes prefixed gc- ===== */
 .gc-x{--violet:#6220d9; --deep:#49108b; --chart:#e9ff00; --yellow:#d6ff61; --jungle:#004a43; --orchid:#e26ee5;
@@ -2289,7 +2289,9 @@ html[dir="rtl"] .vs-tr{direction:ltr}
 .hc-up{color:var(--chartreuse);font-weight:800}
 .hc-stars{color:var(--pink);letter-spacing:1px;font-size:var(--fs-p6)}
 html[lang="ar"] .hc{letter-spacing:0}
-@media (max-width:1179px){.hside{display:none}}
+/* smaller screens: the hero stickers pop up too, at a smaller size (owner) */
+@media (max-width:1179px){.hside .hsx{width:clamp(88px,24vw,140px)!important}}
+@media (max-width:760px){.hside .hsx.hs-st{display:block!important;width:clamp(86px,27vw,118px)!important}}
 @media (prefers-reduced-motion:reduce){.hc{animation:none}}
 .hs-st{position:absolute;z-index:30;rotate:var(--r);pointer-events:auto;container-type:inline-size;animation:hsf 5s var(--d) ease-in-out infinite;transition:scale .45s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 10px 14px rgba(40,8,80,.3))}
 .hs-st .lt{width:100%;display:block}
@@ -2847,16 +2849,12 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .hs-st.hs-mz img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
 .hs-st.hs-mz{filter:drop-shadow(0 10px 14px rgba(40,8,80,.28))}
 html body #cr-stmt #cr-chips .hs-mz{left:38%!important;right:auto!important;top:4%!important;bottom:auto!important}
-/* phones: hero pop-up stickers stay hidden (owner) */
-@media (max-width:900px){.hside .hsx,.au-stk,.ab-hstk,.cr-stks,.qz-stk{display:none!important}}
 /* touch screens: the hero headline plays a weight wave on its own (owner) */
 .js .hero-h.chs.chwave .ch,.js .intro-on .hero-h.chs.chwave .ch{animation:chWI 5.2s ease-in-out infinite;animation-delay:calc(var(--ci,0)*55ms)}
 .js .hero-h.chs.chwave b .ch,.js .intro-on .hero-h.chs.chwave b .ch,.js .hero-h.chs.chwave .rot .ch,.js .intro-on .hero-h.chs.chwave .rot .ch{animation-name:chWB}
 .hv3 .hero-h.chs.chtouch .rot .ch{--wv:var(--w,800)}
 @keyframes chWB{0%,30%,100%{font-weight:800}14%{font-weight:300}}
 @keyframes chWI{0%,30%,100%{font-weight:300}14%{font-weight:800}}
-/* phones and tablets: no hero sticker pop-ups (owner) */
-@media (max-width:900px){.hside .hsx{display:none!important}}
 /* home hero: stickers pop in and out one by one at free spots */
 .hside .hsx{left:0;top:0;opacity:0;scale:.3;transition:opacity .3s ease,scale .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .hside .hsx.on{opacity:1;scale:1}
@@ -10659,13 +10657,16 @@ addEventListener("hashchange", go);
 /* hero stickers: one at a time (sometimes 2–3 overlap in time) at random free spots, never over the headline, text, buttons or photos */
 (function(){ const hero = document.getElementById("hero"), side = hero && hero.querySelector(".hside"); if(!side || reduce) return;
   const pool = [...side.querySelectorAll(".hsx")], live = new Set(); let last = -1;
-  const blocks = ()=>{ const h = hero.getBoundingClientRect(), pad = 24; return [...hero.querySelectorAll(".hero-h, .hsub, .hlead, .hcta, .hup, .hd-menu")].filter(e=>e.offsetParent).map(e=>{ const r = e.getBoundingClientRect(); return {l:r.left-h.left-pad, t:r.top-h.top-pad, r:r.right-h.left+pad, b:r.bottom-h.top+pad}; }); };
+  const blocks = ()=>{ const h = hero.getBoundingClientRect(), sm = innerWidth <= 900, pad = sm ? 8 : 24;
+    /* phones: text blocks are measured line by line, so the empty sides of short lines count as free space */
+    const rects = e=>{ if(!sm || !e.matches(".hero-h, .hsub")) return [e.getBoundingClientRect()]; const out = [], tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while((n = tw.nextNode())){ if(!n.textContent.trim() || !n.parentElement.offsetParent) continue; const rg = document.createRange(); rg.selectNodeContents(n); out.push(...[...rg.getClientRects()].filter(r=>r.width > 1 && r.height > 2)); } return out.length ? out : [e.getBoundingClientRect()]; };
+    return [...hero.querySelectorAll(sm ? ".hero-h, .hsub, .hlead, .hcta, .hd-menu" : ".hero-h, .hsub, .hlead, .hcta, .hup, .hd-menu")].filter(e=>{ if(!e.offsetParent) return false; if(!e.matches(".hd-menu")) return true; const cs = getComputedStyle(e); return cs.visibility !== "hidden" && +cs.opacity > .05; }).flatMap(rects).map(r=>({l:r.left-h.left-pad, t:r.top-h.top-pad, r:r.right-h.left+pad, b:r.bottom-h.top+pad})); };
   const hit = (a, b)=>a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-  function spawn(){ if(innerWidth <= 900 || document.hidden || route !== "home" || getComputedStyle(side).display === "none" || hero.getBoundingClientRect().bottom < 200) return;
+  function spawn(){ if(document.hidden || route !== "home" || getComputedStyle(side).display === "none" || hero.getBoundingClientRect().bottom < 200) return;
     const free = pool.filter(p=>!live.has(p)); if(!free.length) return; let k; do { k = Math.floor(Math.random()*free.length); } while(free.length > 1 && pool.indexOf(free[k]) === last);
-    const el = free[k], W = side.clientWidth, H = Math.min(side.clientHeight, innerHeight), w = el.offsetWidth, h = el.offsetHeight || w*.55, bl = blocks();
+    const el = free[k], W = side.clientWidth, H = innerWidth <= 900 ? Math.min(hero.getBoundingClientRect().bottom - hero.getBoundingClientRect().top, innerHeight + 40) : Math.min(side.clientHeight, innerHeight), w = el.offsetWidth, h = el.offsetHeight || w*.55, bl = blocks();
     live.forEach(o=>bl.push({l:o._x-12, t:o._y-12, r:o._x+o.offsetWidth+12, b:o._y+o.offsetHeight+12}));
-    for(let i = 0; i < 40; i++){ const x = 16 + Math.random()*(W - w - 32), y = 90 + Math.random()*(H - h - 110), box = {l:x, t:y, r:x+w, b:y+h};
+    const sm = innerWidth <= 900; for(let i = 0; i < 60; i++){ const x = (sm ? 4 : 16) + Math.random()*(W - w - (sm ? 8 : 32)), y = (sm ? 76 : 90) + Math.random()*(H - h - (sm ? 82 : 110)), box = {l:x, t:y, r:x+w, b:y+h};
       if(bl.some(r=>hit(box, r))) continue;
       el._x = x; el._y = y; el.style.left = x + "px"; el.style.top = y + "px"; live.add(el); last = pool.indexOf(el);
       requestAnimationFrame(()=>el.classList.add("on"));
@@ -11283,6 +11284,9 @@ window.__ltLayout = function(){
     rows.forEach((r, k)=>{ const h = Math.max(...r.map(i=>sz[i][1])); if(k) y += prevH/2 + h/2 - Math.min(prevH, h)*.16; let x = 0;
       r.forEach((i, j)=>{ if(j){ const pw = sz[r[j - 1]][0], w = sz[i][0]; x += pw/2 + w/2 - Math.min(pw, w)*OV; } pos[i] = [x, y]; });
       const sh = -x/2 + (k ? .06 : -.04)*BW; r.forEach(i=>pos[i][0] += sh); prevH = h; });
+    /* phones and tablets (owner): spread the cluster sideways so it fills the width above the section */
+    if(innerWidth <= 990){ let a0 = 1e9, a1 = -1e9; pos.forEach((p, i)=>{ a0 = Math.min(a0, p[0] - sz[i][0]/2); a1 = Math.max(a1, p[0] + sz[i][0]/2); }); const cx = (a0 + a1)/2;
+      let f = 1e9; pos.forEach((p, i)=>{ const d = Math.abs(p[0] - cx); if(d > 1) f = Math.min(f, (BW*.48 - sz[i][0]/2)/d); }); if(f > 1 && f < 1e9) pos.forEach(p=>{ p[0] = cx + (p[0] - cx)*Math.min(f, 2.2); }); }
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; pos.forEach((p, i)=>{ x0 = Math.min(x0, p[0] - sz[i][0]/2); x1 = Math.max(x1, p[0] + sz[i][0]/2); y0 = Math.min(y0, p[1] - sz[i][1]/2); y1 = Math.max(y1, p[1] + sz[i][1]/2); });
     const k = Math.min(1, BW/(x1 - x0), BH*1.1/(y1 - y0)), ox = BW/2 - (x0 + x1)/2*k, oy = BH/2 - (y0 + y1)/2*k;
     g.style.scale = k < 1 ? k.toFixed(3) : ""; g.style.transformOrigin = "0 0";
