@@ -2832,6 +2832,14 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .hdr.hdr-auto .nav.nv-open>a::after{background:var(--violet)!important}
 .hdr.hdr-auto .nav.nv-open .nv-panel a:hover{color:var(--violet)!important}
 
+/* touch screens: the hero headline plays a weight wave on its own (owner) */
+.js .hero-h.chs.chwave .ch,.js .intro-on .hero-h.chs.chwave .ch{animation:chWI 5.2s ease-in-out infinite;animation-delay:calc(var(--ci,0)*55ms)}
+.js .hero-h.chs.chwave b .ch,.js .intro-on .hero-h.chs.chwave b .ch,.js .hero-h.chs.chwave .rot .ch,.js .intro-on .hero-h.chs.chwave .rot .ch{animation-name:chWB}
+.hv3 .hero-h.chs.chtouch .rot .ch{--wv:var(--w,800)}
+@keyframes chWB{0%,30%,100%{font-weight:800}14%{font-weight:300}}
+@keyframes chWI{0%,30%,100%{font-weight:300}14%{font-weight:800}}
+/* phones and tablets: no hero sticker pop-ups (owner) */
+@media (max-width:900px){.hside .hsx{display:none!important}}
 /* home hero: stickers pop in and out one by one at free spots */
 .hside .hsx{left:0;top:0;opacity:0;scale:.3;transition:opacity .3s ease,scale .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .hside .hsx.on{opacity:1;scale:1}
@@ -10636,7 +10644,7 @@ addEventListener("hashchange", go);
   const pool = [...side.querySelectorAll(".hsx")], live = new Set(); let last = -1;
   const blocks = ()=>{ const h = hero.getBoundingClientRect(), pad = 24; return [...hero.querySelectorAll(".hero-h, .hsub, .hlead, .hcta, .hup, .hd-menu")].filter(e=>e.offsetParent).map(e=>{ const r = e.getBoundingClientRect(); return {l:r.left-h.left-pad, t:r.top-h.top-pad, r:r.right-h.left+pad, b:r.bottom-h.top+pad}; }); };
   const hit = (a, b)=>a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-  function spawn(){ if(document.hidden || route !== "home" || getComputedStyle(side).display === "none" || hero.getBoundingClientRect().bottom < 200) return;
+  function spawn(){ if(innerWidth <= 900 || document.hidden || route !== "home" || getComputedStyle(side).display === "none" || hero.getBoundingClientRect().bottom < 200) return;
     const free = pool.filter(p=>!live.has(p)); if(!free.length) return; let k; do { k = Math.floor(Math.random()*free.length); } while(free.length > 1 && pool.indexOf(free[k]) === last);
     const el = free[k], W = side.clientWidth, H = Math.min(side.clientHeight, innerHeight), w = el.offsetWidth, h = el.offsetHeight || w*.55, bl = blocks();
     live.forEach(o=>bl.push({l:o._x-12, t:o._y-12, r:o._x+o.offsetWidth+12, b:o._y+o.offsetHeight+12}));
@@ -10765,14 +10773,17 @@ function measureHero(onlyNew){ const sx = scrollX, sy = scrollY; hch.forEach(c=>
   const r = c.el.getBoundingClientRect(); if(!r.width) return; const pin = isPinned(); c.cx = r.left + r.width/2 + (pin ? 0 : sx); c.cy = r.top + r.height/2 + (pin ? 0 : sy); }); }
 function isPinned(){ const h = document.getElementById("hero"); return !!h && getComputedStyle(h).position === "sticky"; }
 window.splitHero = function(){
-  hch = []; heroH.classList.remove("chs"); if(reduce || lang === "ar" || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  hch = []; heroH.classList.remove("chs", "chwave", "chtouch"); clearTimeout(window.__chw); const fineP = matchMedia("(hover:hover) and (pointer:fine)").matches; if(reduce || lang === "ar") return;
   heroH.querySelectorAll("b, i, .rot > span").forEach(el=>{
     if(!el.querySelector(".ch")){ const txt = el.textContent; el.setAttribute("aria-label", txt);
       el.innerHTML = txt.split(/(\s+)/).map(w=> /^\s*$/.test(w) ? w : `<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="ch" data-c="${c.replace("&","&amp;").replace("<","&lt;").replace('"',"&quot;")}">${c.replace("&","&amp;").replace("<","&lt;")}</span>`).join("")}</span>`).join(""); }
     const bold = el.tagName === "B"; el.querySelectorAll(".ch").forEach(c=>hch.push({el:c, bold, cx:0, cy:0, f:0, last:-1})); });
   heroH.classList.add("chs"); heroH.querySelectorAll(".ln").forEach(ln=>{ let i = 0; ln.querySelectorAll(".rot > span").forEach(w=>w.querySelectorAll(".ch").forEach((c,k)=>c.style.setProperty("--ci", 8+k)));
     ln.querySelectorAll(".ch").forEach(c=>{ if(!c.closest(".rot")) c.style.setProperty("--ci", i++); }); });
-  hch.forEach(c=>{ c.cx = c.cy = -99999; }); setTimeout(lockHero, 1500); setTimeout(lockHero, 2400); setTimeout(lockHero, 4000);
+  hch.forEach(c=>{ c.cx = c.cy = -99999; });
+  /* touch screens (owner): no pointer to follow, so after the letters rise a weight wave sweeps through the headline on its own; letter widths are frozen first so the lines never reflow */
+  if(!fineP){ heroH.classList.add("chtouch"); window.__chw = setTimeout(()=>{ hch.forEach(c=>{ c.el.style.width = ""; }); hch.forEach(c=>{ const w = c.el.getBoundingClientRect().width; if(w) c.el.style.width = w + "px"; }); heroH.classList.add("chwave"); }, 2600); return; }
+  setTimeout(lockHero, 1500); setTimeout(lockHero, 2400); setTimeout(lockHero, 4000);
 };
 if(!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches){
   let px = -9999, py = -9999, vx = -9999, vy = -9999, live = false; const R = 400, W = [700,500,400,300];
