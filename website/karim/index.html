@@ -7889,7 +7889,7 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 .cx-steps li b,.cx-steps .cs-st b{width:56px;height:56px;border-radius:50%;display:grid!important;place-items:center;background:var(--violet)!important;color:#fff!important;font-size:var(--fs-h10)!important;line-height:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--violet) 16%,transparent)}
 .csth .cx-steps li b,.csth .cx-steps .cs-st b{background:var(--t-bg)!important;color:var(--t-acc)!important;box-shadow:0 0 0 6px color-mix(in srgb,var(--t-bg) 16%,transparent)}
 .cx-steps li h3{padding-top:6px!important}
-/* owner, 18 Dec: "How we did it" as a voyage: a boat sails island to island while scrolling (remove this block + the csVoyage script to undo) */
+/* owner, 18 Dec: "How we did it" as a voyage: a rabbit with a carrot hops island to island while scrolling (remove this block + the csVoyage script to undo) */
 #cs-how .cx-jw{--jc:var(--violet);position:relative;margin-top:clamp(24px,4vw,56px)}
 .cx-steps.jr{position:relative;height:var(--jh,auto);margin:0!important}
 .csth #cs-how .cx-jw,#cs-how.csth .cx-jw,.csth .cx-jw{--jc:var(--t-bg)}
@@ -7908,7 +7908,7 @@ html[lang="ar"] .cx-steps .cs-st h3{font-family:"Cairo",sans-serif}
 #cs-how .jr-ship{position:absolute;left:0;top:0;width:64px;height:64px;margin:-50px 0 0 -32px;z-index:2;pointer-events:none;color:var(--jc);will-change:transform}
 #cs-how .jr-ship svg{width:100%;height:100%;display:block;transform-origin:50% 80%}
 #cs-how .jr-ship.dock svg{animation:jrBob 2.4s ease-in-out infinite}
-@keyframes jrBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes jrBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1px) scale(1.03,.97)}}
 @media (prefers-reduced-motion:reduce){#cs-how .jr-ship.dock svg,.cx-steps.jr li.on>b{animation:none}}
 .cx-big{color:var(--cs-ink)}
 [data-view="case"] .cx-big{font-size:clamp(var(--fs-h8),4.5vw,var(--fs-h4));line-height:.9}
@@ -11356,7 +11356,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const wrap = document.createElement("div"); wrap.className = "cs-w cx-jw"; sec.appendChild(wrap); wrap.appendChild(ol); ol.classList.add("jr");
   const NS = "http://www.w3.org/2000/svg", RM = matchMedia("(prefers-reduced-motion: reduce)");
   const ship = document.createElement("div"); ship.className = "jr-ship"; ship.setAttribute("aria-hidden", "true");
-  ship.innerHTML = '<svg viewBox="0 0 52 52"><path d="M26 6v28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M28 8l14 22H28z" fill="currentColor"/><path d="M24 12L13 30h11z" fill="currentColor" opacity=".55"/><path d="M7 35h38l-6 9H13z" fill="currentColor"/><path d="M4 48c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg>';
+  ship.innerHTML = '<svg viewBox="0 0 64 64"><ellipse cx="34.5" cy="12" rx="3.4" ry="11" transform="rotate(-14 34.5 12)" fill="currentColor"/><ellipse cx="34.5" cy="13" rx="1.4" ry="7.5" transform="rotate(-14 34.5 13)" fill="#ff9fbf"/><ellipse cx="41.5" cy="11" rx="3.4" ry="11" transform="rotate(9 41.5 11)" fill="currentColor"/><ellipse cx="41.5" cy="12" rx="1.4" ry="7.5" transform="rotate(9 41.5 12)" fill="#ff9fbf"/><circle cx="13" cy="41" r="5.5" fill="#fff" stroke="currentColor" stroke-width="2"/><ellipse cx="27" cy="42" rx="14.5" ry="11.5" fill="currentColor"/><ellipse cx="21" cy="52.5" rx="9.5" ry="4" fill="currentColor"/><circle cx="41" cy="29" r="9.5" fill="currentColor"/><circle cx="44.2" cy="26.8" r="1.8" fill="#fff"/><circle cx="49.8" cy="30.5" r="1.5" fill="#ff9fbf"/><path d="M43 35.5l4.6-4 12.4 17.8z" fill="#ff7a1a"/><path d="M47.5 37.5l2 -1.6M51 42.5l2-1.6" stroke="#c94f00" stroke-width="1.2" stroke-linecap="round"/><path d="M45 33.5c-2.5-4-2-7.5 0-9.5M46 32.8c.5-4.5 3-6.8 6.5-7.2M46.2 33c3-2.6 6.4-2.8 8.6-1.6" fill="none" stroke="#22b14c" stroke-width="2" stroke-linecap="round"/><ellipse cx="42" cy="46.5" rx="3.6" ry="4.6" fill="currentColor"/></svg>';
   wrap.appendChild(ship);
   let svg, path, rev, L = [], tot = 0, dirty = 1, q = 0, W = 0;
   const layout = li=>{ const mob = innerWidth <= 720, H = mob ? 300 : 380, w = mob ? 84 : 42; let sd = 7; (li[0].textContent || "").split("").forEach(c=>{ sd = (sd * 31 + c.charCodeAt(0)) % 233280; });
@@ -11383,8 +11383,9 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     f = dock ? 1 : f / .72; f = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
     const l = Math.min(tot, L[k] + (L[k+1] - L[k]) * f), P = path.getPointAtLength(l), A = path.getPointAtLength(Math.max(0, l - 3)), B = path.getPointAtLength(Math.min(tot, l + 3));
     rev.style.strokeDashoffset = (tot - l).toFixed(1);
-    const dx = B.x - A.x, flip = dx < -.2, ang = dock ? 0 : Math.max(-28, Math.min(28, Math.atan2(B.y - A.y, Math.abs(dx) + .001) * 57.3 * .5));
-    ship.style.transform = "translate(" + P.x.toFixed(1) + "px," + P.y.toFixed(1) + "px) rotate(" + (flip ? -ang : ang).toFixed(1) + "deg) scaleX(" + (flip ? -1 : 1) + ")";
+    const dx = B.x - A.x, flip = dx < -.2, ang = dock ? 0 : Math.max(-28, Math.min(28, Math.atan2(B.y - A.y, Math.abs(dx) + .001) * 57.3 * .3));
+    const hop = dock || p >= 1 ? 0 : -Math.abs(Math.sin(l / 46 * Math.PI)) * 14;
+    ship.style.transform = "translate(" + P.x.toFixed(1) + "px," + (P.y + hop).toFixed(1) + "px) rotate(" + (flip ? -ang : ang).toFixed(1) + "deg) scaleX(" + (flip ? -1 : 1) + ")";
     ship.classList.toggle("dock", dock || p >= 1);
     li.forEach((x, i)=>x.classList.toggle("on", i < k || (i === k && (dock || p >= 1)))); };
   const tick = ()=>{ if(!q) q = requestAnimationFrame(run); };
