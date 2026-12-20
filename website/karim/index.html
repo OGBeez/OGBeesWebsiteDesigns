@@ -2951,11 +2951,11 @@ html[dir="rtl"] .pk2-badge{translate:50% 0}
  .pk2-intro.open .pk2-ben{padding:12px 14px;background:color-mix(in srgb,var(--c) 8%,#fff);border-radius:12px}
  .pk2-intro.open .pk2-ben .pk2-chip{margin-bottom:10px}
  .pk2-intro.open .pk2-ben .pk2-lb,.pk2-intro.open .pk2-ben ul{display:block}.pk2-intro.open .pk2-ben ul{display:grid}
- .pk2-cards{display:flex;gap:12px;max-width:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:18px 24px 14px;margin:-10px calc(50% - 50vw) 0;width:100vw;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .pk2-cards{display:flex;gap:12px;max-width:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:18px 24px 14px;margin:-10px -24px 0;width:calc(100% + 48px);max-width:none;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .pk2-cards::-webkit-scrollbar{display:none}
  #pk2.pk2,#pk2{grid-template-columns:minmax(0,1fr)}
  #pk2 .pk2-info,#pk2 .pk2-acc,#pk2 .pk2-row{min-width:0;max-width:100%}#pk2 .pk2-row b{flex:none}#pk2 .pk2-row,html[dir="rtl"] #pk2 .pk2-row{height:56px}#pk2 .pk2-row .pk2-chip{white-space:normal;line-height:1.15;padding:4px 9px 3px;overflow:visible;text-overflow:clip}
- .pk2-cards>.pk2-card{flex:0 0 78vw;scroll-snap-align:center;min-width:0}
+ .pk2-cards>.pk2-card{flex:0 0 78vw;scroll-snap-align:center;min-width:0}.pk2-cards>.pk2-card:first-child{scroll-snap-align:start}.pk2-cards>.pk2-card:last-child{scroll-snap-align:end}
  .pk2-cards>.pk2-card:only-child{flex-basis:100%}
  .pk2-card{padding:18px}
  .pk2-pr{margin-top:12px;font-size:40px}
@@ -11680,7 +11680,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const row = ()=>{ const r = document.querySelector("#pk2 .pk2-cards"); return r && getComputedStyle(r).overflowX === "auto" ? r : null; };
   const vjump = c=>{ const bb = document.getElementById("pk2bar"), ct = c.getBoundingClientRect().top, y = ct + scrollY - bb.offsetHeight - (ct > barBottom() ? 10 : 84) - 12; const L = (typeof lenis !== "undefined" && lenis) ? lenis : null; L ? L.scrollTo(y) : scrollTo({top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
   document.addEventListener("click", e=>{ const j = e.target.closest("#pk2bar [data-jump]"); if(!j) return; const c = document.getElementById("pk2c-" + j.dataset.jump); if(!c) return; const r = row();
-    if(r){ const rtl = getComputedStyle(r).direction === "rtl", rr = r.getBoundingClientRect(), cr = c.getBoundingClientRect(); r.scrollBy({left: (cr.left + cr.width / 2) - (rr.left + rr.width / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); const top = r.getBoundingClientRect().top; const ctp = c.getBoundingClientRect().top; if(ctp < barBottom() + 4 || ctp > barBottom() + 40) vjump(c); }
+    if(r){ const rtl = getComputedStyle(r).direction === "rtl", rr = r.getBoundingClientRect(), cr = c.getBoundingClientRect(); const all = [...r.children], ix = all.indexOf(c), pad = 24, st = rtl ? cr.right - (rr.right - pad) : cr.left - (rr.left + pad), en = rtl ? cr.left - (rr.left + pad) : cr.right - (rr.right - pad); r.scrollBy({left: ix === 0 ? st : ix === all.length - 1 ? en : (cr.left + cr.width / 2) - (rr.left + rr.width / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); const top = r.getBoundingClientRect().top; const ctp = c.getBoundingClientRect().top; if(ctp < barBottom() + 4 || ctp > barBottom() + 40) vjump(c); }
     else vjump(c); });
   const mark = on=>document.querySelectorAll("#pk2bar [data-jump]").forEach(b=>b.toggleAttribute("aria-current", b === on));
   let hs = 0; document.addEventListener("scroll", e=>{ const r = e.target; if(!(r instanceof Element) || !r.matches("#pk2 .pk2-cards") || hs) return; hs = requestAnimationFrame(()=>{ hs = 0; const rr = r.getBoundingClientRect(), mid = rr.left + rr.width * .5; let best = null, bd = 1e9;
