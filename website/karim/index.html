@@ -2946,7 +2946,10 @@ html[dir="rtl"] .pk2-badge{translate:50% 0}
  .pk2-intro.open .pk2-ben{padding:12px 14px;background:color-mix(in srgb,var(--c) 8%,#fff);border-radius:12px}
  .pk2-intro.open .pk2-ben .pk2-chip{margin-bottom:10px}
  .pk2-intro.open .pk2-ben .pk2-lb,.pk2-intro.open .pk2-ben ul{display:block}.pk2-intro.open .pk2-ben ul{display:grid}
- .pk2-cards{gap:18px}
+ .pk2-cards{display:flex;gap:12px;max-width:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:18px 24px 14px;margin:-10px -24px 0;width:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .pk2-cards::-webkit-scrollbar{display:none}
+ .pk2-cards>.pk2-card{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+ .pk2-cards>.pk2-card:only-child{flex-basis:100%}
  .pk2-card{padding:18px}
  .pk2-pr{margin-top:12px;font-size:40px}
  .pk2-card hr{margin:12px 0}
@@ -11655,8 +11658,15 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     const a = e.target.closest("#pk2 [data-pk2]"); if(a){ window.__bkPick = a.dataset.pk2; window.__bkAdds = window.__ofAdds ? [...window.__ofAdds] : []; } }, true);
   document.addEventListener("keydown", e=>{ const t = e.target.closest && e.target.closest("#pk2bar .pk2-tab"); if(!t || !/^Arrow(Left|Right)$/.test(e.key)) return; const all = [...document.querySelectorAll("#pk2bar .pk2-tab")], i = all.indexOf(t), d = (e.key === "ArrowRight") !== AR() ? 1 : -1, n = all[(i + d + all.length) % all.length]; n.click(); e.preventDefault(); });
   const barBottom = ()=>{ const b = document.getElementById("pk2bar"); return b ? b.getBoundingClientRect().bottom : 0; };
-  document.addEventListener("click", e=>{ const j = e.target.closest("#pk2bar [data-jump]"); if(!j) return; const c = document.getElementById("pk2c-" + j.dataset.jump); if(!c) return; const bb = document.getElementById("pk2bar"), ct = c.getBoundingClientRect().top, y = ct + scrollY - bb.offsetHeight - (ct > barBottom() ? 10 : 84) - 12; const L = (typeof lenis !== "undefined" && lenis) ? lenis : null; L ? L.scrollTo(y) : scrollTo({top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
-  let spy = 0; addEventListener("scroll", ()=>{ if(spy) return; spy = requestAnimationFrame(()=>{ spy = 0; const bs = document.querySelectorAll("#pk2bar [data-jump]"); if(!bs.length || !document.querySelector("#pk2bar .pk2-sub") || getComputedStyle(document.querySelector("#pk2bar .pk2-sub")).display === "none") return; const lim = barBottom() + 40; let on = bs[0];
+  const row = ()=>{ const r = document.querySelector("#pk2 .pk2-cards"); return r && getComputedStyle(r).overflowX === "auto" ? r : null; };
+  const vjump = c=>{ const bb = document.getElementById("pk2bar"), ct = c.getBoundingClientRect().top, y = ct + scrollY - bb.offsetHeight - (ct > barBottom() ? 10 : 84) - 12; const L = (typeof lenis !== "undefined" && lenis) ? lenis : null; L ? L.scrollTo(y) : scrollTo({top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  document.addEventListener("click", e=>{ const j = e.target.closest("#pk2bar [data-jump]"); if(!j) return; const c = document.getElementById("pk2c-" + j.dataset.jump); if(!c) return; const r = row();
+    if(r){ const rtl = getComputedStyle(r).direction === "rtl", rr = r.getBoundingClientRect(), cr = c.getBoundingClientRect(); r.scrollBy({left: rtl ? cr.right - rr.right + 24 : cr.left - rr.left - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); const top = r.getBoundingClientRect().top; if(top < barBottom() - 20 || top > innerHeight * .6) vjump(r); }
+    else vjump(c); });
+  const mark = on=>document.querySelectorAll("#pk2bar [data-jump]").forEach(b=>b.toggleAttribute("aria-current", b === on));
+  let hs = 0; document.addEventListener("scroll", e=>{ const r = e.target; if(!(r instanceof Element) || !r.matches("#pk2 .pk2-cards") || hs) return; hs = requestAnimationFrame(()=>{ hs = 0; const rr = r.getBoundingClientRect(), mid = rr.left + rr.width * .5; let best = null, bd = 1e9;
+    document.querySelectorAll("#pk2bar [data-jump]").forEach(b=>{ const c = document.getElementById("pk2c-" + b.dataset.jump); if(!c) return; const cr = c.getBoundingClientRect(), d = Math.abs(cr.left + cr.width * .5 - mid); if(d < bd){ bd = d; best = b; } }); if(best) mark(best); }); }, {capture: true, passive: true});
+  let spy = 0; addEventListener("scroll", ()=>{ if(spy) return; spy = requestAnimationFrame(()=>{ spy = 0; const bs = document.querySelectorAll("#pk2bar [data-jump]"); if(!bs.length || row() || !document.querySelector("#pk2bar .pk2-sub") || getComputedStyle(document.querySelector("#pk2bar .pk2-sub")).display === "none") return; const lim = barBottom() + 40; let on = bs[0];
     bs.forEach(b=>{ const c = document.getElementById("pk2c-" + b.dataset.jump); if(c && c.getBoundingClientRect().top <= lim) on = b; }); bs.forEach(b=>b.toggleAttribute("aria-current", b === on)); }); }, {passive: true});
   addEventListener("ogb:route", ()=>setTimeout(build, 60)); setTimeout(build, 30); setTimeout(build, 600); })();
 </script>
