@@ -2850,9 +2850,9 @@ html body #hero .hd-crdd>.hd-btn.hd-white{--bb:#fff;--bc:var(--ink);--hb:var(--i
 
 
 .hdr.hdr-auto.over-hero.stuck::before{background:var(--hdr-bg)}
-/* scrolled header is clear glass (light tint, glossy top highlight, bright edges, tiny blur) tinted by the section under it: dark glass + white links on dark sections, light glass + violet links on light ones (owner, 20 Dec) */
-html body .hdr.hdr-auto.stuck::before{opacity:1!important;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 55%,rgba(255,255,255,.12)),color-mix(in srgb,var(--hdr-bg) 46%,transparent)!important;-webkit-backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.28),0 10px 28px -18px rgba(15,26,25,.4)}
-html body .hdr.hdr-auto.stuck .nav.box:not(.nv-open){background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06)),color-mix(in srgb,var(--hdr-bg) 34%,transparent)!important;-webkit-backdrop-filter:blur(1.5px) saturate(1.6);backdrop-filter:blur(1.5px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.32),0 6px 18px -12px rgba(15,26,25,.35)!important}
+/* scrolled header is frosted glass tinted by the section under it: dark glass + white links on dark sections, light glass + violet links on light ones (owner, 20 Dec) */
+html body .hdr.hdr-auto.stuck::before{opacity:1!important;background:color-mix(in srgb,var(--hdr-bg) 74%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--hdr-fg) 14%,transparent),0 10px 30px -18px rgba(15,26,25,.35)}
+html body .hdr.hdr-auto.stuck .nav.box:not(.nv-open){background:color-mix(in srgb,var(--hdr-bg) 55%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hdr-fg) 18%,transparent)!important}
 /* hero lower part: one left edge, strong buttons */
 .ab-ib .ab-btns{justify-content:flex-start;margin-top:clamp(28px,3vw,44px)}
 .ab-ib .ab-hnums{justify-content:flex-start;margin-top:clamp(28px,3vw,40px)}
