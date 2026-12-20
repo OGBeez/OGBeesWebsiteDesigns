@@ -2912,11 +2912,17 @@ html[dir="rtl"] .pk2-badge{translate:50% 0}
  .pk2-flow li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 12px;align-items:center}
  .pk2-flow b{margin:0}.pk2-flow span{grid-column:2/4}.pk2-flow em{grid-column:3;grid-row:1;margin:0}
 }
-.pk2-short,.pk2-tg{display:none}
+.pk2-short,.pk2-tg,.pk2-sub{display:none}
 /* phones (owner, 20 Dec, after mobile UX review): 3-part switch that fits and sticks, one-line intro with an About toggle, compact cards, collapsible start timeline */
 @media (max-width:900px){
  .pk2-bar{position:sticky;top:10px;z-index:6;display:block;margin:12px 0 14px;transition:top .35s var(--ease)}
  body:has(.hdr:not(.hide)) .pk2-bar{top:84px}
+ .pk2-sub{display:flex;gap:6px;margin-top:6px;padding:4px;border-radius:12px;background:color-mix(in srgb,#fff 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 26px -18px rgba(15,26,25,.4),inset 0 0 0 1px rgba(15,26,25,.06)}
+ .pk2-sub button{flex:1 1 0;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:8px 6px 7px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+ .pk2-sub b{font:700 13px/1 var(--f-body);overflow:hidden;text-overflow:ellipsis}
+ .pk2-sub span{font:900 15px/1 var(--f-display);color:var(--violet)}
+ .pk2-sub button.hot b::after{content:"";display:inline-block;width:6px;height:6px;margin-inline-start:4px;border-radius:50%;background:var(--pink);vertical-align:middle}
+ .pk2-sub button[aria-current]{background:color-mix(in srgb,var(--c,var(--violet)) 14%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,var(--violet)) 55%,transparent)}
  .pk2-bar .pk2-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;overflow:visible;margin:0;padding:4px;border-radius:14px;background:color-mix(in srgb,#fff 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 26px -18px rgba(15,26,25,.4),inset 0 0 0 1px rgba(15,26,25,.06)}
  .pk2-bar .pk2-tab{flex:none;justify-content:center;padding:10px 4px;border-radius:10px;text-align:center;transform:none!important;background:transparent;box-shadow:none}
  .pk2-tab b,.pk2-tab span:not(.pk2-new){display:none}
@@ -11628,12 +11634,14 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
       return '<button type="button" role="tab" class="pk2-tab" id="pk2t-' + g + '" aria-controls="pk2p" aria-selected="' + (g === sel) + '" data-g="' + g + '" style="--tc:' + col + '">' + (c.querySelector(".svc-new") ? '<span class="pk2-new">' + (l ? "جديد" : "New") + '</span>' : '') + '<b>' + esc(h ? h.textContent.trim() : g) + '</b><em class="pk2-short">' + esc(SHORT[g][l]) + '</em><span>' + esc(t ? t.textContent.trim() : "") + '</span></button>'; }).join("") + '<button type="button" role="tab" class="pk2-tab" id="pk2t-add" aria-controls="ofP2" aria-selected="' + (sel === "add") + '" data-g="add" style="--tc:var(--violet-deep)"><b>' + (l ? "الإضافات" : "Add-ons") + '</b><em class="pk2-short">' + SHORT.add[l] + '</em><span></span></button>';
     const ty = T.find(t=>t.id === TYPE[cur]) || T[0]; const I = INTRO[cur], cc = cardOf(cur), col = cc ? (getComputedStyle(cc).getPropertyValue("--c").trim() || "var(--violet)") : "var(--violet)";
     const cards = (ty ? ty.pk : []).map(k=>{ const D = K.PKD[k.id] || {}, b = D.badge, per = PRICE[k.id] && UNITS[k.id] ? fmt(PRICE[k.id] / UNITS[k.id]) : "";
-      return '<article class="pk2-card' + (b && b[0].indexOf("Most") === 0 ? ' feat' : '') + '">' + (b ? '<span class="pk2-badge' + (b[0].indexOf("Lowest") === 0 ? ' lo' : '') + '">' + esc(b[l]) + '</span>' : '') +
+      return '<article class="pk2-card' + (b && b[0].indexOf("Most") === 0 ? ' feat' : '') + '" id="pk2c-' + k.id + '">' + (b ? '<span class="pk2-badge' + (b[0].indexOf("Lowest") === 0 ? ' lo' : '') + '">' + esc(b[l]) + '</span>' : '') +
         '<h4 dir="auto">' + esc(k.t) + '</h4>' + (D.tag ? '<p class="pk2-tag">' + esc(D.tag[l]) + '</p>' : '') + '<p class="pk2-pr" dir="ltr">' + esc(k.p || "") + '</p>' + (per ? '<p class="pk2-unit">' + (l ? per + ' جنيه ' + UNIT[cur][1] : 'EGP ' + per + ' ' + UNIT[cur][0]) + '</p>' : '') + '<hr>' +
         (D.inc ? '<ul>' + D.inc.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul>' : '') + (D.use ? '<p class="pk2-use"><b>' + esc(K.LB.use[l]) + '</b>' + esc(D.use[l]) + '</p>' : '') +
         '<div class="pk2-go"><a href="#' + (l ? 'ar-' : '') + 'book" data-route="book" data-pk2="' + k.id + '">' + (l ? 'ابدأ بـ ' : 'Start with ') + esc(k.t) + ' <span aria-hidden="true">' + (l ? '←' : '→') + '</span></a></div></article>'; }).join("");
-    box.style.setProperty("--c", col);
-    if(bar) bar.innerHTML = '<div class="pk2-tabs" role="tablist" aria-label="' + (l ? "نوع الحملة" : "Campaign type") + '">' + tabs + '</div>';
+    box.style.setProperty("--c", col); if(bar) bar.style.setProperty("--c", col);
+    const kshort = k=>String(k.t).replace(/^(The |باقة )/, "").replace(/ Micro Influencers?$/, " Micro"), pshort = id=>PRICE[id] ? (PRICE[id] / 1000) + (l ? " ألف" : "k") : "";
+    const sub = sel === "add" || !ty ? "" : '<div class="pk2-sub" aria-label="' + (l ? "الباقات" : "Packages") + '">' + ty.pk.map((k, i)=>{ const D = K.PKD[k.id] || {}; return '<button type="button" data-jump="' + k.id + '"' + (i === 0 ? ' aria-current="true"' : '') + (D.badge && D.badge[0].indexOf("Most") === 0 ? ' class="hot"' : '') + '><b>' + esc(kshort(k)) + '</b><span dir="ltr">' + pshort(k.id) + '</span></button>'; }).join("") + '</div>';
+    if(bar) bar.innerHTML = '<div class="pk2-tabs" role="tablist" aria-label="' + (l ? "نوع الحملة" : "Campaign type") + '">' + tabs + '</div>' + sub;
     box.innerHTML = 
       '<div class="pk2-intro' + (openAbout ? ' open' : '') + '" id="pk2p" role="tabpanel" aria-labelledby="pk2t-' + cur + '"><div><h3>' + esc(I.h[l]) + '</h3><button type="button" class="pk2-tg pk2-about" aria-expanded="' + openAbout + '" aria-controls="pk2p">' + (l ? 'عن ' + esc(SHORT[cur][1]) : 'About ' + esc(SHORT[cur][0])) + '<span aria-hidden="true">▾</span></button><p class="pk2-lb">' + (l ? "معمول لـ" : "Designed for") + '</p><p>' + esc(I.who[l]) + '</p><p class="pk2-lb">' + (l ? "الهدف" : "Objective") + '</p><p>' + esc(I.goal[l]) + '</p></div>' +
       '<div class="pk2-ben"><span class="pk2-chip' + (cur === "ugc" ? '' : ' soft') + '">' + esc(I.time[l]) + '</span><p class="pk2-lb">' + (l ? "أهم المميزات" : "Key benefits") + '</p><ul>' + I.ben.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul></div></div>' +
@@ -11646,5 +11654,9 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     if(e.target.closest("#ofT1, #ofT2")) setTimeout(build, 60);
     const a = e.target.closest("#pk2 [data-pk2]"); if(a){ window.__bkPick = a.dataset.pk2; window.__bkAdds = window.__ofAdds ? [...window.__ofAdds] : []; } }, true);
   document.addEventListener("keydown", e=>{ const t = e.target.closest && e.target.closest("#pk2bar .pk2-tab"); if(!t || !/^Arrow(Left|Right)$/.test(e.key)) return; const all = [...document.querySelectorAll("#pk2bar .pk2-tab")], i = all.indexOf(t), d = (e.key === "ArrowRight") !== AR() ? 1 : -1, n = all[(i + d + all.length) % all.length]; n.click(); e.preventDefault(); });
+  const barBottom = ()=>{ const b = document.getElementById("pk2bar"); return b ? b.getBoundingClientRect().bottom : 0; };
+  document.addEventListener("click", e=>{ const j = e.target.closest("#pk2bar [data-jump]"); if(!j) return; const c = document.getElementById("pk2c-" + j.dataset.jump); if(!c) return; const bb = document.getElementById("pk2bar"), ct = c.getBoundingClientRect().top, y = ct + scrollY - bb.offsetHeight - (ct > barBottom() ? 10 : 84) - 12; const L = (typeof lenis !== "undefined" && lenis) ? lenis : null; L ? L.scrollTo(y) : scrollTo({top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+  let spy = 0; addEventListener("scroll", ()=>{ if(spy) return; spy = requestAnimationFrame(()=>{ spy = 0; const bs = document.querySelectorAll("#pk2bar [data-jump]"); if(!bs.length || !document.querySelector("#pk2bar .pk2-sub") || getComputedStyle(document.querySelector("#pk2bar .pk2-sub")).display === "none") return; const lim = barBottom() + 40; let on = bs[0];
+    bs.forEach(b=>{ const c = document.getElementById("pk2c-" + b.dataset.jump); if(c && c.getBoundingClientRect().top <= lim) on = b; }); bs.forEach(b=>b.toggleAttribute("aria-current", b === on)); }); }, {passive: true});
   addEventListener("ogb:route", ()=>setTimeout(build, 60)); setTimeout(build, 30); setTimeout(build, 600); })();
 </script>
