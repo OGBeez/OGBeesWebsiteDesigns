@@ -2851,18 +2851,6 @@ html body #hero .hd-crdd>.hd-btn.hd-white{--bb:#fff;--bc:var(--ink);--hb:var(--i
 
 .hdr.hdr-auto.over-hero.stuck::before{background:var(--hdr-bg)}
 /* scrolled header is clear glass (light tint, glossy top highlight, bright edges, tiny blur) tinted by the section under it: dark glass + white links on dark sections, light glass + violet links on light ones (owner, 20 Dec) */
-/* scrolled header is very slim (owner, 20 Dec) */
-.hdr .hdr-in,.hdr .logo svg,.hdr .nav.box,.hdr::before{transition:padding .3s var(--ease),height .3s var(--ease),min-height .3s var(--ease),opacity .3s}
-html body .hdr.stuck .hdr-in{padding-top:0!important;height:52px!important;align-items:center!important}
-html body .hdr.stuck .hdr-in>.logo,html body .hdr.stuck .hdr-in>.hdr-r{height:44px!important;min-height:0!important;display:flex!important;align-items:center!important}
-html body .hdr.stuck .hdr-in>*{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
-html body .hdr.stuck .logo{padding:0!important}
-html body .hdr.stuck .logo svg{height:30px!important}
-html body .hdr.stuck .nav.box:not(.nv-open){min-height:36px!important;border-radius:11px!important}
-html body .hdr.stuck .nav.box:not(.nv-open)>a{min-height:36px!important;height:36px!important}
-html body .hdr.stuck .hdr-in .btn,html body .hdr.stuck .hdr-in .ci-btn,html body .hdr.stuck .hdr-in .fm-cta{min-height:34px!important;height:34px!important;padding-block:0!important}
-html body .hdr.stuck #burger{height:34px!important;width:34px!important}
-html body .hdr.hdr-auto.stuck::before{height:calc(52px + env(safe-area-inset-top,0px))!important}
 html body .hdr.hdr-auto.stuck::before{opacity:1!important;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 55%,rgba(255,255,255,.12)),color-mix(in srgb,var(--hdr-bg) 46%,transparent)!important;-webkit-backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.28),0 10px 28px -18px rgba(15,26,25,.4)}
 html body .hdr.hdr-auto.stuck .nav.box:not(.nv-open){background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06)),color-mix(in srgb,var(--hdr-bg) 34%,transparent)!important;-webkit-backdrop-filter:blur(1.5px) saturate(1.6);backdrop-filter:blur(1.5px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.32),0 6px 18px -12px rgba(15,26,25,.35)!important}
 /* hero lower part: one left edge, strong buttons */
