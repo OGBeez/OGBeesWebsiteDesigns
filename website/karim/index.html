@@ -8592,7 +8592,8 @@ function render(id){
   V.classList.toggle("cs-bv", !th && id === "homzmart");
   if(th){ V.style.setProperty("--t-bg", th.bg); V.style.setProperty("--t-acc", th.acc); V.style.setProperty("--cc", th.acc); } else { V.style.removeProperty("--t-bg"); V.style.removeProperty("--t-acc"); }
   $("csStkR").hidden = !(th && th.stk);
-  $("csBrand").innerHTML = (th && th.logo ? '<img class="cx-logo" src="' + th.logo + '" alt="' + esc(c.brand) + '" width="900" height="234">' : '<span dir="ltr">' + esc(c.brand) + '</span>') + '<i class="cx-x"><span aria-hidden="true">×</span>' + (()=>{ const lg = document.querySelector(".logo svg"); return lg ? lg.outerHTML.replace('aria-label="OG Bees"', 'aria-label="OG Bees" class="cx-og"') : 'OG Bees'; })() + '</i>';
+  var BL = (th && th.logo) ? [th.logo, 900, 234] : ({homzmart: ["media/homzmart-logo.png", 732, 212], oppo: ["media/oppo-logo.png", 1000, 238]})[id];
+  $("csBrand").innerHTML = (BL ? '<img class="cx-logo" src="' + BL[0] + '" alt="' + esc(c.brand) + '" width="' + BL[1] + '" height="' + BL[2] + '">' : '<span dir="ltr">' + esc(c.brand) + '</span>') + '<i class="cx-x"><span aria-hidden="true">×</span>' + (()=>{ const lg = document.querySelector(".logo svg"); return lg ? lg.outerHTML.replace('aria-label="OG Bees"', 'aria-label="OG Bees" class="cx-og"') : 'OG Bees'; })() + '</i>';
   $("csTagline").textContent = T(c.tagline); show($("csTagline"), !!c.tagline);
   $("csChips").innerHTML = [[UI.goal, c.goalT || GOAL[c.goal]], [UI.ind, IND[c.ind]], [UI.type, c.type], [UI.dur, c.dur], [UI.yr, c.yr]].filter(function(p){ return p[1]; }).map(function(p){ return '<li><small>' + H(p[0]) + '</small><b>' + H(p[1]) + '</b></li>'; }).join("");
   /* colour band: the headline result, brand boxed */
