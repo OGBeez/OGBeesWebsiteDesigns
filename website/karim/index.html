@@ -11655,6 +11655,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     if(bar) bar.innerHTML = '<div class="pk2-tabs" role="tablist" aria-label="' + (l ? "نوع الحملة" : "Campaign type") + '">' + tabs + '</div>' + sub;
     let fl = document.getElementById("pk2bar2"); if(!fl && ofr){ fl = document.createElement("div"); fl.className = "pk2-bar pk2-float"; fl.id = "pk2bar2"; fl.inert = true; ofr.after(fl); }
     if(fl) fl.innerHTML = '<div class="pk2-tabs" role="tablist" aria-label="' + (l ? "نوع الحملة" : "Campaign type") + '">' + tabs.replace(/ id="[^"]*"/g, "") + '</div>'; setTimeout(flt, 0);
+    const oldRow = box.querySelector(".pk2-cards"), keepX = oldRow && box.dataset.ty === cur ? oldRow.scrollLeft : 0; box.dataset.ty = cur;
     box.innerHTML = 
       '<div class="pk2-cards" style="--n:' + ((ty && ty.pk.length) || 3) + '">' + cards + '</div>' +
       '<div class="pk2-info" id="pk2p" role="tabpanel" aria-labelledby="pk2t-' + cur + '">' +
@@ -11664,8 +11665,9 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
       '<div class="pk2-pan" id="pk2s"><ol id="pk2f" class="pk2-flow open" aria-label="' + (l ? "إزاي بنبدأ" : "How it starts") + '">' + FLOW.map((f, i)=>'<li><i>' + (i + 1) + '</i><b>' + esc(f[0][l]) + '</b><span class="pk2-tag">' + esc(f[1][l]) + '</span><em>' + esc(f[2][l]) + '</em></li>').join("") + '</ol></div></div></div>' +
       '<p class="pk2-note">' + (l ? "من غير أي دفع دلوقتي · بنبعتلك عرض السعر الأول" : "No payment required · we quote first") + '</p>' +
       '';
+    if(keepX){ const nr = box.querySelector(".pk2-cards"); if(nr) nr.scrollLeft = keepX; }
   }
-  document.addEventListener("click", e=>{ const g = e.target.closest("#pk2 .pk2-row"); if(g){ if(g.classList.contains("pk2-about")) openAbout = !openAbout; else openFlow = !openFlow; build(); const n = document.querySelector("#pk2 ." + (g.classList.contains("pk2-about") ? "pk2-about" : "pk2-flowbtn")); if(n) n.focus({preventScroll: true}); return; }
+  document.addEventListener("click", e=>{ const g = e.target.closest("#pk2 .pk2-row"); if(g){ const ab = g.classList.contains("pk2-about"); if(ab) openAbout = !openAbout; else openFlow = !openFlow; const on = ab ? openAbout : openFlow, acc = g.closest(".pk2-acc"); if(acc) acc.classList.toggle("open", on); g.setAttribute("aria-expanded", on); return; }
     const t = e.target.closest("#pk2bar .pk2-tab, #pk2bar2 .pk2-tab"); if(t){ const g = t.dataset.g, inFl = !!t.closest("#pk2bar2"); if(g === "add"){ const t2 = document.getElementById("ofT2"); if(t2 && !isAdd()) t2.click(); } else { cur = g; const t1 = document.getElementById("ofT1"); if(t1 && isAdd()) t1.click(); } setTimeout(()=>{ build(); const n = inFl ? document.querySelector('#pk2bar2 .pk2-tab[data-g="' + g + '"]') : document.getElementById("pk2t-" + g); if(n) n.focus({preventScroll: true}); }, 30); return; }
     if(e.target.closest("#ofT1, #ofT2")) setTimeout(build, 60);
     const a = e.target.closest("#pk2 [data-pk2]"); if(a){ window.__bkPick = a.dataset.pk2; window.__bkAdds = window.__ofAdds ? [...window.__ofAdds] : []; } }, true);
@@ -11678,7 +11680,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const row = ()=>{ const r = document.querySelector("#pk2 .pk2-cards"); return r && getComputedStyle(r).overflowX === "auto" ? r : null; };
   const vjump = c=>{ const bb = document.getElementById("pk2bar"), ct = c.getBoundingClientRect().top, y = ct + scrollY - bb.offsetHeight - (ct > barBottom() ? 10 : 84) - 12; const L = (typeof lenis !== "undefined" && lenis) ? lenis : null; L ? L.scrollTo(y) : scrollTo({top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
   document.addEventListener("click", e=>{ const j = e.target.closest("#pk2bar [data-jump]"); if(!j) return; const c = document.getElementById("pk2c-" + j.dataset.jump); if(!c) return; const r = row();
-    if(r){ const rtl = getComputedStyle(r).direction === "rtl", rr = r.getBoundingClientRect(), cr = c.getBoundingClientRect(); r.scrollBy({left: (cr.left + cr.width / 2) - (rr.left + rr.width / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); const top = r.getBoundingClientRect().top; if(top < barBottom() - 20 || top > innerHeight * .6) vjump(r); }
+    if(r){ const rtl = getComputedStyle(r).direction === "rtl", rr = r.getBoundingClientRect(), cr = c.getBoundingClientRect(); r.scrollBy({left: (cr.left + cr.width / 2) - (rr.left + rr.width / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); const top = r.getBoundingClientRect().top; const ctp = c.getBoundingClientRect().top; if(ctp < barBottom() + 4 || ctp > barBottom() + 40) vjump(c); }
     else vjump(c); });
   const mark = on=>document.querySelectorAll("#pk2bar [data-jump]").forEach(b=>b.toggleAttribute("aria-current", b === on));
   let hs = 0; document.addEventListener("scroll", e=>{ const r = e.target; if(!(r instanceof Element) || !r.matches("#pk2 .pk2-cards") || hs) return; hs = requestAnimationFrame(()=>{ hs = 0; const rr = r.getBoundingClientRect(), mid = rr.left + rr.width * .5; let best = null, bd = 1e9;
