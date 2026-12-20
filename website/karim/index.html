@@ -2850,6 +2850,9 @@ html body #hero .hd-crdd>.hd-btn.hd-white{--bb:#fff;--bc:var(--ink);--hb:var(--i
 
 
 .hdr.hdr-auto.over-hero.stuck::before{background:var(--hdr-bg)}
+/* scrolled header is frosted glass, not solid white (owner, 20 Dec) */
+html body .hdr.hdr-auto.stuck .nav.box:not(.nv-open){background:rgba(255,255,255,.32)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important}
+html body .hdr.hdr-auto.stuck::before{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.55),0 10px 30px -18px rgba(40,8,80,.28)}
 /* hero lower part: one left edge, strong buttons */
 .ab-ib .ab-btns{justify-content:flex-start;margin-top:clamp(28px,3vw,44px)}
 .ab-ib .ab-hnums{justify-content:flex-start;margin-top:clamp(28px,3vw,40px)}
