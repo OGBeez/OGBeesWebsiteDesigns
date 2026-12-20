@@ -2912,7 +2912,12 @@ html[dir="rtl"] .pk2-badge{translate:50% 0}
  .pk2-flow li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 12px;align-items:center}
  .pk2-flow b{margin:0}.pk2-flow span{grid-column:2/4}.pk2-flow em{grid-column:3;grid-row:1;margin:0}
 }
-.pk2-short,.pk2-tg,.pk2-sub{display:none}#pk2 .pk2-note,#pk2 .pk2-flowtg,#pk2 .pk2-flow{display:none!important}
+.pk2-short,.pk2-tg,.pk2-sub{display:none}#pk2 .pk2-note,#pk2 .pk2-flowtg{display:none!important}
+.pk2-steps{grid-column:1/-1;padding-top:clamp(14px,1.6vw,20px);border-top:1.5px dashed color-mix(in srgb,var(--c,var(--violet)) 25%,transparent)}
+.pk2-steps>.pk2-lb span{color:var(--muted);font-family:var(--f-body);font-weight:500;letter-spacing:0;text-transform:none}
+.pk2-steps .pk2-flow li{background:color-mix(in srgb,var(--c,var(--violet)) 7%,#fff);box-shadow:none}
+.pk2-steps .pk2-flow i{background:var(--c,var(--violet))}
+@media (max-width:900px){.pk2-steps{display:none}.pk2-intro.open .pk2-steps{display:block;margin-top:12px;padding-top:12px}.pk2-intro.open .pk2-steps>.pk2-lb{display:block;margin:0}.pk2-steps .pk2-flow.open{margin-top:8px}}
 /* phones (owner, 20 Dec, after mobile UX review): 3-part switch that fits and sticks, one-line intro with an About toggle, compact cards, collapsible start timeline */
 @media (max-width:900px){
  .pk2-bar{position:sticky;top:10px;z-index:6;display:block;margin:12px 0 14px;transition:top .35s var(--ease)}
@@ -11647,10 +11652,10 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     if(bar) bar.innerHTML = '<div class="pk2-tabs" role="tablist" aria-label="' + (l ? "نوع الحملة" : "Campaign type") + '">' + tabs + '</div>' + sub;
     box.innerHTML = 
       '<div class="pk2-intro' + (openAbout ? ' open' : '') + '" id="pk2p" role="tabpanel" aria-labelledby="pk2t-' + cur + '"><div><h3>' + esc(I.h[l]) + '</h3><button type="button" class="pk2-tg pk2-about" aria-expanded="' + openAbout + '" aria-controls="pk2p">' + (l ? 'عن ' + esc(SHORT[cur][1]) : 'About ' + esc(SHORT[cur][0])) + '<span aria-hidden="true">▾</span></button><p class="pk2-lb">' + (l ? "معمول لـ" : "Designed for") + '</p><p>' + esc(I.who[l]) + '</p><p class="pk2-lb">' + (l ? "الهدف" : "Objective") + '</p><p>' + esc(I.goal[l]) + '</p></div>' +
-      '<div class="pk2-ben"><span class="pk2-chip' + (cur === "ugc" ? '' : ' soft') + '">' + esc(I.time[l]) + '</span><p class="pk2-lb">' + (l ? "أهم المميزات" : "Key benefits") + '</p><ul>' + I.ben.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul></div></div>' +
+      '<div class="pk2-ben"><span class="pk2-chip' + (cur === "ugc" ? '' : ' soft') + '">' + esc(I.time[l]) + '</span><p class="pk2-lb">' + (l ? "أهم المميزات" : "Key benefits") + '</p><ul>' + I.ben.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul></div>' + '<div class="pk2-steps"><p class="pk2-lb">' + (l ? 'إزاي بنبدأ' : 'How it starts') + ' <span>' + (l ? '· 5 خطوات · حوالي يوم لحد عرض السعر' : '· 5 steps · about 1 day to your quote') + '</span></p><ol id="pk2f" class="pk2-flow open" aria-label="' + (l ? "إزاي بنبدأ" : "How it starts") + '">' + FLOW.map((f, i)=>'<li><i>' + (i + 1) + '</i><b>' + esc(f[0][l]) + '</b><span class="pk2-tag">' + esc(f[1][l]) + '</span><em>' + esc(f[2][l]) + '</em></li>').join("") + '</ol></div>' + '</div>' +
       '<div class="pk2-cards" style="--n:' + ((ty && ty.pk.length) || 3) + '">' + cards + '</div>' +
       '<p class="pk2-note">' + (l ? "من غير أي دفع دلوقتي · بنبعتلك عرض السعر الأول" : "No payment required · we quote first") + '</p>' +
-      '<button type="button" class="pk2-tg pk2-flowtg" aria-expanded="' + openFlow + '" aria-controls="pk2f"><b>' + (l ? 'إزاي بنبدأ' : 'How it starts') + '</b><span>' + (l ? '5 خطوات · حوالي يوم لحد عرض السعر' : '5 steps · about 1 day to your quote') + '</span><i aria-hidden="true">▾</i></button><ol id="pk2f" class="pk2-flow' + (openFlow ? ' open' : '') + '" aria-label="' + (l ? "إزاي بنبدأ" : "How it starts") + '">' + FLOW.map((f, i)=>'<li><i>' + (i + 1) + '</i><b>' + esc(f[0][l]) + '</b><span class="pk2-tag">' + esc(f[1][l]) + '</span><em>' + esc(f[2][l]) + '</em></li>').join("") + '</ol>';
+      '';
   }
   document.addEventListener("click", e=>{ const g = e.target.closest("#pk2 .pk2-tg"); if(g){ if(g.classList.contains("pk2-about")) openAbout = !openAbout; else openFlow = !openFlow; build(); const n = document.querySelector("#pk2 ." + (g.classList.contains("pk2-about") ? "pk2-about" : "pk2-flowtg")); if(n) n.focus({preventScroll: true}); return; }
     const t = e.target.closest("#pk2bar .pk2-tab"); if(t){ const g = t.dataset.g; if(g === "add"){ const t2 = document.getElementById("ofT2"); if(t2 && !isAdd()) t2.click(); } else { cur = g; const t1 = document.getElementById("ofT1"); if(t1 && isAdd()) t1.click(); } setTimeout(()=>{ build(); const n = document.getElementById("pk2t-" + g); if(n) n.focus({preventScroll: true}); }, 30); return; }
