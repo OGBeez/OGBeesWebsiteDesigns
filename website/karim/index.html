@@ -2850,9 +2850,9 @@ html body #hero .hd-crdd>.hd-btn.hd-white{--bb:#fff;--bc:var(--ink);--hb:var(--i
 
 
 .hdr.hdr-auto.over-hero.stuck::before{background:var(--hdr-bg)}
-/* scrolled header is frosted glass tinted by the section under it: dark glass + white links on dark sections, light glass + violet links on light ones (owner, 20 Dec) */
-html body .hdr.hdr-auto.stuck::before{opacity:1!important;background:color-mix(in srgb,var(--hdr-bg) 74%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--hdr-fg) 14%,transparent),0 10px 30px -18px rgba(15,26,25,.35)}
-html body .hdr.hdr-auto.stuck .nav.box:not(.nv-open){background:color-mix(in srgb,var(--hdr-bg) 55%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hdr-fg) 18%,transparent)!important}
+/* scrolled header is frosted glass, not solid white (owner, 20 Dec) */
+html body .hdr.hdr-auto.stuck .nav.box:not(.nv-open){background:rgba(255,255,255,.32)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important}
+html body .hdr.hdr-auto.stuck::before{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.55),0 10px 30px -18px rgba(40,8,80,.28)}
 /* hero lower part: one left edge, strong buttons */
 .ab-ib .ab-btns{justify-content:flex-start;margin-top:clamp(28px,3vw,44px)}
 .ab-ib .ab-hnums{justify-content:flex-start;margin-top:clamp(28px,3vw,40px)}
@@ -10910,7 +10910,7 @@ addEventListener("scroll", ()=>requestAnimationFrame(stmtScroll), {passive:true}
   /* sample the section colour under the header and blend the header into it */
   function hdrBg(){ const els = document.elementsFromPoint(innerWidth/2, 48).filter(e=>!e.closest(".hdr") && !e.closest(".fm")); let c = null;
     for(let e = els[0]; e && !c; e = e.parentElement){ const cs = getComputedStyle(e); let m = cs.backgroundColor.match(/[\d.]+/g); if(!(m && (m.length < 4 || +m[3] > .5))){ const g = cs.backgroundImage.match(/rgba?\([^)]*\)/); m = g ? g[0].match(/[\d.]+/g) : null; } if(m && (m.length < 4 || +m[3] > .5)) c = m.slice(0,3).map(Number); }
-    if(!c) c = [243,248,255]; const L = (.2126*c[0] + .7152*c[1] + .0722*c[2]) / 255, dk = L < .6;
+    if(!c) c = [243,248,255]; if(scrollY > 24) c = [255,255,255]; const L = (.2126*c[0] + .7152*c[1] + .0722*c[2]) / 255, dk = L < .6;
     hdr.style.setProperty("--hdr-bg", `rgb(${c.join(",")})`); hdr.style.setProperty("--hdr-fg", dk ? "#fff" : "var(--violet-deep)");
     hdr.style.setProperty("--hdr-acc", dk ? "var(--chartreuse)" : "var(--violet)"); hdr.style.setProperty("--hdr-logo", dk ? "#fff" : "var(--violet)");
     hdr.classList.add("hdr-auto"); hdr.classList.toggle("hdr-dk", dk); }
