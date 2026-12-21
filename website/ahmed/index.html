@@ -3233,6 +3233,43 @@ html[lang="ar"] .pr2-steps b{font-size:var(--fs-p2);line-height:1.3}
 .pk2 .pr2-dt-b li,.pk2 .pr2-steps li{padding-inline-start:0}
 .pk2 .pr2-dt-b li::before,.pk2 .pr2-steps li::before{display:none}
 .pk2 .pr2-steps b{color:#fff}
+
+/* add-ons inside each package card */
+#pk2 .pk2-cards{align-items:start}
+.pr2c{margin-top:14px;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 22%,transparent);transition:box-shadow .25s}
+.pk2-card.has-adds .pr2c{box-shadow:inset 0 0 0 2px var(--c)}
+.pr2c-tg{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:none;text-align:start;color:var(--ink)}
+.pr2c-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);transition:rotate .3s var(--spring)}
+.pr2c-ic svg{width:13px;height:13px;fill:none;stroke:var(--k2,#fff);stroke-width:3;stroke-linecap:round}
+.pr2c.open .pr2c-ic{rotate:45deg}
+.pr2c-tg>b{font:900 var(--fs-p2)/1 var(--f-display);text-transform:uppercase}
+.pr2c-sm{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-p6);color:var(--muted);letter-spacing:0}
+.pr2c-sm b{color:var(--ink);font-weight:700}
+.pr2c-plus{padding:3px 8px 2px;border-radius:999px;background:var(--guppie);color:var(--ink);font-weight:700}
+.pr2c-tg>i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;transition:rotate .3s var(--ease)}
+.pr2c-tg>i svg{width:13px;height:13px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pr2c.open .pr2c-tg>i{rotate:180deg}
+.pr2c-pan{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.pr2c.open .pr2c-pan{grid-template-rows:1fr}
+.pr2c-pan>*{min-height:0;overflow:hidden}
+.pr2c-pan{grid-template-columns:minmax(0,1fr)}
+.pr2c ul{list-style:none;margin:0;padding:0 8px;display:grid;gap:4px}
+.pk2 .pr2c li{padding:0}.pk2 .pr2c li::before{display:none}
+.pr2c-x{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 8px;border:0;border-radius:10px;background:none;text-align:start;color:var(--ink);transition:background .2s}
+.pr2c-x:hover{background:#fff}
+.pr2c-x.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--c)}
+.pr2c-ck{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(15,26,25,.25);background:#fff;transition:background .2s,box-shadow .2s}
+.pr2c-ck svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.pr2c-x.on .pr2c-ck{background:var(--c);box-shadow:none}.pr2c-x.on .pr2c-ck svg{opacity:1;stroke:var(--k2,#fff)}
+.pr2c-nm{flex:1;min-width:0;display:grid;gap:2px}
+.pr2c-nm b{font:700 var(--fs-p5)/1.3 var(--f-body);letter-spacing:-.01em}
+.pr2c-nm small{font-size:var(--fs-p6);line-height:1.35;color:var(--muted);letter-spacing:0}
+.pr2c-hot{font-style:normal;margin-inline-start:4px;padding:2px 6px 1px;border-radius:999px;background:var(--pink);color:#fff;font:900 9px/1.2 var(--f-exp);letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.pr2c-pr{flex:none;font:900 var(--fs-p3)/1.2 var(--f-display);color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.pr2c-tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 14px 0;padding-top:12px;border-top:1px dashed rgba(15,26,25,.18)}
+.pr2c-tot span{font:900 11px/1.3 var(--f-exp);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pr2c-tot b{font:900 clamp(24px,2vw,30px)/1 var(--f-display);color:var(--ink)}
+.pr2c-note{margin:4px 14px 0;padding-bottom:14px;font-size:var(--fs-p6);color:var(--muted);letter-spacing:0;text-align:end}
 /* reassurance cards: colour stickers, slightly tilted */
 .asr2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);padding-top:clamp(8px,1vw,16px)}
 .asr2-c{position:relative;padding:clamp(24px,2.6vw,40px);border-radius:26px;background:var(--bg);color:var(--ink);rotate:var(--rt);transition:rotate .4s var(--spring),transform .4s var(--spring);box-shadow:0 22px 40px -30px rgba(15,26,25,.45)}
@@ -11778,7 +11815,38 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
       '<div class="pr2-dt-c pr2-dt-b"><p class="pr2-lb">' + T["pr2.d.ben"] + '</p><ul>' + I.ben.map(x=>'<li><span>' + CK + '</span>' + esc(x[l]) + '</li>').join("") + '</ul></div></section>';
     const fBlock = '<section class="pr2-fl" style="--k:' + kk + '" aria-labelledby="pr2-fh"><div class="pr2-hd"><div><p class="pr2-eb">' + T["pr2.f.eb"] + '</p><h3 class="pr2-h" id="pr2-fh">' + T["pr2.f.h"] + '</h3></div><p class="pr2-sub">' + T["pr2.f.p"] + '</p></div>' +
       '<ol class="pr2-steps">' + FLOW.map((f, i)=>'<li style="--d:' + i + '"><span class="pr2-n">' + (i + 1) + '</span><em>' + esc(f[2][l]) + '</em><b>' + esc(f[0][l]) + '</b><span class="pr2-st">' + esc(f[1][l]) + '</span></li>').join("") + '</ol></section>';
-    return adBlock + dBlock + fBlock; };
+    return dBlock + fBlock; };
+  /* ===== add-ons inside each package card (closed by default) ===== */
+  const PR = {starter: 25000, growth: 46000, premium: 60000, inf10: 150000, inf20: 280000, spark: 120000, buzz: 225000, spotlight: 420000};
+  const UN = {starter: 3, growth: 6, premium: 9, inf10: 10, inf20: 20, spark: 25, buzz: 50, spotlight: 100};
+  const NOUN = {ugc: ["videos", "فيديوهات"], inf: ["influencers", "مؤثرين"], act: ["creators", "صنّاع محتوى"]};
+  /* add-ons charged per video / per creator scale with the package; the rest are counted once */
+  const MULT = {ugc: {x1: 1, x3: 1, x4: 1}, inf: {x1: 1, x4: 1}, act: {x1: 1, x4: 1}};
+  const TC = {en: {"t": "Add-ons", "av": "available", "sel": "added", "est": "Estimated total", "note": "Final price confirmed in your quote.", "all": "for all", "pkg": "Package"}, ar: {"t": "الإضافات", "av": "متاحة", "sel": "مضافة", "est": "الإجمالي التقريبي", "note": "السعر النهائي بيتأكد في عرض السعر.", "all": "لكل الـ", "pkg": "الباقة"}};
+  const SEL = {}, OPEN = {}, setOf = id=>SEL[id] || (SEL[id] = new Set());
+  const fmt = n=>Math.round(n).toLocaleString("en-US"), egp = (n, l)=>l ? fmt(n) + " جنيه" : "EGP " + fmt(n);
+  const xprice = X=>{ const m = /([\d,]+)/.exec(X.p.replace(/<[^>]+>/g, "")); return m ? +m[1].replace(/,/g, "") : 0; };
+  const cost = (g, pk, id, X)=>xprice(X) * (MULT[g] && MULT[g][id] ? (UN[pk] || 1) : 1);
+  const total = (g, pk)=>{ let t = PR[pk] || 0; setOf(pk).forEach(id=>{ const X = xinfo(id); if(X) t += cost(g, pk, id, X); }); return t; };
+  const extra = (g, pk)=>total(g, pk) - (PR[pk] || 0);
+  const summ = (g, pk, l)=>{ const C = TC[l ? "ar" : "en"], n = setOf(pk).size, fit = (FIT[g] || []).length;
+    return n ? '<b>' + n + ' ' + C.sel + '</b><span class="pr2c-plus">+' + egp(extra(g, pk), l) + '</span>' : '<span>' + fit + ' ' + C.av + '</span>'; };
+  window.__pr2c = function(g, pk, l){ const C = TC[l ? "ar" : "en"], fit = FIT[g] || [], S = setOf(pk), op = !!OPEN[pk];
+    [...S].forEach(id=>{ if(fit.indexOf(id) < 0) S.delete(id); });
+    const rows = fit.map(id=>{ const X = xinfo(id); if(!X) return ""; const on = S.has(id), m = MULT[g] && MULT[g][id], c = cost(g, pk, id, X);
+      return '<li><button type="button" class="pr2c-x' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + on + '" data-add="' + id + '"><span class="pr2c-ck" aria-hidden="true">' + CK + '</span>' +
+        '<span class="pr2c-nm"><b>' + esc(X.t) + '' + '</b><small>' + X.p.replace(/<\/?b>/g, "") + (m ? ' · ≈ ' + egp(c, l) + ' ' + C.all + ' ' + (UN[pk] || "") + ' ' + NOUN[g][l ? 1 : 0] : '') + '</small></span>' +
+        '<span class="pr2c-pr" dir="ltr">+' + fmt(c) + '</span></button></li>'; }).join("");
+    return '<div class="pr2c' + (op ? ' open' : '') + '" style="--k2:' + (g === "ugc" ? '#fff' : 'var(--ink)') + '" data-pk="' + pk + '" data-g="' + g + '"><button type="button" class="pr2c-tg" aria-expanded="' + op + '" aria-controls="pr2c-' + pk + '"><span class="pr2c-ic" aria-hidden="true">' + PL + '</span><b>' + C.t + '</b><span class="pr2c-sm">' + summ(g, pk, l) + '</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i></button>' +
+      '<div class="pr2c-pan" id="pr2c-' + pk + '"><div><ul>' + rows + '</ul><div class="pr2c-tot"><span>' + C.est + '</span><b dir="ltr">' + egp(total(g, pk), l) + '</b></div><p class="pr2c-note">' + C.note + '</p></div></div></div>'; };
+  const refresh = box=>{ const g = box.dataset.g, pk = box.dataset.pk, l = document.documentElement.lang === "ar" ? 1 : 0;
+    box.querySelector(".pr2c-sm").innerHTML = summ(g, pk, l); box.querySelector(".pr2c-tot b").textContent = egp(total(g, pk), l); box.closest(".pk2-card").classList.toggle("has-adds", setOf(pk).size > 0); };
+  document.addEventListener("click", e=>{
+    const tg = e.target.closest("#pk2 .pr2c-tg"); if(tg){ const box = tg.closest(".pr2c"), pk = box.dataset.pk; OPEN[pk] = !OPEN[pk]; box.classList.toggle("open", OPEN[pk]); tg.setAttribute("aria-expanded", OPEN[pk]); return; }
+    const x = e.target.closest("#pk2 .pr2c-x"); if(x){ const box = x.closest(".pr2c"), S = setOf(box.dataset.pk), id = x.dataset.add; S.has(id) ? S.delete(id) : S.add(id); const on = S.has(id); x.classList.toggle("on", on); x.setAttribute("aria-checked", on); refresh(box); return; }
+    /* "Start with ..." sends that package's add-ons to the Book form (runs before the pk2 handler, which copies window.__ofAdds) */
+    const go = e.target.closest("#pk2 [data-pk2]"); if(go){ window.__ofAdds = new Set(setOf(go.dataset.pk2)); } }, true);
+
   document.addEventListener("click", e=>{ const b = e.target.closest("#pk2 .pr2-x[data-add]"); if(!b) return; const id = b.dataset.add, A = adds(); if(A.has(id)) A.delete(id); else A.add(id);
     const on = A.has(id); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.querySelector(".pr2-xk").innerHTML = on ? CK : PL;
     const c = document.querySelector("#pk2 .pr2-cnt"); if(c) c.innerHTML = count(TX[document.documentElement.lang === "ar" ? "ar" : "en"]); });
@@ -11812,10 +11880,10 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
       return '<button type="button" role="tab" class="pk2-tab" id="pk2t-' + g + '" aria-controls="pk2p" aria-selected="' + (g === sel) + '" data-g="' + g + '" style="--tc:' + col + '">' + (c.querySelector(".svc-new") ? '<span class="pk2-new">' + (l ? "جديد" : "New") + '</span>' : '') + '<b>' + esc(h ? h.textContent.trim() : g) + '</b><em class="pk2-short">' + esc(SHORT[g][l]) + '</em><span>' + esc(t ? t.textContent.trim() : "") + '</span></button>'; }).join("");
     const ty = T.find(t=>t.id === TYPE[cur]) || T[0]; const I = INTRO[cur], cc = cardOf(cur), col = cc ? (getComputedStyle(cc).getPropertyValue("--c").trim() || "var(--violet)") : "var(--violet)";
     const cards = (ty ? ty.pk : []).map(k=>{ const D = K.PKD[k.id] || {}, b = D.badge, per = PRICE[k.id] && UNITS[k.id] ? fmt(PRICE[k.id] / UNITS[k.id]) : "";
-      return '<article class="pk2-card' + (b && b[0].indexOf("Most") === 0 ? ' feat' : '') + '" id="pk2c-' + k.id + '">' + (b ? '<span class="pk2-badge' + (b[0].indexOf("Lowest") === 0 ? ' lo' : '') + '">' + esc(b[l]) + '</span>' : '') +
+      return '<article class="pk2-card' + (b && b[0].indexOf("Most") === 0 ? ' feat' : '') + '" data-pkid="' + k.id + '" id="pk2c-' + k.id + '">' + (b ? '<span class="pk2-badge' + (b[0].indexOf("Lowest") === 0 ? ' lo' : '') + '">' + esc(b[l]) + '</span>' : '') +
         '<h4 dir="auto">' + esc(k.t) + '</h4>' + (D.tag ? '<p class="pk2-tag">' + esc(D.tag[l]) + '</p>' : '') + '<p class="pk2-pr" dir="ltr">' + esc(k.p || "") + '</p>' + (per ? '<p class="pk2-unit">' + (l ? per + ' جنيه ' + UNIT[cur][1] : 'EGP ' + per + ' ' + UNIT[cur][0]) + '</p>' : '') + '<hr>' +
         (D.inc ? '<ul>' + D.inc.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul>' : '') + (D.use ? '<p class="pk2-use"><b>' + esc(K.LB.use[l]) + '</b>' + esc(D.use[l]) + '</p>' : '') +
-        '<div class="pk2-go"><a href="#' + (l ? 'ar-' : '') + 'book" data-route="book" data-pk2="' + k.id + '">' + (l ? 'ابدأ بـ ' : 'Start with ') + esc(k.t) + ' <span aria-hidden="true">' + (l ? '←' : '→') + '</span></a></div></article>'; }).join("");
+        (window.__pr2c ? window.__pr2c(cur, k.id, l) : '') + '<div class="pk2-go"><a href="#' + (l ? 'ar-' : '') + 'book" data-route="book" data-pk2="' + k.id + '">' + (l ? 'ابدأ بـ ' : 'Start with ') + esc(k.t) + ' <span aria-hidden="true">' + (l ? '←' : '→') + '</span></a></div></article>'; }).join("");
     box.style.setProperty("--c", col); if(bar) bar.style.setProperty("--c", col);
     const kshort = k=>String(k.t).replace(/^(The |باقة )/, "").replace(/ Micro Influencers?$/, " Micro"), pshort = id=>PRICE[id] ? (PRICE[id] / 1000) + (l ? '<small>ألف</small>' : "k") : "";
     const sub = sel === "add" || !ty ? "" : '<div class="pk2-sub" aria-label="' + (l ? "الباقات" : "Packages") + '">' + ty.pk.map((k, i)=>{ const D = K.PKD[k.id] || {}; return '<button type="button" data-jump="' + k.id + '"' + (i === 0 ? ' aria-current="true"' : '') + (D.badge && D.badge[0].indexOf("Most") === 0 ? ' class="hot"' : '') + '><b>' + esc(kshort(k)) + '</b></button>'; }).join("") + '</div>';
