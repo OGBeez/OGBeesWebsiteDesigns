@@ -8,6 +8,7 @@
 |---|---|---|---|
 | Website | `website/karim/` | `website/karim-work` | Karim |
 | Website | `website/gamal/` | `website/gamal-work` | Gamal |
+| Website | `website/ahmed/` | `website/ahmed-work` | Ahmed (uses Karim's `website/karim/media/`) |
 | Admin portal | `admin-portal/` | `admin-portal/design` | — |
 
 - Open `website/index.html` to compare Karim's and Gamal's website designs side by side.
