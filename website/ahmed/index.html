@@ -11765,7 +11765,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const xinfo = id=>{ const h = document.querySelector('#ofP2 h3[data-t="of.' + id + '.t"]'), x = h && h.closest(".of-x"); if(!x) return null;
     const q = c=>{ const e = x.querySelector(c); return e ? e.innerHTML : ""; }; return {t: h.textContent, d: q(".of-xd"), w: q(".of-xw"), p: q(".of-pr"), hot: x.classList.contains("hot"), hotT: q(".of-mb")}; };
   const count = T=>{ const n = adds().size; return n ? '<b>' + n + '</b> ' + T["pr2.n"] : T["pr2.none"]; };
-  window.__pr2 = function(cur, l, I, FLOW, col){ const T = TX[l ? "ar" : "en"], fit = FIT[cur] || [], kk = /sky|chartreuse|guppie|lilac/.test(col) ? "var(--ink)" : "#fff";
+  window.__pr2 = function(cur, l, I, FLOW, col){ const T = TX[l ? "ar" : "en"], fit = FIT[cur] || [], kk = /sky|chartreuse|guppie|lilac|00bbf9|e9ff00|00ff73|f4dcf6/i.test(col) ? "var(--ink)" : "#fff";
     [...adds()].forEach(id=>{ if(fit.indexOf(id) < 0) adds().delete(id); });
     const ax = fit.map(id=>{ const X = xinfo(id); if(!X) return ""; const on = adds().has(id);
       return '<button type="button" class="pr2-x' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + on + '" data-add="' + id + '">' + (X.hot ? '<span class="pr2-hot">' + X.hotT + '</span>' : '') +
