@@ -3151,6 +3151,23 @@ html:not([lang="ar"]) .hdr .hdr-r .cta,html:not([lang="ar"]) .fm-cta,html:not([l
 #pr-slot #pk2bar{margin-bottom:var(--pk2-stop,clamp(14px,1.6vw,22px))}
 #pr-slot #ofr{margin-top:var(--pk2-pull,0px)}
 #pr-slot #pk2 .pr2-fl{margin-top:calc(var(--pk2-h,57px) + 48px)}
+/* request form: add-ons in calm lilac (not the grey of the fields); chosen ones solid violet */
+.bk-xb{background:color-mix(in srgb,var(--violet) 7%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--violet) 18%,#fff)}
+.bk-xb .bk-xk{border-color:color-mix(in srgb,var(--violet) 45%,#fff)}
+.bk-xb[aria-checked="true"]{background:var(--violet);box-shadow:0 10px 22px -14px var(--violet)}
+.bk-xb[aria-checked="true"] b,.bk-xb[aria-checked="true"] span:not(.bk-xk){color:#fff}
+.bk-xb[aria-checked="true"] .bk-xk{border-color:#fff;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%236220d9' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.bk-xb[aria-checked="true"]+.bk-i{color:#fff!important}
+/* request form: a little more air around the "Let's launch" column */
+@media (min-width:901px){
+ [data-view="book"] .bk2-grid{column-gap:clamp(40px,5.4vw,84px)!important}
+ [data-view="book"] .bk2-side .ct-p{margin-top:clamp(16px,2.6vh,26px)}
+ [data-view="book"] .bk2-side .ct-notes{margin-top:clamp(18px,3.4vh,32px)}
+ [data-view="book"] .bk2-side .fl-alt{margin-top:clamp(18px,3.4vh,32px)}
+}
+@media (max-width:900px){[data-view="book"] .bk2-side>.ct-notes{margin-top:22px}[data-view="book"] .bk2-side>.fl-alt{margin-top:20px}}
+/* Home campaign cards: UGC in the middle on wide screens (first on phones, where the row swipes) */
+@media (min-width:901px){#pk2 .pk2-sc:nth-child(1){order:2}#pk2 .pk2-sc:nth-child(2){order:1}#pk2 .pk2-sc:nth-child(3){order:3}}
 /* request form: campaign cards like Home, with a details tooltip */
 .bk-hcw{position:relative;display:grid}.bk-tc:has(.bk-hcw){margin-top:20px}
 .bk-tcard.bk-hc{align-items:flex-start;gap:0;height:100%;padding:20px 16px 16px;border-radius:18px;background:color-mix(in srgb,var(--sc) 6%,#fff);color:var(--ink);text-align:start;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 20%,rgba(15,26,25,.06))}
