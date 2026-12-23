@@ -3151,21 +3151,29 @@ html:not([lang="ar"]) .hdr .hdr-r .cta,html:not([lang="ar"]) .fm-cta,html:not([l
 #pr-slot #pk2bar{margin-bottom:var(--pk2-stop,clamp(14px,1.6vw,22px))}
 #pr-slot #ofr{margin-top:var(--pk2-pull,0px)}
 #pr-slot #pk2 .pr2-fl{margin-top:calc(var(--pk2-h,57px) + 48px)}
-/* request form: add-ons in calm lilac (not the grey of the fields); chosen ones solid violet */
-.bk-xb{background:color-mix(in srgb,var(--violet) 7%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--violet) 18%,#fff)}
-.bk-xb .bk-xk{border-color:color-mix(in srgb,var(--violet) 45%,#fff)}
-.bk-xb[aria-checked="true"]{background:var(--violet);box-shadow:0 10px 22px -14px var(--violet)}
-.bk-xb[aria-checked="true"] b,.bk-xb[aria-checked="true"] span:not(.bk-xk){color:#fff}
-.bk-xb[aria-checked="true"] .bk-xk{border-color:#fff;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%236220d9' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.bk-xb[aria-checked="true"]+.bk-i{color:#fff!important}
+/* request form: add-ons in brand chartreuse, a colour no campaign uses; light by default, full when chosen */
+.bk-xb{background:color-mix(in srgb,var(--chartreuse) 16%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--chartreuse) 62%,#c9cfa8)}
+.bk-xb:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bk-xb:focus-visible{outline-color:var(--ink)}
+.bk-xb[aria-checked="true"]{background:var(--chartreuse);box-shadow:inset 0 0 0 2px var(--ink)}
+.bk-xb[aria-checked="true"] span{color:var(--ink)}
+.bk-xb[aria-checked="true"] .bk-xk{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23e9ff00' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.bk-xc>.bk-i{color:var(--ink)}
+/* request form: packages take the colour of the campaign they belong to */
+html [data-view="book"] .bk-tpk .bk-pk{background:color-mix(in srgb,var(--sc) 6%,#fff);border-color:color-mix(in srgb,var(--sc) 24%,rgba(15,26,25,.08))}
+html [data-view="book"] .bk-tpk .bk-pk:hover{border-color:var(--sc)}
+html [data-view="book"] .bk-tpk .bk-pk[aria-checked="true"]{background:color-mix(in srgb,var(--sc) 16%,#fff)!important;border-color:var(--sc)!important}
+html [data-view="book"] .bk-tpk .bk-pk[aria-checked]+.bk-i{color:color-mix(in srgb,var(--sc) 55%,var(--violet-deep))!important}
 /* request form: a little more air around the "Let's launch" column */
 @media (min-width:901px){
  [data-view="book"] .bk2-grid{column-gap:clamp(40px,5.4vw,84px)!important}
- [data-view="book"] .bk2-side .ct-p{margin-top:clamp(16px,2.6vh,26px)}
+ [data-view="book"] .bk2-side .ct-p{margin-top:clamp(16px,2.6vh,26px);max-width:none;text-wrap:balance}
  [data-view="book"] .bk2-side .ct-notes{margin-top:clamp(18px,3.4vh,32px)}
  [data-view="book"] .bk2-side .fl-alt{margin-top:clamp(18px,3.4vh,32px)}
 }
-@media (max-width:900px){[data-view="book"] .bk2-side>.ct-notes{margin-top:22px}[data-view="book"] .bk2-side>.fl-alt{margin-top:20px}}
+@media (min-width:901px) and (max-width:1180px){[data-view="book"] .bk2-side .ct-p{font-size:var(--fs-p4)}}
+@media (min-width:901px) and (max-width:1010px){[data-view="book"] .bk2-side .ct-p{font-size:var(--fs-p5)}}
+@media (max-width:900px){[data-view="book"] .bk2-side>.ct-notes{margin-top:22px}/* phones and tablets: "Or / Book a meeting" comes after the form */ [data-view="book"] .bk2-side>.fl-alt{order:2;max-width:none;margin-top:32px}}
 /* Home campaign cards: UGC in the middle on wide screens (first on phones, where the row swipes) */
 @media (min-width:901px){#pk2 .pk2-sc:nth-child(1){order:2}#pk2 .pk2-sc:nth-child(2){order:1}#pk2 .pk2-sc:nth-child(3){order:3}}
 /* header "Send campaign request": always vibrant green; the phone menu button too */
@@ -7895,7 +7903,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     $(".bk-cg").innerHTML = `<div class="bk-tc" role="radiogroup">${TYPESC.map(c=>{ const D = window.__campData, x = L() ? 1 : 0, I = D.INTRO[c.id], S = D.ST[c.id], min = Math.min(...c.pk.map(k=>D.PRICE[k])).toLocaleString("en-US");
         return `<div class="bk-hcw" style="--sc:${D.SC[c.id]}">${c.id==="ugc" ? `<span class="pk2-badge lo">${x ? "الأكتر اختيارًا" : "Most selected"}</span>` : ""}<button type="button" class="bk-tcard bk-hc" data-camp="${c.id}" aria-checked="${ct===c.id}" role="radio"><span class="hc-n">${ctTitle(c.id)}</span><span class="pk2-st"><strong dir="ltr">${S[0]}</strong> <span>${esc(S[1+x])}</span></span><span class="hc-t">${esc(ctSub(c.id))}</span><span class="hc-p"><small>${x ? "تبدأ من" : "Starts from"}</small><span>${x ? `<bdi>${min}</bdi> <i>جنيه</i>` : "EGP "+min}</span></span></button>`
           + `<span class="bk-i" tabindex="0" role="img" aria-label="${x ? "التفاصيل" : "Details"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p class="bk-tp">${x ? "معمول لـ" : "Designed for"}</p><p>${esc(I.who[x])}</p><p class="bk-tp">${x ? "أهم المميزات" : "Key benefits"}</p><ul>${I.ben.map(b=>`<li>${esc(b[x])}</li>`).join("")}</ul><p>⏱ ${esc(I.time[x])}</p></span></span></div>`; }).join("")}</div>`
-      + (ct ? `<div class="bk-cr bk-tpk">${TYPESC.find(c=>c.id===ct).pk.map(pkChip).join("")}</div>` : "")
+      + (ct ? `<div class="bk-cr bk-tpk" style="--sc:${window.__campData.SC[ct]}">${TYPESC.find(c=>c.id===ct).pk.map(pkChip).join("")}</div>` : "")
       + `<div class="bk-cr bk-uns">${pkChip("unsure")}</div>`;
     $(".bk-al").innerHTML = ADD.map(x=>`<div class="bk-xc"><button type="button" class="bk-xb" role="checkbox" data-add="${x}" aria-checked="${st.addons.has(x)}"><i class="bk-xk" aria-hidden="true"></i><b>${esc(addTxt(x,"t"))}</b><span>${esc(t("bk."+x+"p"))}</span></button><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p><b>${esc(addTxt(x,"d"))}</b></p><p>${esc(addTxt(x,"w"))}</p></span></span></div>`).join("");
     validate();
