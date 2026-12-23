@@ -3118,6 +3118,23 @@ html.au-via-meet .fl-alt-au{width:100%;max-width:none}
 html.au-via-meet body #au-form .au8-card{min-height:0!important}
 html.au-via-meet body #au-form.au8{min-height:100svh!important}
 html.au-via-meet body #au-form .au8-g{flex:none}
+/* Pricing: still headline in ink, equal package cards, name + label in one row, high-contrast "Details" label, plain footer */
+.svc .sec-h h1.pr-h1{margin:0;font:900 8em/.86 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-wrap:balance}
+html[lang="ar"] .svc .sec-h h1.pr-h1{font:800 5.5em/1.25 "Cairo",sans-serif;letter-spacing:0}
+@media (max-width:760px){.svc .sec-h h1.pr-h1{font-size:5.4em}html[lang="ar"] .svc .sec-h h1.pr-h1{font-size:4.4em}}
+#pr-slot #pk2 .pk2-cards{align-items:stretch}
+#pr-slot .pk2-card,#pr-slot .pk2-card.feat{box-shadow:inset 0 0 0 1.5px rgba(15,26,25,.08),0 18px 40px -30px rgba(15,26,25,.35)}
+#pr-slot .pk2-card.feat{box-shadow:inset 0 0 0 2.5px var(--c),0 18px 40px -30px rgba(15,26,25,.35)}
+#pr-slot .pk2-go{margin-top:auto}
+#pr-slot .pk2-card>ul{align-content:start}
+html[lang="ar"] #pr-slot .pk2-card .pk2-pr{text-align:right}
+.pk2-hn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:36px}
+.pk2-card .pk2-hn h4{font-size:clamp(24px,1.95vw,28px)}
+html[lang="ar"] #pr-slot .pk2-hn h4{font-size:clamp(20px,1.7vw,24px)}
+.pk2-bd{padding:5px 10px;border-radius:999px;background:var(--pink);color:#fff;font:700 var(--fs-p6)/1.2 var(--f-body);letter-spacing:0;white-space:nowrap}
+.pk2-bd.lo{background:var(--violet)}
+#pr-slot .pr2-dt-l .pr2-eb{padding:6px 14px;border-radius:999px;background:var(--chartreuse);color:var(--ink);opacity:1;font-size:var(--fs-p4);margin-bottom:6px}
+html:has([data-view="pricing"]:not([hidden])) .f2{position:relative!important}
 /* request form: campaign cards like Home, with a details tooltip */
 .bk-hcw{position:relative;display:grid}.bk-tc:has(.bk-hcw){margin-top:20px}
 .bk-tcard.bk-hc{align-items:flex-start;gap:0;height:100%;padding:20px 16px 16px;border-radius:18px;background:color-mix(in srgb,var(--sc) 6%,#fff);color:var(--ink);text-align:start;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 20%,rgba(15,26,25,.06))}
@@ -10946,8 +10963,8 @@ html[lang="ar"] .lgl-sw a{font-weight:700;font-size:clamp(var(--fs-p5),1.1vw,var
 document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("[data-lg-cancel]"); if(!a) return;
   setTimeout(function(){ var ar = document.documentElement.lang === "ar", t = document.getElementById(ar ? "lgl-cancel-ar" : "lgl-cancel"); if(!t) return; var y = t.getBoundingClientRect().top + scrollY - 100; window.lenis ? lenis.scrollTo(y) : scrollTo({top:y, behavior:"smooth"}); }, 450); });
 </script>
-<div class="view" data-view="pricing" hidden><script>window.__arx=Object.assign(window.__arx||{},{"nav.pricing": "الأسعار", "pr.eb": "الأسعار", "pr.h": "<b>اختار</b> <i>حملتك</i>", "pr.sub": "كل الحملات والباقات والإضافات بأسعارها كاملة. من غير أي دفع دلوقتي: بنبعتلك عرض السعر الأول.", "pr.nf.h": "مش متأكد أنهي حملة تناسبك؟", "pr.nf.p": "اعمل التحليل المجاني وإحنا نرشحلك الحملة الأنسب لهدفك.", "pr.nf.b": "ابدأ التحليل المجاني", "asr.1.h": "من غير أي دفع عشان تبدأ", "asr.1.p": "بعت الطلب أو احجز مكالمة ببلاش. بتدفع مقدّم بس بعد ما توافق على عرض السعر.", "asr.2.h": "استرداد كامل قبل التصوير", "asr.2.p": "الأفكار اللي اقترحناها مش عاجباك؟ فلوسك بترجعلك كاملة قبل ما نصوّر.", "asr.3.h": "إنت بتوافق على كل صانع محتوى", "asr.3.p": "بنختار صنّاع محتوى مناسبين لهدفك وجمهورك، ومحدش بيصوّر غير لما توافق عليهم."});</script>
-<section class="sec svc pr-hd" id="pr-top"><div class="sec-h svc-title"><p class="svc-eb" data-t="pr.eb">Pricing</p><h1 class="mix svc-h" data-th="pr.h"><b>Pick your</b> <i>campaign</i></h1><p class="pr-sub" data-t="pr.sub">Every campaign, package and add-on, with full prices. No payment to start: we send your quote first.</p></div></section>
+<div class="view" data-view="pricing" hidden><script>window.__arx=Object.assign(window.__arx||{},{"nav.pricing": "الأسعار", "pr.eb": "الأسعار", "pr.h": "الحملات والباقات", "pr.sub": "كل الحملات والباقات والإضافات بأسعارها كاملة. من غير أي دفع دلوقتي: بنبعتلك عرض السعر الأول.", "pr.nf.h": "مش متأكد أنهي حملة تناسبك؟", "pr.nf.p": "اعمل التحليل المجاني وإحنا نرشحلك الحملة الأنسب لهدفك.", "pr.nf.b": "ابدأ التحليل المجاني", "asr.1.h": "من غير أي دفع عشان تبدأ", "asr.1.p": "بعت الطلب أو احجز مكالمة ببلاش. بتدفع مقدّم بس بعد ما توافق على عرض السعر.", "asr.2.h": "استرداد كامل قبل التصوير", "asr.2.p": "الأفكار اللي اقترحناها مش عاجباك؟ فلوسك بترجعلك كاملة قبل ما نصوّر.", "asr.3.h": "إنت بتوافق على كل صانع محتوى", "asr.3.p": "بنختار صنّاع محتوى مناسبين لهدفك وجمهورك، ومحدش بيصوّر غير لما توافق عليهم."});</script>
+<section class="sec svc pr-hd" id="pr-top"><div class="sec-h svc-title"><p class="svc-eb" data-t="pr.eb">Pricing</p><h1 class="pr-h1" data-th="pr.h">Campaigns and packages</h1><p class="pr-sub" data-t="pr.sub">Every campaign, package and add-on, with full prices. No payment to start: we send your quote first.</p></div></section>
 <div id="pr-slot"></div>
 <section class="pr-asr"><div class="cpl-in"><div class="asr2"><div class="asr2-c rv" style="--bg:var(--guppie);--rt:-1.6deg"><span class="asr2-e" aria-hidden="true">💳</span><h3 data-t="asr.1.h">No payment to start</h3><p data-t="asr.1.p">Sending a request or booking a call is free. You only pay a deposit after you approve the quote.</p></div><div class="asr2-c rv" style="--bg:var(--chartreuse);--rt:1.2deg"><span class="asr2-e" aria-hidden="true">💸</span><h3 data-t="asr.2.h">Full refund before we shoot</h3><p data-t="asr.2.p">Don’t love the concepts we pitch? You get a full refund before we shoot.</p></div><div class="asr2-c rv" style="--bg:var(--lilac);--rt:-1deg"><span class="asr2-e" aria-hidden="true">🤝</span><h3 data-t="asr.3.h">You approve every creator</h3><p data-t="asr.3.p">We shortlist creators who fit your goal and audience, and nobody films until you approve them.</p></div></div></div></section>
 <section class="pr-nf"><div id="pr-ways"></div></section>
@@ -11724,7 +11741,7 @@ __ltBuild(); __ltLayout(); document.fonts && document.fonts.ready.then(()=>{ __l
 /* footer reveal: footer is sticky under main; the last purple card tilts / shrinks / lifts while the footer is uncovered */
 (function(){ const ftr = document.getElementById("ftr"), main = document.querySelector("main"); if(!ftr || !main) return; let fin = null, FH = 0;
   const size = ()=>{ fin = [...document.querySelectorAll('[data-view]:not([hidden]) > section')].filter(f=>f.offsetParent && !f.hidden).pop() || null; document.querySelectorAll(".lift").forEach(x=>{ if(x !== fin){ x.classList.remove("lift"); x.style.transform = ""; x.style.borderRadius = ""; } }); FH = ftr.offsetHeight; ftr.style.transform = ""; ftr.style.width = ""; ftr.classList.remove("fit"); FH = ftr.offsetHeight;
-    const under = innerWidth > 900 && !reduce; let k = 1;
+    const pr = document.querySelector('[data-view="pricing"]'), under = innerWidth > 900 && !reduce && !(pr && !pr.hidden); /* Pricing: plain footer, no reveal */ let k = 1;
     if(under && FH > innerHeight){ k = innerHeight/FH; ftr.classList.add("fit"); ftr.style.width = (100/k).toFixed(3) + "%"; ftr.style.transform = `scale(${k.toFixed(4)})`; }
     ftr.classList.toggle("tall", !under && FH > innerHeight + 2); document.documentElement.classList.toggle("ftr-under", under);
     document.documentElement.style.setProperty("--ftrh", Math.round(FH*k) + "px"); FH = Math.round(FH*k);
@@ -12047,8 +12064,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
       return '<button type="button" role="tab" class="pk2-tab" id="pk2t-' + g + '" aria-controls="pk2p" aria-selected="' + (g === sel) + '" data-g="' + g + '" style="--tc:' + col + '">' + (c.querySelector(".svc-new") ? '<span class="pk2-new">' + (l ? "جديد" : "New") + '</span>' : '') + '<b>' + esc(h ? h.textContent.trim() : g) + '</b><em class="pk2-short">' + esc(SHORT[g][l]) + '</em><span>' + esc(t ? t.textContent.trim() : "") + '</span></button>'; }).join("") + (onPr ? '' : '<button type="button" role="tab" class="pk2-tab" id="pk2t-add" aria-controls="ofP2" aria-selected="' + (sel === "add") + '" data-g="add" style="--tc:var(--violet-deep)"><b>' + (l ? "الإضافات" : "Add-ons") + '</b><em class="pk2-short">' + SHORT.add[l] + '</em><span></span></button>');
     const ty = T.find(t=>t.id === TYPE[cur]) || T[0]; const I = INTRO[cur], cc = cardOf(cur), col = cc ? (getComputedStyle(cc).getPropertyValue("--c").trim() || "var(--violet)") : "var(--violet)";
     const cards = (ty ? ty.pk : []).map(k=>{ const D = K.PKD[k.id] || {}, b = D.badge, per = PRICE[k.id] && UNITS[k.id] ? fmt(PRICE[k.id] / UNITS[k.id]) : "";
-      return '<article class="pk2-card' + (b && b[0].indexOf("Most") === 0 ? ' feat' : '') + '" data-pkid="' + k.id + '" id="pk2c-' + k.id + '">' + (b ? '<span class="pk2-badge' + (b[0].indexOf("Lowest") === 0 ? ' lo' : '') + '">' + esc(b[l]) + '</span>' : '') +
-        '<h4 dir="auto">' + esc(k.t) + '</h4>' + (D.tag ? '<p class="pk2-tag">' + esc(D.tag[l]) + '</p>' : '') + '<p class="pk2-pr" dir="ltr">' + esc(k.p || "") + '</p>' + (per ? '<p class="pk2-unit">' + (l ? per + ' جنيه ' + UNIT[cur][1] : 'EGP ' + per + ' ' + UNIT[cur][0]) + '</p>' : '') + '<hr>' +
+      return '<article class="pk2-card' + (b && b[0].indexOf("Most") === 0 ? ' feat' : '') + '" data-pkid="' + k.id + '" id="pk2c-' + k.id + '">' + '<div class="pk2-hn"><h4 dir="auto">' + esc(k.t) + '</h4>' + (b ? '<span class="pk2-bd' + (b[0].indexOf("Lowest") === 0 ? ' lo' : '') + '">' + esc(b[l]) + '</span>' : '') + '</div>' + (D.tag ? '<p class="pk2-tag">' + esc(D.tag[l]) + '</p>' : '') + '<p class="pk2-pr" dir="ltr">' + esc(k.p || "") + '</p>' + (per ? '<p class="pk2-unit">' + (l ? per + ' جنيه ' + UNIT[cur][1] : 'EGP ' + per + ' ' + UNIT[cur][0]) + '</p>' : '') + '<hr>' +
         (D.inc ? '<ul>' + D.inc.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul>' : '') + (D.use ? '<p class="pk2-use"><b>' + esc(K.LB.use[l]) + '</b>' + esc(D.use[l]) + '</p>' : '') +
         (onPr && window.__pr2c ? window.__pr2c(cur, k.id, l) : '') + '<div class="pk2-go"><a href="#' + (l ? 'ar-' : '') + 'book" data-route="book" data-pk2="' + k.id + '">' + (l ? 'ابدأ بـ ' : 'Start with ') + esc(k.t) + ' <span aria-hidden="true">' + (l ? '←' : '→') + '</span></a></div></article>'; }).join("");
     box.style.setProperty("--c", col); if(bar) bar.style.setProperty("--c", col);
@@ -12095,4 +12111,12 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   let spy = 0; addEventListener("scroll", ()=>{ if(spy) return; spy = requestAnimationFrame(()=>{ spy = 0; const bs = document.querySelectorAll("#pk2bar [data-jump]"); if(!bs.length || row() || !document.querySelector("#pk2bar .pk2-sub") || getComputedStyle(document.querySelector("#pk2bar .pk2-sub")).display === "none") return; const lim = barBottom() + 40; let on = bs[0];
     bs.forEach(b=>{ const c = document.getElementById("pk2c-" + b.dataset.jump); if(c && c.getBoundingClientRect().top <= lim) on = b; }); bs.forEach(b=>b.toggleAttribute("aria-current", b === on)); }); }, {passive: true});
   addEventListener("ogb:route", ()=>setTimeout(build, 60)); matchMedia("(min-width:901px)").addEventListener("change", ()=>build()); setTimeout(build, 30); setTimeout(build, 600); })();
+</script>
+<script>/* Pricing cards: same row heights across the cards (name, list, when to use), so prices, add-ons and buttons line up */
+(function(){ let root = null, lw = 0, q = 0;
+  const eq = ()=>{ q = 0; const cs = root ? [...root.querySelectorAll("#pk2 .pk2-cards > .pk2-card:not(.pk2-sc)")] : []; if(!cs.length || !cs[0].offsetParent) return;
+    [".pk2-hn", ":scope > .pk2-tag", ":scope > ul", ":scope > .pk2-use"].forEach(sel=>{ const el = cs.map(c=>c.querySelector(sel)).filter(Boolean); el.forEach(x=>x.style.minHeight = "");
+      const hs = el.map(x=>x.getBoundingClientRect().height), h = Math.max(...hs); if(el.length === cs.length && h - Math.min(...hs) > .5) el.forEach(x=>{ x.style.boxSizing = "border-box"; x.style.minHeight = Math.ceil(h) + "px"; }); }); };
+  const ask = ()=>{ if(!q) q = requestAnimationFrame(eq); };
+  root = document.getElementById("offer"); if(!root) return; new MutationObserver(ask).observe(root, {childList:true, subtree:true}); new ResizeObserver(e=>{ const w = Math.round(e[0].contentRect.width); if(w !== lw){ lw = w; ask(); } }).observe(root); document.fonts && document.fonts.ready.then(ask); ask(); })();
 </script>
