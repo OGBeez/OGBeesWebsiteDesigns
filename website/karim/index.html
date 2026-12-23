@@ -6988,6 +6988,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 .au8 .au-wc{min-height:clamp(220px,40vh,420px)}
 .au8 .au-ag,.au8 .au-done{justify-content:center}
 .au8 .au-done{display:flex;flex-direction:column;align-items:flex-start}
+#au-form .au-info [type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 /* phones: the brand and agency cards sit next to each other */
 @media (max-width:600px){
  html.au-via-meet body #au-form .au-who-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -7045,7 +7046,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.next":"التالي",
 "au.finish":"إنهاء",
 "au.over":"ابدأ من جديد",
-"au.qn":"سؤال {n} من {t}","au.skip":"تخطي","au.pick":"اختر موعد الاجتماع","au.c.ag":"ملخص الوكالة","au.c.agsub":"{x} علامات لعملائكم","au.i.t":"الخطوة الأخيرة: مع من نتحدث؟","au.i.h":"لنرسل إجاباتك ونستعد للمكالمة.","au.i.fn":"الاسم الأول","au.i.ln":"اسم العائلة","au.i.co":"رابط موقع النشاط التجاري","au.i.ag":"رابط موقع الوكالة","au.i.em":"البريد الإلكتروني للعمل","au.i.ph":"الهاتف / واتساب","au.i.go":"متابعة","au.done.n":"✓ أجبت عن {n} من {t}",
+"au.qn":"سؤال {n} من {t}","au.skip":"تخطي","au.pick":"اختر موعد الاجتماع","au.c.ag":"ملخص الوكالة","au.c.agsub":"{x} علامات لعملائكم","au.i.t":"الخطوة الأخيرة: مع من نتحدث؟","au.i.h":"لنرسل إجاباتك ونستعد للمكالمة.","au.i.fn":"الاسم الأول","au.i.ln":"اسم العائلة","au.i.co":"رابط موقع النشاط التجاري","au.i.ag":"رابط موقع الوكالة","au.i.em":"البريد الإلكتروني للعمل","au.i.ph":"الهاتف / واتساب","au.i.go":"احجز اجتماع","au.done.n":"✓ أجبت عن {n} من {t}",
 "au.prog":"أجبت عن {n} من {t}",
 "au.prog.all":"تمت الإجابة عن كل الأسئلة",
 "au.c.head":"OGB · إجاباتك",
@@ -7146,7 +7147,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     "au.ag.t":"Agencies get their own plan.","au.ag.p":"You probably manage many brands, so these questions don't fit. Book a call instead — we'll go through your brands together and show you our agency deals and special packages.",
     "au.ag.chip":"Agency packages","au.book":"Request a call","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next","au.finish":"Finish","au.over":"Start over",
     "au.qn":"Question {n} of {t}","au.prog":"{n} of {t} answered","au.skip":"Skip","au.pick":"Pick a meeting time","au.c.ag":"Agency brief","au.c.agsub":"{x} client brands",
-    "au.i.t":"Last step: who should we talk to?","au.i.h":"So we can send your answers and prepare for the call.","au.i.fn":"First name","au.i.ln":"Last name","au.i.co":"Business website link","au.i.ag":"Agency website link","au.i.em":"Business email","au.i.ph":"Phone / WhatsApp","au.i.go":"Continue",
+    "au.i.t":"Last step: who should we talk to?","au.i.h":"So we can send your answers and prepare for the call.","au.i.fn":"First name","au.i.ln":"Last name","au.i.co":"Business website link","au.i.ag":"Agency website link","au.i.em":"Business email","au.i.ph":"Phone / WhatsApp","au.i.go":"Book a meeting",
     "au.done.n":"✓ {n} of {t} answered","au.prog.all":"All answered",
     "au.c.head":"OGB · Your answers","au.c.logo":"Logo","au.c.draft":"Drafting…","au.c.ready":"Ready for your call",
     "au.c.empty.t":"Your campaign","au.c.empty.s":"Answer the questions to fill this in","au.c.title":"{x} campaign","au.c.chip":"Draft","au.c.tbd":"Type TBD","au.c.edit":"Edit: {x}",
@@ -7185,7 +7186,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     const brandSteps = screen==="q" || screen==="info" || screen==="done";
     form.classList.toggle("au-who-s", screen==="who"); intro.hidden = screen !== "q";
     /* questions use the full width, like the Bee quiz; the answers card comes back on the last steps */
-    prog.hidden = !brandSteps; side.hidden = !brandSteps || screen==="q"; form.classList.toggle("au8-solo", !brandSteps || screen==="q"); form.classList.toggle("au8-qs", screen==="q");
+    prog.hidden = !brandSteps; side.hidden = true; form.classList.add("au8-solo"); form.classList.toggle("au8-qs", screen==="q");
     $(".au8-eb").textContent = t("au.title"); $(".au8-x").setAttribute("aria-label", L() ? "خروج" : "Exit");
     if(brandSteps){ renderProg(); renderCard(); }
     stage.innerHTML = screen==="who" ? whoHTML() : screen==="info" ? infoHTML() : screen==="done" ? doneHTML() : qHTML();
@@ -7241,7 +7242,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     const ag = who==="agency", f = (k, lab, type, ac, req)=> `<div class="ct-f"><label for="au-i-${k}">${esc(t(lab))}<i class="au-rq" aria-hidden="true">*</i></label><input id="au-i-${k}" name="${k}" type="${type}" autocomplete="${ac}"${type==="email"||type==="tel"||type==="url" ? ' dir="ltr"' : ""} value="${esc(I[k]||"")}" required aria-describedby="au-e-${k}"><p class="ct-err" id="au-e-${k}" role="alert" hidden></p></div>`;
     return `<form class="au-panel au-info" novalidate><span class="au-step">${esc(t(ag ? "au.agency" : "au.brand"))}</span><h2 class="au-q" style="margin-top:14px">${esc(t("au.i.t"))}</h2><p class="au-hint">${esc(t("au.i.h"))}</p>
       <div class="au-ig">${f("fname","au.i.fn","text","given-name")}${f("lname","au.i.ln","text","family-name")}${f("company", ag ? "au.i.ag" : "au.i.co","url","url")}${f("email","au.i.em","email","email")}${f("phone","au.i.ph","tel","tel")}</div>
-      <div class="au8-foot"><button type="button" class="au-link" data-act="back">${esc(t("au.prevl"))}</button><span class="au-fx"><button type="submit" class="bt bt-md bt-pri"${infoOK(I) ? "" : " disabled"}>${esc(t("au.i.go"))}</button></span></div></form>`;
+      <div class="au8-foot"><button type="button" class="au-link" data-act="back">${esc(t("au.prevl"))}</button><span class="au-fx"><button type="submit" class="bt bt-md bt-pri"${infoOK(I) ? "" : " disabled"}><svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(t("au.i.go"))}</button></span></div></form>`;
   }
   /* last step: every detail is needed before Continue works */
   const INFO = {fname:v=>v.length>1, lname:v=>v.length>1, company:v=>/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(v), email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), phone:v=>/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g,"").length>=8};
@@ -7302,7 +7303,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   });
   /* switching brand <-> agency starts a fresh set of answers (the questions differ) */
   function setWho(w){ if(w!==who){ A = {}; } who = w; }
-  V.addEventListener("submit", e=>{ if(!e.target.closest(".au-info")) return; e.preventDefault(); saveInfo(); if(!infoOK(I)){ const bad = [...e.target.querySelectorAll("input")].filter(i=>!infoVal(i)); bad.forEach(i=>infoErr(i, true)); if(bad[0]) bad[0].focus(); return; } screen = "done"; render(); keepInView(); });
+  V.addEventListener("submit", e=>{ if(!e.target.closest(".au-info")) return; e.preventDefault(); saveInfo(); if(!infoOK(I)){ const bad = [...e.target.querySelectorAll("input")].filter(i=>!infoVal(i)); bad.forEach(i=>infoErr(i, true)); if(bad[0]) bad[0].focus(); return; } toBook(who); });
   const st0 = V.querySelector("#au-start"); if(st0) st0.addEventListener("click", e=>{ e.preventDefault(); setMode("form"); });
   /* "Who are you?" cards on other pages (data-au-who) open the form straight on that choice */
   document.addEventListener("click", e=>{ const w = e.target.closest("a[data-au-who]"); if(w) window.__auWho = w.getAttribute("data-au-who"); }, true);
@@ -7605,7 +7606,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
     <div class="bk-s1">
       <div class="bk-rs" hidden></div><div class="bk-who" hidden></div>
       <div class="bk-s1g">
-        <div class="bk-types"><div class="bk-sx"></div><p class="bk-lbl" data-t="bk.mt">Meeting type</p><div class="bk-tl"></div></div>
+        <div class="bk-types"><div class="bk-sx"></div><div class="bk-tl" hidden></div></div>
         <div class="bk-calbox"></div>
       </div>
     </div>
@@ -7889,7 +7890,7 @@ const VN = {starter:["3 videos","3 فيديوهات"], growth:["6 videos","6 ف�
     const box = $(".bk-calbox");
     if(firstFree(st.type)==null){
       box.style.display = "contents";
-      const other = TYPES.find(ty=>ty.id!==st.type && firstFree(ty.id)!=null);
+      const other = null;
       const nm = tName(st.type);
       box.innerHTML = `<div class="bk-full"><span class="bk-ok-ic x" style="margin:0">${CK.replace('d="M5 12.5l4.5 4.5L19 7.5"','d="M4 8h16M4 8v11h16V8M8 4v4M16 4v4M9 14h6"')}</span><p>${esc(t("bk.full",{t:nm}))}</p>
         <div class="bk-acts"><a class="bt bt-md bt-pri" href="mailto:hello@ogbees.com?subject=${encodeURIComponent(t("bk.subj",{t:nm}))}">${esc(t("bk.email"))}</a>${other ? `<button type="button" class="bt bt-md bt-sec" data-type="${other.id}">${esc(t("bk.try",{t:tName(other.id)}))}</button>` : ""}</div></div>`;
@@ -7929,8 +7930,7 @@ const VN = {starter:["3 videos","3 فيديوهات"], growth:["6 videos","6 ف�
       <li>${ic(1)}${esc(tx(1))}</li>
       <li class="${st.slot!=null?"on":""}"><svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(st.slot!=null ? fDT(st.day, st.slot) : (st.day!=null ? fDay(st.day) + " · " + t("bk.pick") : t("bk.sel")))}</li>
       <li>${ic(3)}${esc(tx(3))}</li></ul>
-      <p>${esc(t("bk."+st.type+".d"))}</p>
-      ${fa ? `<details class="bk-sfa"><summary><b>${CK.replace("<svg","<svg class=\"bk-ic\"")}${esc(t("bk.fa.on"))}</b><i aria-hidden="true"></i></summary><div class="bk-sfg">${faItems()}</div><span><button type="button" class="bk-link" data-act="edit">${esc(t("bk.fa.edit"))}</button></span></details>` : ""}`;
+      <p>${esc(t("bk."+st.type+".d"))}</p>`;
   }
   function renderS2(){
     $(".bk-sum").hidden = st.slot==null;
