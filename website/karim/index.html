@@ -3273,6 +3273,8 @@ html[dir="rtl"] #pk2 .pk2-scn{translate:50% -50%}
 html[lang="ar"] .bk-tpk .bk-pk b{unicode-bidi:plaintext;text-align:right}
 .hc-p>span{font-size:22px}
 [data-view="book"] .bk-pk .bk-vn{font:700 var(--fs-p5)/1.35 var(--f-body);opacity:1}
+/* phones and tablets: the form and the "Or book a meeting" card fill the width */
+@media (max-width:900px){html body [data-view="book"] .bk2-grid{align-items:stretch}html body [data-view="book"] .bk2-main,html body [data-view="book"] .bk2-grid .fl-alt{width:100%;min-width:0;box-sizing:border-box}}
 /* phones: the packages open under the chosen campaign, joined to it */
 @media (max-width:600px){
  html body [data-view="book"] .bk-cr.bk-tpk.bk-drop{position:relative;grid-template-columns:minmax(0,1fr);gap:8px;margin:-2px 0 4px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--sc) 14%,#fff)}
