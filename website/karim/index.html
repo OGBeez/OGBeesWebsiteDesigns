@@ -3077,27 +3077,28 @@ html.pk2-on #offer.of-short #pk2bar,html.pk2-on #offer.of-short #pk2bar2{display
 html.pk2-on #offer.of-short .svc-wrap::after{display:none}
 html.pk2-on #offer.of-short .svc-wrap{padding-bottom:clamp(8px,2vw,32px)}
 #offer.of-short #pk2{margin-top:clamp(20px,2.6vw,40px)}
-#pk2 .pk2-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);width:100%;max-width:1260px;margin-inline:auto}
+.pk2-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);width:100%;max-width:1260px;margin-inline:auto}#pr-ways .pk2-ways{max-width:1320px}
 @media (max-width:900px){#offer.of-short #pk2 .pk2-cards{padding-bottom:4px!important;margin-bottom:0!important}}
-.wy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;padding:26px 28px;border-radius:26px;text-align:start}
+.wy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:26px 24px;border-radius:26px;text-align:start}
 .wy-m{background:#fff;box-shadow:0 0 0 1px rgba(15,26,25,.06),0 18px 34px -20px rgba(15,26,25,.22)}
 .wy-r{background:color-mix(in srgb,var(--violet) 9%,#fff)}
 .wy-av{display:flex}
 .wy-av .ph{position:static;display:block;flex:none;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 3px #fff}
-html body #pk2 .wy-av i.ph.fd1,html body #pk2 .wy-av i.ph.fd2{background-size:210% auto!important;background-position:50% 14%!important}
-html body #pk2 .wy-av i.ph.fd1{background-position:54% 14%!important}
+html body main .wy .wy-av i.ph.fd1.fd1,html body main .wy .wy-av i.ph.fd2.fd2{background-size:210% auto!important;background-position:50% 14%!important}
+html body main .wy .wy-av i.ph.fd1.fd1{background-position:54% 14%!important}
 .wy-av .ph+.ph{margin-inline-start:-14px}
 .wy-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--violet) 18%,#fff)}
 .wy-ic svg{width:24px;height:24px;fill:none;stroke:var(--violet);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .wy-tx h5{text-wrap:balance;margin:0 0 5px;font:700 var(--fs-p3)/1.25 var(--f-body);letter-spacing:-.01em;color:var(--ink)}
 .wy-tx p{margin:0;font:400 var(--fs-p5)/1.5 var(--f-body);color:var(--muted)}
-.wy-b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;box-sizing:border-box;padding:12px 20px;border-radius:999px;font:700 var(--fs-p5)/1.2 var(--f-body);text-align:center;text-decoration:none!important;white-space:nowrap;transition:background .2s,color .2s}
+.wy-b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;box-sizing:border-box;padding:12px 17px;border-radius:999px;font:700 var(--fs-p5)/1.2 var(--f-body);text-align:center;text-decoration:none!important;white-space:nowrap;transition:background .2s,color .2s}
 .wy-m .wy-b{background:var(--violet);color:#fff!important}
 .wy-r .wy-b{background:#fff;color:var(--violet)!important}
 .wy-b:hover,.wy-b:focus-visible{background:var(--ink)!important;color:#fff!important}
 .wy-a{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html[dir="rtl"] .wy-a,html[dir="rtl"] .wy-ic svg{scale:-1 1}
-@media (max-width:1180px){.wy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;gap:14px;padding:22px}.wy-b{width:100%}.wy-av .ph{width:52px;height:52px}}
+@media (min-width:701px){.wy-tx h5{white-space:nowrap}}@media (min-width:1381px){html[lang="ar"] .wy-tx h5{font-size:var(--fs-p4)}}
+@media (max-width:1380px){.wy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;gap:14px;padding:22px}.wy-b{width:100%}.wy-av .ph{width:52px;height:52px}}
 @media (max-width:700px){.wy{gap:12px;padding:16px 14px;border-radius:20px}.wy-av .ph{width:44px;height:44px}.wy-ic{width:44px;height:44px;border-radius:14px}.wy-tx h5{font-size:var(--fs-p4)}.wy-b{padding:10px 8px;white-space:normal}.wy-a{display:none}}
 #pk2 .pk2-sc{--c:color-mix(in srgb,var(--sc) 55%,var(--violet-deep));background:color-mix(in srgb,var(--sc) 6%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 16%,rgba(15,26,25,.06))}
 #pk2 .pk2-sc .pk2-unit{margin-top:18px;color:var(--muted);font-weight:500}
@@ -10858,7 +10859,7 @@ document.addEventListener("click", function(e){ var a = e.target.closest && e.ta
 <section class="sec svc pr-hd" id="pr-top"><div class="sec-h svc-title"><p class="svc-eb" data-t="pr.eb">Pricing</p><h1 class="mix svc-h" data-th="pr.h"><b>Pick your</b> <i>campaign</i></h1><p class="pr-sub" data-t="pr.sub">Every campaign, package and add-on, with full prices. No payment to start: we send your quote first.</p></div></section>
 <div id="pr-slot"></div>
 <section class="pr-asr"><div class="cpl-in"><div class="asr2"><div class="asr2-c rv" style="--bg:var(--guppie);--rt:-1.6deg"><span class="asr2-e" aria-hidden="true">💳</span><h3 data-t="asr.1.h">No payment to start</h3><p data-t="asr.1.p">Sending a request or booking a call is free. You only pay a deposit after you approve the quote.</p></div><div class="asr2-c rv" style="--bg:var(--chartreuse);--rt:1.2deg"><span class="asr2-e" aria-hidden="true">💸</span><h3 data-t="asr.2.h">Full refund before we shoot</h3><p data-t="asr.2.p">Don’t love the concepts we pitch? You get a full refund before we shoot.</p></div><div class="asr2-c rv" style="--bg:var(--lilac);--rt:-1deg"><span class="asr2-e" aria-hidden="true">🤝</span><h3 data-t="asr.3.h">You approve every creator</h3><p data-t="asr.3.p">We shortlist creators who fit your goal and audience, and nobody films until you approve them.</p></div></div></div></section>
-<section class="pr-nf"><div class="pr-nf-in rv"><div><h2 data-t="pr.nf.h">Not sure which campaign fits?</h2><p data-t="pr.nf.p">Take the free audit and we’ll recommend the campaign that fits your goal.</p></div><a class="bt bt-md bt-pri" href="#audit" data-route="audit" data-t="pr.nf.b">Start the free audit</a></div></section>
+<section class="pr-nf"><div id="pr-ways"></div></section>
 </div>
 <div class="view" data-view="soon" hidden>
   <section class="wrap soon">
@@ -11932,7 +11933,13 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
   const SHORT = {inf: ["Micro", "مايكرو"], ugc: ["UGC", "UGC"], act: ["Activation", "أكتيفيشن"], add: ["Add-ons", "إضافات"]};
   const isAdd = ()=>{ const p2 = document.getElementById("ofP2"); return !!(p2 && p2.classList.contains("on")); };
   const fmt = n=>Math.round(n).toLocaleString("en-US");
-  function build(){ const B = window.__bkInfo, K = window.__ofPK, p1 = document.getElementById("ofP1"); if(!B || !K || !p1) return; const T = B.types(), l = L();
+  /* two cards: book a call / send a request (under the campaign cards, and at the end of Pricing) */
+  const WA = '<svg class="wy-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+  const ways = l=>'<div class="pk2-ways">' + '<div class="wy wy-m"><span class="wy-av" aria-hidden="true"><i class="ph fd1"></i><i class="ph fd2"></i></span><div class="wy-tx"><h5>' + (l ? 'مش متأكد أنهي حملة تناسبك؟' : 'Not sure which campaign fits?') + '</h5><p>' + (l ? 'فريقنا هيوضحلك في 30 دقيقة إيه الأنسب لبراندك وهيتكلف كام.' : 'Our team will show you in 30 minutes what fits your brand and what it costs.') + '</p></div>' +
+          '<a class="wy-b" href="#' + (l ? 'ar-' : '') + 'audit" data-route="audit" data-au-who="ask" data-flow="meet">' + (l ? 'احجز مكالمة 30 دقيقة' : 'Book a 30-min call') + WA + '</a></div>' +
+          '<div class="wy wy-r"><span class="wy-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span><div class="wy-tx"><h5>' + (l ? 'عارف أنهي حملة إنت عايزها؟' : 'Already know what you want?') + '</h5><p>' + (l ? 'اختار باقة وابعت بياناتك، وعرض السعر يوصلك على واتساب نفس اليوم.' : 'Pick a package, send your details, and get your quote on WhatsApp the same day.') + '</p></div>' +
+          '<a class="wy-b" href="#' + (l ? 'ar-' : '') + 'book" data-route="book" data-flow="req">' + (l ? 'ابعت طلب' : 'Send a request') + WA + '</a></div>' + '</div>';
+  function build(){ const pw = document.getElementById("pr-ways"); if(pw) pw.innerHTML = ways(L()); const B = window.__bkInfo, K = window.__ofPK, p1 = document.getElementById("ofP1"); if(!B || !K || !p1) return; const T = B.types(), l = L();
     let box = document.getElementById("pk2"); if(!box){ box = document.createElement("div"); box.className = "pk2"; box.id = "pk2"; p1.prepend(box); }
     let bar = document.getElementById("pk2bar"), ofr = document.getElementById("ofr"); if(!bar && ofr){ bar = document.createElement("div"); bar.className = "pk2-bar"; bar.id = "pk2bar"; ofr.parentNode.insertBefore(bar, ofr); }
     if(bar && ofr && bar.nextElementSibling !== ofr) ofr.before(bar);
@@ -11941,17 +11948,13 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     const cardOf = g=>document.querySelector('#offer #ofP1 article.of-c[data-g="' + g + '"]');
     document.getElementById("offer").classList.toggle("of-short", short);
     /* Home and Our Work: one calm card per campaign; "Learn more" opens that campaign on the Pricing page */
-    if(short){ const WA = '<svg class="wy-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>', SC = {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}, ST = {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}; if(bar) bar.innerHTML = ""; const f0 = document.getElementById("pk2bar2"); if(f0) f0.innerHTML = "";
+    if(short){ const SC = {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}, ST = {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}; if(bar) bar.innerHTML = ""; const f0 = document.getElementById("pk2bar2"); if(f0) f0.innerHTML = "";
       const r0 = box.querySelector(".pk2-cards"), x0 = r0 && box.dataset.ty === "short" ? r0.scrollLeft : 0; box.dataset.ty = "short";
       box.innerHTML = '<div class="pk2-cards" style="--n:3">' + ORDER.filter(g=>cardOf(g)).map(g=>{ const c = cardOf(g), h = c.querySelector(".of-top h3"), t = c.querySelector(".of-top p"), y = T.find(t=>t.id === TYPE[g]), ps = (y ? y.pk : []).map(k=>PRICE[k.id]).filter(Boolean), min = ps.length ? fmt(Math.min(...ps)) : "", nm = h ? h.textContent.trim() : g;
         return '<article class="pk2-card pk2-sc" style="--sc:' + SC[g] + '">' + (g === "ugc" ? '<span class="pk2-badge lo">' + (l ? "الأكتر اختيارًا" : "Most selected") + '</span>' : '') + (c.querySelector(".svc-new") ? '<span class="pk2-scn">' + (l ? "جديد" : "New") + '</span>' : '') + '<h4>' + esc(nm) + '</h4><p class="pk2-st"><b dir="ltr">' + ST[g][0] + '</b> <span>' + esc(ST[g][1 + l]) + '</span></p><p class="pk2-tag">' + esc(t ? t.textContent.trim() : "") + '</p>' +
           (min ? '<p class="pk2-unit">' + (l ? 'تبدأ من' : 'Starts from') + '</p><p class="pk2-pr">' + (l ? '<bdi>' + min + '</bdi> <small>جنيه</small>' : 'EGP ' + min) + '</p>' : '') + '<hr><ul>' + INTRO[g].ben.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul>' +
           '<div class="pk2-go"><a href="#' + (l ? 'ar-' : '') + 'pricing" data-route="pricing" data-prg="' + g + '" aria-label="' + (l ? 'اعرف أكتر: ' : 'Learn more: ') + esc(nm) + '">' + (l ? 'اعرف أكتر' : 'Learn more') + ' <span aria-hidden="true">' + (l ? '←' : '→') + '</span></a></div></article>'; }).join("") + '</div>' +
-        '<div class="pk2-ways">' +
-          '<div class="wy wy-m"><span class="wy-av" aria-hidden="true"><i class="ph fd1"></i><i class="ph fd2"></i></span><div class="wy-tx"><h5>' + (l ? 'مش متأكد أنهي حملة تناسبك؟' : 'Not sure which campaign fits?') + '</h5><p>' + (l ? 'فريقنا هيوضحلك في 30 دقيقة إيه الأنسب لبراندك وهيتكلف كام.' : 'Our team will show you in 30 minutes what fits your brand and what it costs.') + '</p></div>' +
-          '<a class="wy-b" href="#' + (l ? 'ar-' : '') + 'audit" data-route="audit" data-au-who="ask" data-flow="meet">' + (l ? 'احجز مكالمة 30 دقيقة' : 'Book a 30-min call') + WA + '</a></div>' +
-          '<div class="wy wy-r"><span class="wy-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span><div class="wy-tx"><h5>' + (l ? 'عارف أنهي حملة إنت عايزها؟' : 'Already know what you want?') + '</h5><p>' + (l ? 'اختار باقة وابعت بياناتك، وعرض السعر يوصلك على واتساب نفس اليوم.' : 'Pick a package, send your details, and get your quote on WhatsApp the same day.') + '</p></div>' +
-          '<a class="wy-b" href="#' + (l ? 'ar-' : '') + 'book" data-route="book" data-flow="req">' + (l ? 'ابعت طلب' : 'Send a request') + WA + '</a></div>' + '</div>';
+        ways(l);
       if(x0) box.querySelector(".pk2-cards").scrollLeft = x0; return; }
     const tabs = ORDER.filter(g=>cardOf(g)).map(g=>{ const c = cardOf(g), h = c.querySelector(".of-top h3"), t = c.querySelector(".of-top p"), col = getComputedStyle(c).getPropertyValue("--c").trim() || "var(--violet)";
       return '<button type="button" role="tab" class="pk2-tab" id="pk2t-' + g + '" aria-controls="pk2p" aria-selected="' + (g === sel) + '" data-g="' + g + '" style="--tc:' + col + '">' + (c.querySelector(".svc-new") ? '<span class="pk2-new">' + (l ? "جديد" : "New") + '</span>' : '') + '<b>' + esc(h ? h.textContent.trim() : g) + '</b><em class="pk2-short">' + esc(SHORT[g][l]) + '</em><span>' + esc(t ? t.textContent.trim() : "") + '</span></button>'; }).join("") + (onPr ? '' : '<button type="button" role="tab" class="pk2-tab" id="pk2t-add" aria-controls="ofP2" aria-selected="' + (sel === "add") + '" data-g="add" style="--tc:var(--violet-deep)"><b>' + (l ? "الإضافات" : "Add-ons") + '</b><em class="pk2-short">' + SHORT.add[l] + '</em><span></span></button>');
