@@ -3144,12 +3144,16 @@ html:not([lang="ar"]) .hdr .hdr-r .cta,html:not([lang="ar"]) .fm-cta,html:not([l
 .hd-fl .fl-opt{white-space:normal}
 /* hero menus: Let's start in the same colours as I'm a creator; I'm a creator is a low, compact row */
 .hd-fl .fl-opt:not(:hover):not(:focus-visible){background:var(--chart)}.hd-fl .fl-opt+.fl-opt:not(:hover):not(:focus-visible){background:var(--sea)}
-@media (min-width:761px){.hv3 .hd-bmdd .hd-fl{width:580px;grid-template-columns:1fr 1fr}
- .hv3 .hd-fl .fl-opt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 10px;align-items:center;min-height:0;padding:14px 16px}
- .hv3 .hd-fl .fl-emo{width:auto;height:auto;background:none;font-size:24px}
- .hv3 .hd-fl .fl-tx{display:contents}.hv3 .hd-fl .fl-tx b{grid-area:1/2}.hv3 .hd-fl .fl-tx small{grid-area:2/1/3/-1;align-self:start;line-height:20px}
- .hv3 .hd-fl .fl-go{grid-area:3/2;justify-self:end;align-self:end}}
-@media (min-width:761px) and (max-width:900px){.hv3 .hd-bmdd .hd-fl{width:520px}}
+@media (min-width:761px){:is(.hv3,.ab-btns) .hd-bmdd .hd-fl{width:580px;grid-template-columns:1fr 1fr}
+ :is(.hv3,.ab-btns) .hd-fl .fl-opt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 10px;align-items:center;min-height:0;padding:14px 16px}
+ :is(.hv3,.ab-btns) .hd-fl .fl-emo{width:auto;height:auto;background:none;font-size:24px}
+ :is(.hv3,.ab-btns) .hd-fl .fl-tx{display:contents}:is(.hv3,.ab-btns) .hd-fl .fl-tx b{grid-area:1/2}:is(.hv3,.ab-btns) .hd-fl .fl-tx small{grid-area:2/1/3/-1;align-self:start;line-height:20px}
+ :is(.hv3,.ab-btns) .hd-fl .fl-go{grid-area:3/2;justify-self:end;align-self:end}}
+@media (min-width:761px) and (max-width:900px){:is(.hv3,.ab-btns) .hd-bmdd .hd-fl{width:520px}}
+/* About: the same Let's start button and menu as Home */
+.hd-ctas.ab-btns>.hd-bmdd{flex:0 0 auto;order:-1}
+@media (min-width:761px) and (max-width:900px){.ab-btns>.hd-bmdd{position:static}}
+.ab-btns .hd-bmdd>.hd-btn.hd-chart{--bb:var(--bt-lime);--bc:var(--bt-ink);--hb:var(--bt-ink);--hc:var(--bt-lime)}
 /* Home: "Already know what you want?" card in the calm green of the Pricing panel */
 #pk2 .wy-r{background:#d9f5e5}
 .hv3 .hd-crdd .hd-mega{width:580px;grid-template-columns:1fr 1fr;padding:8px;gap:6px;border-radius:22px}
@@ -6360,7 +6364,8 @@ html[lang="ar"] .ab-gt{font-size:clamp(var(--fs-h8),4.4vw,var(--fs-h3));line-hei
   setTimeout(build, 300); addEventListener("ogb:route", function(){ setTimeout(build, 60); }); setTimeout(step, 1800); })();</script>
   <div class="ab-w ab-ib">
     <div class="ab-btns hd-ctas">
-      <a class="hd-btn hd-chart" href="#book" data-route="book" data-t="cta.start">Start a campaign</a>
+      <div class="hd-dd hd-crdd hd-bmdd"><button type="button" class="hd-btn hd-chart" aria-expanded="false" aria-haspopup="true"><span data-t="hd.bm">Let’s start</span></button>
+        <div class="hd-menu hd-fl" role="menu"><a class="fl-opt" href="#book" data-route="book" data-flow="req" role="menuitem"><span class="fl-emo" aria-hidden="true">📝</span><span class="fl-tx"><b data-t="fl.r.t">Send a request</b><small data-t="fl.r.d">Pick a package. Quote on WhatsApp, same day.</small></span><span class="fl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="fl-opt" href="#audit" data-route="audit" data-au-who="ask" data-flow="meet" role="menuitem"><span class="fl-emo" aria-hidden="true">📅</span><span class="fl-tx"><b data-t="fl.m.t">Book a meeting</b><small data-t="fl.m.d">Not sure which fits? Talk it through first.</small></span><span class="fl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div>
       <a class="hd-btn hd-white" href="#creators" data-route="creators" id="ab-crbtn" data-t="ft.app">Download the app</a>
     </div>
     <div class="ab-hnums">
