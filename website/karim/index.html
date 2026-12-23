@@ -3122,13 +3122,17 @@ html.au-via-meet body #au-form .au8-g{flex:none}
 .svc .sec-h h1.pr-h1{margin:0;font:900 8em/.86 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-wrap:balance}
 html[lang="ar"] .svc .sec-h h1.pr-h1{font:800 5.5em/1.25 "Cairo",sans-serif;letter-spacing:0}
 @media (max-width:760px){.svc .sec-h h1.pr-h1{font-size:5.4em}html[lang="ar"] .svc .sec-h h1.pr-h1{font-size:4.4em}}
-#pr-slot #pk2 .pk2-cards{align-items:stretch}
 #pr-slot .pk2-card,#pr-slot .pk2-card.feat{box-shadow:inset 0 0 0 1.5px rgba(15,26,25,.08),0 18px 40px -30px rgba(15,26,25,.35)}
 #pr-slot .pk2-card.feat{box-shadow:inset 0 0 0 2.5px var(--c),0 18px 40px -30px rgba(15,26,25,.35)}
 #pr-slot .pk2-go{margin-top:auto}
 #pr-slot .pk2-card>ul{align-content:start}
 html[lang="ar"] #pr-slot .pk2-card .pk2-pr{text-align:right}
-.pk2-hn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:36px}
+.pk2-hn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}
+.pk2-hn h4{min-width:0}.pk2-hn .pk2-bd{flex:none}
+.pr2c-sm{container-type:inline-size;white-space:nowrap;min-height:24px}
+@container (max-width:158px){.pr2c-sm b{display:none}}
+@media (max-width:400px){.pk2-hn{gap:8px}#pr-slot .pk2-card .pk2-hn h4{font-size:22px}html[lang="ar"] #pr-slot .pk2-card .pk2-hn h4{font-size:17px}#pr-slot .pk2-bd{padding:4px 8px}}
+@media (max-width:350px){.pr2c-tg{flex-wrap:wrap;row-gap:8px}.pr2c-tg>i{margin-inline-start:auto}.pr2c-sm{order:4;flex:1 0 100%}#pr-slot .pk2-hn .pk2-bd{flex:0 1 auto;max-width:92px;padding:5px 9px;border-radius:12px;white-space:normal;text-align:center}#pr-slot .pk2-hn h4{flex:1}}
 .pk2-card .pk2-hn h4{font-size:clamp(24px,1.95vw,28px)}
 html[lang="ar"] #pr-slot .pk2-hn h4{font-size:clamp(20px,1.7vw,24px)}
 .pk2-bd{padding:5px 10px;border-radius:999px;background:var(--pink);color:#fff;font:700 var(--fs-p6)/1.2 var(--f-body);letter-spacing:0;white-space:nowrap}
