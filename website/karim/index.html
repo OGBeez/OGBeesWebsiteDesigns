@@ -3092,6 +3092,32 @@ html.au-via-meet #au-form .au8-card{height:auto!important;min-height:calc(100svh
 html.au-via-meet #au-form .au8-g{flex:1 0 auto}
 html.au-via-meet #au-form .au8-main,html.au-via-meet #au-form .au8-main>*{min-height:auto}
 html.au-via-meet #au-form .au8-ans{grid-auto-rows:auto!important}
+/* request form: add-ons as checkbox cards, 3 in a row (2 on phones) */
+.bk-al{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bk-xc{position:relative;display:grid}
+.bk-xb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:14px;border:0;border-radius:12px;background:#f3f5f5;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(15,26,25,.14);text-align:start;cursor:pointer;transition:background .2s,box-shadow .2s}
+.bk-xb:hover{box-shadow:inset 0 0 0 1.5px var(--violet)}
+.bk-xb:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.bk-xb[aria-checked="true"]{background:color-mix(in srgb,var(--violet) 7%,#fff);box-shadow:inset 0 0 0 2px var(--violet)}
+.bk-xk{box-sizing:border-box;width:22px;height:22px;margin-bottom:10px;border:2px solid rgba(15,26,25,.35);border-radius:6px;background:#fff center/16px no-repeat}
+.bk-xb[aria-checked="true"] .bk-xk{border-color:var(--violet);background-color:var(--violet);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.bk-xb b{font:700 var(--fs-p4)/1.25 var(--f-body)}
+.bk-xb span{margin-top:auto;font:400 var(--fs-p5)/1.35 var(--f-body);color:var(--muted)}
+.bk-xc>.bk-i{inset-block:12px auto;inset-inline-end:10px;translate:none;width:26px;height:26px;border-radius:50%}
+.bk-xc>.bk-i:focus-visible{outline:2px solid var(--violet)}
+.bk-xc .bk-tip,.bk-tpk>.bk-pkw:nth-child(n+2) .bk-tip{inset-inline:auto -10px;translate:0 0}
+/* packages always fill the row, 2 or 3 of them */
+html body [data-view="book"] .bk-cr.bk-tpk{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+[data-view="book"] .bk-tpk .bk-pk{align-content:start}
+@media (max-width:600px){
+ .bk-al{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bk-tpk>.bk-pkw:nth-child(3):last-child{grid-column:1/-1}
+}
+/* meeting flow: "Send a request" card across the full width */
+html.au-via-meet .fl-alt-au{width:100%;max-width:none}
+html.au-via-meet body #au-form .au8-card{min-height:0!important}
+html.au-via-meet body #au-form.au8{min-height:100svh!important}
+html.au-via-meet body #au-form .au8-g{flex:none}
 /* request form: campaign cards like Home, with a details tooltip */
 .bk-hcw{position:relative;display:grid}.bk-tc:has(.bk-hcw){margin-top:20px}
 .bk-tcard.bk-hc{align-items:flex-start;gap:0;height:100%;padding:20px 16px 16px;border-radius:18px;background:color-mix(in srgb,var(--sc) 6%,#fff);color:var(--ink);text-align:start;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 20%,rgba(15,26,25,.06))}
@@ -7817,7 +7843,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
           + `<span class="bk-i" tabindex="0" role="img" aria-label="${x ? "التفاصيل" : "Details"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p class="bk-tp">${x ? "معمول لـ" : "Designed for"}</p><p>${esc(I.who[x])}</p><p class="bk-tp">${x ? "أهم المميزات" : "Key benefits"}</p><ul>${I.ben.map(b=>`<li>${esc(b[x])}</li>`).join("")}</ul><p>⏱ ${esc(I.time[x])}</p></span></span></div>`; }).join("")}</div>`
       + (ct ? `<div class="bk-cr bk-tpk">${TYPESC.find(c=>c.id===ct).pk.map(pkChip).join("")}</div>` : "")
       + `<div class="bk-cr bk-uns">${pkChip("unsure")}</div>`;
-    $(".bk-al").innerHTML = ADD.map(x=>`<div class="bk-ar"><div class="bk-at"><b>${esc(addTxt(x,"t"))}</b><span>${esc(t("bk."+x+"p"))}</span></div><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p><b>${esc(addTxt(x,"d"))}</b></p><p>${esc(addTxt(x,"w"))}</p></span></span><button type="button" class="bk-sw" role="switch" data-add="${x}" aria-checked="${st.addons.has(x)}" aria-label="${esc(addTxt(x,"t"))}"><i></i></button></div>`).join("");
+    $(".bk-al").innerHTML = ADD.map(x=>`<div class="bk-xc"><button type="button" class="bk-xb" role="checkbox" data-add="${x}" aria-checked="${st.addons.has(x)}"><i class="bk-xk" aria-hidden="true"></i><b>${esc(addTxt(x,"t"))}</b><span>${esc(t("bk."+x+"p"))}</span></button><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p><b>${esc(addTxt(x,"d"))}</b></p><p>${esc(addTxt(x,"w"))}</p></span></span></div>`).join("");
     validate();
   }
   function errOf(n){
@@ -7873,6 +7899,14 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     if(c!=="agency"){ F("brands").value = ""; F("nbrands").value = ""; }
     render();
   }
+  /* tooltips: nudge sideways so they never leave the screen */
+  const fitTip = e=>{ const ic = e.target.closest && e.target.closest(".bk-i"), tip = ic && ic.querySelector(".bk-tip"); if(!tip) return;
+    tip.style.translate = ""; const r = tip.getBoundingClientRect(), w = document.documentElement.clientWidth, dx = r.left < 12 ? 12-r.left : r.right > w-12 ? w-12-r.right : 0;
+    if(dx){ const c = getComputedStyle(tip).translate, x = c==="none" ? "0px" : c.split(" ")[0]; tip.style.translate = `calc(${x} + ${Math.round(dx)}px) 0`; } };
+  V.addEventListener("focusin", fitTip); V.addEventListener("pointerover", fitTip);
+  /* keyboard: keep the focus on the card after the list redraws */
+  V.addEventListener("click", e=>{ const b = !e.detail && e.target.closest("[data-camp],[data-add]"); if(!b) return; const q = b.dataset.add ? `[data-add="${b.dataset.add}"]` : `[data-camp="${b.dataset.camp}"]`;
+    setTimeout(()=>{ if(document.activeElement===document.body){ const n = V.querySelector(q); if(n) n.focus({preventScroll:true}); } }); });
   V.addEventListener("click", e=>{
     const el = e.target.closest("[data-type],[data-day],[data-min],[data-client],[data-camp],[data-add],[data-act]"); if(!el || !V.contains(el)) return;
     const d = el.dataset;
