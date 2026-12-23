@@ -3066,6 +3066,27 @@ html[dir="rtl"] .fl-opt:hover .fl-go{transform:rotate(45deg)}
 .fl-alt-au{display:none;margin-inline:auto;margin-bottom:8px}
 html.au-via-meet .fl-alt-au{display:grid}
 .pk2-short,.pk2-tg,.pk2-sub{display:none}
+/* request form: campaign cards like Home, with a details tooltip */
+.bk-hcw{position:relative;display:grid}.bk-tc:has(.bk-hcw){margin-top:20px}
+.bk-tcard.bk-hc{align-items:flex-start;gap:0;height:100%;padding:20px 16px 16px;border-radius:18px;background:color-mix(in srgb,var(--sc) 6%,#fff);color:var(--ink);text-align:start;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 20%,rgba(15,26,25,.06))}
+.hc-n{font:900 26px/.95 var(--f-display);text-transform:uppercase}
+.hc-n .o-en{font-size:.7em}
+html[lang="ar"] .hc-n{font:800 var(--fs-p2)/1.25 "Cairo",sans-serif}
+.bk-hc .pk2-st{flex-wrap:wrap;gap:0 7px;margin:12px 0 10px;padding:7px 10px 6px}
+.bk-hc .pk2-st strong{flex:none;font:900 22px/1.05 var(--f-display)}
+.hc-t{margin-bottom:14px;font:400 var(--fs-p5)/1.4 var(--f-body);color:var(--muted)}
+.hc-p{display:grid;gap:3px;margin-top:auto;padding-inline-end:30px}
+.bk-tcard .hc-p small{display:block;font:500 var(--fs-p6)/1.3 var(--f-body);color:var(--muted);opacity:1}
+.hc-p>span{font:900 28px/1 var(--f-display);white-space:nowrap}
+.hc-p i{font-size:.55em;font-style:normal}
+.bk-tc:has([aria-checked="true"]) .bk-hc[aria-checked="false"]{opacity:.7}
+.bk-hcw>.bk-i{inset-block:auto 14px;inset-inline-end:12px;translate:none;width:26px;height:26px;border-radius:50%}
+.bk-hcw>.bk-i svg{width:22px;height:22px}
+.bk-hcw>.bk-i:focus-visible{outline:2px solid var(--violet)}
+.bk-hcw .bk-tip{width:280px}
+.bk-hcw:last-child .bk-tip{inset-inline:auto -10px;translate:0 0}
+.bk-hcw .pk2-badge{z-index:2;pointer-events:none}
+@media (max-width:600px){.bk-tc{gap:14px}.bk-tcard.bk-hc{flex-direction:column}.bk-hcw .bk-tip{inset-inline:auto -10px;translate:0 0;width:min(280px,76vw)}}
 /* Pricing: small labels in the normal text font (readability) */
 #pr-slot .pr2-lb,#pr-slot .pr2-eb,#pr-slot .pk2-use b,#pr-slot .pr2c-tot span{font:700 var(--fs-p4)/1.35 var(--f-body);letter-spacing:0;text-transform:none}
 #pr-slot .pr2-eb{font-size:var(--fs-p3)}
@@ -7129,6 +7150,14 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 })();</script>
 </div>
 
+<script id="campdata">/* shared by the Home cards, the Pricing page and the request form */
+(function(){const INTRO = {
+    ugc: {h: ["UGC videos", "فيديوهات UGC"], who: ["Brands that want ad-ready videos they own and run on their own pages and paid ads.", "البراندات اللي عايزة فيديوهات جاهزة للإعلانات، ملكها، تنزلها على صفحاتها وإعلاناتها الممولة."], goal: ["Build a content library you can use anywhere: Meta and TikTok ads, product pages, website, email. 100% owned, no licensing limits.", "تبني مكتبة محتوى تستخدمها في أي مكان: إعلانات ميتا وتيك توك، صفحات المنتجات، الموقع، الإيميل. ملكك 100% ومن غير حدود ترخيص."], time: ["Delivery in 14 days", "التسليم خلال 14 يوم"], ben: [["Vetted creators film your product", "صنّاع محتوى متراجعين بيصوّروا منتجك"], ["Raw files + scripted content, 100% owned by you", "الملفات الخام والمحتوى بالسكريبت، ملكك 100%"], ["Scripts researched and tailored to your audience", "سكريبتات مدروسة ومفصّلة على جمهورك"]]},
+    act: {h: ["Activation", "أكتيفيشن"], who: ["Brands launching a product, a season or a moment that needs instant buzz.", "البراندات اللي بتطلق منتج أو موسم أو لحظة محتاجة ضجة فورية."], goal: ["Get dozens of real creators posting about you in the same week, for reach you can measure.", "عشرات صنّاع المحتوى الحقيقيين بينشروا عنك في نفس الأسبوع، وانتشار تقدر تقيسه."], time: ["Timeline confirmed in your quote", "المدة بتتأكد في عرض السعر"], ben: [["Concept and slogan crafted for you", "الفكرة والسلوجان معمولين ليك"], ["Up to 100 creators posting in sync", "لحد 100 صانع محتوى بينشروا في نفس الوقت"], ["Reach and engagement report", "تقرير بالانتشار والتفاعل"]]},
+    inf: {h: ["Micro-influencers", "مايكرو إنفلونسرز"], who: ["Brands that want trusted voices with engaged, niche audiences.", "البراندات اللي عايزة أصوات موثوقة عندها جمهور متفاعل ومتخصص."], goal: ["Reach the right audience through hand-picked creators with 10k–100k followers, managed end to end.", "توصل للجمهور الصح من خلال مؤثرين مختارين بالإيد عندهم من 10 لـ 100 ألف متابع، وإحنا بنمسك كل حاجة."], time: ["Timeline confirmed in your quote", "المدة بتتأكد في عرض السعر"], ben: [["Hand-picked, high-engagement profiles", "بروفايلات مختارة بالإيد وتفاعلها عالي"], ["A Reel + a Story per influencer", "ريل + ستوري لكل مؤثر"], ["Full campaign management and report", "إدارة كاملة للحملة وتقرير"]]}
+  };
+  window.__campData = {INTRO, PRICE: {starter: 25000, growth: 46000, premium: 60000, inf10: 150000, inf20: 280000, spark: 120000, buzz: 225000, spotlight: 420000}, SC: {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}, ST: {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}};
+})();</script>
 <div class="view" data-view="book" hidden>
 <style>
 /* Book a Meeting (OGBEES-136). Prefix: bk- */
@@ -7757,7 +7786,9 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     $(".bk-go").textContent = meetSlot ? t("bk.conf2") : t("bk.go3");
     const ct = ctOf(st.camp), IC = '<span class="bk-i" tabindex="0" role="img" aria-label="'+esc(t("bk.what"))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip">';
     const pkChip = id => `<div class="bk-pkw"><button type="button" class="bk-pk" role="radio" data-camp="${id}" aria-checked="${st.camp===id}"><b>${esc(campName0(id))}</b>${pkInfo(id)}</button>${IC}${pkTip(id)}</span></span></div>`;
-    $(".bk-cg").innerHTML = `<div class="bk-tc" role="radiogroup">${TYPESC.map(c=>`<button type="button" class="bk-tcard" data-camp="${c.id}" style="--c:${c.c}" aria-checked="${ct===c.id}" role="radio"><span class="bk-tph"><i class="ph ${c.ph}"></i></span><b>${ctTitle(c.id)}</b><small>${esc(ctSub(c.id))}</small></button>`).join("")}</div>`
+    $(".bk-cg").innerHTML = `<div class="bk-tc" role="radiogroup">${TYPESC.map(c=>{ const D = window.__campData, x = L() ? 1 : 0, I = D.INTRO[c.id], S = D.ST[c.id], min = Math.min(...c.pk.map(k=>D.PRICE[k])).toLocaleString("en-US");
+        return `<div class="bk-hcw" style="--sc:${D.SC[c.id]}">${c.id==="ugc" ? `<span class="pk2-badge lo">${x ? "الأكتر اختيارًا" : "Most selected"}</span>` : ""}<button type="button" class="bk-tcard bk-hc" data-camp="${c.id}" aria-checked="${ct===c.id}" role="radio"><span class="hc-n">${ctTitle(c.id)}</span><span class="pk2-st"><strong dir="ltr">${S[0]}</strong> <span>${esc(S[1+x])}</span></span><span class="hc-t">${esc(ctSub(c.id))}</span><span class="hc-p"><small>${x ? "تبدأ من" : "Starts from"}</small><span>${x ? `<bdi>${min}</bdi> <i>جنيه</i>` : "EGP "+min}</span></span></button>`
+          + `<span class="bk-i" tabindex="0" role="img" aria-label="${x ? "التفاصيل" : "Details"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p class="bk-tp">${x ? "معمول لـ" : "Designed for"}</p><p>${esc(I.who[x])}</p><p class="bk-tp">${x ? "أهم المميزات" : "Key benefits"}</p><ul>${I.ben.map(b=>`<li>${esc(b[x])}</li>`).join("")}</ul><p>⏱ ${esc(I.time[x])}</p></span></span></div>`; }).join("")}</div>`
       + (ct ? `<div class="bk-cr bk-tpk">${TYPESC.find(c=>c.id===ct).pk.map(pkChip).join("")}</div>` : "")
       + `<div class="bk-cr bk-uns">${pkChip("unsure")}</div>`;
     $(".bk-al").innerHTML = ADD.map(x=>`<div class="bk-ar"><div class="bk-at"><b>${esc(addTxt(x,"t"))}</b><span>${esc(t("bk."+x+"p"))}</span></div><span class="bk-i" tabindex="0" role="img" aria-label="${esc(t("bk.what"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="bk-tip" role="tooltip"><p><b>${esc(addTxt(x,"d"))}</b></p><p>${esc(addTxt(x,"w"))}</p></span></span><button type="button" class="bk-sw" role="switch" data-add="${x}" aria-checked="${st.addons.has(x)}" aria-label="${esc(addTxt(x,"t"))}"><i></i></button></div>`).join("");
@@ -11919,14 +11950,10 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
 (function(){ const PK2_ON = true, HOME_SHORT = true /* false = packages, tabs and dropdowns on Home again */; if(!PK2_ON) return; document.documentElement.classList.add("pk2-on");
   const AR = ()=>document.documentElement.lang === "ar", L = ()=>AR() ? 1 : 0;
   const ORDER = ["ugc", "inf", "act"], TYPE = {inf: "inf", ugc: "ugc", act: "act"};
-  const PRICE = {starter: 25000, growth: 46000, premium: 60000, inf10: 150000, inf20: 280000, spark: 120000, buzz: 225000, spotlight: 420000};
+  const PRICE = window.__campData.PRICE;
   const UNITS = {starter: 3, growth: 6, premium: 9, inf10: 10, inf20: 20, spark: 25, buzz: 50, spotlight: 100};
   const UNIT = {ugc: ["per video", "للفيديو"], inf: ["per influencer", "للمؤثر"], act: ["per creator", "لصانع المحتوى"]};
-  const INTRO = {
-    ugc: {h: ["UGC videos", "فيديوهات UGC"], who: ["Brands that want ad-ready videos they own and run on their own pages and paid ads.", "البراندات اللي عايزة فيديوهات جاهزة للإعلانات، ملكها، تنزلها على صفحاتها وإعلاناتها الممولة."], goal: ["Build a content library you can use anywhere: Meta and TikTok ads, product pages, website, email. 100% owned, no licensing limits.", "تبني مكتبة محتوى تستخدمها في أي مكان: إعلانات ميتا وتيك توك، صفحات المنتجات، الموقع، الإيميل. ملكك 100% ومن غير حدود ترخيص."], time: ["Delivery in 14 days", "التسليم خلال 14 يوم"], ben: [["Vetted creators film your product", "صنّاع محتوى متراجعين بيصوّروا منتجك"], ["Raw files + scripted content, 100% owned by you", "الملفات الخام والمحتوى بالسكريبت، ملكك 100%"], ["Scripts researched and tailored to your audience", "سكريبتات مدروسة ومفصّلة على جمهورك"]]},
-    act: {h: ["Activation", "أكتيفيشن"], who: ["Brands launching a product, a season or a moment that needs instant buzz.", "البراندات اللي بتطلق منتج أو موسم أو لحظة محتاجة ضجة فورية."], goal: ["Get dozens of real creators posting about you in the same week, for reach you can measure.", "عشرات صنّاع المحتوى الحقيقيين بينشروا عنك في نفس الأسبوع، وانتشار تقدر تقيسه."], time: ["Timeline confirmed in your quote", "المدة بتتأكد في عرض السعر"], ben: [["Concept and slogan crafted for you", "الفكرة والسلوجان معمولين ليك"], ["Up to 100 creators posting in sync", "لحد 100 صانع محتوى بينشروا في نفس الوقت"], ["Reach and engagement report", "تقرير بالانتشار والتفاعل"]]},
-    inf: {h: ["Micro-influencers", "مايكرو إنفلونسرز"], who: ["Brands that want trusted voices with engaged, niche audiences.", "البراندات اللي عايزة أصوات موثوقة عندها جمهور متفاعل ومتخصص."], goal: ["Reach the right audience through hand-picked creators with 10k–100k followers, managed end to end.", "توصل للجمهور الصح من خلال مؤثرين مختارين بالإيد عندهم من 10 لـ 100 ألف متابع، وإحنا بنمسك كل حاجة."], time: ["Timeline confirmed in your quote", "المدة بتتأكد في عرض السعر"], ben: [["Hand-picked, high-engagement profiles", "بروفايلات مختارة بالإيد وتفاعلها عالي"], ["A Reel + a Story per influencer", "ريل + ستوري لكل مؤثر"], ["Full campaign management and report", "إدارة كاملة للحملة وتقرير"]]}
-  };
+  const INTRO = window.__campData.INTRO;
   const FLOW = [[["You send the request", "بتبعت الطلب"], ["Pick a package, fill 3 fields.", "تختار باكدج وتملا 3 خانات."], ["2 minutes", "دقيقتين"]], [["We call you", "بنكلمك"], ["We confirm the details and answer your questions.", "بنأكد التفاصيل ونرد على أسئلتك."], ["Within 4 hours", "خلال 4 ساعات"]], [["Quote + brief on WhatsApp", "عرض السعر والبريف على واتساب"], ["Full quote and a short creative brief.", "عرض سعر كامل وبريف إبداعي قصير."], ["Same day", "نفس اليوم"]], [["Sign + initial deposit", "توقيع ومقدّم"], ["Instapay or bank transfer.", "إنستاباي أو تحويل بنكي."], ["5 minutes", "5 دقايق"]], [["Delivery", "التسليم"], ["Match, shoot, edit, deliver.", "اختيار، تصوير، مونتاج، تسليم."], ["Per package", "حسب الباكدج"]]];
   const esc = t=>String(t).replace(/[&<>"]/g, c=>({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   let cur = "ugc", openAbout = false, openFlow = false;
@@ -11948,7 +11975,7 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     const cardOf = g=>document.querySelector('#offer #ofP1 article.of-c[data-g="' + g + '"]');
     document.getElementById("offer").classList.toggle("of-short", short);
     /* Home and Our Work: one calm card per campaign; "Learn more" opens that campaign on the Pricing page */
-    if(short){ const SC = {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}, ST = {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}; if(bar) bar.innerHTML = ""; const f0 = document.getElementById("pk2bar2"); if(f0) f0.innerHTML = "";
+    if(short){ const SC = window.__campData.SC, ST = window.__campData.ST; if(bar) bar.innerHTML = ""; const f0 = document.getElementById("pk2bar2"); if(f0) f0.innerHTML = "";
       const r0 = box.querySelector(".pk2-cards"), x0 = r0 && box.dataset.ty === "short" ? r0.scrollLeft : 0; box.dataset.ty = "short";
       box.innerHTML = '<div class="pk2-cards" style="--n:3">' + ORDER.filter(g=>cardOf(g)).map(g=>{ const c = cardOf(g), h = c.querySelector(".of-top h3"), t = c.querySelector(".of-top p"), y = T.find(t=>t.id === TYPE[g]), ps = (y ? y.pk : []).map(k=>PRICE[k.id]).filter(Boolean), min = ps.length ? fmt(Math.min(...ps)) : "", nm = h ? h.textContent.trim() : g;
         return '<article class="pk2-card pk2-sc" style="--sc:' + SC[g] + '">' + (g === "ugc" ? '<span class="pk2-badge lo">' + (l ? "الأكتر اختيارًا" : "Most selected") + '</span>' : '') + (c.querySelector(".svc-new") ? '<span class="pk2-scn">' + (l ? "جديد" : "New") + '</span>' : '') + '<h4>' + esc(nm) + '</h4><p class="pk2-st"><b dir="ltr">' + ST[g][0] + '</b> <span>' + esc(ST[g][1 + l]) + '</span></p><p class="pk2-tag">' + esc(t ? t.textContent.trim() : "") + '</p>' +
