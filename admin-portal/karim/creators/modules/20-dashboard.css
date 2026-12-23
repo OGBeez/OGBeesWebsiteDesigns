@@ -117,6 +117,7 @@ tr.clk:hover a.db2-sl{text-decoration:underline;text-underline-offset:3px}
 .db2-hb.r li{grid-template-columns:minmax(0,1fr) 150px 22px;gap:10px}
 .db2-hb.r .b i{background:var(--brand)}
 .db2-open{margin-top:16px;padding:12px;border-radius:12px;background:var(--head);display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:16px;color:var(--t3)}
+a.db2-open{text-decoration:none}a.db2-open:hover b{text-decoration:underline;text-underline-offset:3px}
 .db2-open b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
 .db2-open.has{background:var(--amber-soft)}.db2-open.has span{color:var(--amber)}
 .db2-tr{display:inline-flex;align-items:center;gap:10px}.db2-tr b{font-weight:600;color:var(--t1)}

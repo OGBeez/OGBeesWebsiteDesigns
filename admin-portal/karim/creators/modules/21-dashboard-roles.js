@@ -40,9 +40,8 @@ function db3Data(){
     brandsN:155,brandsAct:31,branches:149,products:157,agencies:9,admins:16,sessions:14,roles:12,delReq:6};
 }
 /* links */
-const DB3_L={camp:"#campaigns",conc:"#concepts",apps:"#concept-requests",cr:"#creators",sreq:"#status-requests",brands:"#brands",branches:"#brand-branches",products:"#brand-products",tiers:"#tier-settings"};
-const db3Toast=(txt,msg,cls)=>`<button type="button" class="${cls||"db2-vl"}" data-db3="toast" data-msg="${esc(msg)}">${txt}${I("chevron-right")}</button>`;
-const DB3_MSG={act:"Activity logs lives in its own module",adm:"Admins lives in its own module",del:"Account deletion requests lives in its own module",list:"Creator list requests lives in its own module"};
+const DB3_L={camp:"#campaigns",conc:"#concepts",apps:"#concept-requests",cr:"#creators",sreq:"#status-requests",brands:"#brands",branches:"#brand-branches",products:"#brand-products",tiers:"#tier-settings",act:"#activity-logs",adm:"#admins",del:"#deletion-requests",list:"#creator-lists",listDue:"#creator-lists-due"};
+const db3Go=(txt,href)=>db2Link(href,txt,true);
 const db3CampHref=id=>typeof OB_CAMPAIGNS!=="undefined"&&Array.isArray(OB_CAMPAIGNS)&&OB_CAMPAIGNS.some(c=>c&&c.id===id)?"#campaign-"+id+"-overview":"#campaigns";
 
 /* ---------- chart builders (tokens only, each with a text alternative) ---------- */
@@ -131,7 +130,7 @@ function db3Creators(D){
     <div class="db3-ts"><table class="db3-tt"><caption class="db2-sr">Accepted creators by tier (sample data)</caption><thead><tr><th scope="col">Tier</th><th scope="col">Accepted creators</th><th scope="col">Share of accepted</th><th scope="col">In active campaigns</th></tr></thead><tbody>${D.tiers.map(t=>{ const pc=Math.round(t[1]/tot*100); return `<tr><th scope="row"><span>${db2Medal(t[0])}Tier ${t[0]}</span></th><td>${fmt(t[1])}</td><td><span class="share"><i><u style="width:${pc}%"></u></i><b>${pc}%</b></span></td><td>${t[2]}</td></tr>`; }).join("")}</tbody></table></div>`,"cr");
   const right=db3C("Creator requests","Creator work waiting on the team",db2Link(DB3_L.cr,"View creators",true),`
     <div class="db3-st">${db3Tiles(1,[db3T("New creators in review",D.review,"Waiting for a decision",{tone:"w",...c})])}${db3Tiles(1,[db3T("Status requests",D.statusReq,"Suspend / activate requests",{href:DB3_L.sreq})])}${db3Tiles(2,[db3T("With a warning",9,"Now",c),db3T("Restricted",3,"Now",{tone:"b",...c})])}
-    <button type="button" class="db3-open" data-db3="toast" data-msg="${DB3_MSG.list}"><b>7 open creator list requests</b><span>3 due this week</span></button></div>`,"req");
+    <a class="db3-open" href="${DB3_L.list}"><b>7 open creator list requests</b><span>3 due this week</span></a></div>`,"req");
   return `<div class="db3-g cr">${left}${right}</div>`;
 }
 function db3Brands(D){
@@ -139,17 +138,17 @@ function db3Brands(D){
   return db3C("Brands &amp; catalog","Brands, branches and products",db2Link(DB3_L.brands,"View brands",true),db3Tiles("2 br",[db3T("Total brands",D.brandsN,"All accounts",b),db3T("Active brands",D.brandsAct,"With a running campaign",b),db3T("New brands",D.brands.nw,D.p.noun,{clock:1,...b}),db3T("Agencies",D.agencies,"Now",b),db3T("Returning brands",27,"2+ campaigns",b),db3T("Branches",D.branches,"For branch-visit concepts",{href:DB3_L.branches}),db3T("Products",D.products,"For product concepts",{href:DB3_L.products})]),"br");
 }
 function db3Team(D){
-  const a={toast:DB3_MSG.adm}, R=[["Admin",2],["Account Manager",8],["Campaign manager",2],["Finance",2]];
-  return db3C("Team &amp; access","Admin portal users, roles and sessions",db3Toast("View admins",DB3_MSG.adm),`<div class="db3-st">${db3Tiles(2,[db3T("Admins",D.admins,"Portal users",a),db3T("Active sessions",D.sessions,"App & portal sessions")])}${db3Tiles(2,[db3T("Roles",D.roles,"Built in Roles",{toast:"Roles & permissions lives in its own module"}),db3T("Countries",1,"Supported regions")])}</div>
+  const a={href:DB3_L.adm}, R=[["Admin",2],["Account Manager",8],["Campaign manager",2],["Finance",2]];
+  return db3C("Team &amp; access","Admin portal users, roles and sessions",db3Go("View admins",DB3_L.adm),`<div class="db3-st">${db3Tiles(2,[db3T("Admins",D.admins,"Portal users",a),db3T("Active sessions",D.sessions,"App & portal sessions")])}${db3Tiles(2,[db3T("Roles",D.roles,"Built in Roles",{toast:"Roles & permissions lives in its own module"}),db3T("Countries",1,"Supported regions")])}</div>
     <div class="db3-hr"></div><h3 class="db3-h3 in">Users per role</h3>
     <ul class="db3-ur">${R.map(r=>`<li><span>${r[0]}</span><i><u style="width:${(r[1]/30*100).toFixed(1)}%"></u></i><b>${r[1]}</b></li>`).join("")}</ul>`,"team");
 }
 function db3Deletion(D){
-  const m={toast:DB3_MSG.del};
-  return db3C("Account deletion requests","Why creators leave (from the live dashboard)",db3Toast("View requests",DB3_MSG.del),`${db3Tiles(2,[db3T("Requests",D.delReq,"All time",m),db3T("Waiting to be processed",0,"Now",m)])}
+  const m={href:DB3_L.del};
+  return db3C("Account deletion requests","Why creators leave (from the live dashboard)",db3Go("View requests",DB3_L.del),`${db3Tiles(2,[db3T("Requests",D.delReq,"All time",m),db3T("Waiting to be processed",0,"Now",m)])}
     <h3 class="db3-h3 tr">Top reasons</h3><ul class="db3-rs">${[["Other / Custom",5,83.3],["I’m not getting selected for bees",1,16.7]].map(r=>`<li><span>${r[0]}</span><i><u style="width:${r[2]}%"></u></i><b>${r[1]} · ${r[2]}%</b></li>`).join("")}</ul>`,"del");
 }
-const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Toast("View activity log",DB3_MSG.act),`<ul class="db3-ev">${[["updated","test tst","User","2 hours ago"],["created","Mohamed Elsherbiny","Address","21 hours ago"],["updated","Mohamed Elsherbiny","Address","21 hours ago"],["deleted","Mohamed Elsherbiny","Address","22 hours ago"],["created","Mohamed Elsherbiny","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
+const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ev">${[["updated","test tst","User","2 hours ago"],["created","Mohamed Elsherbiny","Address","21 hours ago"],["updated","Mohamed Elsherbiny","Address","21 hours ago"],["deleted","Mohamed Elsherbiny","Address","22 hours ago"],["created","Mohamed Elsherbiny","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
 function db3Trends(D,role){
   const T=D.tr, box=(cls,t,s,b)=>`<div class="db3-mini ${cls}"><h3>${t}</h3><p>${s}</p>${b}</div>`;
   const kc={Draft:"rest",Published:"sky",Completed:"brand",Cancelled:"red"};
@@ -166,7 +165,7 @@ function db3Trends(D,role){
 function db3Role(role){
   db2Preset(db2Hash()); db3Shell(); const D=db3Data();
   const chip={admin:"Viewing as Admin · all sections",campaigns:"Viewing as a campaigns role · Read Campaign · Concept · Applications · Brand",creators:"Viewing as a creators role · Read Creators · Tier · Status requests"}[role];
-  const at={stuck:[D.camp.stuck,"stuck campaigns · no update 10+ days","amber",DB3_L.camp],vid:[48,"videos waiting for AM review","brand",DB3_L.camp],app:[D.apps,"applications waiting for review","brand",DB3_L.apps],warn:[D.vlate,"creators in Warning (Day 7+ in current settings)","red2",DB3_L.cr],st:[D.statusReq,"creator status requests · auto-decide if not reviewed","amber",DB3_L.sreq],list:[D.listDue,"creator list requests due this week","grey",DB3_MSG.list],nw:[D.review,"new creators waiting for review","amber",DB3_L.cr]};
+  const at={stuck:[D.camp.stuck,"stuck campaigns · no update 10+ days","amber",DB3_L.camp],vid:[48,"videos waiting for AM review","brand",DB3_L.camp],app:[D.apps,"applications waiting for review","brand",DB3_L.apps],warn:[D.vlate,"creators in Warning (Day 7+ in current settings)","red2",DB3_L.cr],st:[D.statusReq,"creator status requests · auto-decide if not reviewed","amber",DB3_L.sreq],list:[D.listDue,"creator list requests due this week","grey",DB3_L.listDue],nw:[D.review,"new creators waiting for review","amber",DB3_L.cr]};
   const pick={admin:["stuck","vid","app","warn","st","list"],campaigns:["stuck","vid","app","warn","list"],creators:["nw","warn","st"]}[role].map(k=>at[k]);
   const camp=()=>db3Group("Campaigns &amp; delivery","Brands &amp; Campaigns")+db3Flow(D)+db3Stuck()+db3Videos(D)+db3Concepts(D);
   let b=db3Attention(pick);
@@ -244,7 +243,7 @@ function db3Main(charts){
     ?`<div class="db3-dn">${db3Ring({size:104,w:14,segs:[["Active",31,"brand"]],total:155,label:"20% of brands have a running campaign",center:"<b>20%</b><small>active</small>"})}${db3Dl([["Brands with a running campaign",31,"brand"],["Brands with nothing running",124,"track"],["Portal admins",16]])}</div>${brMore}`
     :db3K3([[D.brandsN,"brands"],[D.brandsAct,"active brands"],[D.admins,"portal admins"]])+brMore,"br");
   const ev=[["TT","test tst","updated a user","2 hours ago"],["ME","Mohamed Elsherbiny","added an address","21 hours ago"],["ME","Mohamed Elsherbiny","deleted an address","22 hours ago","r"]];
-  const act=db3C("Recent activity","Latest changes across the portal and apps",db3Toast("View activity log",DB3_MSG.act),`<ul class="db3-ra${charts?" pic":""}">${ev.map(e=>`<li>${charts?`<i class="${e[4]||""}" aria-hidden="true">${e[0]}</i>`:""}<span><b>${e[1]}</b> ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>${db3More("6 account deletion requests · top reason: Other")}`,"ra");
+  const act=db3C("Recent activity","Latest changes across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ra${charts?" pic":""}">${ev.map(e=>`<li>${charts?`<i class="${e[4]||""}" aria-hidden="true">${e[0]}</i>`:""}<span><b>${e[1]}</b> ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>${db3More("6 account deletion requests · top reason: Other")}`,"ra");
   const mon=DB2_MONL[D.p.e.getMonth()];
   const cols=db3C("Campaigns started each month","Last 6 months","",db3Cols(T,{h:120,avg:charts,cls:charts?"dash":""})+db3More(T.inProg?(charts?`Dashed bar: ${mon} is still in progress · dashed line: 6-month average`:`${mon} is still in progress.`):charts?"Dashed line: 6-month average":"Full months."),"cols");
   const am=db3C("Videos left per account manager","Videos still to deliver in their active campaigns","",db3HBars(T.am,{px:220,lab:120,cls:"t20"}),"am");

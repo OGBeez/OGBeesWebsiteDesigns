@@ -198,11 +198,11 @@ function vDashboard(){
     <div class="db2-hr"></div><h3 class="db2-h3">Accepted creators by tier</h3>
     <div class="db2-tw"><table class="db2-tbl sm"><thead><tr><th scope="col">Tier</th><th scope="col">Accepted creators</th><th scope="col">Share of accepted</th><th scope="col">In active campaigns</th></tr></thead><tbody>${D.tiers.map(t=>{ const pc=Math.round(t[1]/totA*100); return `<tr><td><span class="db2-tr">${db2Medal(t[0])}<b>Tier ${t[0]}</b></span></td><td>${fmt(t[1])}</td><td><div class="db2-pr"><span class="db2-pb"><i style="width:${pc}%"></i></span><b>${empty?0:pc}%</b></div></td><td>${fmt(t[2])}</td></tr>`; }).join("")}</tbody></table></div>`,"cr");
   const Tm=D.team;
-  const team=db2Card("","Team &amp; roles","Admin portal users",`<button type="button" class="db2-vl" data-db2="toast" data-msg="Team members live in the Admins module">View team${I("chevron-right")}</button>`,`
-    <div class="db2-tiles t1">${T({label:"Team members",val:db2N(Tm.n),sub:"Portal users",toast:"Team members live in the Admins module"})}</div>
+  const team=db2Card("","Team &amp; roles","Admin portal users",`<a class="db2-vl" href="#admins">View team${I("chevron-right")}</a>`,`
+    <div class="db2-tiles t1">${T({label:"Team members",val:db2N(Tm.n),sub:"Portal users",href:"#admins"})}</div>
     <div class="db2-hr"></div><h3 class="db2-h3">Users per role</h3>
     <ul class="db2-hb r">${Tm.roles.map(r=>`<li><span class="n">${r[0]}</span><span class="b"><i style="width:${r[1]?Math.max(12,r[1]/14*100):0}%"></i></span><strong>${r[1]}</strong></li>`).join("")}</ul>
-    <div class="db2-open${Tm.open?" has":""}"><b>${Tm.open?Tm.open+" open creator list requests":"No open creator list requests"}</b><span>${Tm.due} due this week</span></div>`,"team");
+    <a class="db2-open${Tm.open?" has":""}" href="#creator-lists"><b>${Tm.open?Tm.open+" open creator list requests":"No open creator list requests"}</b><span>${Tm.due} due this week</span></a>`,"team");
   /* trends */
   const Tr=D.tr, maxM=Math.max(1,...Tr.months.map(m=>m.v));
   const bars=`<div class="db2-col" role="img" aria-label="Campaigns started per month: ${Tr.months.map(m=>m.name+" "+m.v).join(", ")}">${Tr.months.map((m,i)=>{ const last=i===5&&Tr.inProg; return `<div class="db2-cc"><b>${m.v}</b><i class="${last?"cur":""}${m.v?"":" z"}" style="height:${m.v?Math.max(8,m.v/maxM*110):0}px"></i><span>${m.name}</span></div>`; }).join("")}</div>`;

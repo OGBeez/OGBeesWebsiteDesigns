@@ -51,6 +51,7 @@ const BR2_CMPF={"raw-african":[{id:"winter-glow",num:356,name:"Winter glow",type
   rabbit:[{id:"20-minute-challenge",num:355,name:"20-minute challenge",type:"UGC",status:"Draft",concepts:1,videos:"0 of 8",budget:"—"}]};
 
 /* ---------- state ---------- */
+const BR2_HOST=[]; /* other modules that reuse this list framework and its events push a hash test here */
 const BR2={tab:{b:"All",r:"All",p:"All"},q:{b:"",r:"",p:""},chip:{b:null,r:null,p:null},flt:{b:"Any",r:"Any",p:"Any"},hide:{b:[],r:[],p:[]},view:{b:"list",r:"list",p:"list"},per:{b:10,r:10,p:10},page:{b:0,r:0,p:0},
   pop:null,form:null,last:null,base:null,lastHash:null,saved:null,seq:190};
 
@@ -405,7 +406,7 @@ M.addEventListener("click",e=>{ if(!M.classList.contains("br2dlg")) return;
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
-  if(!BR2.cur||!/^(brands|brand-branches|brand-products)$/.test(br2Parse(location.hash.slice(1))?.r||"")) return;
+  const h0=location.hash.slice(1); if(!BR2_HOST.some(f=>f(h0))&&(!BR2.cur||!/^(brands|brand-branches|brand-products)$/.test(br2Parse(h0)?.r||""))) return;
   const t=e.target.closest("[data-br2-tab],[data-br2-chip],[data-br2-pop],[data-br2-flt],[data-br2-view],[data-br2-pg],[data-br2-clear],[data-br2-act],[data-br2-row],[data-br2-rmlogo],[data-br2-rmimg]");
   if(BR2.pop&&!e.target.closest(".br2pop")&&!(t&&t.dataset.br2Pop)){ BR2.pop=null; if(!t){ render(); return; } }
   if(!t) return; const d=t.dataset;
@@ -415,7 +416,7 @@ document.addEventListener("click",e=>{
   if(d.br2Flt){ const [k,v]=d.br2Flt.split("|"); BR2.flt[k]=v; BR2.pop=null; BR2.page[k]=0; render(); $(`[data-br2-pop="flt-${k}"]`)?.focus(); return; }
   if(d.br2View){ const [k,v]=d.br2View.split("|"); BR2.view[k]=v; render(); $(`[data-br2-view="${k}|${v}"]`)?.focus(); return; }
   if(d.br2Pg){ const [k,s]=d.br2Pg.split("|"); BR2.page[k]=Math.max(0,BR2.page[k]+ +s); render(); return; }
-  if(d.br2Clear){ const k=d.br2Clear; BR2.q[k]=""; BR2.chip[k]=null; BR2.flt[k]="Any"; BR2.tab[k]="All"; if(location.hash==="#brands-noresults") location.hash="brands"; else render(); $(`#br2q-${k}`)?.focus(); return; }
+  if(d.br2Clear){ const k=d.br2Clear; BR2.q[k]=""; BR2.chip[k]=null; BR2.flt[k]="Any"; BR2.tab[k]=(BR2.tabDef&&BR2.tabDef[k])||"All"; if(/-noresults$/.test(location.hash)) location.hash=location.hash.slice(1).replace(/-noresults$/,""); else render(); $(`#br2q-${k}`)?.focus(); return; }
   if(d.br2Rmlogo!==undefined){ BR2.form.v.logo=null; render(); return; }
   if(d.br2Rmimg!==undefined){ BR2.form.v.imgs.splice(+d.br2Rmimg,1); render(); return; }
   if(d.br2Row){ if(e.target.closest("a,button")) return; location.hash=d.br2Row.slice(1); return; }
