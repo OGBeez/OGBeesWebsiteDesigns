@@ -139,7 +139,7 @@ function db3Brands(D){
 }
 function db3Team(D){
   const a={href:DB3_L.adm}, R=[["Admin",2],["Account Manager",8],["Campaign manager",2],["Finance",2]];
-  return db3C("Team &amp; access","Admin portal users, roles and sessions",db3Go("View admins",DB3_L.adm),`<div class="db3-st">${db3Tiles(2,[db3T("Admins",D.admins,"Portal users",a),db3T("Active sessions",D.sessions,"App & portal sessions")])}${db3Tiles(2,[db3T("Roles",D.roles,"Built in Roles",{toast:"Roles & permissions lives in its own module"}),db3T("Countries",1,"Supported regions")])}</div>
+  return db3C("Team &amp; access","Admin portal users, roles and sessions",db3Go("View admins",DB3_L.adm),`<div class="db3-st">${db3Tiles(2,[db3T("Admins",D.admins,"Portal users",a),db3T("Active sessions",D.sessions,"App & portal sessions",{href:"#user-sessions"})])}${db3Tiles(2,[db3T("Roles",D.roles,"Built in Roles",{href:"#roles"}),db3T("Countries",1,"Supported regions",{href:"#countries"})])}</div>
     <div class="db3-hr"></div><h3 class="db3-h3 in">Users per role</h3>
     <ul class="db3-ur">${R.map(r=>`<li><span>${r[0]}</span><i><u style="width:${(r[1]/30*100).toFixed(1)}%"></u></i><b>${r[1]}</b></li>`).join("")}</ul>`,"team");
 }

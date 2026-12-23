@@ -3,7 +3,7 @@
    Figma page: "Admin Portal: Admins, Activity & Requests"
    28 #admins · #admin-new · #admin-<id>[-edit|-loginas|-delete]
    29 #activity-logs[-noresults] · #activity-<n> · #user-activities · #user-activity-<n>
-   30 #deletion-requests[-waiting|-empty] · #deletion-<id>[-delete]        (proposal, no ticket)
+   30 #deletion-requests[-waiting|-empty] · #deletion-<id>                 (OGBEES-60, OS8.6)
    31 #creator-lists[-due|-empty] · #creator-list-<id>[-sent|-cancel]      (proposal, no ticket)
    Reuses the Brands list framework (br2Head, br2Tabs, br2Toolbar, br2Table,
    br2Pager, br2Menu, br2Empty, br2In, br2Sel, br2DlgHtml, BR2 state and its
@@ -63,14 +63,13 @@ const ADM_UACT=[...admFix([ADM_TST,...ADM_ADDR,["hana","Updated","Brand · Raw A
 const ADM_MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function admDate(ts,full){ const d=new Date(ts); return `${d.getUTCDate()} ${ADM_MO[d.getUTCMonth()]} ${d.getUTCFullYear()}${full?`, ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`:""}`; }
 function admAgo(ts){ const h=(ADM_NOW-ts)/ADM_H; return h<24?`${Math.max(1,Math.round(h))} hour${Math.round(h)>1?"s":""} ago`:h<38?"Yesterday":admDate(ts); }
+const admDT=ts=>`<span class="adm-nw">${admDate(ts)}</span><small>${admDate(ts,true).split(", ")[1]}</small>`;
 const admToday=x=>admDate(x.ts)===admDate(ADM_NOW);
 
-/* ---------- 30 · deletion requests (6 in total, 0 waiting: same numbers as the dashboard) ---------- */
-const ADM_BEES="I’m not getting selected for bees";
-var OB_DELREQ=[["yara","Yara Helmy","Tier 1 · joined Aug 2026","Other","I don’t have time anymore","Today, 09:40","Waiting","—",{work:"1 concept · Iftar table, due 18 Dec",short:"1 open concept",due:"1,500 LE"}],
-  ["rana","Rana Ashraf","Tier 1 · joined Mar 2026","Other","Moving abroad for work","2 Dec 2026","Deleted","3 Dec · Gamal Admin"],["tamer","Tamer Kamal","Tier 1 · joined Jan 2026","Other","I made a second account","24 Nov 2026","Deleted","25 Nov · Karim Samy"],["dina","Dina Magdy","Tier 2 · joined Sep 2025","Other","Taking a break","11 Nov 2026","Kept","12 Nov · Laila Hassan"],
-  ["aly","Aly Sherif","Tier 1 · joined Jun 2026",ADM_BEES,"","30 Oct 2026","Deleted","1 Nov · Gamal Admin"],["nesma","Nesma Fathy","Tier 1 · joined Feb 2026","Other","Too many notifications","8 Oct 2026","Deleted","8 Oct · Karim Samy"],["hazem","Hazem Badr","Tier 1 · joined Dec 2025","Other","","19 Sep 2026","Deleted","20 Sep · Laila Hassan"]
-].map(([id,name,sub,reason,note,at,st,by,o])=>({id,name,sub,reason,note,at,st,by,phone:"+20 100 000 0000",...(o||{})}));
+/* ---------- 30 · deletion requests (OGBEES-60, OS8.6: a read-only tracker; the account is removed for good 30 days after the request) ---------- */
+const ADM_BEES="I’m not getting selected for bees", ADM_DAY=864e5;
+var OB_DELREQ=[["yara",47,"Yara Helmy",["Other"],[2026,11,14,9,40],0],["rana",44,"Rana Ashraf",["Other"],[2026,11,2,11,5],4],["tamer",41,"Tamer Kamal",["Other"],[2026,10,24,16,22],2],["dina",38,"Dina Magdy",["Other"],[2026,10,11,13,48],6],["aly",33,"Aly Sherif",[ADM_BEES],[2026,9,30,19,10],3],["nesma",29,"Nesma Fathy",["Other"],[2026,9,8,10,31],5],["hazem",24,"Hazem Badr",["Other"],[2026,8,19,12,2],3]
+].map(([id,num,name,why,c,min],i)=>{ const ts=Date.UTC(...c); return {id,num,name,why,phone:`+20 100 000 00${String(11+i*7)}`,st:min?"Processed":"Pending",ts,proc:min?ts+min*6e4:0,perm:ts+30*ADM_DAY}; });
 
 /* ---------- 31 · creator list requests (7 open, 3 due this week: same numbers as the dashboard) ---------- */
 var OB_LISTREQ=[["winter-glow","Winter glow","raw-african",12,12,"Tier 2–3","Skincare","Mariam Fouad","15 Dec 2026","In progress",{mine:true,week:true,int:"Skincare, Beauty",loc:"Cairo, Giza",note:"Prefer creators who post reels every week"}],["reno12-launch","Reno12 launch","oppo",6,0,"Tier 3","Tech","Youssef Ali","16 Dec 2026","New",{week:true}],["summer-cups","Summer cups","juhayna",10,4,"Tier 1–2","Food","Salma Adel","17 Dec 2026","In progress",{mine:true,week:true}],
@@ -88,6 +87,7 @@ const ADM={wait:false,tab:"Core",cur:null,last:null,base:{},ret:null,as:null,dro
 BR2.tabDef={admc:"Open"};
 
 /* ---------- routing ---------- */
+const ADM_X=[]; /* 60-settings.js adds parsers here: h => {r,k,g,x:{init,form,list,sheet,dlg,do},...} | null */
 function admParse(h){ let m;
   if(h==="admins") return {r:"admins",k:"a"};
   if(h==="admin-new") return {r:"admins",k:"a",v:"form"};
@@ -97,9 +97,10 @@ function admParse(h){ let m;
   if(h==="user-activities") return {r:"user-activities",k:"u"};
   if((m=h.match(/^user-activity-(\d+)$/))&&ADM_UACT[m[1]-1]) return {r:"user-activities",k:"u",id:+m[1],sheet:true};
   if((m=h.match(/^deletion-requests(-waiting|-empty)?$/))) return {r:"deletion-requests",k:"d",wait:m[1]==="-waiting",empty:m[1]==="-empty"};
-  if((m=h.match(/^deletion-([a-z]+)(-delete)?$/))&&OB_DELREQ.some(x=>x.id===m[1])) return {r:"deletion-requests",k:"d",id:m[1],dlg:m[2]?"deldo":null,sheet:!m[2],wait:m[1]==="yara"};
+  if((m=h.match(/^deletion-([a-z]+)$/))&&OB_DELREQ.some(x=>x.id===m[1])) return {r:"deletion-requests",k:"d",id:m[1],sheet:true,wait:m[1]==="yara"};
   if((m=h.match(/^creator-lists(-due|-empty)?$/))) return {r:"creator-lists",k:"c",due:m[1]==="-due",empty:m[1]==="-empty"};
   if((m=h.match(/^creator-list-([a-z0-9-]+?)(?:-(sent|cancel))?$/))&&OB_LISTREQ.some(x=>x.id===m[1])) return {r:"creator-lists",k:"c",id:m[1],dlg:m[2]?"list"+m[2]:null,sheet:!m[2]};
+  for(const f of ADM_X){ const p=f(h); if(p) return p; }
   return null; }
 MODROUTES.push(h=>{ const p=admParse(h); return p?{r:p.r}:null; });
 ["admins","activity-logs","user-activities","deletion-requests","creator-lists"].forEach(r=>{ MODNAV[r]=r; routes[r]=admView; });
@@ -109,14 +110,15 @@ function admView(){
   const h=location.hash.slice(1), p=admParse(h)||{r:"admins",k:"a"};
   if(ADM.last!==h){ /* entering a route */
     BR2.pop=null; const s="adm"+p.k;
-    if(p.nores){ BR2.q[s]="invoice"; BR2.tab[s]="All"; BR2.chip[s]=null; }
+    if(p.nores){ BR2.q[s]=p.q||"invoice"; BR2.tab[s]="All"; BR2.chip[s]=null; }
     if(p.due){ BR2.tab[s]="Open"; BR2.q[s]=""; BR2.flt[s]="Any"; BR2.chip[s]="Due this week"; }
     if(p.wait) ADM.wait=true;
-    if(p.v==="form"){ if(!BR2.form||BR2.form.h!==h){ BR2.form=admFormInit(p,h); ADM.tab="Core"; } } else if(BR2.form&&BR2.form.k==="adm") BR2.form=null;
+    if(p.v==="form"){ if(!BR2.form||BR2.form.h!==h){ BR2.form=p.x?p.x.init(p,h):admFormInit(p,h); ADM.tab="Core"; } } else if(BR2.form&&BR2.form.k==="adm") BR2.form=null;
     if(!p.id&&p.v!=="form") ADM.base[p.k]=h;
     ADM.last=h; ADM.focus=p.sheet; }
   ADM.cur=p; setTimeout(admAfter,0);
-  if(p.v==="form") return admForm(p);
+  if(p.v==="form") return p.x?p.x.form(p):admForm(p);
+  if(p.x) return p.x.list(p)+(p.sheet?admSheet(p):"");
   return ({a:admAList,l:()=>admLList("l"),u:()=>admLList("u"),d:admDList,c:admCList})[p.k](p)+(p.sheet?admSheet(p):"");
 }
 const admBack=p=>ADM.base[p.k]||p.r;
@@ -124,18 +126,19 @@ const admBack=p=>ADM.base[p.k]||p.r;
 function admClose(){ const p=ADM.cur, y=scrollY, id=p&&p.id; if(!p) return; location.hash=admBack(p);
   setTimeout(()=>{ scrollTo(0,y); const r=ADM.ret&&document.querySelector(ADM.ret); r&&r.focus({preventScroll:true}); },30); }
 function admAfter(){ const p=ADM.cur; if(!p||!admParse(location.hash.slice(1))) return;
-  const g=document.querySelector(`.ngp[data-ng="${p.r==="creator-lists"?"creators":"admin"}"]`); if(g&&!g.classList.contains("open")){ g.classList.add("open"); g.querySelector(".ngh")?.setAttribute("aria-expanded","true"); }
+  const g=document.querySelector(`.ngp[data-ng="${p.g||(p.r==="creator-lists"?"creators":"admin")}"]`); if(g&&!g.classList.contains("open")){ g.classList.add("open"); g.querySelector(".ngh")?.setAttribute("aria-expanded","true"); }
+  if(ADM.navr!==p.r){ ADM.navr=p.r; const a=document.querySelector('.nvs .ri[aria-current="page"]'), n=a&&a.closest(".nvs"); if(n){ const A=a.getBoundingClientRect(), N=n.getBoundingClientRect(); if(A.bottom>N.bottom) n.scrollTop+=A.bottom-N.bottom+16; else if(A.top<N.top) n.scrollTop-=N.top-A.top+16; } } /* keep the highlighted sidebar item in view */
   document.body.style.overflow=p.sheet?"hidden":"";
   if(p.sheet&&ADM.focus){ ADM.focus=false; $("#admShT")?.focus({preventScroll:true}); }
   if(p.dlg&&!(M.open&&M.dataset.adm===location.hash)) admDlg(p); }
 addEventListener("hashchange",()=>{ if(M.open&&M.dataset.adm&&M.dataset.adm!==location.hash){ delete M.dataset.adm; M.close(); } /* browser Back while a dialog is open */
-  if(!admParse(location.hash.slice(1))) ADM.last=null; });
+  if(!admParse(location.hash.slice(1))) { ADM.last=null; ADM.navr=null; } });
 
 /* ---------- small parts ---------- */
 const admAv=n=>`<span class="adm-av" aria-hidden="true">${esc(/^[a-z]/.test(n)?n.split(" ").map(w=>w[0]).join("").toUpperCase():br2Ini(n))}</span>`;
 const admWho=(n,sub,href)=>`<div class="br2who">${admAv(n)}<div>${href?`<a class="br2nm" href="${href}">${esc(n)}</a>`:`<b class="br2b">${esc(n)}</b>`}<small>${esc(sub)}</small></div></div>`;
 const admPill=(t,k)=>`<span class="ylpill sm ${k}"><i></i>${esc(t)}</span>`;
-const ADM_EV={Created:"g",Updated:"adm-b",Deleted:"r","Logged in":"n"}, ADM_DS={Waiting:"a",Deleted:"r",Kept:"g"}, ADM_LS={New:"adm-b","In progress":"a",Sent:"g",Canceled:"n"};
+const ADM_EV={Created:"g",Updated:"adm-b",Deleted:"r","Logged in":"n"}, ADM_DS={Pending:"a",Processed:"g"}, ADM_LS={New:"adm-b","In progress":"a",Sent:"g",Canceled:"n"};
 const admEmptyQ=(s,what,hint)=>br2Empty(I("warning-2"),"amber",BR2.q[s].trim()?`No ${what} “${esc(BR2.q[s].trim())}”`:"Nothing matches these filters",BR2.q[s].trim()?hint:"Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="${s}">Clear ${BR2.q[s].trim()?"Search":"Filters"}</button>`);
 /* one list screen: tabs, toolbar, table or cards, pagination */
 function admList(o){ const s=o.s, rows=o.rows, page=br2Page_(s,rows), tcols=o.cols.filter(c=>c.k!=="act");
@@ -151,25 +154,27 @@ function admAList(){ const s="adma", all=OB_ADMINS, t=BR2.tab[s];
   const cols=[{k:"n",l:"Admin",w:270,f:a=>admWho(a.name,`#${a.num}${a.me?" · You":""}`,"#admin-"+a.id)},{k:"e",l:"Email",w:240,f:a=>esc(a.email)},{k:"r",l:"Role",w:220,f:a=>`<b class="br2b">${esc(a.role)}</b><small>${admDiffTxt(a)}</small>`},{k:"c",l:"Created",f:a=>a.created},
     {k:"act",l:"",w:56,f:(a,i,n)=>admMenu("adma",a.id,[["View","go:admin-"+a.id],["Edit",`go:admin-${a.id}-edit`],...(a.me?[]:[[`Log in as ${esc(a.name.split(" ")[0])}`,`go:admin-${a.id}-loginas`],["Delete…",`go:admin-${a.id}-delete`,"br2danger"]])],i,n)}];
   return admList({s,rows:r,cols,head:br2Head("Admins","Everyone who can sign in to this portal, and what each person is allowed to do.",`<a class="btn pri br2nb" href="#admin-new">${I("plus")}New Admin</a>`),
-    tabs:br2Tabs(s,[["All",all.length],...["Admin","Account Manager","Campaign manager","Finance"].map(x=>[x,all.filter(a=>a.role===x).length])],"Role"),ph:"Name, email or ID",chips:[["Changed permissions",all.filter(admDiff).length]],flt:"Role",fopts:["Super admin",...Object.keys(ADM_ROLES)],
+    tabs:br2Tabs(s,[["All",all.length],...Object.keys(ADM_ROLES).map(x=>[x,all.filter(a=>a.role===x).length]).filter(x=>x[1]>1)],"Role"),ph:"Name, email or ID",chips:[["Changed permissions",all.filter(admDiff).length]],flt:"Role",fopts:["Super admin",...Object.keys(ADM_ROLES)],
     none:admEmptyQ(s,"admin matches","Try part of the name, the email or the ID."),row:a=>`data-br2-row="#admin-${a.id}"`,card:a=>admCard("#admin-"+a.id,admAv(a.name),a.name,a.email,a.role,`<small>${admDiffTxt(a)}</small>`),note:`${all.length} sample admins. Names and emails aren’t real.`}); }
 
 /* ---------- 28.3 · new / edit admin (same page) ---------- */
 function admFormInit(p,h){ const a=p.id?admOf(p.id):null; return {k:"adm",h,id:p.id||null,err:{},tried:false,role0:a?a.role:"",perm:new Set(a?a.perm:[]),v:{name:a?a.name:"",email:a?a.email:"",pass:"",role:a?a.role:""}}; }
 function admCount(f,t){ return admKeys(t).filter(k=>f.perm.has(k)).length; }
+function admPerms(f,full,sub){ const n=admCount(f);
+  const T=ADM_PERM.find(x=>x[0]===ADM.tab), tk=admKeys(ADM.tab), all=tk.every(k=>f.perm.has(k));
+  const cb=(id,on,l,mixed)=>`<label class="adm-cb"><input type="checkbox" class="ck" id="${id}" data-adm-p="${esc(l[0])}"${on?" checked":""}${mixed?' data-mixed="1"':""}${full?" disabled":""}><span>${l[1]}</span></label>`;
+  return `<section class="br2card br2fs adm-pc"><div class="adm-ph"><h2>Permissions</h2>${full?"":`<button type="button" class="btn sec sm" data-adm-all>${n===admKeys().length?"Clear all":"Select All Authorities"}</button>`}</div><p class="br2cs" aria-live="polite">${sub}</p>
+      <div class="br2tabs adm-pt" role="tablist" aria-label="Permission groups">${ADM_PERM.map(([t])=>`<button type="button" role="tab" aria-selected="${ADM.tab===t}" data-adm-pt="${esc(t)}">${esc(t)}<span class="br2n">${admCount(f,t)}</span></button>`).join("")}</div>
+      <div class="adm-all">${cb("adm-p-all",all,["*","Select all in "+esc(ADM.tab)],!all&&tk.some(k=>f.perm.has(k)))}</div>
+      <div class="adm-gs">${T[1].map(([g,it],gi)=>`<fieldset class="adm-g"><legend>${esc(g)}</legend><div>${it.map((i,ii)=>{ const k=`${ADM.tab}/${g}/${i}`; return cb(`adm-p-${gi}-${ii}`,f.perm.has(k),[k,i]); }).join("")}</div></fieldset>`).join("")}</div></section>`; }
 function admForm(p){ const f=BR2.form, a=f.id?admOf(f.id):null, ed=!!a;
   if(f.v.role!==f.role0){ f.role0=f.v.role; f.perm=new Set(admRolePerm(f.v.role)); } /* picking a role fills the permissions in and replaces earlier changes (OGBEES-101) */
   const full=admFull(f.v.role), n=admCount(f), diff=f.v.role?admDiff({role:f.v.role,perm:f.perm}):0;
   const sub=!f.v.role?(n?`${n} selected · no role yet`:"Pick a role above to fill these in, or select them one by one."):full?`${f.v.role} always has every permission. It can’t be changed.`:`${n} selected · filled in from ${esc(f.v.role)}${diff?`, ${diff} changed for this person`:""}`;
-  const T=ADM_PERM.find(x=>x[0]===ADM.tab), tk=admKeys(ADM.tab), all=tk.every(k=>f.perm.has(k));
-  const cb=(id,on,l,mixed)=>`<label class="adm-cb"><input type="checkbox" class="ck" id="${id}" data-adm-p="${esc(l[0])}"${on?" checked":""}${mixed?' data-mixed="1"':""}${full?" disabled":""}><span>${l[1]}</span></label>`;
   return br2Crumb("Admins","admins",ed?a.name:"New admin")+`<div class="br2h"><div><h1>${ed?"Edit admin":"New admin"}</h1><p>Fields with * are required. Pick a role to fill in the permissions, then change any that differ for this person.</p></div></div>
   <form class="br2form" id="admform" novalidate>
     <section class="br2card br2fs"><h2>Details</h2><p class="br2cs">They sign in with this email and password.</p><div class="br2g2">${br2In(f,"name","Name*","e.g. Reem Adly",{req:1})}${br2In(f,"email","Email*","e.g. reem.a@example.com",{req:1,type:"email"})}${br2In(f,"pass",ed?"New password":"Password*",ed?"Leave empty to keep the current one":"At least 8 characters",{req:!ed,type:"password"})}${br2Sel(f,"role","Role*",(a&&a.role==="Super admin"?["Super admin"]:Object.keys(ADM_ROLES)).map(r=>[r,r]),"Choose a role",1)}</div></section>
-    <section class="br2card br2fs adm-pc"><h2>Permissions</h2><p class="br2cs" aria-live="polite">${sub}</p>
-      <div class="br2tabs adm-pt" role="tablist" aria-label="Permission groups">${ADM_PERM.map(([t])=>`<button type="button" role="tab" aria-selected="${ADM.tab===t}" data-adm-pt="${esc(t)}">${esc(t)}<span class="br2n">${admCount(f,t)}</span></button>`).join("")}</div>
-      <div class="adm-all">${cb("adm-p-all",all,["*","Select all in "+esc(ADM.tab)],!all&&tk.some(k=>f.perm.has(k)))}</div>
-      <div class="adm-gs">${T[1].map(([g,it],gi)=>`<fieldset class="adm-g"><legend>${esc(g)}</legend><div>${it.map((i,ii)=>{ const k=`${ADM.tab}/${g}/${i}`; return cb(`adm-p-${gi}-${ii}`,f.perm.has(k),[k,i]); }).join("")}</div></fieldset>`).join("")}</div></section>
+    ${admPerms(f,full,sub)}
     <div class="br2ff"><p>${ed?"Changes apply the next time they open a page.":"They can sign in as soon as you save."}</p><div><a class="btn sec" href="#admins">Cancel</a>${ed?`<button type="submit" class="btn pri">${I("check")}Save Changes</button>`:`<button type="submit" class="btn sec" data-adm-save="another">Create &amp; Create Another</button><button type="submit" class="btn pri">${I("plus")}Create Admin</button>`}</div></div></form>`; }
 function admSave(mode){ const f=BR2.form, v=f.v, e={}; f.tried=true;
   if(!v.name.trim()) e.name="Add their name"; const em=v.email.trim().toLowerCase();
@@ -197,13 +202,13 @@ function admExport(){ const rows=[["Who","Type","Event","Subject","Field","IP ad
 
 /* ---------- 30.1 · account deletion requests ---------- */
 function admDAll(p){ return p&&p.empty?[]:OB_DELREQ.filter(x=>x.id!=="yara"||ADM.wait); }
+const admWhy=x=>`${x.why.length} reason${x.why.length>1?"s":""}`;
 function admDList(p){ const s="admd", all=admDAll(p), t=BR2.tab[s], c=x=>all.filter(y=>y.st===x).length;
-  const head=br2Head("Account deletion requests","Creators who asked to delete their account. Check open work and unpaid money before you delete.",""), tabs=br2Tabs(s,[["All",all.length],["Waiting",c("Waiting")],["Deleted",c("Deleted")],["Kept",c("Kept")]],"Status");
-  if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("user"),"","No deletion requests","When a creator asks to delete their account in the app, the request shows up here with their reason.","")}</section>`;
-  const work=x=>x.st==="Waiting"&&x.work, rows=all.filter(x=>(t==="All"||x.st===t)&&(BR2.flt[s]==="Any"||x.reason===BR2.flt[s])&&(!BR2.chip[s]||work(x))&&admFind(s,`${x.name} ${x.phone} ${x.note}`));
-  const cols=[{k:"n",l:"Creator",w:240,f:x=>admWho(x.name,x.sub,"#deletion-"+x.id)},{k:"r",l:"Reason",w:270,f:x=>`<b class="br2b">${esc(x.reason)}</b><small>${x.note?`“${esc(x.note)}”`:"No note"}</small>`},{k:"a",l:"Requested",w:130,f:x=>x.at},{k:"s",l:"Status",w:120,f:x=>admPill(x.st,ADM_DS[x.st])},{k:"b",l:"Handled",f:x=>esc(x.by)},
-    {k:"act",l:"",w:56,f:(x,i,n)=>admMenu("admd",x.id,x.st==="Waiting"?[["Review","go:deletion-"+x.id],["Keep account","adm:keep-"+x.id],["Delete account…",`go:deletion-${x.id}-delete`,"br2danger"]]:[["View","go:deletion-"+x.id]],i,n)}];
-  return admList({s,rows,cols,head,tabs,ph:"Creator, phone or note",chips:[["Has open work",all.filter(work).length]],flt:"Reason",fopts:["Other",ADM_BEES],none:admEmptyQ(s,"request matches","Try the creator’s name or phone number."),row:x=>`data-br2-row="#deletion-${x.id}"`,card:x=>admCard("#deletion-"+x.id,admAv(x.name),x.name,x.reason,x.at,admPill(x.st,ADM_DS[x.st])),note:"these requests are made up. The totals match the dashboard."}); }
+  const head=br2Head("Account deletion requests","Accounts people asked to delete. Each one is removed for good 30 days after the request.",""), tabs=br2Tabs(s,[["All",all.length],["Pending",c("Pending")],["Processed",c("Processed")]],"Status");
+  if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("user"),"","No deletion requests","When someone asks to delete their account in the app, the request shows up here with their reasons.","")}</section>`;
+  const grace=x=>x.perm>ADM_NOW, rows=all.filter(x=>(t==="All"||x.st===t)&&(BR2.flt[s]==="Any"||x.why.includes(BR2.flt[s]))&&(!BR2.chip[s]||grace(x))&&admFind(s,`${x.name} ${x.phone} ${x.num}`));
+  const cols=[{k:"n",l:"User",w:200,f:x=>admWho(x.name,"#"+x.num,"#deletion-"+x.id)},{k:"ph",l:"Phone",w:165,f:x=>`<span class="adm-nw">${x.phone}</span>`},{k:"r",l:"Deletion reasons",w:230,f:x=>`<b class="br2b">${esc(x.why.join(", "))}</b><small>${admWhy(x)}</small>`},{k:"s",l:"Status",w:120,f:x=>admPill(x.st,ADM_DS[x.st])},{k:"pd",l:"Permanent delete",w:140,f:x=>admDate(x.perm)},{k:"pr",l:"Processed",w:150,f:x=>x.proc?admDT(x.proc):"—"},{k:"a",l:"Created",f:x=>admDT(x.ts)}];
+  return admList({s,rows,cols,head,tabs,ph:"Name, phone or ID",chips:[["In the 30 days",all.filter(grace).length]],flt:"Reason",fopts:["Other",ADM_BEES],none:admEmptyQ(s,"request matches","Try the person’s name, phone number or ID."),row:x=>`data-br2-row="#deletion-${x.id}"`,card:x=>admCard("#deletion-"+x.id,admAv(x.name),x.name,x.why.join(", "),"Deletes "+admDate(x.perm),admPill(x.st,ADM_DS[x.st])),note:"these requests are made up. The total matches the dashboard."}); }
 
 /* ---------- 31.1 · creator list requests ---------- */
 function admCList(p){ const s="admc", all=p.empty?[]:OB_LISTREQ, t=BR2.tab[s], open=all.filter(admOpen);
@@ -215,32 +220,31 @@ function admCList(p){ const s="admc", all=p.empty?[]:OB_LISTREQ, t=BR2.tab[s], o
   return admList({s,rows,cols,head,tabs,ph:"Brand, campaign or person",chips:[["Due this week",open.filter(x=>x.week).length],["Assigned to me",open.filter(x=>x.mine).length]],flt:"Requested by",fopts:[...new Set(all.map(x=>x.by))],none:admEmptyQ(s,"request matches","Try the brand, the campaign or who asked for it."),row:x=>`data-br2-row="#creator-list-${x.id}"`,card:x=>admCard("#creator-list-"+x.id,br2Logo(admLB(x),"lg"),x.name,`${x.need} creators · ${x.tier}`,admDue(x),admPill(x.st,ADM_LS[x.st])),note:"these requests are made up. The open and due counts match the dashboard."}); }
 
 /* ---------- side sheets: 28.4 · 29.3 · 30.3 · 31.2 ---------- */
-function admSheet(p){ let t="",sub="",link="",q=[],foot="";
+function admSheet(p){ let t="",sub="",link="",q=[],foot=""; if(p.x) ({t,sub="",link="",q,foot}=p.x.sheet(p)); /* q: [label, text, isHtml] */
   if(p.k==="a"){ const a=admOf(p.id); t=a.name; sub=`#${a.num} · ${a.role}`; q=[["Email",a.email],["Role",a.role+(admDiff(a)?` · ${admDiff(a)} permission${admDiff(a)>1?"s":""} changed for this person`:"")],...ADM_PERM.map(([g])=>[g,`${admCount(a,g)} of ${admKeys(g).length} permissions`]),["Created",a.created]];
     foot=`${a.me?"":`<a class="btn sec" href="#admin-${a.id}-loginas">Log In As</a>`}<a class="btn sec" href="#admin-${a.id}-edit">Edit Admin</a>`; }
   if(p.k==="l"||p.k==="u"){ const x=(p.k==="l"?ADM_LOGS:ADM_UACT)[p.id-1]; t=x.ev==="Logged in"?"Signed in":`${x.s1.split(" · ")[0]} ${x.ev.toLowerCase()}`; sub=admAgo(x.ts); q=[["Who",`${x.who} · ${x.kind}`],...(x.ev==="Logged in"?[]:[["What",x.s1]]),...x.ch.map(([f,a,b])=>[f,`${a} → ${b}`]),...(p.k==="l"?[["IP address",x.ip],["Browser",x.br]]:[]),["Date",admDate(x.ts,true)]];
     foot=`<button type="button" class="btn sec" data-adm-close>Close</button>`; }
-  if(p.k==="d"){ const x=OB_DELREQ.find(y=>y.id===p.id), w=x.st==="Waiting"; t=`${x.name}’s request`; q=[["Requested",x.at],["Reason for leaving",x.reason],["Their note",x.note||"No note"],...(w?[["Open work",x.work||"None"],["Not paid yet",x.due||"Nothing"],["Phone",x.phone]]:[["Result",x.st==="Kept"?"Account kept":"Account deleted"],["Handled",x.by]])];
-    foot=w?`<button type="button" class="btn sec" data-adm-act="keep-${x.id}">Keep Account</button><a class="btn sec adm-red" href="#deletion-${x.id}-delete">Delete Account…</a>`:`<button type="button" class="btn sec" data-adm-close>Close</button>`; }
+  if(p.k==="d"){ const x=OB_DELREQ.find(y=>y.id===p.id), left=Math.ceil((x.perm-ADM_NOW)/ADM_DAY); t=x.name; sub=`#${x.num}`; q=[["Status",x.st],["Phone",x.phone],[`Deletion reasons (${x.why.length})`,x.why.join(", ")],["Created",admDate(x.ts,true)],["Processed",x.proc?admDate(x.proc,true):"Not yet"],["Permanent delete",admDate(x.perm)+(left>0?` · ${left} day${left>1?"s":""} left`:" · done")]];
+    foot=`<button type="button" class="btn sec" data-adm-close>Close</button>`; }
   if(p.k==="c"){ const x=OB_LISTREQ.find(y=>y.id===p.id), b=admLB(x); t=`${x.name} · ${b.name}`; if(br2Resolves("campaign-"+x.id)) link=`<a class="cnc-more" href="#campaign-${x.id}">View campaign${I("chevron-right")}</a>`;
     q=[["Status",x.st],["Creators needed",`${x.need} creators · ${x.got} picked`],["Tier",x.tier],["Interests",x.int],["Location",x.loc],...(x.note?[["Note",x.note]]:[]),["Requested by",x.by],["Due",admDue(x)]];
     foot=admOpen(x)?`<a class="btn sec" href="#creator-list-${x.id}-cancel">Cancel Request</a>${x.st==="New"?`<button type="button" class="btn pri" data-adm-act="start-${x.id}">Start</button>`:`<a class="btn sec" href="#creators">Find Creators</a><a class="btn pri" href="#creator-list-${x.id}-sent">${I("circle-check")}Mark As Sent</a>`}`:`<button type="button" class="btn sec" data-adm-close>Close</button>`; }
-  return `<div class="cnc-scrim" data-adm-close></div><aside class="cnc-sheet adm-sh" role="dialog" aria-modal="true" aria-labelledby="admShT"><header class="cnc-shh"><div class="adm-sht"><h2 id="admShT" tabindex="-1">${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div>${link}<button type="button" class="cnc-x" data-adm-close aria-label="Close">${I("x")}</button></header><div class="cnc-shb"><dl class="cnc-qa">${q.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div><footer class="cnc-shf">${foot}</footer></aside>`; }
+  return `<div class="cnc-scrim" data-adm-close></div><aside class="cnc-sheet adm-sh" role="dialog" aria-modal="true" aria-labelledby="admShT"><header class="cnc-shh"><div class="adm-sht"><h2 id="admShT" tabindex="-1">${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div>${link}<button type="button" class="cnc-x" data-adm-close aria-label="Close">${I("x")}</button></header><div class="cnc-shb"><dl class="cnc-qa">${q.map(([a,b,raw])=>`<div><dt>${esc(a)}</dt><dd>${raw?b:esc(b)}</dd></div>`).join("")}</dl></div><footer class="cnc-shf">${foot}</footer></aside>`; }
 
 /* ---------- dialogs: 28.5 · 28.6 · 30.4 · 31.3 ---------- */
 function admDlg(p){ const no=t=>`<button type="button" class="btn sec" data-mclose>${t}</button>`, go=(c,t,ic)=>`<button type="button" class="btn ${c}" data-adm-do="${p.dlg}">${ic?I(ic):""}${t}</button>`; let h="";
   if(p.k==="a"){ const a=admOf(p.id); if(a.me){ location.hash="admins"; return; } const card=br2DCard(admAv(a.name),esc(a.name),`${esc(a.role)} · ${esc(a.email)}`);
     h=p.dlg==="loginas"?br2DlgHtml(I("logout"),"a",`Log in as ${esc(a.name)}?`,"You’ll see the portal exactly as they do. You can return to your account later.",card,no("Cancel")+go("pri","Confirm")):br2DlgHtml(I("br2-trash"),"r",`Delete ${esc(a.name)}?`,"They lose access to the portal right away. This can’t be undone.",card,no("Cancel")+go("ylred","Delete admin")); }
-  if(p.k==="d"){ const x=OB_DELREQ.find(y=>y.id===p.id); if(x.st!=="Waiting"){ location.hash="deletion-"+x.id; return; } h=br2DlgHtml(I("br2-trash"),"r",`Delete ${esc(x.name)}’s account?`,"Their profile, projects and earnings history are removed for good. This can’t be undone.",br2DCard(admAv(x.name),esc(x.name),`${x.short||"No open work"} · ${x.due?x.due+" not paid yet":"nothing left to pay"}`),no("Cancel")+go("ylred","Delete account")); }
   if(p.k==="c"){ const x=OB_LISTREQ.find(y=>y.id===p.id), b=admLB(x); if(!admOpen(x)){ location.hash="creator-list-"+x.id; return; } const card=br2DCard(br2Logo(b),`${esc(x.name)} · ${esc(b.name)}`,`${x.got} of ${x.need} creators picked · due ${x.due.replace(/ 20\d\d$/,"")}`);
     h=p.dlg==="listsent"?br2DlgHtml(I("circle-check"),"g","Mark this list as sent?",`${esc(x.by)} is told the list is ready. The request moves to Sent.${x.got<x.need?` Only ${x.got} of ${x.need} creators are picked so far.`:""}`,card,no("Cancel")+go("pri","Mark As Sent")):br2DlgHtml(I("br2-hex"),"a","Cancel this request?",`${esc(x.by)} is told that no list is coming. The request moves to Canceled.`,card,no("Keep Request")+go("ylred","Cancel request")); }
+  if(p.x){ h=p.x.dlg(p,no,go); if(!h){ location.hash=admBack(p); return; } }
   xModal("br2dlg",h); M.dataset.br2=""; M.dataset.adm=location.hash; $("#xdT",M).focus(); }
 M.addEventListener("close",()=>{ const h=M.dataset.adm; if(!h) return; delete M.dataset.adm; if(location.hash===h) admClose(); });
-M.addEventListener("click",e=>{ const b=e.target.closest("[data-adm-do]"); if(!b||!M.dataset.adm) return; const p=admParse(M.dataset.adm.slice(1)), a=b.dataset.admDo; delete M.dataset.adm; M.close(); admDo(a,p.id); location.hash=a==="loginas"?"overview":admBack(p); });
+M.addEventListener("click",e=>{ const b=e.target.closest("[data-adm-do]"); if(!b||!M.dataset.adm) return; const p=admParse(M.dataset.adm.slice(1)), a=b.dataset.admDo; delete M.dataset.adm; M.close(); (p.x?p.x.do:admDo)(a,p.id); location.hash=a==="loginas"?"overview":admBack(p); });
 function admDo(a,id){
   if(a==="loginas"){ const x=admOf(id); ADM.as=x; yToast("ok",`You’re logged in as ${x.name}`,"Use the bar at the top to return to your account."); return; }
   if(a==="delete"){ const x=admOf(id); OB_ADMINS.splice(OB_ADMINS.indexOf(x),1); yToast("ok",`${x.name} is deleted`,"They can’t sign in anymore."); return; }
-  if(a==="deldo"||a==="keep"){ const x=OB_DELREQ.find(y=>y.id===id); x.st=a==="keep"?"Kept":"Deleted"; x.by="14 Dec · Gamal Admin"; yToast("ok",a==="keep"?`${x.name}’s account is kept`:`${x.name}’s account is deleted`,a==="keep"?"Nothing changes for them.":"The request moved to Deleted."); return; }
   const x=OB_LISTREQ.find(y=>y.id===id); if(!x) return;
   if(a==="start"){ x.st="In progress"; x.mine=true; yToast("ok",`You started ${x.name}`,"It’s assigned to you."); }
   if(a==="listsent"){ x.st="Sent"; yToast("ok","List marked as sent",`${x.by} is told it’s ready.`); }
@@ -253,15 +257,16 @@ offBar=function(){ const a=ADM.as, b=$(".usr");
   return (a?`<div class="yoff adm-as" role="status">${I("user")}<span>You’re logged in as <b>${esc(a.name)}</b> (${esc(a.role)}).</span><button type="button" class="sb s sm" data-adm-return>Return To My Account</button></div>`:"")+admOffBar(); };
 
 /* ---------- events ---------- */
-document.addEventListener("click",e=>{ const t=e.target.closest("[data-adm-return],[data-adm-close],[data-adm-act],[data-adm-pt],[data-adm-export],[data-br2-act]"); 
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-adm-return],[data-adm-close],[data-adm-act],[data-adm-pt],[data-adm-export],[data-adm-all],[data-br2-act]"); 
   if(!t){ const r=e.target.closest("[data-adm-k] [data-br2-row], [data-adm-k] a.br2gc"); if(r) ADM.ret=r.matches("a")?`a.br2gc[href="${r.getAttribute("href")}"]`:`[data-br2-row="${r.dataset.br2Row}"] a.br2nm`; return; }
   const d=t.dataset;
   if(d.admReturn!==undefined){ ADM.as=null; location.hash="admins"; render(); yToast("ok","You’re back in your account","Gamal Admin · Super admin"); return; }
-  if(d.br2Act){ const m=d.br2Act.match(/^(?:go:(?:admin|deletion|creator-list)-|adm:)/); if(!m) return; const pop=t.closest(".br2pw")?.querySelector("[data-br2-pop]"); if(pop) ADM.ret=`[data-br2-pop="${pop.dataset.br2Pop}"]`;
+  if(d.br2Act){ if(!/^(go|adm):/.test(d.br2Act)||!admParse(location.hash.slice(1))) return; const pop=t.closest(".br2pw")?.querySelector("[data-br2-pop]"); if(pop) ADM.ret=`[data-br2-pop="${pop.dataset.br2Pop}"]`;
     if(d.br2Act.startsWith("adm:")){ const [a,id]=d.br2Act.slice(4).split(/-(.+)/); BR2.pop=null; admDo(a,id); render(); } return; }
   if(d.admClose!==undefined){ admClose(); return; }
   if(d.admAct){ const [a,id]=d.admAct.split(/-(.+)/); admDo(a,id); if(a==="start") render(); else admClose(); return; }
   if(d.admPt){ ADM.tab=d.admPt; render(); $(`[data-adm-pt="${CSS.escape(d.admPt)}"]`)?.focus(); return; }
+  if(d.admAll!==undefined){ const f=BR2.form; f.perm=new Set(admCount(f)===admKeys().length?[]:admKeys()); render(); return; }
   if(d.admExport!==undefined) admExport(); });
 document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.admP, f=BR2.form; if(!k||!f||f.k!=="adm") return; const on=e.target.checked; (k==="*"?admKeys(ADM.tab):[k]).forEach(x=>on?f.perm.add(x):f.perm.delete(x)); render(true); });
 document.addEventListener("submit",e=>{ if(e.target.id!=="admform") return; e.preventDefault(); admSave(e.submitter&&e.submitter.dataset.admSave); });

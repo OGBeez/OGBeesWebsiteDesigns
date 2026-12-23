@@ -27,3 +27,4 @@
 @media (max-width:999px){body:has(.adm-sh) #toast{top:16px;bottom:auto}}
 body:has(#admform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (min-width:641px){.adm-sh .cnc-shf{gap:8px}.adm-sh .cnc-shf .btn{padding-inline:12px}}
+.adm-nw{white-space:nowrap}

@@ -397,17 +397,18 @@ const CMP_RTE_B=[["bold","<b>B</b>","Bold"],["italic","<i>I</i>","Italic"],["und
   ["link","ic:link","Add link"],["h2","H2","Heading 2"],["h3","H3","Heading 3"],0,["justifyLeft","ic:cmp-al","Align left"],["justifyCenter","ic:cmp-ac","Align center"],["justifyRight","ic:cmp-ar","Align right"],0,
   ["quote","❝","Quote"],["code","&lt;/&gt;","Code"],["insertUnorderedList","ic:list","Bulleted list"],["insertOrderedList","ic:cmp-ol","Numbered list"],["table","ic:grid","Table"],["attach","ic:document-upload","Attach a file"],0,["undo","↶","Undo"],["redo","↷","Redo"]];
 function cmpRte(id,key,html,o){ o=o||{};
-  const btns=CMP_RTE_B.map((b,i)=>b===0?`<span class="cmp-rsep" aria-hidden="true"></span>`:`<button type="button" class="cmp-rtbtn" data-cmprtb="${b[0]}" data-for="${id}" aria-label="${b[2]}" title="${b[2]}" tabindex="${i===0?0:-1}"${o.ro?" disabled":""}>${String(b[1]).startsWith("ic:")?I(b[1].slice(3)):b[1]}</button>`).join("");
+  const btns=CMP_RTE_B.filter(b=>!o.tools||(b&&o.tools.includes(b[0]))).map((b,i)=>b===0?`<span class="cmp-rsep" aria-hidden="true"></span>`:`<button type="button" class="cmp-rtbtn" data-cmprtb="${b[0]}" data-for="${id}" aria-label="${b[2]}" title="${b[2]}" tabindex="${i===0?0:-1}"${o.ro?" disabled":""}>${String(b[1]).startsWith("ic:")?I(b[1].slice(3)):b[1]}</button>`).join("");
   return `<div class="cmp-rte${o.bad?" bad":""}${o.ro?" ro":""}"><div class="cmp-rtb" role="toolbar" aria-label="Formatting: ${esc(o.lab||"")}" aria-controls="${id}" dir="ltr">${btns}</div><div id="${id}" class="cmp-rta"${o.ro?"":' contenteditable="true"'} role="textbox" aria-multiline="true" aria-labelledby="${id}-l" data-cmprte="${key}" data-ph="${esc(o.ph||"")}"${o.ar?' dir="rtl" lang="ar"':""}${o.bad?` aria-invalid="true" aria-describedby="${id}-e"`:""}>${html||""}</div></div>`; }
 function cmpClean(html){ const t=document.createElement("template"); t.innerHTML=html;
   t.content.querySelectorAll("script,style,iframe,object,embed,img,svg,form,input").forEach(n=>n.remove());
   t.content.querySelectorAll("*").forEach(n=>[...n.attributes].forEach(a=>{ const nm=a.name.toLowerCase();
     if(nm==="href"&&/^https?:/i.test(a.value.trim())) return; if(nm==="style"&&/^\s*text-align:\s*(left|right|center|justify);?\s*$/i.test(a.value)) return; if(nm==="dir") return; n.removeAttribute(a.name); }));
   return t.innerHTML; }
-function cmpRteTarget(key){ const m=key.match(/^(w|e)-(en|ar)-d$/); if(!m) return null; return m[1]==="w"?CMPW[m[2]]:CMP.edit&&CMP.edit[m[2]]; }
+const CMP_RTE_X=[]; /* other modules: key => {d,dh,free} | null */
+function cmpRteTarget(key){ for(const f of CMP_RTE_X){ const t=f(key); if(t) return t; } const m=key.match(/^(w|e)-(en|ar)-d$/); if(!m) return null; return m[1]==="w"?CMPW[m[2]]:CMP.edit&&CMP.edit[m[2]]; }
 function cmpRteSync(el){ const o=cmpRteTarget(el.dataset.cmprte); if(!o) return; const was=!!o.d.trim();
-  let txt=el.textContent.replace(/\u00a0/g," "); if(txt.length>3000){ toast("Descriptions can be up to 3,000 characters"); }
-  o.d=txt.slice(0,3000); o.dh=cmpClean(el.innerHTML); if(el.dataset.cmprte.startsWith("w")) CMPW.dirty=true;
+  let txt=el.textContent.replace(/\u00a0/g," "); if(txt.length>3000&&!o.free){ toast("Descriptions can be up to 3,000 characters"); }
+  o.d=o.free?txt:txt.slice(0,3000); o.dh=cmpClean(el.innerHTML); if(el.dataset.cmprte.startsWith("w")) CMPW.dirty=true;
   const c=document.getElementById(el.id+"-c"); if(c) c.textContent=`${o.d.length}/3000`;
   if(was!==!!o.d.trim()) render(true); else CMP.rteDirty=true; }
 function cmpRteCmd(cmd,el){ el.focus();
@@ -416,7 +417,7 @@ function cmpRteCmd(cmd,el){ el.focus();
   else if(cmd==="quote") document.execCommand("formatBlock",false,"blockquote");
   else if(cmd==="code") document.execCommand("formatBlock",false,"pre");
   else if(cmd==="table") document.execCommand("insertHTML",false,"<table><tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr></table><p><br></p>");
-  else if(cmd==="attach"){ toast("Files are attached after the campaign is created"); return; }
+  else if(cmd==="attach"){ const x=cmpRteTarget(el.dataset.cmprte); if(x&&x.attach){ x.attach(el); return; } toast("Files are attached after the campaign is created"); return; }
   else document.execCommand(cmd,false,null);
   cmpRteSync(el); }
 (function(){ const s=document.querySelector("svg symbol"); if(!s||document.getElementById("i-cmp-al")) return; s.parentNode.insertAdjacentHTML("beforeend",
