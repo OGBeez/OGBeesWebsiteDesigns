@@ -6988,6 +6988,17 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 .au8 .au-wc{min-height:clamp(220px,40vh,420px)}
 .au8 .au-ag,.au8 .au-done{justify-content:center}
 .au8 .au-done{display:flex;flex-direction:column;align-items:flex-start}
+/* phones: the brand and agency cards sit next to each other */
+@media (max-width:600px){
+ html.au-via-meet body #au-form .au-who-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html.au-via-meet body #au-form .au-wc{min-height:176px!important;padding:74px 14px 16px!important;border-radius:20px;gap:6px}
+ html.au-via-meet body #au-form .au-wc-ph{top:14px!important;inset-inline-start:14px!important}
+ html.au-via-meet body #au-form .au-wc-ph i{width:34px!important;border-radius:7px}html.au-via-meet body #au-form .au-wc-a .au-wc-ph i{width:30px!important}html.au-via-meet body #au-form .au-wc-ph i+i{margin-inline-start:-13px}
+ html.au-via-meet body #au-form .au-wc-go{top:14px;inset-inline-end:12px;width:32px;height:32px}html.au-via-meet body #au-form .au-wc-go svg{width:16px;height:16px}
+ html.au-via-meet body #au-form .au-wc-t{font-size:clamp(22px,7.2vw,32px)}html.au-via-meet[lang="ar"] body #au-form .au-wc-t{font-size:24px}
+ html.au-via-meet body #au-form .au-wc-s{font-size:var(--fs-p5)}
+}
+@media (max-width:359px){html.au-via-meet body #au-form .au-wc-go{display:none}html.au-via-meet body #au-form .au-wc{padding:70px 11px 14px!important}html.au-via-meet body #au-form .au-wc-ph{inset-inline-start:11px!important}}
 /* 23 Dec: exit icon, and the last step's buttons laid out like the other steps */
 .au8-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;transition:background .25s,color .25s}
 .au8-x:hover{background:var(--guppie);color:var(--ink)}.au8-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
