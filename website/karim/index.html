@@ -3263,6 +3263,9 @@ html[lang="ar"] .hc-n{font:800 var(--fs-p2)/1.25 "Cairo",sans-serif}
 /* 23 Dec: campaign name leads the card, the price comes second */
 #pk2 .pk2-sc h4,html[lang="ar"] #pk2 .pk2-sc h4{font:900 clamp(28px,2.85vw,43px)/1 "GT America Compressed","Cairo",sans-serif;white-space:nowrap}
 #pk2 .pk2-sc .pk2-pr{font-size:clamp(20px,1.8vw,26px);line-height:1}
+/* name and price in the dark tone of the card's own colour (UGC = brand dark purple) */
+#pk2 .pk2-sc{--dk:color-mix(in srgb,var(--sc) 45%,var(--ink))}#pk2 .pk2-sc[style*="violet"]{--dk:var(--violet-deep)}
+#pk2 .pk2-sc h4,#pk2 .pk2-sc .pk2-pr{color:var(--dk)}
 #pk2 .pk2-sc .pk2-scn+h4{padding-inline-end:0}
 #pk2 .pk2-scn{top:0;inset-inline:50% auto;translate:-50% -50%;padding:5px 12px;background:color-mix(in srgb,var(--sc) 34%,#fff);line-height:1.2}
 html[dir="rtl"] #pk2 .pk2-scn{translate:50% -50%}
@@ -3315,7 +3318,7 @@ html[dir="rtl"] .wy-a,html[dir="rtl"] .wy-ic svg{scale:-1 1}
 .pk2-st{display:inline-flex;align-items:baseline;align-self:flex-start;gap:7px;max-width:100%;box-sizing:border-box;margin:12px 0 4px;padding:7px 13px 6px;border-radius:12px;background:color-mix(in srgb,var(--sc) 15%,#fff);color:color-mix(in srgb,var(--sc) 45%,var(--ink))}
 .pk2-st b{flex:none;font:900 24px/1 var(--f-display)}
 .pk2-st span{font:700 var(--fs-p6)/1.25 var(--f-body);letter-spacing:0}
-#pk2 .pk2-sc .pk2-pr{margin-top:4px;white-space:nowrap}#pk2 .pk2-sc .pk2-pr small{font-size:.5em}#pk2 .pk2-sc .pk2-scn+h4{padding-inline-end:64px}
+#pk2 .pk2-sc .pk2-pr{margin-top:4px;white-space:nowrap}#pk2 .pk2-sc .pk2-pr small{font-size:.5em}
 #pk2 .pk2-sc li::before{opacity:.8}
 .pk2-scn{position:absolute;top:22px;inset-inline-end:22px;padding:4px 10px 3px;border-radius:999px;background:color-mix(in srgb,var(--sc) 16%,#fff);color:var(--ink);font:700 var(--fs-p6)/1.3 var(--f-body)}
 #pk2 .pk2-sc .pk2-go a{background:color-mix(in srgb,var(--sc) 15%,#fff);color:var(--ink)}
