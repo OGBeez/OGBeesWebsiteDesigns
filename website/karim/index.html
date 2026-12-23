@@ -2827,7 +2827,8 @@ html[dir="rtl"] .gc-cr .gc-cta:hover .vs-ar{transform:scaleX(-1)}
 .hdr.hdr-auto .nav>a::after{background:var(--hdr-acc)!important}
 .hdr.hdr-auto .logo,.hdr.hdr-auto .lang-btn,.hdr.hdr-auto .burger{background:transparent!important;box-shadow:none!important;color:var(--hdr-fg)!important}
 .hdr.hdr-auto .logo{color:var(--hdr-logo)!important}
-.hdr.hdr-auto.hdr-dk .cta{--bb:var(--bt-lime);--bc:var(--bt-ink)}
+/* header button: dark on every page, green on hover */
+html .hdr.hdr-auto.hdr-dk .cta{--bb:var(--bt-ink);--bc:var(--bt-light)}
 .hdr.hdr-auto:not(.stuck) .nav.box{background:transparent!important}
 /* while a menu tab is open its dropdown needs a solid card to sit on, whatever colour is behind the header */
 .hdr.hdr-auto .nav.nv-open.box{background:#fff!important;box-shadow:0 14px 34px -18px rgba(15,26,25,.45)!important}
@@ -3190,9 +3191,6 @@ html [data-view="book"] .bk-tpk .bk-pk[aria-checked]+.bk-i{color:color-mix(in sr
 @media (max-width:900px){[data-view="book"] .bk2-side>.ct-notes{margin-top:22px}/* phones and tablets: "Or / Book a meeting" comes after the form */ [data-view="book"] .bk2-side>.fl-alt{order:2;max-width:none;margin-top:32px}}
 /* Home campaign cards: UGC in the middle on wide screens (first on phones, where the row swipes) */
 @media (min-width:901px){#pk2 .pk2-sc:nth-child(1){order:2}#pk2 .pk2-sc:nth-child(2){order:1}#pk2 .pk2-sc:nth-child(3){order:3}}
-/* header "Request campaign": always vibrant green; the phone menu button too */
-html .hdr .cta,html .hdr.over-hero .cta{--bb:var(--guppie);--bc:var(--ink);--hb:var(--ink);--hc:var(--guppie)}
-html .fm-cta2{background:var(--guppie);color:var(--ink)}
 /* request form: "Or" line between sending the request and booking a meeting */
 .bk-or{display:flex;align-items:center;gap:14px;margin:0 0 6px;font:700 var(--fs-p4)/1.3 var(--f-body);color:var(--muted)}
 .bk-or::before,.bk-or::after{content:"";flex:1;height:1px;background:rgba(15,26,25,.18)}
@@ -7303,7 +7301,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     act: {h: ["Activation", "أكتيفيشن"], who: ["Brands launching a product, a season or a moment that needs instant buzz.", "البراندات اللي بتطلق منتج أو موسم أو لحظة محتاجة ضجة فورية."], goal: ["Get dozens of real creators posting about you in the same week, for reach you can measure.", "عشرات صنّاع المحتوى الحقيقيين بينشروا عنك في نفس الأسبوع، وانتشار تقدر تقيسه."], time: ["Timeline confirmed in your quote", "المدة بتتأكد في عرض السعر"], ben: [["Concept and slogan crafted for you", "الفكرة والسلوجان معمولين ليك"], ["Up to 100 creators posting in sync", "لحد 100 صانع محتوى بينشروا في نفس الوقت"], ["Reach and engagement report", "تقرير بالانتشار والتفاعل"]]},
     inf: {h: ["Micro-influencers", "مايكرو إنفلونسرز"], who: ["Brands that want trusted voices with engaged, niche audiences.", "البراندات اللي عايزة أصوات موثوقة عندها جمهور متفاعل ومتخصص."], goal: ["Reach the right audience through hand-picked creators with 10k–100k followers, managed end to end.", "توصل للجمهور الصح من خلال مؤثرين مختارين بالإيد عندهم من 10 لـ 100 ألف متابع، وإحنا بنمسك كل حاجة."], time: ["Timeline confirmed in your quote", "المدة بتتأكد في عرض السعر"], ben: [["Hand-picked, high-engagement profiles", "بروفايلات مختارة بالإيد وتفاعلها عالي"], ["A Reel + a Story per influencer", "ريل + ستوري لكل مؤثر"], ["Full campaign management and report", "إدارة كاملة للحملة وتقرير"]]}
   };
-  window.__campData = {INTRO, PRICE: {starter: 25000, growth: 46000, premium: 60000, inf10: 150000, inf20: 280000, spark: 120000, buzz: 225000, spotlight: 420000}, SC: {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}, ST: {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}};
+  window.__campData = {INTRO, PRICE: {starter: 25000, growth: 46000, premium: 60000, inf10: 150000, inf20: 280000, spark: 120000, buzz: 225000, spotlight: 420000}, SC: {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--sky)"}, ST: {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}};
 })();</script>
 <div class="view" data-view="book" hidden>
 <style>
