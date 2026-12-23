@@ -3095,6 +3095,9 @@ html[dir="rtl"] .wy-a,html[dir="rtl"] .wy-ic svg{scale:-1 1}
 @media (max-width:700px){.wy{gap:12px;padding:16px 14px;border-radius:20px}.wy-av .ph{width:44px;height:44px}.wy-ic{width:44px;height:44px;border-radius:14px}.wy-tx h5{font-size:var(--fs-p4)}.wy-b{padding:10px 8px;white-space:normal}.wy-a{display:none}}
 #pk2 .pk2-sc{--c:color-mix(in srgb,var(--sc) 55%,var(--violet-deep));background:color-mix(in srgb,var(--sc) 6%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 16%,rgba(15,26,25,.06))}
 #pk2 .pk2-sc .pk2-unit{margin-top:18px;color:var(--muted);font-weight:500}
+.pk2-st{display:inline-flex;align-items:baseline;align-self:flex-start;gap:7px;max-width:100%;box-sizing:border-box;margin:12px 0 4px;padding:7px 13px 6px;border-radius:12px;background:color-mix(in srgb,var(--sc) 15%,#fff);color:color-mix(in srgb,var(--sc) 45%,var(--ink))}
+.pk2-st b{flex:none;font:900 24px/1 var(--f-display)}
+.pk2-st span{font:700 var(--fs-p6)/1.25 var(--f-body);letter-spacing:0}
 #pk2 .pk2-sc .pk2-pr{margin-top:4px;white-space:nowrap}#pk2 .pk2-sc .pk2-pr small{font-size:.5em}#pk2 .pk2-sc .pk2-scn+h4{padding-inline-end:64px}
 #pk2 .pk2-sc li::before{opacity:.8}
 .pk2-scn{position:absolute;top:22px;inset-inline-end:22px;padding:4px 10px 3px;border-radius:999px;background:color-mix(in srgb,var(--sc) 16%,#fff);color:var(--ink);font:700 var(--fs-p6)/1.3 var(--f-body)}
@@ -11922,10 +11925,10 @@ const h0 = parseHash(); route = h0.r; setLang(h0.l);
     const cardOf = g=>document.querySelector('#offer #ofP1 article.of-c[data-g="' + g + '"]');
     document.getElementById("offer").classList.toggle("of-short", short);
     /* Home and Our Work: one calm card per campaign; "Learn more" opens that campaign on the Pricing page */
-    if(short){ const WA = '<svg class="wy-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>', SC = {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}; if(bar) bar.innerHTML = ""; const f0 = document.getElementById("pk2bar2"); if(f0) f0.innerHTML = "";
+    if(short){ const WA = '<svg class="wy-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>', SC = {ugc: "var(--violet)", inf: "var(--sky)", act: "var(--pink)"}, ST = {"ugc": ["400+", "brands using UGC this quarter", "براند بتستخدم UGC الربع ده"], "inf": ["10K–100K", "followers per creator", "متابع لكل مؤثر"], "act": ["100", "creators posting in sync", "صانع محتوى بينشروا مع بعض"]}; if(bar) bar.innerHTML = ""; const f0 = document.getElementById("pk2bar2"); if(f0) f0.innerHTML = "";
       const r0 = box.querySelector(".pk2-cards"), x0 = r0 && box.dataset.ty === "short" ? r0.scrollLeft : 0; box.dataset.ty = "short";
       box.innerHTML = '<div class="pk2-cards" style="--n:3">' + ORDER.filter(g=>cardOf(g)).map(g=>{ const c = cardOf(g), h = c.querySelector(".of-top h3"), t = c.querySelector(".of-top p"), y = T.find(t=>t.id === TYPE[g]), ps = (y ? y.pk : []).map(k=>PRICE[k.id]).filter(Boolean), min = ps.length ? fmt(Math.min(...ps)) : "", nm = h ? h.textContent.trim() : g;
-        return '<article class="pk2-card pk2-sc" style="--sc:' + SC[g] + '">' + (g === "ugc" ? '<span class="pk2-badge lo">' + (l ? "الأكتر اختيارًا" : "Most selected") + '</span>' : '') + (c.querySelector(".svc-new") ? '<span class="pk2-scn">' + (l ? "جديد" : "New") + '</span>' : '') + '<h4>' + esc(nm) + '</h4><p class="pk2-tag">' + esc(t ? t.textContent.trim() : "") + '</p>' +
+        return '<article class="pk2-card pk2-sc" style="--sc:' + SC[g] + '">' + (g === "ugc" ? '<span class="pk2-badge lo">' + (l ? "الأكتر اختيارًا" : "Most selected") + '</span>' : '') + (c.querySelector(".svc-new") ? '<span class="pk2-scn">' + (l ? "جديد" : "New") + '</span>' : '') + '<h4>' + esc(nm) + '</h4><p class="pk2-st"><b dir="ltr">' + ST[g][0] + '</b> <span>' + esc(ST[g][1 + l]) + '</span></p><p class="pk2-tag">' + esc(t ? t.textContent.trim() : "") + '</p>' +
           (min ? '<p class="pk2-unit">' + (l ? 'تبدأ من' : 'Starts from') + '</p><p class="pk2-pr">' + (l ? '<bdi>' + min + '</bdi> <small>جنيه</small>' : 'EGP ' + min) + '</p>' : '') + '<hr><ul>' + INTRO[g].ben.map(x=>'<li>' + esc(x[l]) + '</li>').join("") + '</ul>' +
           '<div class="pk2-go"><a href="#' + (l ? 'ar-' : '') + 'pricing" data-route="pricing" data-prg="' + g + '" aria-label="' + (l ? 'اعرف أكتر: ' : 'Learn more: ') + esc(nm) + '">' + (l ? 'اعرف أكتر' : 'Learn more') + ' <span aria-hidden="true">' + (l ? '←' : '→') + '</span></a></div></article>'; }).join("") + '</div>' +
         '<div class="pk2-ways">' +
