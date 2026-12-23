@@ -443,7 +443,7 @@ li.err small{color:var(--red)}
 .cmp-prev b{font-size:16px;color:var(--t1)}
 .cmp-prev p{margin:0;font-size:14px;line-height:20px;color:var(--t2)}
 .cmp-wsum{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 28px 24px;display:flex;flex-direction:column}
-.cmp-wsum::before{content:"";position:absolute;left:-40px;right:-40px;top:-60px;height:220px;background:radial-gradient(closest-side at 18% 40%,var(--brand-soft) 60%,transparent 62%),radial-gradient(closest-side at 70% 18%,var(--brand-soft) 55%,transparent 57%),radial-gradient(closest-side at 98% 55%,var(--brand-soft) 50%,transparent 52%);pointer-events:none}
+.cmp-wsum::before{content:"";position:absolute;inset:0 0 auto 0;height:160px;background:var(--brand-soft);-webkit-mask:var(--ogb-wm) -92px -34px/600px auto no-repeat;mask:var(--ogb-wm) -92px -34px/600px auto no-repeat}
 .cmp-wsum>*{position:relative}
 .cmp-wsh{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--t2)}
 .cmp-wchip{margin-left:auto;height:26px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);display:inline-flex;align-items:center;color:var(--t1)}
@@ -705,3 +705,4 @@ dialog.m.cmp-ldlg .ylcf{padding-top:16px;border-top:1px solid var(--line)}
   .cmp-bsheet .cmp-2c{grid-template-columns:1fr}
   .cmp-abar{margin:12px 16px 20px!important}
 }
+.cmp-tc .tier .md{width:15px;height:19px;margin:0}

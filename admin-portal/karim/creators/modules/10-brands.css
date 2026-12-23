@@ -164,7 +164,7 @@ a.br2g:hover,a.br2o:hover{text-decoration:underline}
 .br2tg input:checked+.br2sw{background:var(--brand)}
 .br2tg input:checked+.br2sw::after{transform:translateX(20px)}
 .br2tg input:focus-visible+.br2sw{outline:2px solid var(--brand-text);outline-offset:2px}
-.br2lw{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:24px;align-items:start}
+.br2lw{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.br2lw>.br2f:first-child{max-width:370px}
 .br2up{position:relative;display:flex;align-items:center;gap:16px;padding:20px;border:1px dashed var(--line-2);border-radius:12px;background:var(--head);cursor:pointer;min-width:0}
 .br2up:hover{border-color:var(--brand-text)}.br2up.bad{border-color:var(--red)}
 .br2up:focus-within{border-color:var(--brand-text);box-shadow:0 0 0 4px var(--brand-soft)}

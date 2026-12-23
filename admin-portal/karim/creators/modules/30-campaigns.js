@@ -18,7 +18,7 @@ const CMP_BRANDS_LOCAL=[
 function cmpBrandName(x){ if(!x) return ""; if(typeof x.name==="string") return x.name; if(x.name&&x.name.en) return x.name.en; return x.nameEn||x.title||x.id||""; }
 function cmpBrands(){
   const ext=(typeof OB_BRANDS!=="undefined"&&Array.isArray(OB_BRANDS))?OB_BRANDS:[];
-  const out=CMP_BRANDS_LOCAL.map(b=>{ const x=ext.find(e=>e&&(e.id===b.id||cmpBrandName(e).toLowerCase()===b.name.toLowerCase())); return x?{...b,id:x.id||b.id,name:cmpBrandName(x)||b.name}:b; });
+  const out=CMP_BRANDS_LOCAL.map(b=>{ const x=ext.find(e=>e&&(e.id===b.id||cmpBrandName(e).toLowerCase()===b.name.toLowerCase())); return x?{...b,id:x.id||b.id,logo:x.logo||null,name:cmpBrandName(x)||b.name}:b; });
   ext.forEach(e=>{ if(!e||out.some(b=>b.id===e.id)) return; const nm=cmpBrandName(e); if(!nm) return; out.push({id:e.id,name:nm,ini:(typeof e.initials==="string"&&e.initials.length<=3?e.initials:nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()),logo:typeof e.logo==="string"?e.logo:null,tone:e.tone||"n",n:OB_CAMPAIGNS.filter(c=>c.brandId===e.id&&!c.deleted).length,interests:Array.isArray(e.interests)&&e.interests.length?e.interests:["Lifestyle","Beauty","Food","Tech"],tag:"@"+String(e.id)}); });
   return out;
 }
@@ -106,18 +106,20 @@ const cmpLE=n=>fmt(n)+" LE";
    --------------------------------------------------------------------- */
 const CMP_WZV=["1","2","3","4","5","6","3-blocked","done","leave","1-nomatch","1-addbrand","1-added","5-before","5-calculating"];
 const CMP_RX=/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(overview|concepts|concepts-menu|applications|applications-menu|menu|pricing|requirements|translations|activity|edit|delete|cancel|complete))?$/;
+/* ids can end like an action ("ramadan-menu"), so try the whole id first */
+const cmpMatch=h=>{ const id=h.replace(/^campaign-/,""); return id!==h&&cmpById(id)?[h,id]:h.match(CMP_RX); };
 const CMP_LISTV=["menu","selected","filters","cards","cards-selected","empty","noresults","emptytab"];
 MODROUTES.push(h=>{
   if(h==="campaigns"||CMP_LISTV.some(v=>h==="campaigns-"+v)) return {r:"campaigns"};
   const w=h.match(/^campaign-new(?:-(.+))?$/); if(w&&(!w[1]||CMP_WZV.includes(w[1]))) return {r:"campaign-new"};
   const wb=h.match(/^campaign-new-([a-z0-9-]+)$/); if(wb&&cmpBrands().some(b=>b.id===wb[1])) return {r:"campaign-new"};
-  const m=h.match(CMP_RX);
+  const m=cmpMatch(h);
   if(m&&cmpById(m[1])) return {r:m[3]==="delete"?"campaigns":"campaign"};
   return null;
 });
 MODNAV["campaigns"]="campaigns"; MODNAV["campaign"]="campaigns"; MODNAV["campaign-new"]="campaigns";
 function cmpHash(){ return location.hash.slice(1); }
-function cmpParse(){ const m=cmpHash().match(CMP_RX); if(!m||!cmpById(m[1])) return null;
+function cmpParse(){ const m=cmpMatch(cmpHash()); if(!m||!cmpById(m[1])) return null;
   let sub=m[3]||"overview", menu=null; if(sub==="menu"){ sub="overview"; menu="page"; } else if(/-menu$/.test(sub)){ sub=sub.slice(0,-5); menu=sub; }
   return {id:m[1],as:m[2]?m[2][0].toUpperCase()+m[2].slice(1):null,sub,menu}; }
 
@@ -527,7 +529,7 @@ function cmpPlans(n,B){ const key=n+"|"+B; if(CMP_PLANC[key]) return CMP_PLANC[k
   const within=[],over=[]; if(n>0&&B>0&&n<=300){ for(let c=0;c<=n;c++) for(let b=0;b+c<=n;b++){ const a=n-b-c, cost=a*CMP_TIER[0]+b*CMP_TIER[1]+c*CMP_TIER[2]; (cost<=B?within:over).push({a,b,c,cost,left:B-cost}); } }
   within.sort((x,y)=>x.left-y.left||x.c-y.c); over.sort((x,y)=>x.cost-y.cost||x.c-y.c);
   return CMP_PLANC[key]={within,over,total:within.length+over.length}; }
-const cmpTc=(t,v)=>`<span class="cmp-tc t${t}" aria-hidden="true"><i>${t}</i>${v}</span>`;
+const cmpTc=(t,v)=>`<span class="cmp-tc t${t}" aria-hidden="true"><span class="tier t${t}">${MEDAL(t)}</span>${v}</span>`;
 function cmpPlanTable(P,n,B){ const W=CMPW, tab=W.ptab||"within", L=tab==="within"?P.within:P.over, MAX=200, shown=L.slice(0,MAX);
   const head=`<div class="cmp-plh" aria-hidden="true"><span></span><span>#</span><span>Tier 1<small>1,000 LE each</small></span><span>Tier 2<small>2,000 LE each</small></span><span>Tier 3<small>3,000 LE each</small></span><span>Total cost</span><span>${tab==="within"?"Left in budget":"Over budget by"}</span><span></span></div>`;
   const row=(x,i)=>{ const lbl=`Plan ${i+1}: ${x.a} Tier 1, ${x.b} Tier 2, ${x.c} Tier 3, ${fmt(x.cost)} LE, ${tab==="within"?fmt(x.left)+" LE left":fmt(-x.left)+" LE over budget"}`;
@@ -620,7 +622,7 @@ function vCmpNew(){
     else if(done){ if(!CMPW.created){ cmpWzFill(4); if(!CMPW.videos){ CMPW.videos=20; CMPW.budget=fmt(40000); CMPW.plans="shown"; CMPW.opt=0; } } }
     else if(v==="1-nomatch"){ CMPW.brand=null; CMPW.brq="Talabat"; CMP.bsheet=null; }
     else if(v==="1-addbrand"){ CMPW.brand=null; CMPW.brq="Talabat"; CMP.bsheet=cmpBsSample(); }
-    else if(v==="1-added"){ cmpAddBrandSample(); CMP.bsheet=null; }
+    else if(v==="1-added"){ cmpAddBrandSample(); CMP.bsheet=null; setTimeout(()=>toastOk("Talabat added and selected"),0); }
     else if(v==="5-before"){ cmpWzFill(4); CMPW.videos=CMPW.videos||20; CMPW.budget=""; CMPW.plans=null; }
     else if(v==="5-calculating"){ cmpWzFill(4); CMPW.videos=20; CMPW.budget=fmt(40000); CMPW.plans="calc"; }
     else if(step===5){ cmpWzFill(4); if(!CMPW.videos) CMPW.videos=20; if(CMPW.plans==="calc") CMPW.plans="shown"; if(prev!=="campaign-new-4"&&!cmpNum(CMPW.budget)){ CMPW.budget=fmt(40000); CMPW.plans="shown"; CMPW.opt=0; CMPW.ptab="within"; } }

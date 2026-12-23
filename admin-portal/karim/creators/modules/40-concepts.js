@@ -46,7 +46,7 @@ function cncBrand(id){
   const x=all.find(b=>b&&(b.id===id||cncLow(cncNm(b))===cncLow(L.name)));
   const list=(a,f)=>x&&Array.isArray(a)&&a.length?a.map(p=>typeof p==="string"?p:cncNm(p)).filter(Boolean):f;
   const ini=x&&typeof (x.logo||x.initials)==="string"&&(x.logo||x.initials).length<=3?(x.logo||x.initials):L.ini;
-  return {id:x?x.id:id,name:(x&&cncNm(x))||L.name,ini,tint:L.tint,products:list(x&&x.products,L.products||[]),branches:list(x&&x.branches,L.branches||[])};
+  return {id:x?x.id:id,logo:x&&typeof x.logo==="string"&&x.logo.length>3?x.logo:null,name:(x&&cncNm(x))||L.name,ini,tint:L.tint,products:list(x&&x.products,L.products||[]),branches:list(x&&x.branches,L.branches||[])};
 }
 function cncCamp(id){
   const L=CNC_CP[id]||{name:id,brand:"",no:0,videos:0,free:0};
@@ -55,7 +55,7 @@ function cncCamp(id){
   return {...L,key:id,id:x?x.id:id,no:(x&&+x.num)||L.no,name:(x&&cncNm(x))||L.name,brand:(x&&(x.brandId||x.brand))||L.brand||""};
 }
 const cncCampLink=(cid,txt)=>{ const c=cncCamp(cid); return `<a class="cnc-lk" href="#campaign-${esc(c.id)}">${esc(txt||c.name)}</a>`; };
-const cncLogo=bid=>{ const b=cncBrand(bid); return `<span class="cnc-logo ${b.tint}" aria-hidden="true">${esc(b.ini)}</span>`; };
+const cncLogo=bid=>{ const b=cncBrand(bid); return `<span class="cnc-logo ${b.logo?"im":b.tint}" aria-hidden="true">${b.logo?`<img src="${esc(b.logo)}" alt="">`:esc(b.ini)}</span>`; };
 
 /* ---------- OB_CONCEPTS (owned here; others read it) — Sample data ---------- */
 const CNC_GLOW_Q=[

@@ -2763,6 +2763,10 @@ body[data-role=campaigns] .ngp[data-ng=app],body[data-role=campaigns] .ngp[data-
 .rqa{display:inline-flex;align-items:center;gap:2px}.rqa>.dots,.rqa .rmw>.dots{width:36px;height:36px;border-radius:10px}
 .rqa .dots.d{color:var(--red)}.rqa .dots.d:hover{background:var(--red-soft)}
 .rqa .dots .ic{width:18px;height:18px}
+/* ---- modules/05-wordmark.css ---- */
+/* OGBees wordmark as a mask (from assets/logo-admin.svg), so it can take any token colour */
+:root{--ogb-wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 34'%3E%3Cpath d='M45.9625 15.0891C45.9537 14.5441 45.6407 14.1829 45.2375 14.2391C44.9019 14.2854 44.5425 14.4241 44.2733 14.6266C43.547 15.1766 42.9785 15.8766 42.559 16.6904C42.5089 16.7891 42.4513 16.8916 42.4375 16.9979C42.425 17.0966 42.4689 17.2016 42.4876 17.3041C42.5816 17.2866 42.6855 17.2904 42.7669 17.2491C43.552 16.8554 44.3359 16.4591 45.1135 16.0516C45.2988 15.9554 45.4967 15.8429 45.6231 15.6841C45.7897 15.4754 45.8924 15.2166 45.9625 15.0879M44.8606 24.2692C42.2497 24.2729 40.2224 22.5304 40.0208 19.9179C39.818 17.2891 40.5229 14.9254 42.6003 13.1278C43.6509 12.2178 44.8555 11.7491 46.2705 11.9578C47.8671 12.1941 49.0554 13.8566 48.666 15.3179C48.527 15.8366 48.2377 16.2704 47.8583 16.6441C47.3174 17.1741 46.68 17.5579 45.985 17.8479C45.4391 18.0754 44.8868 18.2854 44.3434 18.5166C43.7085 18.7866 43.1413 19.1579 42.7306 19.7266C42.4488 20.1179 42.261 20.5404 42.4263 21.0392C42.5477 21.4067 42.827 21.5704 43.2064 21.4829C43.7323 21.3617 44.1869 21.1067 44.5325 20.6904C45.0021 20.1241 45.4528 19.5429 45.9212 18.9766C46.3832 18.4191 46.9304 17.9716 47.6116 17.7004C48.5858 17.3116 49.4899 17.7066 49.8606 18.6866C50.0735 19.2479 50.0897 19.8154 49.9345 20.3929C49.3547 22.5342 47.0857 24.2692 44.8606 24.2717'/%3E%3Cpath d='M55.3966 20.6001C56.203 20.6401 57.0808 20.5189 57.8984 20.4601C58.5609 20.3964 59.4624 20.3439 59.7617 19.6464C59.9909 19.0239 59.4149 18.5764 58.7975 18.6614C58.2491 18.7176 57.7181 18.8914 57.1822 19.0039C55.8361 19.3339 54.4173 19.4951 53.0512 19.1914C50.8148 18.8189 48.9365 16.7801 49.1243 14.5526C49.2057 13.3226 50.0309 12.0963 51.3144 11.8876C52.4389 11.6851 53.5596 12.1038 54.6352 12.3876C55.2788 12.5576 55.9625 12.5788 56.5937 12.3513C57.3387 12.0913 57.9848 11.5701 58.6911 11.2201C59.5864 10.7525 60.6595 10.4925 61.645 10.815C62.7845 11.1301 63.4194 12.3651 63.0788 13.4876C61.9531 16.6788 56.7589 16.0213 54.2934 14.9163C53.6347 14.6238 52.5528 14.0688 52.1321 14.9576C51.779 15.7913 52.6317 16.5888 53.3429 16.9126C55.6257 18.0189 58.1501 16.9551 60.5318 16.8738C63.1765 16.9313 63.1113 19.5414 61.6788 21.1264C59.5513 23.4602 56.5611 24.7839 53.3918 24.7889C52.7482 24.7789 52.1271 24.6652 51.5661 24.3289C50.3727 23.6539 50.0196 22.0614 51.213 21.2176C51.6224 20.9251 52.1258 20.7889 52.6179 20.7114C53.5283 20.5701 54.4724 20.5189 55.3803 20.5989H55.3966V20.6001Z'/%3E%3Cpath d='M36.8139 14.8438C36.4045 15.3201 36.1878 15.9288 35.9975 16.5201C35.553 17.9476 35.1673 19.4676 34.1167 20.5851C33.6283 21.1376 33.0273 21.5714 32.3987 21.9514C30.9536 22.8414 31.9304 23.2426 33.0724 22.8964C33.6759 22.7151 34.2432 22.4189 34.7691 22.0701C36.6712 20.7476 38.4743 18.9738 39.0453 16.6738C39.1781 16.1013 39.2094 15.4151 38.9665 14.8901C38.5344 13.9426 37.4238 14.1051 36.8252 14.8313L36.8152 14.8426L36.8139 14.8438Z'/%3E%3Cpath d='M11.8163 4.25134C9.25305 5.9901 7.78297 8.49012 6.85885 11.3664C6.35922 12.9214 6.1188 14.5252 6.02238 16.1477C5.99859 16.5589 6.09501 16.9889 6.20145 17.3927C6.29912 17.7664 6.55707 18.0539 6.97531 18.0852C7.38853 18.1164 7.67278 17.8502 7.77922 17.5027C7.95578 16.9227 8.13735 16.3189 8.15613 15.7214C8.20747 14.0114 8.27634 12.3002 8.83106 10.6726C9.20672 9.57013 9.67254 8.47887 10.2498 7.47011C10.6242 6.81636 11.2315 6.27135 11.8075 5.7601C12.7517 4.92134 13.9338 4.76884 15.1497 4.78634C15.6568 4.79384 15.906 4.62884 15.9623 4.28384C16.0224 3.90883 15.8033 3.54008 15.37 3.41883C15.2999 3.39883 15.2298 3.38258 15.1584 3.36883C14.5323 3.24508 13.8837 3.30758 13.2801 3.51633C12.763 3.69633 12.2771 3.93883 11.8176 4.25009M17.5414 0.411307C19.4071 1.16006 20.4126 2.77758 20.181 4.65884C19.9681 6.3926 18.9426 7.49011 17.2296 7.80137C16.8263 7.87387 16.4156 7.90762 16.0112 7.97012C14.4822 8.20512 13.3415 9.00013 12.6778 10.3951C12.3936 10.9926 12.1832 11.6401 12.0404 12.2864C11.6297 14.1327 11.785 16.0039 11.8576 17.8739C11.8927 18.7965 11.8789 19.734 11.76 20.649C11.3668 23.6915 8.58814 25.719 5.74064 25.0303C3.41531 24.4678 1.72359 23.0915 0.837032 20.8377C0.0356248 18.8015 -0.158466 16.6877 0.119522 14.5189C0.587844 10.8776 1.98279 7.67762 4.53728 4.99509C5.80575 3.66383 7.29336 2.64007 8.84609 1.68632C10.2911 0.79881 11.8426 0.236305 13.3553 0.123804C15.3876 -0.104948 16.457 -0.0211972 17.5388 0.412556'/%3E%3Cpath d='M12.6678 22.4714C12.5701 20.4514 12.5889 18.4263 12.7292 16.4088C12.7905 15.5176 12.8581 14.5976 12.9358 13.6788C12.9796 13.1526 13.1461 12.6263 13.3252 12.125C14.079 10.0075 16.343 9.07377 18.3377 10.1163C19.1429 10.5363 19.8905 11.1563 20.5066 11.8275C21.487 12.8963 22.3285 14.0901 23.2414 15.2213C24.0077 16.1713 24.9807 16.8138 26.2228 16.8301C26.9353 16.8388 27.6616 16.6801 28.3628 16.5163C29.1505 16.3326 29.9031 15.9888 30.6944 15.8376C32.3824 15.5126 34.029 16.9238 33.9689 18.5801C33.9351 19.4939 33.269 20.2664 32.3749 20.4276C31.4495 20.5939 30.5955 19.6501 30.8522 18.7401C30.9023 18.5613 30.9824 18.3926 31.0426 18.2176C31.1765 17.8276 31.1052 17.4788 30.7909 17.2051C30.4653 16.9226 30.0946 16.9401 29.754 17.1538C29.153 17.5313 28.5782 17.9513 27.9784 18.3301C26.8277 19.0588 25.5792 19.3101 24.2369 19.0263C23.3177 18.8313 22.5351 18.3713 21.8577 17.7363C21.0675 16.9963 20.2987 16.2338 19.5148 15.4888C19.1968 15.1863 18.8749 14.8838 18.5281 14.6151C17.3535 13.7001 15.8897 14.0451 15.3976 15.4488C15.0971 16.3088 14.9418 17.2576 14.9255 18.1701C14.8892 20.2026 15.1071 22.2289 15.792 24.1564C16.1214 25.0839 16.5972 25.9727 17.1043 26.8214C17.4838 27.4552 18.0948 27.8827 18.8687 27.9902C19.7665 28.1152 20.3713 27.4852 20.057 26.6439C19.8078 25.9764 19.3996 25.3602 19.0027 24.7589C18.6696 24.2539 18.2163 23.8264 17.8757 23.3251C16.7224 21.6276 16.5784 19.8064 17.3397 17.9226C17.8243 16.7226 19.2005 16.4976 20.1071 17.4338C20.4202 17.7576 20.5729 18.1351 20.4815 18.5888C20.3889 19.0526 20.3112 19.5201 20.1923 19.9764C19.9381 20.9551 20.0457 21.8939 20.5128 22.7776C20.9611 23.6289 21.4607 24.4526 21.9278 25.2939C22.9195 27.0802 23.0911 28.9489 22.3773 30.8614C21.5734 33.014 19.0866 34.3627 16.8414 33.9102C15.7695 33.694 14.8591 32.9952 14.3357 32.0365C13.5944 30.6764 13.2325 29.2039 13.0347 27.6827C12.9495 27.0302 12.8719 26.3739 12.8343 25.7177C12.7742 24.6526 12.7216 23.5864 12.6665 22.4701'/%3E%3Cpath d='M28.2339 22.3989C28.3027 22.1326 28.2552 21.8451 28.0899 21.6251C28.0573 21.5814 28.0197 21.5414 27.9772 21.5089C27.8745 21.4289 27.5915 21.4614 27.4663 21.5514C26.9441 21.9239 26.6736 22.4589 26.6774 23.1014C26.6799 23.5914 27.1194 23.8164 27.5026 23.5239C27.8682 23.2452 28.1087 22.8839 28.2339 22.3989ZM30.3739 27.7364C30.3851 27.3127 30.2975 26.9389 29.858 26.7539C29.446 26.5802 29.0566 26.6289 28.7761 26.9827C28.2176 27.6864 27.9371 28.5027 28.0486 29.3965C28.0811 29.6565 28.3165 30.0202 28.5394 30.0927C28.7911 30.174 29.2018 30.0677 29.4222 29.8927C30.0984 29.354 30.3438 28.5827 30.3751 27.7364M29.2482 24.3114C29.2857 24.3277 29.3158 24.3514 29.3458 24.3502C31.1841 24.3127 32.0368 24.9589 32.4826 26.7302C33.2439 29.7502 30.9662 33.4065 27.9421 33.9477C27.3987 34.0452 26.7989 33.9902 26.2516 33.8752C25.444 33.7065 24.9068 33.164 24.7465 32.339C24.153 29.2765 23.7861 26.1939 24.1317 23.0702C24.3245 21.3201 25.5517 19.9239 27.147 19.5689C28.0836 19.3601 28.9088 19.5926 29.5612 20.2901C30.2048 20.9764 30.2875 21.8001 29.9669 22.6576C29.7565 23.2202 29.4898 23.7614 29.2482 24.3127'/%3E%3Cpath d='M23.3753 23.5063C23.2852 22.1213 23.026 20.8325 22.4537 19.62C22.2697 19.2288 22.0042 19.045 21.7149 19.0863C21.4194 19.1288 21.1727 19.3925 21.1464 19.8225C21.1214 20.2213 21.1427 20.6363 21.2216 21.0275C21.3781 21.7913 21.5709 22.5488 21.7863 23.2975C21.8852 23.6438 22.053 23.9763 22.2271 24.295C22.3398 24.5013 22.5376 24.655 22.8031 24.5925C23.0873 24.5263 23.2451 24.31 23.3127 24.045C23.3616 23.855 23.3591 23.6513 23.3741 23.5063'/%3E%3Cpath d='M56.2643 10.5729L56.2405 10.5616L56.2167 10.5504L55.5656 10.2441C40.424 3.13156 29.426 6.73534 28.3516 7.11909C28.294 7.13909 28.2652 7.15034 28.2652 7.15034C26.6286 7.76035 25.2186 8.6216 24.198 9.81786C23.0898 11.1929 23.0923 13.1354 24.4072 14.3704C25.474 15.4167 26.7387 15.3442 28.1049 15.1042C28.6771 15.0092 29.2419 14.8779 29.8004 14.7267C33.4593 13.3504 36.715 12.4104 39.5775 11.7866C47.698 10.0166 52.6618 10.7829 54.7129 11.3091C55.0647 11.4166 55.4141 11.5266 55.7547 11.6366C55.8261 11.6679 55.9062 11.6854 55.9888 11.6854C56.3157 11.6854 56.5811 11.4204 56.5811 11.0941C56.5811 10.8666 56.4522 10.6704 56.2643 10.5704'/%3E%3Cpath d='M26.0025 2.91623C23.9025 0.479956 21.6511 3.15998 20.3525 5.5575C19.213 7.60751 19.0715 11.2 21.2103 10.6388C21.5246 10.5463 21.904 10.3025 22.202 10.0888C25.573 7.74002 28.7285 5.84625 26.0137 2.92998L26.0025 2.91748V2.91623Z'/%3E%3Cpath d='M38.3917 24.0764C37.0155 24.1401 36.7375 25.1151 36.0288 25.9764C37.4551 26.0126 38.0924 25.4514 38.3917 24.0764ZM35.0784 28.2964C35.0095 28.7864 34.9018 29.2014 34.9043 29.6176C34.9118 30.6102 35.4891 31.0914 36.3957 30.7489C37.2497 30.4264 38.0536 29.9089 38.7912 29.3576C39.8781 28.5464 40.831 27.5514 41.9404 26.7764C44.5738 24.9364 47.4251 24.3414 50.4992 25.6201C51.7664 26.1476 52.7469 26.9814 53.2015 28.3251C53.7825 30.0427 53.0374 31.3752 51.2205 31.4939C49.972 31.5752 48.6647 31.4289 47.4451 31.1314C44.6364 30.4452 42.0807 30.8652 39.6226 32.3589C38.6534 32.9477 37.5715 33.3939 36.4896 33.7502C34.3321 34.4614 32.9935 33.6477 32.6942 31.3777C32.559 30.3539 32.6529 29.2539 32.8733 28.2376C33.3679 25.9576 34.4811 23.9514 36.0526 22.2276C37.117 21.0601 38.6371 20.6526 39.4586 21.1976C40.2512 21.7238 40.4641 23.1563 39.7503 24.6089C38.8225 26.4951 37.7143 28.2739 35.0796 28.2964'/%3E%3Cpath d='M52.3399 26.0826L52.3487 26.0863L52.3575 26.0888L52.6067 26.1751C58.4118 28.1751 62.2836 26.4276 62.6606 26.2463C62.6806 26.2363 62.6906 26.2313 62.6906 26.2313C63.2641 25.9451 63.7437 25.5751 64.0693 25.0976C64.4199 24.5526 64.3423 23.8438 63.8138 23.4438C63.3831 23.1038 62.9248 23.1801 62.4352 23.3213C62.2298 23.3788 62.0294 23.4488 61.8316 23.5263C60.5506 24.1726 59.3998 24.6426 58.3793 24.9838C55.4855 25.9488 53.6447 25.8638 52.8746 25.7526C52.7419 25.7276 52.6104 25.7013 52.4814 25.6738C52.4539 25.6651 52.4238 25.6626 52.3938 25.6651C52.2748 25.6776 52.1884 25.7851 52.2009 25.9038C52.2097 25.9863 52.2648 26.0538 52.3374 26.0826'/%3E%3Cpath d='M52.5215 26.5738L52.5253 26.5776L52.529 26.5813L52.6304 26.6988C54.9796 29.4289 57.4602 29.6864 57.7056 29.7064C57.7194 29.7064 57.7256 29.7076 57.7256 29.7076C58.1013 29.7314 58.4544 29.6864 58.7612 29.5401C59.1006 29.3676 59.2708 28.9851 59.1218 28.6264C59.0041 28.3264 58.7499 28.2301 58.4594 28.1576C58.338 28.1264 58.2152 28.1026 58.0925 28.0826C57.2511 28.0314 56.5285 27.9301 55.9112 27.8013C54.1581 27.4351 53.2503 26.8488 52.8934 26.5651C52.8333 26.5126 52.7744 26.4601 52.7181 26.4088C52.7068 26.3963 52.6931 26.3863 52.6768 26.3788C52.6129 26.3501 52.5365 26.3788 52.5077 26.4426C52.4877 26.4876 52.4952 26.5376 52.524 26.5738'/%3E%3C/svg%3E")}
+
 /* ---- modules/10-brands.css ---- */
 /* ==== Brand Management (br2) — tokens only ==== */
 .br2sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -2930,7 +2934,7 @@ a.br2g:hover,a.br2o:hover{text-decoration:underline}
 .br2tg input:checked+.br2sw{background:var(--brand)}
 .br2tg input:checked+.br2sw::after{transform:translateX(20px)}
 .br2tg input:focus-visible+.br2sw{outline:2px solid var(--brand-text);outline-offset:2px}
-.br2lw{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:24px;align-items:start}
+.br2lw{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.br2lw>.br2f:first-child{max-width:370px}
 .br2up{position:relative;display:flex;align-items:center;gap:16px;padding:20px;border:1px dashed var(--line-2);border-radius:12px;background:var(--head);cursor:pointer;min-width:0}
 .br2up:hover{border-color:var(--brand-text)}.br2up.bad{border-color:var(--red)}
 .br2up:focus-within{border-color:var(--brand-text);box-shadow:0 0 0 4px var(--brand-soft)}
@@ -3220,6 +3224,390 @@ tr.clk:hover a.db2-sl{text-decoration:underline;text-underline-offset:3px}
   .s9h:has(.db2-pw){flex-wrap:wrap}
   .s9h:has(.db2-pw) .s9t{flex:1 1 100%}
   .db2-pw{flex:1 1 100%;margin-bottom:0}
+}
+
+/* ---- modules/21-dashboard-roles.css ---- */
+/* ===== Dashboard v2 — by flow & role (db3) — every colour is a token or is derived from one ===== */
+.db3,.db3-rl{
+  --db3-rest:var(--line-on-head);                                             /* not started, draft */
+  --db3-track:color-mix(in srgb,var(--line-on-head) 60%,var(--surface));      /* empty part of a bar */
+  --db3-teal:oklch(from var(--brand) .759 .135 183);                          /* approved */
+  --db3-aqua:oklch(from var(--brand) .915 .131 186);                          /* with the brand */
+  --db3-sky:oklch(from var(--blue) .743 .15 231);                             /* client review, published */
+  --db3-ok:var(--green-text)}
+
+/* sidebar follows the role shown on 18.2 and 18.3 */
+body[data-db3=campaigns] .ngp:not([data-ng=creators]):not([data-ng=campaigns]):not([data-ng=brands]),
+body[data-db3=creators] .ngp:not([data-ng=creators]){display:none}
+
+/* page header */
+.db3-hd .s9t{gap:6px}
+.db3-hd .s9t h1{line-height:36px}
+.db3-hd .db2-pw{margin-bottom:0}
+.db3-chip{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;min-height:30px;padding:6px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);font-size:12px;line-height:18px;font-weight:600;text-decoration:none}
+.db3-chip .ic{width:14px;height:14px;flex:none}
+.db3-chip:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* cards */
+.db3.db2{margin-top:4px}
+.db3 .db2-ch{margin-bottom:16px}
+.db3 .db2-ch h2{line-height:28px;font-weight:700}
+.db3 .db2-ch p{color:var(--t3)}
+.db3 .db2-ch>.db2-vl{margin-top:4px}
+.db3.p24 .db3-c{padding:24px}
+.db3.p24 .db2-ch{margin-bottom:20px}
+.db3 ul,.db3 ol{list-style:none;margin:0;padding:0}
+.db3-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.db3-g.st{align-items:stretch}
+.db3-g.cr{grid-template-columns:minmax(0,744fr) minmax(0,364fr)}
+.db3-hr{height:1px;background:var(--line-on-head);margin:16px 0}
+.db3-hr.wide{margin:20px 0}
+.db3-sp{height:8px}.db3-sp.l{height:16px}.db3-sp.sm{height:12px}.db3-sp.xl{height:20px}
+.db3-h3{margin:16px 0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-h3.in{margin:0 0 8px}.db3-h3.tr{margin:16px 0 8px}
+.db3-h3 span{margin-left:4px;font-size:12px;line-height:18px;font-weight:400;color:var(--t3)}
+.db3-h4{margin:20px 0 10px;font-size:12px;line-height:18px;font-weight:600;color:var(--t-strong)}
+.db3-note{margin:12px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
+.db3-note.gap{margin-top:20px}
+.db3-more{margin:20px 0 0;letter-spacing:-.02em;font-size:14px;line-height:20px;color:var(--t3)}
+
+/* group heading between flows */
+.db3-grp{display:flex;align-items:center;gap:8px;padding-top:8px}
+.db3-grp h2{margin:0;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.2px;text-transform:uppercase;color:var(--t3)}
+.db3-grp span{flex:1;height:1px;background:var(--line-on-head)}
+.db3-grp p{margin:0;font-size:12px;line-height:18px;color:var(--t3);text-align:right}
+
+/* fills shared by bars, dots, keys and rings */
+.db3 .brand{background:var(--brand);stroke:var(--brand)}
+.db3 .amber{background:var(--amber-dot);stroke:var(--amber-dot)}
+.db3 .aqua{background:var(--db3-aqua);stroke:var(--db3-aqua)}
+.db3 .teal{background:var(--db3-teal);stroke:var(--db3-teal)}
+.db3 .sky{background:var(--db3-sky);stroke:var(--db3-sky)}
+.db3 .green{background:var(--db3-ok);stroke:var(--db3-ok)}
+.db3 .grey{background:var(--t4);stroke:var(--t4)}
+.db3 .red{background:var(--red-solid);stroke:var(--red-solid)}
+.db3 .red2{background:var(--red-btn);stroke:var(--red-btn)}
+.db3 .rest{background:var(--db3-rest);stroke:var(--db3-rest)}
+.db3 .track{background:var(--db3-track);stroke:var(--db3-track)}
+
+/* segmented bar and legends */
+.db3-seg{display:flex;gap:2px;height:12px;border-radius:99px;overflow:hidden}
+.db3-seg i{flex:1 1 0;min-width:0}
+.db3-seg.lg{height:28px;border-radius:6px}.db3-seg.lg i{border-radius:2px}
+.db3-seg.md{height:16px;max-width:460px;border-radius:5px;margin-top:10px}.db3-seg.md i{border-radius:2px}
+.db3 .db3-lg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-lg li{display:inline-flex;align-items:center;gap:6px}
+.db3-lg i{width:8px;height:8px;border-radius:50%;flex:none}
+.db3-lg b{font-weight:600;color:var(--t1)}
+
+/* stat tiles (db2 tile on Figma's 114px height) */
+.db3-tl{display:grid;gap:12px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.db3-tl.n1{--n:1}.db3-tl.n2{--n:2}.db3-tl.n3{--n:3}.db3-tl.n4{--n:4}.db3-tl.n5{--n:5}
+.db3-tl.br .db2-tile:nth-child(5){grid-column:1/-1}
+.db3 .db2-tile{padding:15px;min-height:114px;gap:6px;border-radius:12px}
+.db3 .db2-tv{line-height:32px;font-size:24px;font-weight:700}
+.db3 .db2-ts{line-height:18px}
+.db3-st{display:grid;gap:16px}
+
+/* needs attention (18.1 – 18.3) */
+.db3 .db3-att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+body[data-db3=campaigns] .db3 .db3-att{row-gap:12px}
+.db3-att a,.db3-att button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;height:100%;min-height:72px;padding:5px 11px;border:1px solid var(--line-on-head);border-radius:12px;color:var(--t1);cursor:pointer}
+.db3-att a:hover,.db3-att button:hover{border-color:var(--line-2);background:var(--hover)}
+.db3-att i{flex:none;width:4px;height:36px;border-radius:2px}
+.db3-att span{flex:1;min-width:0}
+.db3-att b{display:block;font-size:18px;line-height:26px;font-weight:700}
+.db3-att small{display:block;font-size:12px;line-height:16px;color:var(--t2)}
+.db3-att .ic{width:16px;height:16px;flex:none;color:var(--t2)}
+
+/* campaign flow */
+.db3 .db3-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+.db3-flow li{position:relative;min-width:0}
+.db3-flow li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:7px;height:7px;border:solid var(--t4);border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+.db3-flow a{box-sizing:border-box;display:flex;flex-direction:column;height:100%;min-height:128px;padding:11px;border:1px solid transparent;border-radius:12px;background:var(--head);text-decoration:none;color:var(--t2)}
+.db3-flow a:hover{border-color:var(--line-2)}
+.db3-flow a.w{background:var(--amber-soft)}
+.db3-flow b{font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+.db3-flow strong{margin:4px 0;font-size:24px;line-height:36px;font-weight:700;color:var(--t1);letter-spacing:-.4px}
+.db3-flow span{font-size:14px;line-height:20px}
+.db3-flow small{margin-top:4px;letter-spacing:-.02em;font-size:12px;line-height:18px;color:var(--t3)}
+.db3-flow a.w b{color:var(--t2)}
+.db3-flow a.w small{color:var(--amber)}
+
+/* tables */
+.db3-tw{border-color:var(--line-on-head)}
+.db3-stk th{padding:8px 0;height:35px;color:var(--t3);font-weight:600;border-color:var(--line-on-head)}
+.db3-stk td{padding:12px 0;height:63px;border-color:var(--line-on-head)}
+.db3-stk th:first-child,.db3-stk td:first-child{padding-left:16px}
+.db3-stk th:nth-child(1){width:236px}.db3-stk th:nth-child(2){width:110px}.db3-stk th:nth-child(3){width:150px}.db3-stk th:nth-child(4){width:110px}.db3-stk th:nth-child(5){width:190px}.db3-stk th:nth-child(6){width:110px}.db3-stk th:nth-child(7){width:124px}
+.db3 .db3-stk{table-layout:fixed;min-width:1010px}
+.db3-stk tbody td{font-size:14px;color:var(--t2)}
+.db3 .db3-stk tbody td.db2-upd{color:var(--amber)}
+.db3-stk tbody td.day{color:var(--t1)}
+.db3-stk .db2-cmp{gap:8px}.db3-stk .db2-lg{width:32px;height:32px;border:0}
+.db3-stk .db2-cmp small{line-height:18px}
+.db3-stk .db2-pr{gap:8px}
+.db3-stk .db2-ty.u{border-color:color-mix(in srgb,var(--blue) 35%,var(--surface))}
+.db3-stk .db2-pb,.db3-tt i{background:var(--db3-track)}
+.db3-stk .db2-go .ic{width:16px;height:16px}
+.db3-ts{overflow-x:auto}
+.db3-tt{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:20px;color:var(--t1);text-align:left}
+.db3-tt thead th,.db3-tt tbody th,.db3-tt tbody td{padding:0;background:none;border-radius:0;font-size:14px;color:var(--t1);vertical-align:middle;border-bottom:1px solid var(--line-on-head)}
+.db3-tt tbody tr:last-child>th,.db3-tt tbody tr:last-child>td{border-bottom:0}
+.db3-tt thead th{height:26px;padding-bottom:8px;vertical-align:top;font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+.db3-tt thead th:nth-child(1){width:24.2%}.db3-tt thead th:nth-child(2){width:21.4%}.db3-tt thead th:nth-child(3){width:32.8%}
+.db3-tt tbody th,.db3-tt tbody td{height:43px}
+.db3-tt tbody th{font-weight:600}
+.db3-tt tbody th>span{display:inline-flex;align-items:center;gap:8px}
+.db3-tt .share{display:flex;align-items:center;gap:8px}.db3-tt .share b{font-weight:600}
+.db3-tt i{display:block;width:140px;max-width:60%;height:8px;border-radius:99px;overflow:hidden}
+.db3 u{display:block;height:100%;border-radius:99px;background:var(--brand);text-decoration:none}
+
+/* videos & delivery */
+.db3-vt{display:grid;grid-template-columns:minmax(0,520fr) minmax(0,538fr);gap:24px;align-items:start}
+.db3-big{margin:0 0 12px;font-size:14px;line-height:36px;color:var(--t2)}
+.db3-big strong{margin-right:4px;font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--t1)}
+.db3 .db3-stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.db3-stg li{display:flex;align-items:center;gap:8px;min-height:66px;padding:8px 12px;border:1px solid var(--line-on-head);border-radius:12px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-stg i{flex:none;width:4px;height:36px;border-radius:2px}
+.db3-stg p{margin:0}.db3-stg div{min-width:0}.db3-stg b{margin-right:2px;font-weight:600;color:var(--t1)}
+.db3-stg small{white-space:nowrap;font-size:12px;color:var(--t3)}
+
+/* requests, roles, reasons, activity */
+.db3-open{all:unset;box-sizing:border-box;display:flex;flex-direction:column;min-height:62px;padding:12px;border-radius:12px;background:var(--amber-soft);font-size:12px;line-height:18px;color:var(--amber);cursor:pointer}
+.db3-open b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-open:hover b{text-decoration:underline;text-underline-offset:3px}
+.db3 .db3-ur,.db3 .db3-rs{display:grid;gap:8px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-ur li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:12px;align-items:center}
+.db3-rs li{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;align-items:center}
+.db3-ur i,.db3-rs i{height:8px;border-radius:99px;background:var(--db3-track);overflow:hidden}
+.db3-ur b,.db3-rs b{font-weight:600;color:var(--t1);text-align:right}
+.db3-ev li{display:flex;align-items:center;gap:8px;min-height:39px;border-bottom:1px solid var(--line-on-head);font-size:14px;line-height:20px;color:var(--t2)}
+.db3-ev span,.db3-ra span{flex:1;min-width:0}
+.db3-ev b,.db3-ra b{font-weight:600;color:var(--t1)}
+.db3-ev time,.db3-ra time{flex:none;font-size:12px;line-height:18px;color:var(--t3)}
+.db3-ev em{flex:none;font-style:normal;font-size:12px;line-height:18px;font-weight:500;padding:1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--blue) 35%,var(--surface));background:var(--blue-soft);color:var(--blue)}
+.db3-ev em.created{border-color:var(--green-line);background:var(--green-soft);color:var(--green-text)}
+.db3-ev em.deleted{border-color:var(--red-line);background:var(--red-soft);color:var(--red)}
+
+/* horizontal bars */
+.db3 .db3-hb{display:grid;gap:12px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-hb li{display:flex;align-items:center;gap:12px}
+.db3-hb .n{flex:none;width:var(--lab);margin-right:-4px}
+.db3-hb .b{flex:1;min-width:0}
+.db3-hb i{display:block;height:10px;border-radius:4px}
+.db3-hb strong{font-weight:600;color:var(--t1);text-align:right}
+.db3 .db3-hb.t10{gap:10px}.db3 .db3-hb.t20{gap:20px}
+.db3 .db3-hb.med{gap:8px}.db3-hb.med .tier{flex:none;height:27px}
+.db3-hb.t10 .n,.db3-hb.t20 .n,.db3-hb.med .n{margin-right:0}
+.db3-hb.t20 i,.db3-hb.med i{border-radius:99px}
+
+/* column chart */
+.db3-cols{position:relative}
+.db3-cols>div:first-child{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:end;height:166px}
+.db3-cols .c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.db3-cols b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-cols i{width:32px;max-width:100%;background:var(--brand);border-radius:6px 6px 0 0}
+.db3-cols span{font-size:12px;line-height:18px;color:var(--t3)}
+.db3-cols .cur b{color:var(--t3)}
+.db3-cols .cur i{background:var(--db3-track)}
+.db3-cols.dash .cur i{box-sizing:border-box;background:var(--brand-soft);border:1px dashed var(--brand-text);border-bottom:0}
+.db3-cols .avg{position:absolute;left:0;right:0;border-top:1px dashed var(--t4);margin-right:44px}
+.db3-cols .avg em{position:absolute;left:calc(100% + 14px);top:-10px;font-style:normal;font-size:12px;line-height:18px;font-weight:500;color:var(--t2);white-space:nowrap}
+.db3-cols.sm>div:first-child{height:154px;gap:12px}
+.db3-cols.sm b{font-size:12px;line-height:18px}.db3-cols.sm i{width:28px}
+.db3-cols.sm .cur b{color:var(--t1)}.db3-cols.sm .cur i{background:var(--db3-aqua)}
+
+/* trends */
+.db3-tg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px}
+.db3-mini{grid-column:span 2;min-width:0;min-height:268px;padding:16px;border:1px solid var(--line-on-head);border-radius:12px}
+.db3-mini.a,.db3-mini.b,.db3-mini.full{min-height:232px}
+.db3-mini.b{grid-column:span 4}.db3-mini.full{grid-column:1/-1}.db3-mini.low{min-height:168px}
+.db3-mini h3{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-mini p{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
+.db3-mini .db3-hb,.db3-mini .db3-cols{margin-top:12px}
+.db3-mini p.n{margin-top:12px}
+
+/* 18.5 / 18.6 · at a glance */
+.db3-gh{margin-bottom:20px}
+.db3-gh h2{margin:0 0 4px;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}
+.db3-gh p{margin:0;font-size:16px;line-height:24px;color:var(--t2)}
+.db3 .db3-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.db3-kp li{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-kp strong,.db3-kc .v strong{font-size:32px;line-height:48px;font-weight:700;letter-spacing:-.6px;color:var(--t1)}
+.db3-kp em{font-style:normal;line-height:1;font-size:16px;font-weight:400;letter-spacing:0;color:var(--t3)}
+.db3-kp small{font-size:14px;line-height:20px;color:var(--t3)}.db3-kp small.w{color:var(--amber)}
+.db3-pg{height:10px;max-width:200px;border-radius:99px;background:var(--db3-track);overflow:hidden}
+.db3-pg.l{max-width:460px;margin-top:4px}
+.db3-pg i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.db3-kc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.db3-kc article{min-width:0;min-height:184px;padding:16px;border:1px solid var(--line-on-head);border-radius:12px;background:var(--head)}
+.db3-kc h3{margin:0 0 12px;font-size:14px;line-height:20px;font-weight:600;color:var(--t-strong)}
+.db3-kc .v{display:flex;align-items:baseline;gap:6px;margin:0 0 12px;height:48px;font-size:16px;line-height:24px;color:var(--t3);white-space:nowrap}
+.db3-kc .v em{align-self:center;margin-left:2px;padding:2px 8px;border-radius:999px;background:var(--green-soft);font-style:normal;font-size:12px;line-height:18px;font-weight:500;color:var(--green-text)}
+.db3-kc article>ul{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:12px;letter-spacing:-.01em}
+.db3-kc li{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:var(--t2);white-space:nowrap}
+.db3-kc li.w{color:var(--amber)}
+.db3-kc li i{width:8px;height:8px;border-radius:2px;flex:none}
+.db3-un{display:flex;gap:3px;height:20px}.db3-un i{flex:0 1 9px;min-width:0;border-radius:3px}
+.db3-pb{display:flex;align-items:center;gap:6px;height:20px;border-radius:6px;background:var(--db3-rest);overflow:hidden}
+.db3-pb i{height:100%;border-radius:6px}.db3-pb b{font-size:12px;font-weight:600;color:var(--brand-text)}
+.db3-kc .r{display:flex;align-items:center;gap:16px}
+.db3-kc .r b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-kc .r p{margin:4px 0;font-size:12px;line-height:18px;color:var(--t2)}
+.db3-sl{display:block;width:100%;max-width:228px;height:auto;overflow:visible}
+.db3-sl .ar{fill:var(--brand-soft);stroke:none}
+.db3-sl .ln{fill:none;stroke:var(--brand-text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.db3-sl circle{fill:var(--brand-text);stroke:var(--head);stroke-width:2}
+.db3-sl text{font-size:12px;fill:var(--t2)}.db3-sl .e{font-weight:600;fill:var(--brand-text)}
+
+/* rings */
+.db3-ring{position:relative;flex:none}
+.db3-ring svg{display:block;width:100%;height:100%}
+.db3-ring circle{fill:none;background:none}
+.db3-ring>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.db3 .db3-ring b{display:block;font-size:18px;line-height:28px;font-weight:700;color:var(--t1)}
+.db3 .db3-ring b.b22{font-size:20px;letter-spacing:-.4px}
+.db3-ring small{font-size:12px;line-height:18px;color:var(--t2)}
+.db3-dn{display:flex;align-items:center;gap:28px}
+.db3 .db3-dl{flex:1;min-width:0;display:grid;gap:12px}
+.db3-dl li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-dl i{width:10px;height:10px;border-radius:3px;flex:none}
+.db3 .db3-dl i.rest,.db3 .db3-dl i.track,.db3-kc li i.rest,.db3-vl i.rest{box-shadow:inset 0 0 0 1px var(--line-2)}
+.db3-dl span{flex:1;min-width:0}
+.db3-dl b{font-weight:600;color:var(--t1)}
+.db3-dl em{width:36px;font-style:normal;font-size:12px;color:var(--t3);text-align:right}
+
+/* 18.5 attention list */
+.db3-nl li{position:relative;display:flex;align-items:center;gap:12px;min-height:53px;padding:12px 0;border-bottom:1px solid var(--line-on-head);font-size:16px;line-height:24px;color:var(--t2)}
+.db3-nl i{flex:none;width:8px;height:8px;border-radius:50%}
+.db3-nl strong{flex:none;width:44px;font-size:18px;line-height:28px;font-weight:700;color:var(--t1)}
+.db3-nl span{flex:1;min-width:0}
+.db3-nl a.db2-vl::after,.db3-nt a.db2-vl::after,.db3-rows a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.db3-nl li:hover .db2-vl{text-decoration:underline;text-underline-offset:3px}
+/* 18.6 attention tiles */
+.db3 .db3-nt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.db3-nt li{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:172px;padding:16px;border:1px solid var(--line-on-head);border-radius:12px;background:var(--head)}
+.db3-nt li.w{border-color:transparent;background:var(--amber-soft)}
+.db3-nt li:hover{border-color:var(--line-2)}
+.db3-nt p{margin:0;font-size:16px;line-height:24px;color:var(--t2)}
+.db3-nt .t{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.db3-nt .t strong{min-width:44px;font-size:18px;line-height:28px;font-weight:700;color:var(--t1)}
+.db3-nt .w .t strong{color:var(--amber)}
+.db3-nt em{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--amber-line) 45%,var(--amber-soft));font-style:normal;font-size:12px;line-height:18px;font-weight:500;color:var(--amber)}
+.db3-nt .db2-vl{margin-top:auto;padding:0}
+
+/* 18.5 video steps, 18.6 pipeline */
+.db3 .db3-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+.db3-steps li{position:relative;min-width:0;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-steps li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:25px;width:7px;height:7px;border:solid var(--line-2);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.db3-steps strong,.db3-k3 strong{display:block;margin-bottom:2px;font-size:24px;line-height:36px;font-weight:700;letter-spacing:-.4px;color:var(--t1)}
+.db3-steps span,.db3-k3 span{display:block}
+.db3-steps .w strong,.db3-k3 strong.w{color:var(--amber)}.db3-steps .g strong{color:var(--brand-text)}
+.db3-ph{margin:0 0 12px;font-size:12px;line-height:20px;color:var(--t2)}
+.db3-ph b{margin-right:4px;font-size:14px;font-weight:600;color:var(--t1)}
+.db3 .db3-vl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
+.db3-vl li{font-size:12px;line-height:18px;color:var(--t2)}
+.db3-vl b{display:flex;align-items:center;gap:8px;margin-bottom:2px;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-vl .w b{color:var(--amber)}
+.db3-vl i{width:10px;height:10px;border-radius:3px;flex:none}
+.db3-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.db3-two h3{margin:0 0 4px;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.db3-two p{margin:0;font-size:16px;line-height:24px;color:var(--t2)}
+.db3-two.c>div:first-child h3{margin-bottom:10px}
+.db3-two small{display:block;margin-top:4px;font-size:14px;line-height:20px;color:var(--t3)}
+.db3-two small.r{color:var(--red)}
+.db3 .db3-sk{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;letter-spacing:-.01em}
+.db3-sk li{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:var(--t2);white-space:nowrap}
+.db3-sk i{width:8px;height:8px;border-radius:2px;flex:none}
+
+/* campaigns with no update */
+.db3 .db3-rows{display:grid;gap:20px}
+.db3-rows li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 180px 160px 16px;gap:16px;align-items:center;min-height:65px;padding:12px 0;border-bottom:1px solid var(--line-on-head);font-size:14px;line-height:20px;color:var(--t2)}
+.db3-rows .n a{display:block;font-weight:600;color:var(--t1);text-decoration:none}
+.db3-rows li:hover .n a{text-decoration:underline;text-underline-offset:3px}
+.db3-rows .n span{display:block;color:var(--t3)}
+.db3-rows .v i{display:block;height:6px;margin-top:4px;border-radius:99px;background:var(--db3-track)}
+.db3-rows .ago i{display:block;position:relative;height:8px;margin-top:6px;border-radius:99px;background:var(--db3-track)}
+.db3-rows .ago u{background:var(--amber-dot)}
+.db3-rows .ago s{position:absolute;left:50%;top:-3px;width:2px;height:11px;margin-left:-1px;background:var(--t3)}
+.db3-rows .ago span{display:block;font-size:12px;white-space:nowrap}.db3-rows .ago b{font-size:14px;font-weight:600;color:var(--amber)}
+.db3-rows .txt{color:var(--amber)}
+.db3-rows .ic{width:16px;height:16px;color:var(--t2)}
+
+/* three numbers, recent activity */
+.db3 .db3-k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3 .db3-ra{display:grid;gap:20px}
+.db3 .db3-ra.pic{gap:16px;margin-top:-4px}
+.db3-ra li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-ra.pic li{gap:12px;min-height:32px}
+.db3-ra.pic+.db3-more{margin-top:16px}
+.db3-ra i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand-soft);font-style:normal;font-size:12px;font-weight:600;color:var(--brand-text)}
+.db3-ra i.r{background:var(--red-soft);color:var(--red)}
+
+/* 18.4 table */
+.db3-rl{padding:24px;margin-top:8px}
+.db3-rl h1{margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}
+.db3-rl .i{margin:16px 0;font-size:14px;line-height:20px;color:var(--t3)}
+.db3-rt{overflow-x:auto;border:1px solid var(--line-on-head);border-radius:12px}
+.db3-rt table{width:100%;min-width:1020px;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:14px;line-height:20px;color:var(--t2)}
+.db3-rt thead th,.db3-rt tbody th,.db3-rt tbody td{padding:12px 8px 12px 0;border-radius:0;background:none;font-size:14px;color:var(--t2);vertical-align:middle;border-bottom:1px solid var(--line-on-head);height:45px}
+.db3-rt tbody tr:last-child>th,.db3-rt tbody tr:last-child>td{border-bottom:0}
+.db3-rt thead th:first-child,.db3-rt tbody th:first-child{padding-left:16px}
+.db3-rt thead th{height:35px;padding-top:8px;padding-bottom:8px;background:var(--head);font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+.db3-rt thead a{color:inherit;text-decoration:none}.db3-rt thead a:hover{text-decoration:underline;text-underline-offset:3px}
+.db3-rt thead th:nth-child(1){width:312px}.db3-rt thead th:nth-child(2){width:246px}.db3-rt thead th:nth-child(3){width:112px}.db3-rt thead th:nth-child(4){width:126px}.db3-rt thead th:nth-child(5){width:118px}
+.db3-rt tbody th{font-weight:600;color:var(--t1)}
+.db3-rt tbody tr:hover>th,.db3-rt tbody tr:hover>td{background:var(--hover)}
+.db3-rt .y .ic{display:block;width:18px;height:18px;color:var(--green-text)}
+.db3-rn{margin:16px 0 0;padding:16px 16px 16px 26px;border-radius:12px;background:var(--head);font-size:14px;line-height:20px;color:var(--t2)}
+.db3-rn li+li{margin-top:4px}.db3-rn li::marker{content:"•  "}
+
+.db3-chip:focus-visible,.db3-att a:focus-visible,.db3-att button:focus-visible,.db3-flow a:focus-visible,.db3-open:focus-visible,.db3-rows a:focus-visible,.db3-rt:focus-visible,.db3-rt a:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+
+/* responsive */
+@media (max-width:1180px){
+  .db3-g,.db3-g.cr{grid-template-columns:minmax(0,1fr)}
+  .db3-vt{grid-template-columns:minmax(0,1fr)}
+  .db3-kc,.db3 .db3-kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .db3 .db3-nt{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .db3 .db3-flow{gap:24px}
+  .db3-tl.n5{--n:3}
+  .db3-mini.t,.db3-mini.a{grid-column:span 3}.db3-mini.b{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .db3-tl.n3,.db3-tl.n4,.db3-tl.n5{--n:2}
+  .db3-tl.n3 .db2-tile:last-child,.db3-tl.n5 .db2-tile:last-child{grid-column:1/-1}
+  .db3 .db3-att,.db3-tg,.db3-two,.db3-kc{grid-template-columns:minmax(0,1fr)}
+  .db3-mini.t,.db3-mini.a,.db3-mini.b,.db3-mini.full{grid-column:auto;min-height:0}
+  .db3 .db3-nt{grid-template-columns:minmax(0,1fr)}
+  .db3-nt li{min-height:0}.db3-nt .db2-vl{margin-top:12px}
+  .db3-kc article{min-height:0}
+  .db3 .db3-flow{grid-template-columns:minmax(0,1fr);gap:20px}
+  .db3-flow a{min-height:0}
+  .db3-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-13px;margin-left:-4px;transform:rotate(135deg)}
+  .db3 .db3-steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .db3-steps li{display:flex;align-items:center;gap:12px;padding:6px 0}
+  .db3-steps strong{width:44px;margin:0}
+  .db3-steps li:not(:last-child)::after{display:none}
+  .db3 .db3-stg,.db3 .db3-vl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .db3-rows li{grid-template-columns:minmax(0,1fr) 16px;gap:10px 12px}
+  .db3-rows .n,.db3-rows .v,.db3-rows .ago{grid-column:1}.db3-rows .ic{grid-column:2;grid-row:1/span 3}
+  .db3-grp{flex-wrap:wrap;gap:2px 8px}.db3-grp span{min-width:24px}.db3-grp p{flex:1 1 100%;text-align:left}
+  .db3-nl li{flex-wrap:wrap;gap:4px 10px}.db3-nl strong{width:32px}.db3-nl span{flex:1 1 60%}.db3-nl .db2-vl{margin-left:50px}
+}
+@media (max-width:640px){
+  .db3.p24 .db3-c,.db3-rl{padding:16px}
+  .db3-hd .db2-pw{margin-top:4px}
+  .db3 .db3-kp{gap:16px}.db3-kp strong{font-size:28px;line-height:36px}
+  .db3-dn{flex-wrap:wrap;justify-content:center;gap:16px}.db3 .db3-dl{flex:1 1 100%}
+  .db3 .db3-k3{gap:12px}
+  .db3-cols>div:first-child{gap:6px}
+  .db3-h3 span{display:block;margin:0}
+  .db3-rs li{grid-template-columns:minmax(0,1fr) auto}.db3-rs i{grid-column:1/-1;grid-row:2}
+  .db3-hb{--lab:92px!important}
+  .db3-ev li{flex-wrap:wrap;padding:8px 0;gap:2px 8px}.db3-ev time{flex:1 1 100%}
+  .db3-ra li{align-items:flex-start}
 }
 
 /* ---- modules/30-campaigns.css ---- */
@@ -3668,7 +4056,7 @@ li.err small{color:var(--red)}
 .cmp-prev b{font-size:16px;color:var(--t1)}
 .cmp-prev p{margin:0;font-size:14px;line-height:20px;color:var(--t2)}
 .cmp-wsum{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 28px 24px;display:flex;flex-direction:column}
-.cmp-wsum::before{content:"";position:absolute;left:-40px;right:-40px;top:-60px;height:220px;background:radial-gradient(closest-side at 18% 40%,var(--brand-soft) 60%,transparent 62%),radial-gradient(closest-side at 70% 18%,var(--brand-soft) 55%,transparent 57%),radial-gradient(closest-side at 98% 55%,var(--brand-soft) 50%,transparent 52%);pointer-events:none}
+.cmp-wsum::before{content:"";position:absolute;inset:0 0 auto 0;height:160px;background:var(--brand-soft);-webkit-mask:var(--ogb-wm) -92px -34px/600px auto no-repeat;mask:var(--ogb-wm) -92px -34px/600px auto no-repeat}
 .cmp-wsum>*{position:relative}
 .cmp-wsh{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--t2)}
 .cmp-wchip{margin-left:auto;height:26px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);display:inline-flex;align-items:center;color:var(--t1)}
@@ -3930,6 +4318,7 @@ dialog.m.cmp-ldlg .ylcf{padding-top:16px;border-top:1px solid var(--line)}
   .cmp-bsheet .cmp-2c{grid-template-columns:1fr}
   .cmp-abar{margin:12px 16px 20px!important}
 }
+.cmp-tc .tier .md{width:15px;height:19px;margin:0}
 
 /* ---- modules/40-concepts.css ---- */
 /* 40 · Concepts, Concept requests, Concept tracking (prefix cnc) — tokens only */
@@ -4268,7 +4657,8 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 .cnc-dt.pri{background:var(--hero);color:var(--on-brand)}.cnc-dt.pri small{color:var(--accent)}
 .cnc-dt:hover{box-shadow:inset 0 0 0 1px var(--line-2)}
 .cnc-wsum{padding:28px 28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.cnc-wsum::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:radial-gradient(120px 90px at 85% 10%,var(--brand-soft),transparent),radial-gradient(160px 80px at 10% 90%,var(--brand-soft),transparent)}
+.cnc-wsum::before{content:"";position:absolute;inset:0 0 auto 0;height:160px;background:var(--brand-soft);-webkit-mask:var(--ogb-wm) -92px -34px/600px auto no-repeat;mask:var(--ogb-wm) -92px -34px/600px auto no-repeat}
+.cnc-wsum>*{position:relative}
 .cnc-wsum>*{position:relative}
 .cnc-wsh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cnc-wsl{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:var(--t-strong)}
@@ -4412,6 +4802,8 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 @media (max-width:1100px){.cnc-wgrid{grid-template-columns:200px minmax(0,1fr)}}
 @media (max-width:900px){.cnc-wgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.cnc-wmain{padding:22px 18px}.cnc-orow{grid-template-columns:minmax(0,1fr) 28px}.cnc-orow .cnc-on{display:none}.cnc-orow .cnc-qin[dir=rtl]{grid-column:1}.cnc-orow .cnc-del{grid-row:1/3;grid-column:2}.cnc-wpw.up .cnc-wpop{width:100%}.cnc-wpop-qt{width:min(290px,calc(100vw - 80px))}.cnc-dbtn{grid-template-columns:1fr}}
+
+.cnc-logo.im{background:var(--surface);overflow:hidden}.cnc-logo.im img{width:100%;height:100%;object-fit:contain}
 
 </style>
 
@@ -6364,33 +6756,33 @@ var OB_BRANDS=(function(){
   const P=(id,name,ar,desc,type,gift,img,used,status)=>({id,name,ar,desc,type,gift,img,used,status:status||"Active"});
   const R=(id,name,ar,area,desc,map,used,next,status,live)=>({id,name,ar,area,desc,map,used,next,status:status||"Active",live:!!live});
   return [
-  {id:"raw-african",num:186,name:"Raw African",ar:"رو أفريكان",briefEn:"Natural African skincare made in Egypt: shea butter, black soap and vitamin C serums.",briefAr:"",web:"rawafrican.net",interests:["Beauty","Skincare"],cat:"Beauty",tone:"g",active:true,added:"15 Dec 2026",contact:"Hana Mostafa",portal:"Has access since 15 Dec",
+  {id:"raw-african",logo:"assets/brand-raw-african.png",num:186,name:"Raw African",ar:"رو أفريكان",briefEn:"Natural African skincare made in Egypt: shea butter, black soap and vitamin C serums.",briefAr:"",web:"rawafrican.net",interests:["Beauty","Skincare"],cat:"Beauty",tone:"g",active:true,added:"15 Dec 2026",contact:"Hana Mostafa",portal:"Has access since 15 Dec",
    branches:[R("cairo-festival-city","Cairo Festival City","كايرو فستيفال سيتي","New Cairo, Cairo","New Cairo · Ring Road","https://maps.app.goo.gl/cfc186",2,"18 Dec, 11:00","Active",true),R("mall-of-arabia","Mall of Arabia","مول العرب","6th of October, Giza","6th of October","",1,"19 Dec, 16:00","Active",true)],
    products:[P("vitamin-c-serum","Vitamin C serum","سيروم فيتامين سي","30 ml · skincare","Physical",true,"ugc-serum",2),P("night-cream","Night cream","كريم ليلي","50 ml","Physical",true,null,0),P("raw-african-voucher","Raw African app voucher","قسيمة تطبيق رو أفريكان","Promo code","Digital",false,null,0),P("velvet-lipstick","Velvet lipstick","أحمر شفاه مخملي","Shade 04","Physical",true,"ugc-lipstick",1)],
    log:[["15 Dec 2026","Brand created by Gamal Admin"],["15 Dec 2026","Hana Mostafa invited to the brand portal"],["16 Dec 2026","Campaign “Winter glow” published"]]},
-  {id:"breadfast",num:185,name:"Breadfast",ar:"بريدفاست",briefEn:"Groceries and fresh bakery delivered to your door every morning.",briefAr:"بقالة ومخبوزات طازجة توصل لباب بيتك كل صباح.",web:"breadfast.com",interests:["Food & Beverage"],cat:"Food & Beverage",tone:"r",active:true,added:"2 Dec 2026",contact:"Omar Saleh",portal:"Has access since 2 Dec",
+  {id:"breadfast",logo:"assets/brand-breadfast.png",num:185,name:"Breadfast",ar:"بريدفاست",briefEn:"Groceries and fresh bakery delivered to your door every morning.",briefAr:"بقالة ومخبوزات طازجة توصل لباب بيتك كل صباح.",web:"breadfast.com",interests:["Food & Beverage"],cat:"Food & Beverage",tone:"r",active:true,added:"2 Dec 2026",contact:"Omar Saleh",portal:"Has access since 2 Dec",
    branches:[R("zamalek","Zamalek","الزمالك","Zamalek, Cairo","26th of July St.","https://maps.app.goo.gl/zmk185",1,"","Active",true),R("maadi","Maadi","المعادي","Maadi, Cairo","Road 9","https://maps.app.goo.gl/mad185",0,""),R("fifth-settlement","Fifth Settlement","التجمع الخامس","New Cairo, Cairo","90th St.","https://maps.app.goo.gl/tgm185",0,"")],
    products:[P("breakfast-box","Breakfast box","صندوق الفطار","Serves 2","Physical",true,"ugc-latte",1),P("bakery-bundle","Fresh bakery bundle","باقة المخبوزات","6 pieces","Physical",true,null,0),P("cold-brew","Cold brew","قهوة باردة","1 L","Physical",false,null,1),P("breadfast-plus","Breadfast Plus · 1 month","بريدفاست بلس شهر","Subscription","Digital",false,null,0),P("granola-jar","Granola jar","برطمان جرانولا","400 g","Physical",true,null,0),P("organic-eggs","Organic eggs","بيض أورجانيك","12 pieces","Physical",false,null,0)],
    log:[["2 Dec 2026","Brand created by Karim S."]]},
-  {id:"juhayna",num:184,name:"Juhayna",ar:"جهينة",briefEn:"Egypt’s dairy and juice brand.",briefAr:"",web:"",interests:["Food & Beverage"],cat:"Food & Beverage",tone:"b",active:true,added:"28 Nov 2026",contact:"",portal:"",
+  {id:"juhayna",logo:"assets/brand-juhayna.png",num:184,name:"Juhayna",ar:"جهينة",briefEn:"Egypt’s dairy and juice brand.",briefAr:"",web:"",interests:["Food & Beverage"],cat:"Food & Beverage",tone:"b",active:true,added:"28 Nov 2026",contact:"",portal:"",
    branches:[R("juhayna-6-october","Juhayna factory outlet","منفذ مصنع جهينة","6th of October, Giza","Industrial zone","https://maps.app.goo.gl/jhy184",0,"")],
    products:[P("acai-bowl","Acai bowl","وعاء أساي","Large · in store","Physical",false,"ugc-acai",1),P("pure-juice","Pure juice 1 L","عصير بيور ١ لتر","Orange","Physical",true,null,0),P("greek-yogurt","Greek yogurt","زبادي يوناني","Pack of 4","Physical",true,null,0)],
    log:[["28 Nov 2026","Brand created by Gamal Admin"]]},
-  {id:"oppo",num:183,name:"OPPO",ar:"أوبو",briefEn:"Smartphones and smart devices.",briefAr:"هواتف ذكية وأجهزة ذكية.",web:"oppo.com/eg",interests:["Tech","Mobiles"],cat:"Tech",tone:"g",active:true,added:"20 Nov 2026",contact:"Laila Gamal",portal:"Has access since 21 Nov",
+  {id:"oppo",logo:"assets/brand-oppo.png",num:183,name:"OPPO",ar:"أوبو",briefEn:"Smartphones and smart devices.",briefAr:"هواتف ذكية وأجهزة ذكية.",web:"oppo.com/eg",interests:["Tech","Mobiles"],cat:"Tech",tone:"g",active:true,added:"20 Nov 2026",contact:"Laila Gamal",portal:"Has access since 21 Nov",
    branches:[R("sheikh-zayed","Sheikh Zayed","الشيخ زايد","Sheikh Zayed, Giza","Arkan Plaza","https://maps.app.goo.gl/szd183",1,"22 Dec, 10:00","Active",true),R("city-stars","City Stars","سيتي ستارز","Nasr City, Cairo","Phase 2","https://maps.app.goo.gl/cst183",0,""),R("mall-of-egypt","Mall of Egypt","مول مصر","6th of October, Giza","Ground floor","https://maps.app.goo.gl/moe183",0,""),R("san-stefano","San Stefano","سان ستيفانو","San Stefano, Alexandria","Corniche","https://maps.app.goo.gl/sst183",0,"")],
    products:[P("reno12-voucher","OPPO Reno12 launch voucher","قسيمة إطلاق أوبو رينو ١٢","EGP 1,000 off · promo code","Digital",false,"ugc-phone",1),P("runner-sneakers","Runner sneakers","حذاء جري","Sizes 38–45","Physical",true,"ugc-sneakers",0,"Inactive")],
    log:[["20 Nov 2026","Brand created by Karim S."]]},
-  {id:"rabbit",num:182,name:"Rabbit",ar:"رابيت",briefEn:"Groceries delivered in 20 minutes.",briefAr:"بقالة توصلك في ٢٠ دقيقة.",web:"rabbitmart.com",interests:["Groceries"],cat:"Groceries",tone:"a",active:true,added:"12 Nov 2026",contact:"Ziad Fathy",portal:"Has access since 12 Nov",
+  {id:"rabbit",logo:"assets/brand-rabbit.png",num:182,name:"Rabbit",ar:"رابيت",briefEn:"Groceries delivered in 20 minutes.",briefAr:"بقالة توصلك في ٢٠ دقيقة.",web:"rabbitmart.com",interests:["Groceries"],cat:"Groceries",tone:"a",active:true,added:"12 Nov 2026",contact:"Ziad Fathy",portal:"Has access since 12 Nov",
    branches:[R("heliopolis","Heliopolis","مصر الجديدة","Heliopolis, Cairo","Korba","https://maps.app.goo.gl/hel182",0,""),R("nasr-city","Nasr City","مدينة نصر","Nasr City, Cairo","Abbas El Akkad","https://maps.app.goo.gl/nsr182",0,"")],
    products:[P("snack-box","Snack box","صندوق سناكس","Mixed","Physical",true,"ugc-burger",0),P("pasta-kit","Pasta kit","طقم مكرونة","Serves 4","Physical",true,"ugc-pasta",0),P("coffee-beans","Coffee beans","حبوب قهوة","250 g","Physical",true,null,0),P("rabbit-credit","Rabbit credit EGP 200","رصيد رابيت ٢٠٠ جنيه","Promo code","Digital",false,null,0),P("plant-pot","Desk plant","نبتة مكتب","Small","Physical",true,"ugc-plant",0)],
    log:[["12 Nov 2026","Brand created by Gamal Admin"]]},
-  {id:"homzmart",num:181,name:"Homzmart",ar:"هومزمارت",briefEn:"Furniture and home décor online.",briefAr:"أثاث وديكور للبيت أونلاين.",web:"homzmart.com",interests:["Home & Living"],cat:"Home & Living",tone:"n",active:true,added:"Today",contact:"",portal:"",branches:[],products:[],
+  {id:"homzmart",logo:"assets/brand-homzmart.png",num:181,name:"Homzmart",ar:"هومزمارت",briefEn:"Furniture and home décor online.",briefAr:"أثاث وديكور للبيت أونلاين.",web:"homzmart.com",interests:["Home & Living"],cat:"Home & Living",tone:"n",active:true,added:"Today",contact:"",portal:"",branches:[],products:[],
    log:[["Today","Brand created by Gamal Admin"]]},
-  {id:"cottonil",num:180,name:"Cottonil",ar:"قطونيل",briefEn:"Cotton basics and kidswear.",briefAr:"ملابس قطنية أساسية وملابس أطفال.",web:"cottonilonline.com",interests:["Fashion","Kids"],cat:"Fashion",tone:"b",active:false,added:"1 Oct 2026",contact:"Mona Adel",portal:"Has access since 1 Oct",
+  {id:"cottonil",logo:"assets/brand-cottonil.png",num:180,name:"Cottonil",ar:"قطونيل",briefEn:"Cotton basics and kidswear.",briefAr:"ملابس قطنية أساسية وملابس أطفال.",web:"cottonilonline.com",interests:["Fashion","Kids"],cat:"Fashion",tone:"b",active:false,added:"1 Oct 2026",contact:"Mona Adel",portal:"Has access since 1 Oct",
    branches:[R("mohandessin","Mohandessin","المهندسين","Mohandessin, Giza","Shehab St.","https://maps.app.goo.gl/moh180",0,"","Inactive")],
    products:["Kids pyjama set","Cotton tee","Boxer pack","Socks pack","Hoodie","Leggings","Polo shirt","Tank top"].map((n,i)=>P("cottonil-"+(i+1),n,"","Cotton","Physical",true,i===0?"ugc-jeans":null,0,"Inactive")),
    log:[["1 Oct 2026","Brand created by Karim S."],["30 Nov 2026","Brand deactivated by Karim S."]]},
-  {id:"noon",num:179,name:"Noon",ar:"نون",briefEn:"The region’s online marketplace.",briefAr:"السوق الإلكتروني في المنطقة.",web:"noon.com",interests:["E-commerce"],cat:"E-commerce",tone:"a",active:true,added:"25 Sep 2026",contact:"Karim Nabil",portal:"Has access since 25 Sep",
+  {id:"noon",logo:"assets/brand-noon.png",num:179,name:"Noon",ar:"نون",briefEn:"The region’s online marketplace.",briefAr:"السوق الإلكتروني في المنطقة.",web:"noon.com",interests:["E-commerce"],cat:"E-commerce",tone:"a",active:true,added:"25 Sep 2026",contact:"Karim Nabil",portal:"Has access since 25 Sep",
    branches:[R("downtown","Downtown","وسط البلد","Downtown, Cairo","Talaat Harb","https://maps.app.goo.gl/dtn179",0,"","Inactive"),R("noon-hub","Nasr City hub","مركز مدينة نصر","Nasr City, Cairo","Pickup point","https://maps.app.goo.gl/nhb179",0,"")],
    products:[P("reed-diffuser","Reed diffuser","معطر أعواد","50 ml","Physical",false,"ugc-candle",0),P("noon-voucher","noon voucher EGP 300","قسيمة نون ٣٠٠ جنيه","Promo code","Digital",false,null,0),P("travel-case","Travel case","شنطة سفر","Cabin size","Physical",true,"ugc-suitcase",0)],
    log:[["25 Sep 2026","Brand created by Gamal Admin"]]}
@@ -7095,6 +7487,278 @@ document.addEventListener("keydown",e=>{
     const n=e.key==="Home"?0:e.key==="End"?it.length-1:(i+(e.key==="ArrowDown"?1:-1)+it.length)%it.length; it[n].focus(); }
 },true);
 
+/* ---- modules/21-dashboard-roles.js ---- */
+/* =====================================================================
+   21 · Dashboard v2 — by flow & role (prefix db3) · OGBEES-234
+   Figma: "Admin Portal: Dashboard key numbers" page · section 18
+   18.5 #dashboard-simple (recommended) · 18.1 #dashboard-admin
+   18.2 #dashboard-campaigns · 18.3 #dashboard-creators
+   18.4 #dashboard-roles · 18.6 #dashboard-charts
+   Reuses 20-dashboard.js: db2Data, db2Cur, db2Trigger (period filter and
+   its events), db2Card, db2Tile, db2Link, db2Medal, db2N, DB2_STUCK.
+   SAMPLE DATA ONLY — counts only, no money.
+   ===================================================================== */
+
+const DB3_ROUTES={"dashboard-simple":"db3-simple","dashboard-admin":"db3-admin","dashboard-campaigns":"db3-campaigns","dashboard-creators":"db3-creators","dashboard-roles":"db3-roles","dashboard-charts":"db3-charts"};
+MODROUTES.push(h=>DB3_ROUTES[h]?{r:DB3_ROUTES[h]}:null);
+Object.values(DB3_ROUTES).forEach(r=>{ MODNAV[r]="overview"; });
+
+/* ---------- role shell: sidebar groups + account card, only on these routes ---------- */
+const DB3_WHO={campaigns:{n:"Mariam Fouad",r:"Account Manager",ini:"MF"},creators:{n:"Youssef Ali",r:"Creator ops",ini:"YA"}};
+function db3Shell(){
+  const h=location.hash.slice(1), on=!!DB3_ROUTES[h], w=h==="dashboard-campaigns"?"campaigns":h==="dashboard-creators"?"creators":"";
+  if(w) document.body.dataset.db3=w; else delete document.body.dataset.db3;
+  if(!on) return;
+  document.body.dataset.role=""; /* these screens show their own role, not the Overview preview role */
+  const b=$(".usr"); if(!b) return;
+  if(!w){ if(b.dataset.rs&&roleShell.orig){ b.innerHTML=roleShell.orig; delete b.dataset.rs; b.setAttribute("aria-label","Account: Gamal Admin, Super admin"); } return; }
+  const d=DB3_WHO[w]; if(!roleShell.orig) roleShell.orig=b.innerHTML;
+  /* dataset.rs lets the core roleShell() put the real account back on any other page */
+  b.innerHTML=`<span class="yav yini yusr">${d.ini}</span><span class="l"><b>${d.n}</b><small>${d.r}</small></span>${I("chevron-down")}`;
+  b.dataset.rs="db3"; b.setAttribute("aria-label",`Account: ${d.n}, ${d.r} (sample)`);
+}
+addEventListener("hashchange",db3Shell);
+
+/* ---------- sample numbers ---------- */
+const DB3_IN={week:"this week",month:"this month",quarter:"in the last 3 months",year:"this year",custom:"in this period"};
+function db3Data(){
+  const D=db2Data(false), mk=D.p.k==="month", f=D.camp.done/4;
+  const deliv=mk?76:Math.max(1,Math.round(76*D.cr.sign/64)), ontN=mk?59:Math.round(deliv*D.vid.ont/100);
+  const acc=mk?140:Math.max(1,Math.round(140*D.con.done/21)), rate=mk?64:58+Math.round(db2Seed("acc"+db2Key(D.p.s)+db2Key(D.p.e))*12);
+  return {...D,deliv,ontN,acc,rate,inP:DB3_IN[D.p.k]||"in this period",
+    late:13,vlate:4,apps:26,slots:18,openC:58,statusReq:12,listDue:3,review:96,
+    brandsN:155,brandsAct:31,branches:149,products:157,agencies:9,admins:16,sessions:14,roles:12,delReq:6};
+}
+/* links */
+const DB3_L={camp:"#campaigns",conc:"#concepts",apps:"#concept-requests",cr:"#creators",sreq:"#status-requests",brands:"#brands",branches:"#brand-branches",products:"#brand-products",tiers:"#tier-settings"};
+const db3Toast=(txt,msg,cls)=>`<button type="button" class="${cls||"db2-vl"}" data-db3="toast" data-msg="${esc(msg)}">${txt}${I("chevron-right")}</button>`;
+const DB3_MSG={act:"Activity logs lives in its own module",adm:"Admins lives in its own module",del:"Account deletion requests lives in its own module",list:"Creator list requests lives in its own module"};
+const db3CampHref=id=>typeof OB_CAMPAIGNS!=="undefined"&&Array.isArray(OB_CAMPAIGNS)&&OB_CAMPAIGNS.some(c=>c&&c.id===id)?"#campaign-"+id+"-overview":"#campaigns";
+
+/* ---------- chart builders (tokens only, each with a text alternative) ---------- */
+/* segs: [label,value,colour class] */
+const db3Sum=a=>a.reduce((x,s)=>x+s[1],0);
+function db3Bar(segs,label,cls){
+  return `<div class="db3-seg ${cls||""}" role="img" aria-label="${esc(label+": "+segs.map(s=>s[0]+" "+s[1]).join(", "))}">${segs.map(s=>s[1]?`<i class="${s[2]}" style="flex-grow:${s[1]}"></i>`:"").join("")}</div>`;
+}
+const db3Legend=segs=>`<ul class="db3-lg">${segs.map(s=>`<li><i class="${s[2]}"></i>${s[0]} <b>${fmt(s[1])}</b></li>`).join("")}</ul>`;
+function db3Ring(o){ /* {size,w,segs,total,label,center,track} */
+  const r=(o.size-o.w)/2, c=o.size/2, C=2*Math.PI*r, t=o.total||db3Sum(o.segs), gap=o.segs.length>1?2:0; let at=0;
+  const arcs=o.segs.map(s=>{ const len=s[1]/t*C, d=Math.max(0,len-gap), x=`<circle class="${s[2]}" cx="${c}" cy="${c}" r="${r}" stroke-width="${o.w}" stroke-dasharray="${d.toFixed(2)} ${(C-d).toFixed(2)}" stroke-dashoffset="${(-at-gap/2).toFixed(2)}"/>`; at+=len; return x; }).join("");
+  return `<div class="db3-ring" style="width:${o.size}px;height:${o.size}px" role="img" aria-label="${esc(o.label)}"><svg viewBox="0 0 ${o.size} ${o.size}" aria-hidden="true"><g transform="rotate(-90 ${c} ${c})"><circle class="track" cx="${c}" cy="${c}" r="${r}" stroke-width="${o.w}"/>${arcs}</g></svg>${o.center?`<span aria-hidden="true">${o.center}</span>`:""}</div>`;
+}
+/* rows: [label,value,colour class,prefix html] · px = bar length of the biggest value */
+function db3HBars(rows,o){
+  const m=Math.max(1,...rows.map(r=>r[1]));
+  return `<ul class="db3-hb ${o.cls||""}" style="--lab:${o.lab||110}px">${rows.map(r=>`<li>${r[3]||""}<span class="n">${esc(r[0])}</span><span class="b"><i class="${r[2]||"brand"}" style="width:min(${Math.round(r[1]/m*o.px)}px,${(r[1]/m*100).toFixed(1)}%)"></i></span><strong>${fmt(r[1])}</strong></li>`).join("")}</ul>`;
+}
+function db3Cols(tr,o){ /* {h,cls,avg} */
+  const ms=tr.months, m=Math.max(1,...ms.map(x=>x.v)), full=tr.inProg?ms.slice(0,5):ms, avg=full.reduce((a,x)=>a+x.v,0)/full.length;
+  const lab="Campaigns started per month: "+ms.map((x,i)=>x.name+" "+x.v+(i===5&&tr.inProg?" so far":"")).join(", ")+(o.avg?". Average "+Math.round(avg):"");
+  return `<div class="db3-cols ${o.cls||""}" role="img" aria-label="${esc(lab)}"><div aria-hidden="true">${ms.map((x,i)=>`<div class="c${i===5&&tr.inProg?" cur":""}"><b>${x.v}</b><i style="height:${Math.round(x.v/m*o.h)}px"></i><span>${x.name}</span></div>`).join("")}</div>${o.avg?`<div class="avg" aria-hidden="true" style="bottom:${(22+avg/m*o.h).toFixed(1)}px"><em>avg ${Math.round(avg)}</em></div>`:""}</div>`;
+}
+
+/* ---------- shared pieces ---------- */
+function db3Head(desc,chip){
+  return `<div class="s9h db3-hd"><div class="s9t"><h1>Dashboard</h1><p>${desc}</p>${chip?`<a class="db3-chip" href="#dashboard-roles" aria-label="${esc(chip)}. See which sections each role sees">${I("key")}<span>${chip}</span></a>`:""}</div>${db2Trigger()}</div>`;
+}
+const db3Greet=()=>db3Head(`${greetHi()}, Gamal. Here’s how operations are going.`);
+const db3Sample=`<p class="db2-sample">Sample data for design review.</p>`;
+const db3Group=(t,a)=>`<div class="db3-grp"><h2>${t}</h2><span aria-hidden="true"></span><p>Authority: ${a}</p></div>`;
+const db3C=(title,desc,link,body,id,cls)=>db2Card("db3-c "+(cls||""),title,desc,link,body,"3"+id);
+const db3T=(label,val,sub,o)=>db2Tile({label,val:typeof val==="number"?db2N(val):val,sub,...(o||{})});
+const db3Tiles=(n,arr)=>`<div class="db3-tl n${n}">${arr.join("")}</div>`;
+const db3Tiers=(D,px,medal,lab)=>db3HBars(D.tiers.map(t=>["Tier "+t[0],t[1],"brand",medal?db2Medal(t[0]):""]),{px,lab,cls:medal?"med":""});
+
+/* =====================================================================
+   18.1 – 18.3 · by role
+   ===================================================================== */
+function db3Attention(items){ /* [value,label,tone,href|toast] */
+  return db3C("Needs attention","Work waiting in each flow · opens the page already filtered","",`<ul class="db3-att">${items.map(x=>{
+    const inner=`<i class="${x[2]}"></i><span><b>${x[0]}</b><small>${x[1]}</small></span>${I("chevron-right")}`;
+    return `<li>${x[3][0]==="#"?`<a href="${x[3]}">${inner}</a>`:`<button type="button" data-db3="toast" data-msg="${esc(x[3])}">${inner}</button>`}</li>`; }).join("")}</ul>`,"att");
+}
+function db3Flow(D){
+  const steps=[["1 · Campaigns",D.camp.active,"active campaigns",D.camp.stuck+" stuck",1,DB3_L.camp],["2 · Concepts",D.openC,"published concepts","24 in draft",0,DB3_L.conc],["3 · Applications",D.apps,"waiting for review",`${D.rate}% accepted ${D.inP}`,1,DB3_L.apps],["4 · Tracking",76,"creators delivering",D.late+" late (Deduction + Warning)",1,DB3_L.camp],["5 · Delivery","64 / 300","videos delivered","48 in AM review",0,DB3_L.camp]];
+  const nn=D.p.noun, h={href:DB3_L.camp};
+  return db3C("Campaign flow","Campaign → Concepts → Applications → Tracking → Delivery",db2Link(DB3_L.camp,"View campaigns",true),`
+    <ol class="db3-flow">${steps.map(s=>`<li><a class="${s[4]?"w":""}" href="${s[5]}"><b>${s[0]}</b><strong>${s[1]}</strong><span>${s[2]}</span><small>${s[3]}</small></a></li>`).join("")}</ol>
+    <h3 class="db3-h3">Campaign numbers</h3>
+    ${db3Tiles(4,[db3T("In progress",D.camp.prog,"Moving now",h),db3T("Completed",D.camp.done,nn,{clock:1,...h}),db3T("All-time campaigns",D.camp.all,"Since launch",h),db3T("Avg. duration",D.camp.dur+" days","Completed "+D.inP,{clock:1,...h})])}`,"flow");
+}
+function db3Stuck(){
+  return db3C("Stuck campaigns","Active campaigns with no update for 10 days",db2Link(DB3_L.camp,"View campaigns",true),`<div class="db2-tw db3-tw"><table class="db2-tbl db3-stk"><caption class="db2-sr">Stuck campaigns (sample data)</caption><thead><tr>${["Campaign","Type","Account manager","Days running","Videos delivered","Late creators","Last update"].map(t=>`<th scope="col">${t}</th>`).join("")}<th scope="col"><span class="db2-sr">Open</span></th></tr></thead><tbody>${DB2_STUCK.map(r=>`<tr class="clk"><td><div class="db2-cmp"><span class="db2-lg" aria-hidden="true">${r.ini}</span><div><b><a class="db2-sl" href="${db3CampHref(r.id)}">${esc(r.brand)}</a></b><small>${esc(r.code)}</small></div></div></td><td><span class="db2-ty${r.type==="UGC"?" u":""}">${r.type}</span></td><td>${esc(r.am)}</td><td class="day">${r.days} days</td><td><div class="db2-pr"><span class="db2-pb"><i style="width:${Math.round(r.done/r.total*100)}%"></i></span><b>${r.done} / ${r.total}</b></div></td><td>${r.late?`<span class="db2-late"><i></i>${r.late} late</span>`:`<span class="db2-z">0</span>`}</td><td class="db2-upd">${r.upd} days ago</td><td class="db2-go">${I("chevron-right")}</td></tr>`).join("")}</tbody></table></div>`,"stuck");
+}
+/* Figma sample: stages show 22/31/9/4 under “76 creators delivering” */
+const DB3_STG=[["Bonus",22,"green","Day 1–2"],["Neutral",31,"grey","Day 3–4"],["Deduction",9,"amber","Day 5–6"],["Warning",4,"red2","Day 7+"]];
+const db3Stages=()=>`<h3 class="db3-h3 in">Creators in each delivery stage now <span>76 creators delivering · days come from Bonus / Deduction settings</span></h3>${db3Bar(DB3_STG,"Creators by delivery stage")}
+  <ul class="db3-stg">${DB3_STG.map(s=>`<li><i class="${s[2]}"></i><div><p><b>${s[0]}</b> <small>${s[3]}</small></p><p>${s[1]} creators</p></div></li>`).join("")}</ul>`;
+function db3Videos(D){
+  const S=[["Not started",96,"rest"],["AM review",48,"amber"],["Client review",40,"sky"],["Approved",52,"teal"],["Delivered",64,"brand"]];
+  return db3C("Videos &amp; delivery timing","Videos in active campaigns and how fast creators deliver",db2Link(DB3_L.camp,"View campaigns",true),`
+    <div class="db3-vt"><div><p class="db3-big"><strong>300</strong> videos needed in active campaigns</p>${db3Bar(S,"Videos by status")}${db3Legend(S)}<p class="db3-note">Each video is in one status, so the counts add up to 300.</p></div>
+    ${db3Tiles(3,[db3T("Avg. delivery time",db2N(D.vid.avg)+" days","Deliveries "+D.inP,{clock:1}),db3T("On-time rate",D.vid.ont+"%","Bonus + Neutral",{clock:1,tone:"g"}),db3T("Late creators",D.late,"Deduction + Warning",{tone:"b"})])}</div>
+    <div class="db3-hr"></div>${db3Stages()}`,"vid");
+}
+function db3Concepts(D){
+  const K=[["Draft",24,"rest"],["Published",58,"sky"],["Completed",118,"brand"],["Cancelled",12,"red"]];
+  const A=[["Applicant",26,"amber"],["Admin approved",D.acc,"brand"],["Backup",12,"sky"],["Admin rejected",38,"red"],["Auto rejected",9,"grey"],["Stopped",6,"rest"],["Cancelled",14,"track"]];
+  const nn=D.p.noun, c={href:DB3_L.conc}, a={href:DB3_L.apps};
+  return db3C("Concepts &amp; applications","Concepts across campaigns and the creators applying to them",db2Link(DB3_L.conc,"View concepts",true),`
+    ${db3Tiles(4,[db3T("Total concepts",212,"All campaigns",c),db3T("Avg. per campaign",2.5,"Cancelled left out",c),db3T("Concept videos",1060,"5.3 videos per concept",c),db3T("Completed",D.con.done,nn,{clock:1,...c})])}
+    <div class="db3-hr"></div><h3 class="db3-h3 in">Concepts by status</h3>${db3Bar(K,"Concepts by status")}${db3Legend(K)}
+    <div class="db3-hr"></div><h3 class="db3-h3 in">Applications</h3>
+    ${db3Tiles(4,[db3T("Waiting for review",D.apps,"Applicants now",{tone:"w",...a}),db3T("Accepted",D.acc,nn,{clock:1,...a}),db3T("Acceptance rate",D.rate+"%",nn,{clock:1,...a}),db3T("Open creator slots",D.slots,"In published concepts",c)])}
+    <div class="db3-sp"></div>${db3Bar(A,"Applications by status")}${db3Legend(A)}`,"con");
+}
+function db3Creators(D){
+  const nn=D.p.noun, c={href:DB3_L.cr}, R=D.cr, tot=D.tiers.reduce((a,t)=>a+t[1],0);
+  const left=db3C("Creators &amp; tiers","Creator accounts and tier mix (tiers from Tier settings)",db2Link(DB3_L.cr,"View creators",true),`
+    ${db3Tiles(5,[db3T("Total creators",fmt(R.total),"All accounts",c),db3T("Accepted",R.acc,"Now",c),db3T("In review",R.rev,"Now",c),db3T("Incomplete",R.inc,"Now",c),db3T("Suspended",R.sus,"Now",{tone:"b",...c})])}
+    <div class="db3-sp l"></div>
+    ${db3Tiles(4,[db3T("New sign-ups",R.sign,nn,{clock:1,...c}),db3T("Working now",R.work,"In a running campaign",c),db3T("Avg. AM rating",db2N(R.rate)+" / 5","All accepted creators",c),db3T("Moved up a tier",R.up,nn,{clock:1,tone:"g",...c})])}
+    <div class="db3-hr"></div><h3 class="db3-h3 in">Accepted creators by tier</h3>
+    <div class="db3-ts"><table class="db3-tt"><caption class="db2-sr">Accepted creators by tier (sample data)</caption><thead><tr><th scope="col">Tier</th><th scope="col">Accepted creators</th><th scope="col">Share of accepted</th><th scope="col">In active campaigns</th></tr></thead><tbody>${D.tiers.map(t=>{ const pc=Math.round(t[1]/tot*100); return `<tr><th scope="row"><span>${db2Medal(t[0])}Tier ${t[0]}</span></th><td>${fmt(t[1])}</td><td><span class="share"><i><u style="width:${pc}%"></u></i><b>${pc}%</b></span></td><td>${t[2]}</td></tr>`; }).join("")}</tbody></table></div>`,"cr");
+  const right=db3C("Creator requests","Creator work waiting on the team",db2Link(DB3_L.cr,"View creators",true),`
+    <div class="db3-st">${db3Tiles(1,[db3T("New creators in review",D.review,"Waiting for a decision",{tone:"w",...c})])}${db3Tiles(1,[db3T("Status requests",D.statusReq,"Suspend / activate requests",{href:DB3_L.sreq})])}${db3Tiles(2,[db3T("With a warning",9,"Now",c),db3T("Restricted",3,"Now",{tone:"b",...c})])}
+    <button type="button" class="db3-open" data-db3="toast" data-msg="${DB3_MSG.list}"><b>7 open creator list requests</b><span>3 due this week</span></button></div>`,"req");
+  return `<div class="db3-g cr">${left}${right}</div>`;
+}
+function db3Brands(D){
+  const b={href:DB3_L.brands};
+  return db3C("Brands &amp; catalog","Brands, branches and products",db2Link(DB3_L.brands,"View brands",true),db3Tiles("2 br",[db3T("Total brands",D.brandsN,"All accounts",b),db3T("Active brands",D.brandsAct,"With a running campaign",b),db3T("New brands",D.brands.nw,D.p.noun,{clock:1,...b}),db3T("Agencies",D.agencies,"Now",b),db3T("Returning brands",27,"2+ campaigns",b),db3T("Branches",D.branches,"For branch-visit concepts",{href:DB3_L.branches}),db3T("Products",D.products,"For product concepts",{href:DB3_L.products})]),"br");
+}
+function db3Team(D){
+  const a={toast:DB3_MSG.adm}, R=[["Admin",2],["Account Manager",8],["Campaign manager",2],["Finance",2]];
+  return db3C("Team &amp; access","Admin portal users, roles and sessions",db3Toast("View admins",DB3_MSG.adm),`<div class="db3-st">${db3Tiles(2,[db3T("Admins",D.admins,"Portal users",a),db3T("Active sessions",D.sessions,"App & portal sessions")])}${db3Tiles(2,[db3T("Roles",D.roles,"Built in Roles",{toast:"Roles & permissions lives in its own module"}),db3T("Countries",1,"Supported regions")])}</div>
+    <div class="db3-hr"></div><h3 class="db3-h3 in">Users per role</h3>
+    <ul class="db3-ur">${R.map(r=>`<li><span>${r[0]}</span><i><u style="width:${(r[1]/30*100).toFixed(1)}%"></u></i><b>${r[1]}</b></li>`).join("")}</ul>`,"team");
+}
+function db3Deletion(D){
+  const m={toast:DB3_MSG.del};
+  return db3C("Account deletion requests","Why creators leave (from the live dashboard)",db3Toast("View requests",DB3_MSG.del),`${db3Tiles(2,[db3T("Requests",D.delReq,"All time",m),db3T("Waiting to be processed",0,"Now",m)])}
+    <h3 class="db3-h3 tr">Top reasons</h3><ul class="db3-rs">${[["Other / Custom",5,83.3],["I’m not getting selected for bees",1,16.7]].map(r=>`<li><span>${r[0]}</span><i><u style="width:${r[2]}%"></u></i><b>${r[1]} · ${r[2]}%</b></li>`).join("")}</ul>`,"del");
+}
+const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Toast("View activity log",DB3_MSG.act),`<ul class="db3-ev">${[["updated","test tst","User","2 hours ago"],["created","Mohamed Elsherbiny","Address","21 hours ago"],["updated","Mohamed Elsherbiny","Address","21 hours ago"],["deleted","Mohamed Elsherbiny","Address","22 hours ago"],["created","Mohamed Elsherbiny","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
+function db3Trends(D,role){
+  const T=D.tr, box=(cls,t,s,b)=>`<div class="db3-mini ${cls}"><h3>${t}</h3><p>${s}</p>${b}</div>`;
+  const kc={Draft:"rest",Published:"sky",Completed:"brand",Cancelled:"red"};
+  const tier=box(role==="creators"?"full low":"a","Accepted creators by tier","From Tier settings",db3Tiers(D,140,false,110));
+  let body;
+  if(role==="creators") body=tier;
+  else body=box("t","Campaigns started per month","Last 6 months",`${db3Cols(T,{h:110,cls:"sm"})}<p class="n">${T.inProg?"Dec is in progress (to Dec 14).":"Full months."}</p>`)
+    +box("t","Campaigns by type","Started in the period",db3HBars([["UGC",T.type[0][1],"brand"],["Activation",T.type[1][1],"sky"]],{px:140}))
+    +box("t","Concepts by status","Concepts in the period",db3HBars(T.cs.map(s=>[s[0],s[1],kc[s[0]]]),{px:140}))
+    +(role==="admin"?tier:"")
+    +box(role==="admin"?"b":"full","Videos left per Account Manager","Required videos not yet Delivered, in their active campaigns",db3HBars(T.am.map(r=>[r[0],r[1],"teal"]),{px:300}));
+  return db3Group("Trends","Follows the Period filter")+db3C("Trends","Follows the Period filter · "+T.range,"",`<div class="db3-tg">${body}</div>`,"tr");
+}
+function db3Role(role){
+  db2Preset(db2Hash()); db3Shell(); const D=db3Data();
+  const chip={admin:"Viewing as Admin · all sections",campaigns:"Viewing as a campaigns role · Read Campaign · Concept · Applications · Brand",creators:"Viewing as a creators role · Read Creators · Tier · Status requests"}[role];
+  const at={stuck:[D.camp.stuck,"stuck campaigns · no update 10+ days","amber",DB3_L.camp],vid:[48,"videos waiting for AM review","brand",DB3_L.camp],app:[D.apps,"applications waiting for review","brand",DB3_L.apps],warn:[D.vlate,"creators in Warning (Day 7+ in current settings)","red2",DB3_L.cr],st:[D.statusReq,"creator status requests · auto-decide if not reviewed","amber",DB3_L.sreq],list:[D.listDue,"creator list requests due this week","grey",DB3_MSG.list],nw:[D.review,"new creators waiting for review","amber",DB3_L.cr]};
+  const pick={admin:["stuck","vid","app","warn","st","list"],campaigns:["stuck","vid","app","warn","list"],creators:["nw","warn","st"]}[role].map(k=>at[k]);
+  const camp=()=>db3Group("Campaigns &amp; delivery","Brands &amp; Campaigns")+db3Flow(D)+db3Stuck()+db3Videos(D)+db3Concepts(D);
+  let b=db3Attention(pick);
+  if(role==="admin") b+=camp()+db3Group("Creators","Creators")+db3Creators(D)+db3Group("Brands, catalog &amp; team","Catalog · Core")+`<div class="db3-g">${db3Brands(D)}${db3Team(D)}</div>`+db3Group("Platform &amp; activity","Read Account Deletion Request · Read Activities")+`<div class="db3-g">${db3Deletion(D)}${db3Activity()}</div>`;
+  if(role==="campaigns") b+=camp()+db3Group("Brands","Brands &amp; Campaigns")+db3Brands(D);
+  if(role==="creators") b+=db3Group("Creators","Creators")+db3Creators(D)+db3C("Creator delivery","Creators delivering now, by delivery stage","",db3Stages(),"dlv")+db3Deletion(D);
+  b+=db3Trends(D,role);
+  return db3Head("Where every campaign, concept, creator, brand and team member stands. Counts only.",chip)+`<div class="db2 db3 p20">${b}${db3Sample}</div>`;
+}
+routes["db3-admin"]=()=>db3Role("admin");
+routes["db3-campaigns"]=()=>db3Role("campaigns");
+routes["db3-creators"]=()=>db3Role("creators");
+
+/* =====================================================================
+   18.5 simplified (recommended) · 18.6 every card with a chart
+   18.6 follows the newer loose copy (730:148879): KPI cards with charts
+   ===================================================================== */
+function db3Glance(D,charts){
+  const t=D.p.k==="month"||D.p.k==="week"||D.p.k==="year"?D.p.noun+" at a glance":(D.p.k==="quarter"?"Last 3 months":"This period")+" at a glance", A=D.camp.active, S=D.camp.stuck;
+  const lead=`<div class="db3-gh"><h2 id="db3-gl">${t}</h2><p>Most videos are on track. ${S} campaigns and 48 videos need you today.</p></div>`;
+  if(!charts) return `<section class="db2-card db3-c" aria-labelledby="db3-gl">${lead}<ul class="db3-kp">
+    <li><span>Active campaigns</span><strong>${A}</strong><small class="w">${S} have no update for 10+ days</small></li>
+    <li><span>Videos delivered</span><strong>64 <em>of 300</em></strong><div class="db3-pg" role="img" aria-label="64 of 300 videos delivered, 21%"><i style="width:21.33%"></i></div></li>
+    <li><span>Delivered on time</span><strong>${D.vid.ont}%</strong><small>${D.ontN} of ${D.deliv} deliveries</small></li>
+    <li><span>Creators working now</span><strong>${D.cr.work}</strong><small>in running campaigns</small></li></ul></section>`;
+  const pts=[96,105,102,118,128,142], xy=pts.map((v,i)=>[(6+i*36.4).toFixed(1),(36.4-(v-96)/46*28).toFixed(1)]), ln=xy.map(p=>p.join(",")).join(" L");
+  const key=(c,x,w)=>`<li${w?' class="w"':""}><i class="${c}"></i>${x}</li>`;
+  return `<section class="db2-card db3-c" aria-labelledby="db3-gl">${lead}<div class="db3-kc">
+    <article><h3>Active campaigns</h3><p class="v"><strong>${A}</strong> campaigns running</p>
+      <div class="db3-un" role="img" aria-label="${A-S} campaigns moving, ${S} with no update for 10+ days">${Array.from({length:A},(_,i)=>`<i class="${i<A-S?"brand":"amber"}"></i>`).join("")}</div>
+      <ul>${key("brand",(A-S)+" moving")}${key("amber",S+" no update 10+ days",1)}</ul></article>
+    <article><h3>Videos delivered</h3><p class="v"><strong>64</strong> of 300 videos</p>
+      <div class="db3-pb" role="img" aria-label="21% delivered"><i class="brand" style="width:21.5%"></i><b>21%</b></div>
+      <ul>${key("brand","64 delivered")}${key("rest","236 still to go")}</ul></article>
+    <article><h3>Delivered on time</h3><div class="r">${db3Ring({size:84,w:10,segs:[["On time",D.vid.ont,"brand"]],total:100,label:D.vid.ont+"% delivered on time",center:`<b class="b22">${D.vid.ont}%</b>`})}<div><b>${D.ontN} of ${D.deliv}</b><p>arrived by day 4</p><ul>${key("rest",(D.deliv-D.ontN)+" were late")}</ul></div></div></article>
+    <article><h3>Creators working now</h3><p class="v"><strong>${D.cr.work}</strong><em>↑ 15 vs. last month</em></p>
+      <svg class="db3-sl" viewBox="0 0 224 57" role="img" aria-label="Creators working over the last 6 weeks: from 96 to 142"><path class="ar" d="M${ln} L${xy[5][0]},42 L6,42Z"/><path class="ln" d="M${ln}"/><circle cx="${xy[5][0]}" cy="${xy[5][1]}" r="3.5"/><text class="e" x="197" y="15.5">142</text><text x="4" y="29">96</text><text x="0" y="55.5">6 weeks ago</text><text x="198" y="55.5" text-anchor="end">This week</text></svg></article></div></section>`;
+}
+const db3Need=D=>[[D.camp.stuck,"campaigns have had no update for 10+ days","Open campaigns",DB3_L.camp,1],[48,"videos are waiting for your review","Review videos",DB3_L.camp,0],[D.apps,"creators applied and are waiting for an answer","Review applications",DB3_L.apps,0],[D.vlate,"creators are very late (Day 7+)","See creators",DB3_L.cr,1],[D.statusReq,"creator status requests to review","Review requests",DB3_L.sreq,0]];
+function db3Rows(charts){
+  return `<ul class="db3-rows">${DB2_STUCK.map(r=>`<li><div class="n"><a href="${db3CampHref(r.id)}">${esc(r.brand)} · ${esc(r.code.split(" · ")[1])}</a><span>Account manager: ${esc(r.am)}</span></div>
+    <div class="v"><span>${r.done} of ${r.total} videos delivered</span><i aria-hidden="true"><u style="width:${Math.round(r.done/r.total*100)}%"></u></i></div>
+    ${charts?`<div class="ago"><span><b>${r.upd} days</b> without an update</span><i aria-hidden="true"><u style="width:${r.upd/20*100}%"></u><s></s></i></div>`:`<div class="ago txt">No update for ${r.upd} days</div>`}${I("chevron-right")}</li>`).join("")}</ul>`;
+}
+const db3K3=a=>`<ul class="db3-k3">${a.map(x=>`<li><strong class="${x[2]||""}">${x[0]}</strong><span>${x[1]}</span></li>`).join("")}</ul>`;
+const db3Dl=rows=>`<ul class="db3-dl">${rows.map(r=>`<li>${r[2]?`<i class="${r[2]}"></i>`:""}<span>${r[0]}</span><b>${fmt(r[1])}</b>${r[3]!=null?`<em>${r[3]}%</em>`:""}</li>`).join("")}</ul>`;
+const db3More=t=>`<p class="db3-more">${t}</p>`;
+function db3Main(charts){
+  db2Preset(db2Hash()); db3Shell(); const D=db3Data(), need=db3Need(D), T=D.tr, S=D.camp.stuck, V=D.vid;
+  const att=db3C("Needs your attention","Start here — each one opens the right list","",charts
+    ?`<ul class="db3-nt">${need.map(x=>`<li class="${x[4]?"w":""}"><p class="t"><strong>${x[0]}</strong>${x[4]?"<em>Urgent</em>":""}</p><p>${x[1]}</p><a class="db2-vl" href="${x[3]}">${x[2]}${I("chevron-right")}</a></li>`).join("")}</ul>`
+    :`<ul class="db3-nl">${need.map(x=>`<li><i class="${x[4]?"amber":"grey"}"></i><strong>${x[0]}</strong><span>${x[1]}</span><a class="db2-vl" href="${x[3]}">${x[2]}${I("chevron-right")}</a></li>`).join("")}</ul>`,"need");
+  const vs=[["Not started",96,"rest"],["Waiting for your review",48,"amber"],["With the brand",40,"aqua"],["Approved",52,"teal"],["Delivered",64,"brand"]];
+  const tot=`<div><h3>Campaigns</h3><p>${D.camp.prog} moving · ${S} with no update</p><small>${D.camp.done} completed ${D.inP} · ${D.camp.all} all time · ${D.camp.dur} days on average to complete</small></div>`;
+  const spd=`${db2N(V.avg)} days on average · ${V.ont}% on time ${D.inP}`;
+  /* delivery stages: 22 + 37 = on time (59) */
+  const st=[["Bonus",22,"brand","day 1–2"],["On time",37,"teal","day 3–4"],["Late",13,"amber","day 5–6"],["Very late",4,"red2","day 7+"]];
+  const cv=db3C("Campaigns &amp; videos","Where the videos in active campaigns are",db2Link(DB3_L.camp,"View campaigns",true),charts
+    ?`<p class="db3-ph"><b>300 videos needed</b> <span>· each video moves from left to right</span></p>${db3Bar(vs,"300 videos needed, by step","lg")}<ul class="db3-vl">${vs.map((s,i)=>`<li class="${i===1?"w":""}"><b><i class="${s[2]}"></i>${s[1]}</b><span>${s[0]}</span></li>`).join("")}</ul>
+      <div class="db3-hr wide"></div><div class="db3-two c"><div><h3>How fast creators deliver</h3><p>${spd}</p>${db3Bar(st,"Creators by delivery speed","md")}<ul class="db3-sk">${st.map(s=>`<li><i class="${s[2]}"></i>${s[1]} ${s[0]} · ${s[3]}</li>`).join("")}</ul></div>${tot}</div>`
+    :`<ol class="db3-steps">${vs.map((s,i)=>`<li class="${i===1?"w":i===4?"g":""}"><strong>${s[1]}</strong><span>${s[0]}</span></li>`).join("")}</ol><p class="db3-note gap">Each video moves left to right. Numbers add up to the 300 videos needed.</p>
+      <div class="db3-hr wide"></div><div class="db3-two"><div><h3>How fast creators deliver</h3><p>${spd}</p><div class="db3-pg l" role="img" aria-label="${V.ont}% on time"><i style="width:${V.ont}%"></i></div><small class="r">${D.late} creators are late right now — ${D.vlate} of them by 7+ days</small></div>${tot}</div>`,"cv");
+  const rows=db3C("Campaigns with no update for 10+ days",charts?"Nudge the account manager or the creators · the line marks 10 days":"Nudge the account manager or the creators",db2Link(DB3_L.camp,"View all",true),db3Rows(charts),"rows");
+  const appT=61+26+34;
+  const con=db3C("Concepts &amp; applications","Briefs open to creators and who applied",db2Link(DB3_L.conc,"View concepts",true),charts
+    ?`<div class="db3-dn">${db3Ring({size:128,w:18,segs:[["Accepted",61,"brand"],["Waiting",26,"amber"],["Rejected",34,"rest"]],label:"121 applications: 61 accepted, 26 waiting for your answer, 34 rejected",center:`<b>${appT}</b><small>applications</small>`})}${db3Dl([["Accepted",61,"brand",50],["Waiting for your answer",26,"amber",22],["Rejected",34,"rest",28]])}</div>
+      <h3 class="db3-h4">58 open concepts by type</h3>${db3HBars([["Product",34],["Branch visit",15],["Service",9]],{px:300,lab:96,cls:"t10"})}${db3More(`${D.slots} creator slots still open · 64% of decided applicants accepted`)}`
+    :db3K3([[D.openC,"open concepts"],[D.apps,"applications to review","w"],[D.rate+"%","of applicants accepted"]])+db3More(`212 concepts in total · 24 drafts · ${D.con.done} completed ${D.inP} · ${D.slots} open creator slots`),"con");
+  const crMore=db3More(`${D.cr.sign} joined ${D.inP} · ${D.cr.up} moved up a tier · avg. rating 4.6 / 5`);
+  const cre=db3C("Creators","Accepted creators and their tiers",db2Link(DB3_L.cr,"View creators",true),charts
+    ?`<div class="db3-dn">${db3Ring({size:112,w:16,segs:[["Accepted",980,"brand"],["Waiting",96,"amber"],["Suspended",24,"grey"]],label:"1,100 creators: 980 accepted, 96 waiting for approval, 24 suspended",center:"<b>1,100</b><small>creators</small>"})}${db3Dl([["Accepted",980,"brand",89],["Waiting for approval",96,"amber",9],["Suspended",24,"grey",2]])}</div><h3 class="db3-h4">Accepted creators by tier</h3><div class="db3-sp sm"></div>${db3Tiers(D,180,true,96)}${crMore}`
+    :db3K3([[980,"accepted creators"],[96,"waiting for approval","w"],[24,"suspended"]])+`<div class="db3-sp xl"></div>`+db3Tiers(D,180,true,96)+crMore,"cre");
+  const brMore=db3More(`${D.brands.nw} new brands ${D.inP} · ${D.agencies} agencies · ${D.branches} branches · ${D.products} products · ${D.roles} roles`);
+  const br=db3C("Brands &amp; team","Who OG Bees works with, and the portal team",db2Link(DB3_L.brands,"View brands",true),charts
+    ?`<div class="db3-dn">${db3Ring({size:104,w:14,segs:[["Active",31,"brand"]],total:155,label:"20% of brands have a running campaign",center:"<b>20%</b><small>active</small>"})}${db3Dl([["Brands with a running campaign",31,"brand"],["Brands with nothing running",124,"track"],["Portal admins",16]])}</div>${brMore}`
+    :db3K3([[D.brandsN,"brands"],[D.brandsAct,"active brands"],[D.admins,"portal admins"]])+brMore,"br");
+  const ev=[["TT","test tst","updated a user","2 hours ago"],["ME","Mohamed Elsherbiny","added an address","21 hours ago"],["ME","Mohamed Elsherbiny","deleted an address","22 hours ago","r"]];
+  const act=db3C("Recent activity","Latest changes across the portal and apps",db3Toast("View activity log",DB3_MSG.act),`<ul class="db3-ra${charts?" pic":""}">${ev.map(e=>`<li>${charts?`<i class="${e[4]||""}" aria-hidden="true">${e[0]}</i>`:""}<span><b>${e[1]}</b> ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>${db3More("6 account deletion requests · top reason: Other")}`,"ra");
+  const mon=DB2_MONL[D.p.e.getMonth()];
+  const cols=db3C("Campaigns started each month","Last 6 months","",db3Cols(T,{h:120,avg:charts,cls:charts?"dash":""})+db3More(T.inProg?(charts?`Dashed bar: ${mon} is still in progress · dashed line: 6-month average`:`${mon} is still in progress.`):charts?"Dashed line: 6-month average":"Full months."),"cols");
+  const am=db3C("Videos left per account manager","Videos still to deliver in their active campaigns","",db3HBars(T.am,{px:220,lab:120,cls:"t20"}),"am");
+  return db3Greet()+`<div class="db2 db3 p24">${db3Glance(D,charts)}${att}${cv}${rows}<div class="db3-g st">${con}${cre}</div><div class="db3-g st">${br}${act}</div><div class="db3-g st">${cols}${am}</div>${db3Sample}</div>`;
+}
+routes["db3-simple"]=()=>db3Main(false);
+routes["db3-charts"]=()=>db3Main(true);
+
+/* =====================================================================
+   18.4 · role → dashboard sections
+   ===================================================================== */
+const DB3_ROLES=[["Needs attention","Each item follows its page",1,1,1,1],["Campaign flow · Stuck · Videos &amp; delivery","Read Campaign",1,1,0,0],["Concepts","Read Concept",1,1,0,1],["Applications","Read Concept Creator Application",1,1,0,0],["Creators &amp; tiers","Read Creators · Read Tier",1,0,1,0],["Creator requests","Read Creator Suspension Requests",1,0,1,0],["Brands","Read Brand",1,1,0,0],["Branches &amp; products","Read Brand Branches · Read Product",1,1,0,0],["Team &amp; access","Read Admin · Read Role · Read User Sessions",1,0,0,0],["Account deletion requests","Read Account Deletion Request",1,0,1,0],["Latest activity","Read Activities",1,0,0,0],["Trends","Each chart follows its page",1,1,1,1]];
+routes["db3-roles"]=()=>{
+  db3Shell();
+  const cell=v=>`<td>${v?`<span class="y" role="img" aria-label="Shown">${I("circle-check")}</span>`:`<span class="z" role="img" aria-label="Not shown">—</span>`}</td>`;
+  return `<section class="db2-card db3-rl" aria-labelledby="db3-rlt"><h1 id="db3-rlt">Which dashboard sections each role sees</h1>
+    <p class="i">The live portal checks one “Read …” permission per page (Admin Settings → Roles → Authorities: Core · Brands &amp; Campaigns · Catalog · Creators · Content). The Dashboard needs “Read Dashboard”; each section then needs the Read permission of the page it summarises. Role names are free text in the live portal, so the columns below are examples.</p>
+    <div class="db3-rt" tabindex="0" role="region" aria-labelledby="db3-rlt"><table><thead><tr><th scope="col">Dashboard section</th><th scope="col">Needs permission</th><th scope="col"><a href="#dashboard-admin">Admin (all)</a></th><th scope="col"><a href="#dashboard-campaigns">Campaigns role</a></th><th scope="col"><a href="#dashboard-creators">Creators role</a></th><th scope="col">“read only concept”</th></tr></thead><tbody>${DB3_ROLES.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td>${r.slice(2).map(cell).join("")}</tr>`).join("")}</tbody></table></div>
+    <ul class="db3-rn"><li>Numbers are always for the whole company (OGBEES-234) — roles change which sections show, not the numbers.</li><li>A role with the Dashboard permission but none of these authorities sees an empty state: “Nothing to show for your role yet.”</li><li>A role without the Dashboard permission doesn’t see Dashboard in the menu (17.6).</li><li>Section order follows the work: Needs attention → Campaigns &amp; delivery → Creators → Brands, catalog &amp; team → Trends.</li></ul></section>`;
+};
+
+/* ---------- events (the period filter events live in 20-dashboard.js) ---------- */
+document.addEventListener("click",e=>{ const b=e.target.closest('[data-db3="toast"]'); if(b) toast(b.dataset.msg); });
+
 /* ---- modules/30-campaigns.js ---- */
 /* =====================================================================
    Campaigns module (prefix cmp) — Figma page "Admin Portal…", sections
@@ -7116,7 +7780,7 @@ const CMP_BRANDS_LOCAL=[
 function cmpBrandName(x){ if(!x) return ""; if(typeof x.name==="string") return x.name; if(x.name&&x.name.en) return x.name.en; return x.nameEn||x.title||x.id||""; }
 function cmpBrands(){
   const ext=(typeof OB_BRANDS!=="undefined"&&Array.isArray(OB_BRANDS))?OB_BRANDS:[];
-  const out=CMP_BRANDS_LOCAL.map(b=>{ const x=ext.find(e=>e&&(e.id===b.id||cmpBrandName(e).toLowerCase()===b.name.toLowerCase())); return x?{...b,id:x.id||b.id,name:cmpBrandName(x)||b.name}:b; });
+  const out=CMP_BRANDS_LOCAL.map(b=>{ const x=ext.find(e=>e&&(e.id===b.id||cmpBrandName(e).toLowerCase()===b.name.toLowerCase())); return x?{...b,id:x.id||b.id,logo:x.logo||null,name:cmpBrandName(x)||b.name}:b; });
   ext.forEach(e=>{ if(!e||out.some(b=>b.id===e.id)) return; const nm=cmpBrandName(e); if(!nm) return; out.push({id:e.id,name:nm,ini:(typeof e.initials==="string"&&e.initials.length<=3?e.initials:nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()),logo:typeof e.logo==="string"?e.logo:null,tone:e.tone||"n",n:OB_CAMPAIGNS.filter(c=>c.brandId===e.id&&!c.deleted).length,interests:Array.isArray(e.interests)&&e.interests.length?e.interests:["Lifestyle","Beauty","Food","Tech"],tag:"@"+String(e.id)}); });
   return out;
 }
@@ -7204,18 +7868,20 @@ const cmpLE=n=>fmt(n)+" LE";
    --------------------------------------------------------------------- */
 const CMP_WZV=["1","2","3","4","5","6","3-blocked","done","leave","1-nomatch","1-addbrand","1-added","5-before","5-calculating"];
 const CMP_RX=/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(overview|concepts|concepts-menu|applications|applications-menu|menu|pricing|requirements|translations|activity|edit|delete|cancel|complete))?$/;
+/* ids can end like an action ("ramadan-menu"), so try the whole id first */
+const cmpMatch=h=>{ const id=h.replace(/^campaign-/,""); return id!==h&&cmpById(id)?[h,id]:h.match(CMP_RX); };
 const CMP_LISTV=["menu","selected","filters","cards","cards-selected","empty","noresults","emptytab"];
 MODROUTES.push(h=>{
   if(h==="campaigns"||CMP_LISTV.some(v=>h==="campaigns-"+v)) return {r:"campaigns"};
   const w=h.match(/^campaign-new(?:-(.+))?$/); if(w&&(!w[1]||CMP_WZV.includes(w[1]))) return {r:"campaign-new"};
   const wb=h.match(/^campaign-new-([a-z0-9-]+)$/); if(wb&&cmpBrands().some(b=>b.id===wb[1])) return {r:"campaign-new"};
-  const m=h.match(CMP_RX);
+  const m=cmpMatch(h);
   if(m&&cmpById(m[1])) return {r:m[3]==="delete"?"campaigns":"campaign"};
   return null;
 });
 MODNAV["campaigns"]="campaigns"; MODNAV["campaign"]="campaigns"; MODNAV["campaign-new"]="campaigns";
 function cmpHash(){ return location.hash.slice(1); }
-function cmpParse(){ const m=cmpHash().match(CMP_RX); if(!m||!cmpById(m[1])) return null;
+function cmpParse(){ const m=cmpMatch(cmpHash()); if(!m||!cmpById(m[1])) return null;
   let sub=m[3]||"overview", menu=null; if(sub==="menu"){ sub="overview"; menu="page"; } else if(/-menu$/.test(sub)){ sub=sub.slice(0,-5); menu=sub; }
   return {id:m[1],as:m[2]?m[2][0].toUpperCase()+m[2].slice(1):null,sub,menu}; }
 
@@ -7625,7 +8291,7 @@ function cmpPlans(n,B){ const key=n+"|"+B; if(CMP_PLANC[key]) return CMP_PLANC[k
   const within=[],over=[]; if(n>0&&B>0&&n<=300){ for(let c=0;c<=n;c++) for(let b=0;b+c<=n;b++){ const a=n-b-c, cost=a*CMP_TIER[0]+b*CMP_TIER[1]+c*CMP_TIER[2]; (cost<=B?within:over).push({a,b,c,cost,left:B-cost}); } }
   within.sort((x,y)=>x.left-y.left||x.c-y.c); over.sort((x,y)=>x.cost-y.cost||x.c-y.c);
   return CMP_PLANC[key]={within,over,total:within.length+over.length}; }
-const cmpTc=(t,v)=>`<span class="cmp-tc t${t}" aria-hidden="true"><i>${t}</i>${v}</span>`;
+const cmpTc=(t,v)=>`<span class="cmp-tc t${t}" aria-hidden="true"><span class="tier t${t}">${MEDAL(t)}</span>${v}</span>`;
 function cmpPlanTable(P,n,B){ const W=CMPW, tab=W.ptab||"within", L=tab==="within"?P.within:P.over, MAX=200, shown=L.slice(0,MAX);
   const head=`<div class="cmp-plh" aria-hidden="true"><span></span><span>#</span><span>Tier 1<small>1,000 LE each</small></span><span>Tier 2<small>2,000 LE each</small></span><span>Tier 3<small>3,000 LE each</small></span><span>Total cost</span><span>${tab==="within"?"Left in budget":"Over budget by"}</span><span></span></div>`;
   const row=(x,i)=>{ const lbl=`Plan ${i+1}: ${x.a} Tier 1, ${x.b} Tier 2, ${x.c} Tier 3, ${fmt(x.cost)} LE, ${tab==="within"?fmt(x.left)+" LE left":fmt(-x.left)+" LE over budget"}`;
@@ -7718,7 +8384,7 @@ function vCmpNew(){
     else if(done){ if(!CMPW.created){ cmpWzFill(4); if(!CMPW.videos){ CMPW.videos=20; CMPW.budget=fmt(40000); CMPW.plans="shown"; CMPW.opt=0; } } }
     else if(v==="1-nomatch"){ CMPW.brand=null; CMPW.brq="Talabat"; CMP.bsheet=null; }
     else if(v==="1-addbrand"){ CMPW.brand=null; CMPW.brq="Talabat"; CMP.bsheet=cmpBsSample(); }
-    else if(v==="1-added"){ cmpAddBrandSample(); CMP.bsheet=null; }
+    else if(v==="1-added"){ cmpAddBrandSample(); CMP.bsheet=null; setTimeout(()=>toastOk("Talabat added and selected"),0); }
     else if(v==="5-before"){ cmpWzFill(4); CMPW.videos=CMPW.videos||20; CMPW.budget=""; CMPW.plans=null; }
     else if(v==="5-calculating"){ cmpWzFill(4); CMPW.videos=20; CMPW.budget=fmt(40000); CMPW.plans="calc"; }
     else if(step===5){ cmpWzFill(4); if(!CMPW.videos) CMPW.videos=20; if(CMPW.plans==="calc") CMPW.plans="shown"; if(prev!=="campaign-new-4"&&!cmpNum(CMPW.budget)){ CMPW.budget=fmt(40000); CMPW.plans="shown"; CMPW.opt=0; CMPW.ptab="within"; } }
@@ -8016,7 +8682,7 @@ function cncBrand(id){
   const x=all.find(b=>b&&(b.id===id||cncLow(cncNm(b))===cncLow(L.name)));
   const list=(a,f)=>x&&Array.isArray(a)&&a.length?a.map(p=>typeof p==="string"?p:cncNm(p)).filter(Boolean):f;
   const ini=x&&typeof (x.logo||x.initials)==="string"&&(x.logo||x.initials).length<=3?(x.logo||x.initials):L.ini;
-  return {id:x?x.id:id,name:(x&&cncNm(x))||L.name,ini,tint:L.tint,products:list(x&&x.products,L.products||[]),branches:list(x&&x.branches,L.branches||[])};
+  return {id:x?x.id:id,logo:x&&typeof x.logo==="string"&&x.logo.length>3?x.logo:null,name:(x&&cncNm(x))||L.name,ini,tint:L.tint,products:list(x&&x.products,L.products||[]),branches:list(x&&x.branches,L.branches||[])};
 }
 function cncCamp(id){
   const L=CNC_CP[id]||{name:id,brand:"",no:0,videos:0,free:0};
@@ -8025,7 +8691,7 @@ function cncCamp(id){
   return {...L,key:id,id:x?x.id:id,no:(x&&+x.num)||L.no,name:(x&&cncNm(x))||L.name,brand:(x&&(x.brandId||x.brand))||L.brand||""};
 }
 const cncCampLink=(cid,txt)=>{ const c=cncCamp(cid); return `<a class="cnc-lk" href="#campaign-${esc(c.id)}">${esc(txt||c.name)}</a>`; };
-const cncLogo=bid=>{ const b=cncBrand(bid); return `<span class="cnc-logo ${b.tint}" aria-hidden="true">${esc(b.ini)}</span>`; };
+const cncLogo=bid=>{ const b=cncBrand(bid); return `<span class="cnc-logo ${b.logo?"im":b.tint}" aria-hidden="true">${b.logo?`<img src="${esc(b.logo)}" alt="">`:esc(b.ini)}</span>`; };
 
 /* ---------- OB_CONCEPTS (owned here; others read it) — Sample data ---------- */
 const CNC_GLOW_Q=[
