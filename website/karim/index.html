@@ -3067,7 +3067,7 @@ html.au-via-meet .fl-alt-au{display:grid}
 /* request form: intro + what happens next fit the first screen; smaller gaps */
 .bk-next{margin:0 0 4px;font:700 var(--fs-p4)/1.3 var(--f-body);color:var(--violet)}
 @media (min-width:901px){
- [data-view="book"] .bk2-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;column-gap:clamp(28px,3.6vw,56px)!important}
+ [data-view="book"] .bk2:not(.bk-wide) .bk2-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;column-gap:clamp(28px,3.6vw,56px)!important}
  [data-view="book"] .bk2-side .ct-h{font-size:clamp(76px,7.2vw,116px)!important}
  [data-view="book"] .bk2-side .ct-p{margin-top:16px;font-size:var(--fs-p3);line-height:1.45}
  [data-view="book"] .bk2-side .ct-notes{width:100%;max-width:460px;box-sizing:border-box;margin-top:18px;padding:16px 18px;border:0;border-radius:16px;background:color-mix(in srgb,var(--violet) 6%,#fff)}
@@ -3225,6 +3225,13 @@ html[lang="ar"] .pr-end .asr2-c h3{font-size:var(--fs-p3);line-height:1.4;paddin
 .pr-end .wy-r{box-shadow:none}
 @media (max-width:1100px) and (min-width:701px){.pr-end .asr2-c{grid-template-columns:minmax(0,1fr);gap:10px}.pr-end .asr2-e{grid-row:auto}}
 @media (max-width:700px){.pr-end{padding-inline:12px}.pr-endp{padding:12px;border-radius:26px}.pr-end .asr2-c{gap:4px 14px;padding:18px 16px}.pr-end .asr2-e{width:48px;height:48px;border-radius:14px;font-size:24px}}
+/* meeting questions: the Instagram field, and five answers on small screens */
+#au-form .au-ig1{flex:0 0 auto!important;max-width:620px;margin-top:clamp(18px,2.4vw,32px)}
+.au-at{position:relative;display:block}
+.au-at i{position:absolute;left:20px;top:0;height:100%;display:flex;align-items:center;font:700 var(--fs-p1)/1 var(--f-body);color:var(--violet);pointer-events:none}
+.ct-f .au-at input{min-height:68px;padding:14px 18px 14px 50px;font-size:var(--fs-p1);font-weight:600;background:#fff;border-radius:14px;text-align:left!important}
+#au-form .au-ig1 .ct-err{margin:10px 0 0}
+@media (max-width:900px){#au-form .au8-n5>:last-child{grid-column:1/-1}}
 /* request form: campaign cards like Home, with a details tooltip */
 .bk-hcw{position:relative;display:grid}.bk-tc:has(.bk-hcw){margin-top:20px}
 .bk-tcard.bk-hc{align-items:flex-start;gap:0;height:100%;padding:20px 16px 16px;border-radius:18px;background:color-mix(in srgb,var(--sc) 6%,#fff);color:var(--ink);text-align:start;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 20%,rgba(15,26,25,.06))}
@@ -6960,7 +6967,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   .au8-prog{flex-wrap:wrap;gap:6px 10px!important}
   .au8 .qz-hexs{gap:4px}
 }
-@media (max-width:420px){.au8 .qz-at small{display:none}}
+@media (max-width:420px){.au8 .qz-at small{font-size:var(--fs-p6)}}
 </style>
 <script>window.__arx = Object.assign(window.__arx || {}, {
 "au.b1":"التحليل المجاني · قبل مكالمتك",
@@ -6969,7 +6976,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.cta1":"ابدأ التحليل المجاني","au.cta2":"احجز مكالمة مباشرة",
 "au.intro":"أجب عن بعض الأسئلة السريعة ليتعرّف مدير حسابك على أهدافك قبل المكالمة، ويمكنك تخطي أي سؤال. تُرسل إجاباتك مع الحجز، فنبدأ الاجتماع بالأفكار لا بالأسئلة.",
 "au.note":"الخطوة التالية: نختار لك صنّاع محتوى بعد مراجعة دقيقة، ونراجع جودة كل فيديو، ثم تراجعه أنت وترسل ملاحظاتك بدقة.",
-"au.title":"أخبرنا عن حملتك قبل أن نلتقي.",
+"au.title":"قبل أن نبدأ المكالمة","au.sub":"4 أسئلة سريعة لنأتي مستعدين بأفكار تناسب علامتك التجارية.","au.req":"مطلوب","au.ig.e":"لا يبدو هذا اسم حساب على إنستجرام. جرّب مثلًا ogbees.",
 "au.home":"العودة إلى الرئيسية",
 "au.prev":"السابق",
 "au.prevl":"→ السابق",
@@ -7003,7 +7010,6 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 "au.c.edit":"تعديل: {x}",
 "au.done.t":"اختر الآن موعد مكالمتك.",
 "au.done.p":"مكالمة مجانية مدتها 30 دقيقة. تُرسل إجاباتك مع الحجز، ليطّلع عليها مدير حسابك قبل الاجتماع.",
-"au.done.c1":"✓ أجبت عن 8 من 8",
 "au.done.c2":"30 دقيقة · Google Meet",
 "au.done.c3":"مجانًا ودون أي التزام"
 });</script>
@@ -7056,81 +7062,36 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
 })();</script>
 <script>(function(){
   /* Free Audit behaviour. Globals it sets (documented):
-     window.__ogbAuditQ  – the 8 questions (EN/AR labels), read by Book a Meeting to show the answers
-     window.__ogbAudit   – {type:"brand"|"agency", answers:{goal,industry,concept,campaign,platforms[],vibe[],role,videos}|null}, set right before opening #book */
+     window.__ogbAuditQ  – the 4 questions (EN/AR labels), read by Book a Meeting to show the answers
+     window.__ogbAudit   – {type:"brand"|"agency", answers:{ig,goal,budget,time}|null}, set right before opening #book */
   const V = document.querySelector('[data-view="audit"]'); if(!V) return;
-  const Q = [
-    {id:"goal",pick:"one",n:["Goal","الهدف"],q:["What should this content do for you?","ما الذي تريد أن يحققه هذا المحتوى؟"],h:["Pick the main goal.","اختر الهدف الأساسي."],o:[
-      ["launch","Launch something new","إطلاق شيء جديد","A product, menu item or service","منتج، أو صنف جديد في القائمة، أو خدمة"],
-      ["trust","Build trust","بناء الثقة","Real reviews from real people","تقييمات حقيقية من أشخاص حقيقيين"],
-      ["visits","Drive visits","زيادة الزيارات","Get people through your doors","دفع الناس للحضور إليك"],
-      ["ads","Fresh ad creatives","إعلانات جديدة","Replace tired ads that stopped working","بدل الإعلانات القديمة التي لم تعد تحقق نتائج"],
-      ["social","Grow on social","النمو على وسائل التواصل","Reach new audiences on TikTok & Reels","الوصول إلى جمهور جديد على TikTok وReels"],
-      ["unsure","Not sure yet","لست متأكدًا بعد","We’ll shape it together","سنحدده معًا"]]},
-    {id:"industry",pick:"one",sm:1,n:["Industry","المجال"],q:["Which industry are you in?","في أي مجال تعمل؟"],h:["We match creators who already create in it.","نختار لك صنّاع محتوى يقدّمون محتوى في المجال نفسه."],o:[
-      ["fnb","Food & Beverage","الأطعمة والمشروبات"],["fashion","Fashion & Apparel","الأزياء والملابس"],["beauty","Beauty & Skincare","الجمال والعناية بالبشرة"],
-      ["health","Health & Fitness","الصحة واللياقة"],["travel","Travel & Hospitality","السفر والضيافة"],["tech","Technology & Gadgets","التكنولوجيا والأجهزة"],
-      ["auto","Automotive","السيارات"],["home","Home & Living","المنزل والديكور"],["ecom","E-Commerce & Retail","التجارة الإلكترونية والتجزئة"]]},
-    {id:"concept",pick:"one",n:["Concept","الفكرة"],q:["What will creators feature?","ماذا سيعرض صنّاع المحتوى؟"],h:["This decides how creators get hands-on.","هذا ما يحدد طريقة تجربة صنّاع المحتوى للمنتج أو الخدمة."],o:[
-      ["product","A product","منتج","We ship it — as a gift or a loan","نشحنه لهم — هدية أو إعارة"],
-      ["service","A service","خدمة","Creators get a promo code to try it","يحصل صنّاع المحتوى على رمز ترويجي لتجربتها"],
-      ["branch","A branch visit","زيارة لفرع","Creators visit your location on a set slot","يزور صنّاع المحتوى مكانك في موعد محدد"]]},
-    {id:"campaign",pick:"one",n:["Campaign","الحملة"],q:["Who posts the videos?","من سينشر الفيديوهات؟"],h:["You can change this later.","يمكنك تغيير ذلك لاحقًا."],o:[
-      ["ugc","You do (UGC)","أنت (UGC)","We deliver raw files for your ads & socials","نسلّمك الملفات الأصلية لإعلاناتك وصفحاتك"],
-      ["activation","Creators do (Activation)","صنّاع المحتوى (Activation)","Posted on their own channels with insights","تُنشر على حساباتهم مع الإحصائيات"],
-      ["unsure","Not sure yet","لست متأكدًا بعد","We’ll recommend on the call","نرشّح لك الأنسب خلال المكالمة"]]},
-    {id:"platforms",pick:"many",sm:1,n:["Platforms","المنصات"],q:["Where should the videos live?","أين ستُنشر الفيديوهات؟"],h:["Choose all that apply.","اختر كل ما ينطبق."],o:[
-      ["tiktok","TikTok","TikTok"],["instagram","Instagram","Instagram"],["youtube","YouTube","YouTube"],
-      ["paid","Paid ads","إعلانات ممولة","Meta, TikTok & YouTube ads","إعلانات Meta وTikTok وYouTube"]]},
-    {id:"vibe",pick:"two",sm:1,n:["Vibe","الأجواء"],q:["Pick the vibe","اختر الأجواء"],h:["Choose up to 2 — this becomes the place & mood of the shoot.","اختر حتى خيارين — ستحدد مكان التصوير وأجواءه."],o:[
-      ["home","Cozy at home","جلسة منزلية دافئة"],["street","Street & city","الشارع والمدينة"],["cafe","Café or restaurant","مقهى أو مطعم"],
-      ["gym","Gym & outdoors","صالة رياضية وأماكن مفتوحة"],["studio","Clean studio","استوديو نظيف"],["night","Night out","سهرة ليلية"]]},
-    {id:"role",pick:"one",n:["Creator role","دور صانع المحتوى"],q:["What role should creators play?","ما الدور الذي يؤديه صنّاع المحتوى؟"],h:["The angle of the story.","زاوية القصة."],o:[
-      ["reviewer","Honest reviewer","مراجعة صريحة","First impressions, pros & cons","الانطباع الأول، والمزايا والعيوب"],
-      ["unboxing","Unboxing","فتح المنتج (Unboxing)","The reveal moment","لحظة الفتح"],
-      ["howto","How-to / tutorial","شرح / Tutorial","Show it in action","يعرضه أثناء الاستخدام"],
-      ["dayinlife","Day in my life","يوم في حياتي","Your brand in their routine","علامتك التجارية ضمن روتينهم"],
-      ["beforeafter","Before & after","قبل وبعد","Show the change","يُظهر الفرق"],
-      ["story","Storyteller","راوي قصص","A short skit or story","مشهد قصير أو قصة قصيرة"]]},
-    {id:"videos",pick:"one",n:["Videos","الفيديوهات"],q:["Roughly how many videos?","كم فيديو تقريبًا؟"],h:["A rough number is fine.","يكفي رقم تقريبي."],o:[
-      ["1-5","1–5 videos","1–5 فيديوهات","Test the waters","للتجربة أولًا"],
-      ["6-15","6–15 videos","6–15 فيديو","A solid first campaign","حملة أولى قوية"],
-      ["16-30","16–30 videos","16–30 فيديو","Multiple concepts & creators","أفكار وصنّاع محتوى أكثر"],
-      ["30+","30+ videos","أكثر من 30 فيديو","Always-on content","محتوى مستمر"]]}
+  /* the 4 pre-meeting questions from the team's doc (How It Works & Pre-Meeting Questions, section 3); ag = wording for agencies */
+  const Q0 = ag => [
+    {id:"ig",pick:"text",n:["Instagram","إنستجرام"],q:ag?["What’s your agency’s Instagram?","ما حساب وكالتك على إنستجرام؟"]:["What’s your brand’s Instagram?","ما حساب علامتك التجارية على إنستجرام؟"],h:["Type the handle or paste the link.","اكتب اسم الحساب أو الصق الرابط."],o:[]},
+    {id:"goal",pick:"one",n:["Goal","الهدف"],q:ag?["What do you want creators to do for your client?","ماذا تريد أن يقدّم صنّاع المحتوى لعميلك؟"]:["What do you want creators to do for your brand?","ماذا تريد أن يقدّم صنّاع المحتوى لعلامتك التجارية؟"],h:["Pick the closest one.","اختر الأقرب لك."],o:[
+      ["ads","Produce ad-ready content","إنتاج محتوى جاهز للإعلانات","I can run on my pages & paid ads","أنشره على صفحاتي وفي إعلاناتي الممولة"],
+      ["launch","Launch a new product or collection","إطلاق منتج أو مجموعة جديدة","With a buzz moment","مع ضجة تلفت الانتباه"],
+      ["season","Push a seasonal campaign or promo","دعم حملة موسمية أو عرض ترويجي"],
+      ["post","Get trusted creators to post","النشر عبر صنّاع محتوى موثوقين",ag?"About my client’s brand on their accounts":"About my brand on their accounts",ag?"عن علامة عميلي على حساباتهم":"عن علامتي التجارية على حساباتهم"],
+      ["unsure","Not sure yet","لست متأكدًا بعد","Help me pick what fits","ساعدوني في اختيار الأنسب"]]},
+    {id:"budget",pick:"one",req:1,n:["Budget","الميزانية"],q:["What’s your budget for this campaign?","ما ميزانيتك لهذه الحملة؟"],h:["We ask so we recommend the right package, not oversell.","نسأل لنرشّح لك الباقة المناسبة، لا الأغلى."],o:[
+      ["u50","Under 50K EGP","أقل من 50 ألف جنيه"],["50-150","50K – 150K EGP","من 50 إلى 150 ألف جنيه"],["150-300","150K – 300K EGP","من 150 إلى 300 ألف جنيه"],["300+","300K+ EGP","أكثر من 300 ألف جنيه"],
+      ["open","Open","ميزانية مفتوحة","Show me what’s possible","أروني ما يمكن تنفيذه"]]},
+    {id:"time",pick:"one",req:1,n:["Timing","التوقيت"],q:ag?["When does your client need this live?","متى يحتاج عميلك إلى إطلاق الحملة؟"]:["When does your brand need this live?","متى تحتاج علامتك التجارية إلى إطلاق الحملة؟"],h:["Pick the closest one.","اختر الأقرب لك."],o:[
+      ["asap","ASAP","في أقرب وقت","Launch in 2 weeks","الإطلاق خلال أسبوعين"],["this","This month","هذا الشهر"],["next","Next month","الشهر القادم"],["flex","Flexible","مواعيد مرنة","Planning ahead","نخطط مسبقًا"]]}
   ];
   /* normalise options to {id,t:[en,ar],s:[en,ar]|null} */
-  Q.forEach(q=>{ q.o = q.o.map(a=>({id:a[0], t:[a[1],a[2]], s:a[3]?[a[3],a[4]]:null})); });
+  const mk = ag => Q0(ag).map(q=>({...q, o:q.o.map(a=>({id:a[0], t:[a[1],a[2]], s:a[3]?[a[3],a[4]]:null}))}));
+  const Q = mk(0), QA = mk(1);
   window.__ogbAuditQ = Q;
-  /* agency questions: about the client brands they manage */
-  const QA = [
-    {id:"brands",pick:"one",n:["Brands","العلامات"],q:["How many client brands do you manage?","كم علامة تجارية تديرون لعملائكم؟"],h:["A rough number is fine.","يكفي رقم تقريبي."],o:[
-      ["1-3","1–3 brands","1–3 علامات"],["4-10","4–10 brands","4–10 علامات"],["11-25","11–25 brands","11–25 علامة"],["25+","25+ brands","أكثر من 25 علامة"]]},
-    {id:"industries",pick:"many",sm:1,n:["Industries","المجالات"],q:["Which industries are your clients in?","في أي مجالات يعمل عملاؤكم؟"],h:["Choose all that apply.","اختر كل ما ينطبق."],o:[
+  /* industries for the request form's list */
+  window.__ogbInd = [
       ["fnb","Food & Beverage","الأطعمة والمشروبات"],["fashion","Fashion & Apparel","الأزياء والملابس"],["beauty","Beauty & Skincare","الجمال والعناية بالبشرة"],
       ["health","Health & Fitness","الصحة واللياقة"],["travel","Travel & Hospitality","السفر والضيافة"],["tech","Technology & Gadgets","التكنولوجيا والأجهزة"],
-      ["auto","Automotive","السيارات"],["home","Home & Living","المنزل والديكور"],["ecom","E-Commerce & Retail","التجارة الإلكترونية والتجزئة"]]},
-    {id:"need",pick:"many",n:["What you need","ما تحتاجه"],q:["What do you need from us?","ما الذي تحتاجه منا؟"],h:["Choose all that apply.","اختر كل ما ينطبق."],o:[
-      ["ugc","UGC for client ads","محتوى UGC لإعلانات العملاء","Raw files for paid & organic","ملفات أصلية للإعلانات والمحتوى العادي"],
-      ["activation","Creator activations","حملات مع صنّاع المحتوى","Posted on creators' channels","تُنشر على حسابات صنّاع المحتوى"],
-      ["sourcing","Creator sourcing","اختيار صنّاع المحتوى","We find and vet the right creators","نختار صنّاع المحتوى المناسبين ونراجعهم"],
-      ["production","Full production","إنتاج كامل","Concepts, shoots, edits & review","الأفكار والتصوير والمونتاج والمراجعة"]]},
-    {id:"label",pick:"one",n:["Credit","الظهور"],q:["Should OG Bees stay behind the scenes?","هل تفضّل أن تبقى OG Bees خلف الكواليس؟"],h:["Many agencies white-label our work.","كثير من الوكالات تقدّم أعمالنا باسمها."],o:[
-      ["white","Yes, white-label","نعم، باسم وكالتنا","Your clients only see your agency","يرى عملاؤك وكالتك فقط"],
-      ["credit","OG Bees can be credited","يمكن ذكر OG Bees","Partner credit is fine","لا مانع من ذكرنا كشريك"],
-      ["unsure","Not sure yet","لست متأكدًا بعد","We'll talk it through","نتحدث عنه معًا"]]},
-    {id:"often",pick:"one",n:["Frequency","التكرار"],q:["How often will you need content?","كم مرة ستحتاج إلى محتوى؟"],h:["This shapes your agency deal.","يحدد ذلك عرض وكالتك."],o:[
-      ["project","One project","مشروع واحد","Test us on one client","جرّبنا مع عميل واحد"],
-      ["monthly","Every month","كل شهر","A steady monthly flow","محتوى منتظم كل شهر"],
-      ["always","Always on","محتوى مستمر","Several clients at once","عدة عملاء في الوقت نفسه"],
-      ["unsure","Not sure yet","لست متأكدًا بعد","We'll recommend on the call","نرشّح لك الأنسب خلال المكالمة"]]},
-    {id:"videos",pick:"one",n:["Videos / month","فيديوهات شهريًا"],q:["Roughly how many videos a month?","كم فيديو تقريبًا كل شهر؟"],h:["Across all your clients.","لكل عملائك معًا."],o:[
-      ["1-10","1–10 videos","1–10 فيديوهات"],["11-30","11–30 videos","11–30 فيديو"],["31-60","31–60 videos","31–60 فيديو"],["60+","60+ videos","أكثر من 60 فيديو"]]}
-  ];
-  QA.forEach(q=>{ q.o = q.o.map(a=>({id:a[0], t:[a[1],a[2]], s:a[3]?[a[3],a[4]]:null})); });
+      ["auto","Automotive","السيارات"],["home","Home & Living","المنزل والديكور"],["ecom","E-Commerce & Retail","التجارة الإلكترونية والتجزئة"]].map(a=>({id:a[0], t:[a[1],a[2]]}));
   window.__ogbAuditQA = QA;
-  const CHIP = {product:["Product","منتج"],service:["Service","خدمة"],branch:["Branch visit","زيارة لفرع"],ugc:["UGC","UGC"],activation:["Activation","Activation"]};
   const EN = {
-    "au.title":"Tell us about your campaign before we meet.","au.home":"Back to home","au.prev":"Previous","au.prevl":"← Previous","au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
+    "au.title":"Before we jump on the call","au.sub":"4 quick questions so we come in ready with ideas that fit your brand.","au.req":"Required","au.ig.e":"That doesn’t look like an Instagram handle. Try something like ogbees.","au.home":"Back to home","au.prev":"Previous","au.prevl":"← Previous","au.who.q":"First, who are you?","au.who.h":"This decides which questions fit you.",
     "au.brand":"A brand","au.brand.s":"I'm planning content for my own brand","au.agency":"An agency","au.agency.s":"I manage several client brands",
     "au.ag.t":"Agencies get their own plan.","au.ag.p":"You probably manage many brands, so these questions don't fit. Book a call instead — we'll go through your brands together and show you our agency deals and special packages.",
     "au.ag.chip":"Agency packages","au.book":"Request a call","au.imbrand":"I'm a brand","au.back":"← Back","au.next":"Next","au.finish":"Finish","au.over":"Start over",
@@ -7140,7 +7101,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     "au.c.head":"OGB · Your answers","au.c.logo":"Logo","au.c.draft":"Drafting…","au.c.ready":"Ready for your call",
     "au.c.empty.t":"Your campaign","au.c.empty.s":"Answer the questions to fill this in","au.c.title":"{x} campaign","au.c.chip":"Draft","au.c.tbd":"Type TBD","au.c.edit":"Edit: {x}",
     "au.done.t":"Now pick a time for your call.","au.done.p":"It's a free 30-minute call. Your answers go with your booking, so your account manager reads them before you meet.",
-    "au.done.c1":"✓ 8 of 8 answered","au.done.c2":"30 min · Google Meet","au.done.c3":"Free, no commitment"
+    "au.done.c2":"30 min · Google Meet","au.done.c3":"Free, no commitment"
   };
   const L = ()=> document.documentElement.lang==="ar" ? 1 : 0;
   const t = (k, x)=>{ let s = L() ? ((window.__arx||{})[k] ?? EN[k]) : EN[k]; if(x) for(const p in x) s = s.replace("{"+p+"}", x[p]); return s; };
@@ -7152,23 +7113,13 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   let I = {};            /* contact details from the last step */
   let who = "brand";     /* brand | agency: decides the question set */
   let screen = "who";    /* who | q | info | done */
-  /* after the questions: the package (from the campaign answer) and optional add-ons, so the call starts with a real plan */
   /* one "Most requested" label for every card that is most requested: UGC, and the most requested package of each campaign */
   window.__mr = (id, l)=>["ugc","growth","inf20","buzz"].includes(id) ? `<span class="pk2-bd pk2-top">${l ? "الأكثر طلبًا" : "Most requested"}</span>` : "";
-  const QX = ()=>{ const B = window.__bkInfo; if(!B) return []; const ty = B.types(), M = {ugc:"ugc", activation:"act", influencer:"inf", inf:"inf"}, T = ty.find(x=>x.id===M[A.campaign]);
-    const two = x=>[x, x], un = {id:"unsure", t:two(B.unsure()), s:null};
-    const po = T ? T.pk.map(k=>({id:k.id, t:two(k.t), s:two([k.d, k.p].filter(Boolean).join(" · ")) })) : ty.map(x=>({id:x.id, t:two(x.t.replace(/\s+/g," ")), s:x.s ? two(x.s) : null}));
-    return [{id:"pkg", pick:"one", emo: T ? ["🌱","🚀","👑","🤔"] : ["🎬","📣","🎉","🤔"], n:["Package","الباقة"],
-        q: T ? ["Which package fits you?","أنهي باقة تناسبك؟"] : ["Which campaign do you want?","عايز أنهي نوع حملة؟"],
-        h:["Pick one now, or let us help you choose on the call.","اختار واحدة دلوقتي، أو نساعدك تختار في المكالمة."], o: po.concat([un])},
-      {id:"adds", pick:"many", emo:["🪝","📸","📲","🔗","🎤","⭐"], n:["Add-ons","الإضافات"], q:["Want to add anything?","عايز تضيف حاجة؟"],
-        h:["Optional. Pick any that fit, or skip.","اختياري. اختار اللي يناسبك، أو اتخطى."], o: B.adds().map(a=>({id:a.id, t:two(a.t), s:a.p ? two(a.p) : null}))}];
-  };
-  const QS = ()=> (who==="agency" ? QA : Q).concat(QX());
+  const QS = ()=> who==="agency" ? QA : Q;
   let qi = 0, advT = 0, advT2 = 0, busy = false;
   const $ = s => V.querySelector(s);
   const stage = $(".au-stage"), form = $("#au-form"), hero = $(".au-hero"), side = $(".au-side"), card = $(".au-card"), prog = $(".au8-prog"), intro = $(".au8-intro");
-  const EMO = {brands:["🐝","🐝🐝","🍯","🏭"],industries:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],need:["🎞️","📣","🔎","🎬"],label:["🕶️","🤝","🤔"],often:["🧪","📅","♾️","🤔"],goal:["🚀","🤝","📍","🎬","📈","🤔"],industry:["🍔","👗","💄","💪","✈️","📱","🚗","🛋️","🛒"],concept:["📦","🎟️","🏪"],campaign:["🎞️","📣","🤔"],platforms:["🎵","📸","▶️","💸"],vibe:["🛋️","🌆","☕","🏋️","💡","🌙"],role:["🧐","🎁","🛠️","☀️","✨","🎭"],videos:["🧪","🎬","🎥","♾️"]}; const EMOA = {videos:["🧪","🎬","🎥","♾️"]};;
+  const EMO = {goal:["🎬","🚀","🎉","🤳","🤔"],budget:["🌱","💵","💰","💎","✨"],time:["⚡","📅","🗓️","🧭"]};
   const LET = "ABCDEFGHI";
   function setMode(m){ document.documentElement.classList.toggle("au-noftr", m==="form"); hero.hidden = m==="form"; form.hidden = m!=="form"; window.scrollTo(0,0); if(m==="form") render(); else replayH1(); }
   /* the headline lines rise in every time the hero shows (it ran once on load while the view was hidden) */
@@ -7177,7 +7128,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
   const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : !!v; };
   const count = ()=> QS().filter(answered).length;
   const opt = (q, id)=> q.o.find(o=>o.id===id);
-  const label = (q)=>{ const v = A[q.id]; if(!answered(q)) return "—"; const l = L(); return (Array.isArray(v) ? v : [v]).map(id=>opt(q,id)).filter(Boolean).map(o=>o.t[l]).join(l ? "، " : ", ") || "—"; };
+  const label = (q)=>{ const v = A[q.id]; if(!answered(q)) return "—"; if(q.pick==="text") return "\u2066@" + v + "\u2069"; const l = L(); return (Array.isArray(v) ? v : [v]).map(id=>opt(q,id)).filter(Boolean).map(o=>o.t[l]).join(l ? "، " : ", ") || "—"; };
 
   function render(){
     clearTimeout(advT); clearTimeout(advT2); busy = false;
@@ -7193,24 +7144,21 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     const n = count(), T = QS().length;
     prog.querySelector(".qz-pl").textContent = n===T ? t("au.prog.all") : t("au.prog", {n, t:T});
     const hx = prog.querySelector(".qz-hexs");
-    const emo = q=>{ const v = A[q.id], id = Array.isArray(v) ? v[0] : v, k = q.o.findIndex(o=>o.id===id); const E = q.emo || EMO[q.id]; return k > -1 && E ? (E[k] || "") : ""; };
+    const emo = q=>{ if(q.pick==="text") return "📸"; const v = A[q.id], id = Array.isArray(v) ? v[0] : v, k = q.o.findIndex(o=>o.id===id); const E = q.emo || EMO[q.id]; return k > -1 && E ? (E[k] || "") : ""; };
     hx.innerHTML = QS().map((q,i)=>answered(q) ? `<span class="qz-hex done">${emo(q)}</span>` : `<span class="qz-hex${screen==="q"&&i===qi ? " now" : ""}"></span>`).join("");
     hx.setAttribute("aria-valuenow", n);
   }
   function renderCard(){
-    const l = L(), n = count(), QQ = QS(), T = QQ.length, ag = who==="agency", ind = Q[1], goal = Q[0];
-    const title = ag ? t("au.c.ag") : answered(ind) ? t("au.c.title", {x: opt(ind, A.industry).t[l]}) : t("au.c.empty.t");
-    const sub = ag ? (answered(QA[0]) ? t("au.c.agsub", {x: A.brands}) : (n ? "" : t("au.c.empty.s"))) : answered(goal) ? opt(goal, A.goal).t[l] : (n ? "" : t("au.c.empty.s"));
-    const chip = (q, f)=> answered(q) ? `<span class="on">${esc(f())}</span>` : `<span>${esc(t("au.c.chip"))}</span>`;
-    const chips = ag ? chip(QA[4], ()=> opt(QA[4], A.often).t[l]) + chip(QA[3], ()=> opt(QA[3], A.label).t[l]) + chip(QA[5], ()=> opt(QA[5], A.videos).t[l])
-      : chip(Q[3], ()=> A.campaign==="unsure" ? t("au.c.tbd") : CHIP[A.campaign][l]) + chip(Q[2], ()=> CHIP[A.concept][l]) + chip(Q[7], ()=> opt(Q[7], A.videos).t[l]);
+    const l = L(), QQ = QS(), [ig, goal, budget, time] = QQ;
+    const title = answered(ig) ? label(ig) : t("au.c.empty.t"), sub = answered(goal) ? label(goal) : (count() ? "" : t("au.c.empty.s"));
+    const chips = [budget, time].map(q=> answered(q) ? `<span class="on">${esc(label(q))}</span>` : `<span>${esc(t("au.c.chip"))}</span>`).join("");
     const rows = QQ.map((q,i)=>`<button type="button" class="au-row${screen==="q"&&i===qi?" cur":""}" data-go="${i}" aria-label="${esc(t("au.c.edit",{x:q.n[l]}))}"><span class="au-dt">${esc(q.n[l])}</span><span class="au-dd">${esc(label(q))}</span></button>`).join("");
     card.innerHTML = `<div class="au-ch"><span class="au-logo">${esc(t("au.c.logo"))}</span><span class="au-cht mono">${esc(t("au.c.head"))}</span><span class="au-st${screen==="done"?" au-ok":""}">${esc(screen==="done" ? t("au.c.ready") : t("au.c.draft"))}</span></div>
-      <h3 class="au-ct">${esc(title)}</h3>${sub ? `<p class="au-cs">${esc(sub)}</p>` : ""}
+      <h3 class="au-ct"${answered(ig) ? ' style="text-transform:none;font-family:var(--f-body);font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere"' : ""}>${esc(title)}</h3>${sub ? `<p class="au-cs">${esc(sub)}</p>` : ""}
       <div class="au-chips">${chips}</div><div class="au-rows">${rows}</div>`;
   }
   function whoHTML(){
-    return `<div class="au-panel"><h2 class="au-q">${esc(t("au.who.q"))}</h2><p class="au-hint">${esc(t("au.who.h"))}</p>
+    return `<div class="au-panel"><h2 class="au-q">${esc(t("au.who.q"))}</h2><p class="au-hint">${esc(t("au.sub"))}</p>
       <div class="au-who-g">
         <button type="button" class="au-wc au-wc-b" data-who="brand"><span class="au-wc-ph" aria-hidden="true"><i class="ph ph3"></i><i class="ph ph9"></i></span><span class="au-wc-go" aria-hidden="true">${ARR}</span><span class="au-wc-t">${esc(t("au.brand"))}</span><span class="au-wc-s">${esc(t("au.brand.s"))}</span></button>
         <button type="button" class="au-wc au-wc-a" data-who="agency"><span class="au-wc-ph" aria-hidden="true"><i class="ph ph12"></i><i class="ph ph15"></i><i class="ph ph18"></i><i class="ph ph21"></i></span><span class="au-wc-go" aria-hidden="true">${ARR}</span><span class="au-wc-t">${esc(t("au.agency"))}</span><span class="au-wc-s">${esc(t("au.agency.s"))}</span></button>
@@ -7227,15 +7175,16 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
       <div class="au-acts"><button type="button" class="bt bt-md bt-pri" data-act="book">${esc(t("au.pick"))}</button><button type="button" class="bt bt-md bt-sec" data-act="over">${esc(t("au.over"))}</button><button type="button" class="bt bt-md bt-sec" data-act="back">${esc(t("au.prev"))}</button></div></div>`;
   }
   function qHTML(){
-    const QQ = QS(), T = QQ.length, q = QQ[qi], l = L(), v = A[q.id], multi = q.pick!=="one", n = q.o.length;
+    const QQ = QS(), T = QQ.length, q = QQ[qi], l = L(), v = A[q.id], multi = q.pick==="many", n = q.o.length;
     const sel = id => multi ? (v||[]).includes(id) : v===id;
     const cols = n<=4 ? n : n===6 ? 3 : 5;
-    const opts = q.o.map((o,i)=>`<button type="button" class="qz-btn qz-a${sel(o.id)?" sel":""}" data-o="${o.id}" aria-pressed="${sel(o.id)}"><span class="qz-em" aria-hidden="true">${(q.emo||EMO[q.id]||[])[i]||""}</span><span class="qz-l" aria-hidden="true">${LET[i]}</span><span class="qz-at"><b>${esc(o.t[l])}</b>${o.s?`<small>${esc(o.s[l])}</small>`:""}</span>${q.id==="pkg" ? window.__mr(o.id, l) : ""}</button>`).join("");
-    const nextBtn = (multi || answered(q)) ? `<button type="button" class="bt bt-md bt-pri" data-act="next"${answered(q)?"":" disabled"}>${esc(t("au.next"))}</button>` : "";
-    const skip = `<button type="button" class="au-link au-skip" data-act="skip">${esc(t("au.skip"))}</button>`;
-    return `<div class="au8-q qz-qwrap"><div class="au-qtop"><span class="au-qn mono">${esc(t("au.qn",{n:qi+1,t:T}))}</span><span class="au-step">${esc(q.n[l])}</span></div>
+    const opts = q.o.map((o,i)=>`<button type="button" class="qz-btn qz-a${sel(o.id)?" sel":""}" data-o="${o.id}" aria-pressed="${sel(o.id)}"><span class="qz-em" aria-hidden="true">${(q.emo||EMO[q.id]||[])[i]||""}</span><span class="qz-l" aria-hidden="true">${LET[i]}</span><span class="qz-at"><b>${esc(o.t[l])}</b>${o.s?`<small>${esc(o.s[l])}</small>`:""}</span></button>`).join("");
+    const txt = q.pick==="text", field = !txt ? "" : `<div class="ct-f au-ig1"><div class="au-at" dir="ltr"><i aria-hidden="true">@</i><input id="au-ig" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="yourbrand" aria-label="${esc(q.q[l])}" aria-describedby="au-ig-e" value="${esc(v||"")}"></div><p class="ct-err" id="au-ig-e" role="alert" hidden>${esc(t("au.ig.e"))}</p></div>`;
+    const nextBtn = (txt || multi || answered(q)) ? `<button type="button" class="bt bt-md bt-pri" data-act="next"${answered(q)?"":" disabled"}>${esc(t("au.next"))}</button>` : "";
+    const skip = q.req ? "" : `<button type="button" class="au-link au-skip" data-act="skip">${esc(t("au.skip"))}</button>`;
+    return `<div class="au8-q qz-qwrap"><div class="au-qtop"><span class="au-qn mono">${esc(t("au.qn",{n:qi+1,t:T}))}</span><span class="au-step">${esc(q.n[l] + (q.req ? " · " + t("au.req") : ""))}</span></div>
       <h2 class="qz-q au8-qt">${esc(q.q[l])}</h2><p class="au-hint">${esc(q.h[l])}</p>
-      <div class="qz-ans au8-ans${!multi&&v?" picked":""}" style="--cols:${cols}" role="group" aria-label="${esc(q.q[l])}">${opts}</div>
+      ${txt ? field : `<div class="qz-ans au8-ans au8-n${n}${!multi&&v?" picked":""}" style="--cols:${cols}" role="group" aria-label="${esc(q.q[l])}">${opts}</div>`}
       <div class="au8-foot"><button type="button" class="au-link" data-act="back">${esc(t("au.prevl"))}</button><span class="au-fx">${skip}${nextBtn}</span></div></div>`;
   }
   function infoHTML(){
@@ -7245,7 +7194,12 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
       <div class="au8-foot"><button type="button" class="au-link" data-act="back">${esc(t("au.prevl"))}</button><span class="au-fx"><button type="button" class="au-link au-skip" data-act="info-skip">${esc(t("au.skip"))}</button><button type="submit" class="bt bt-md bt-pri">${esc(t("au.i.go"))}</button></span></div></form>`;
   }
   function saveInfo(){ const f = stage.querySelector(".au-info"); if(!f) return; ["fname","lname","company","email","phone"].forEach(k=>{ const v = f.elements[k].value.trim(); if(v) I[k] = v; else delete I[k]; }); }
-  function toQ(i){ screen = "q"; qi = i; render(); keepInView(); }
+  /* the Instagram answer: a handle, @handle or a profile link all work */
+  function igOf(x){ x = x.trim(); const m = x.match(/instagram\.com\/([^\/?#\s]+)/i); x = (m ? m[1] : x).replace(/^@+/, ""); return /^[A-Za-z0-9._]{1,30}$/.test(x) ? x : ""; }
+  const igErr = on => { const i = stage.querySelector("#au-ig"); if(!i) return; i.closest(".ct-f").classList.toggle("bad", on); stage.querySelector("#au-ig-e").hidden = !on; i.setAttribute("aria-invalid", on ? "true" : "false"); };
+  V.addEventListener("input", e=>{ if(e.target.id!=="au-ig") return; const h = igOf(e.target.value); if(h) A.ig = h; else delete A.ig; igErr(false); renderProg(); const nb = stage.querySelector('[data-act="next"]'); if(nb) nb.disabled = !e.target.value.trim(); });
+  V.addEventListener("keydown", e=>{ if(e.target.id==="au-ig" && e.key==="Enter" && !e.isComposing){ e.preventDefault(); const nb = stage.querySelector('[data-act="next"]:not(:disabled)'); if(nb) nb.click(); } });
+  function toQ(i){ screen = "q"; qi = i; render(); keepInView(); const x = stage.querySelector("#au-ig"); if(x && matchMedia("(hover:hover) and (pointer:fine)").matches) x.focus({preventScroll:true}); }
   function keepInView(){ if(scrollY > 10) window.scrollTo({top:0, behavior:"smooth"}); }
   function next(){ if(qi < QS().length-1) toQ(qi+1); else { screen = "info"; render(); keepInView(); } }
   function burst(b){ const pr = b.offsetParent; if(!pr || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r = b.getBoundingClientRect(), pb = pr.getBoundingClientRect();
@@ -7258,7 +7212,7 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     const btns = [...ans.querySelectorAll("[data-o]")], b = btns.find(x=>x.dataset.o===id); if(!b) return;
     const mark = arr=>btns.forEach(x=>{ const on = arr.includes(x.dataset.o); x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
     if(q.pick==="one"){
-      busy = true; if(q.id==="campaign" && A.campaign!==id) delete A.pkg; A[q.id] = id; mark([id]); ans.classList.add("picked"); burst(b); renderProg(); renderCard();
+      busy = true; A[q.id] = id; mark([id]); ans.classList.add("picked"); burst(b); renderProg(); renderCard();
       advT = setTimeout(()=>{ const w = stage.querySelector(".qz-qwrap"); if(w) w.classList.add("out"); }, 380);
       advT2 = setTimeout(()=>{ busy = false; next(); }, 660);
     } else {
@@ -7279,7 +7233,8 @@ html[lang="ar"] .au8 .qz-q.au8-qt{font-size:clamp(var(--fs-p1),2.4vw,var(--fs-h7
     if(g){ toQ(+g.dataset.go); return; }
     if(!a) return;
     const act = a.dataset.act;
-    if(act==="next" || act==="skip") next();
+    if(act==="next" && stage.querySelector("#au-ig") && !A.ig){ igErr(true); stage.querySelector("#au-ig").focus(); }
+    else if(act==="next" || act==="skip") next();
     else if(act==="info-skip"){ saveInfo(); screen = "done"; render(); keepInView(); }
     else if(act==="back"){ if(screen==="info") saveInfo(); if(screen==="who"){ if(history.length > 1) history.back(); else if(window.ogbGo) ogbGo("home"); } else if(screen==="done"){ screen = "info"; render(); } else if(screen==="info") toQ(QS().length-1); else if(qi===0){ screen = "who"; render(); } else toQ(qi-1); }
     else if(act==="home"){ if(window.ogbGo) ogbGo("home"); else location.hash = L() ? "#ar-home" : "#home"; }
@@ -7389,7 +7344,7 @@ html[lang="ar"] .bk-wd{font-size:var(--fs-p6)}
 .bk-fah em{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--guppie);color:var(--jungle)}
 .bk-fah b{display:block;font-size:var(--fs-p2);font-weight:700;letter-spacing:-.02em}
 .bk-fah p{margin:4px 0 0;font-size:var(--fs-p5);line-height:1.45;color:rgba(255,255,255,.85)}
-.bk-fag{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bk-fag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .bk-fag div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12)}
 .bk-fag span{display:block;font-size:var(--fs-p6);font-weight:600;color:rgba(255,255,255,.7)}
 .bk-fag strong{display:block;margin-top:3px;font-size:var(--fs-p4);line-height:1.3;overflow-wrap:anywhere}
@@ -7521,15 +7476,15 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.mt":"نوع الموعد","bk.min":"{n} دقيقة",
 "bk.disc":"مكالمة تعارف","bk.disc.d":"نتعارف ونرى إن كنا مناسبين لبعضنا","bk.strat":"استراتيجية الحملة","bk.strat.d":"نخطط معًا لحملتك القادمة",
 "bk.prev":"الشهر السابق","bk.next":"الشهر التالي",
-"bk.tz.l":"المنطقة الزمنية","bk.org":"OG Bees","bk.pick":"اختر وقتًا","bk.fa.on":"إجابات التحليل المجاني مرفقة","bk.sel":"اختر تاريخًا","bk.sel.p":"اختر يومًا لعرض المواعيد المتاحة.","bk.none":"لا توجد مواعيد متاحة في هذا اليوم. يُرجى اختيار يوم آخر.",
+"bk.tz.l":"المنطقة الزمنية","bk.org":"OG Bees","bk.pick":"اختر وقتًا","bk.fa.on":"إجاباتك مرفقة","bk.sel":"اختر تاريخًا","bk.sel.p":"اختر يومًا لعرض المواعيد المتاحة.","bk.none":"لا توجد مواعيد متاحة في هذا اليوم. يُرجى اختيار يوم آخر.",
 "bk.full":"جميع مواعيد {t} محجوزة حاليًا. راسلنا على [hello@ogbees.com] وسنجد لك موعدًا مناسبًا.","bk.email":"راسلنا","bk.try":"جرّب {t}","bk.subj":"طلب موعد — {t}",
 "bk.cont":"متابعة","bk.move":"انقل موعدي",
 "bk.rs":"اختر موعدًا جديدًا بدلًا من موعدك يوم {d}.","bk.rs.keep":"أبقِ الموعد الحالي",
-"bk.fa.t":"إجابات التحليل المجاني مرفقة","bk.fa.p":"سيقرؤها مدير الحساب قبل المكالمة، وسنرسل لك نسخة منها عبر البريد الإلكتروني مع التأكيد.",
+"bk.fa.t":"إجاباتك مرفقة","bk.fa.p":"سيقرؤها مدير الحساب قبل المكالمة، وسنرسل لك نسخة منها عبر البريد الإلكتروني مع التأكيد.",
 "bk.fa.edit":"عدّل إجاباتك","bk.fa.drop":"لا ترفقه","bk.fa.rm":"تمت إزالة إجابات التحليل المجاني — فهي خاصة بعلامة تجارية واحدة.",
 "bk.sum":"{t} · {d} الساعة {h} (بتوقيت القاهرة)","bk.change":"تغيير",
 "bk.as":"تحجز بصفتك *","bk.brand":"علامة تجارية","bk.brand.s":"لعلامتي التجارية","bk.agency":"وكالة","bk.agency.s":"لعلامة تجارية نديرها لأحد عملائنا",
-"bk.pre":"تم الاختيار في التحليل المجاني.","bk.ctm":"يُرجى اختيار علامة تجارية أو وكالة.",
+"bk.pre":"تم الاختيار في الأسئلة.","bk.ctm":"يُرجى اختيار علامة تجارية أو وكالة.",
 "bk.f.name":"الاسم الكامل *","bk.f.co":"الشركة / العلامة التجارية *","bk.f.ag":"اسم الوكالة *","bk.f.brands":"لأي علامة تجارية (أو علامات) هذا الموعد؟",
 "bk.f.email":"البريد الإلكتروني للعمل *","bk.f.phone":"الهاتف / واتساب","bk.f.int":"ما الذي يهمك؟","bk.f.vid":"كم فيديو تفكر فيه؟","bk.f.notes":"هل هناك ما يجب أن نعرفه؟",
 "bk.o.pick":"اختر…","bk.o.ugc":"فيديوهات UGC لإعلاناتك وصفحاتك","bk.o.act":"حملة Activation على حسابات صنّاع المحتوى","bk.o.both":"الاثنان معًا","bk.o.unsure":"لست متأكدًا بعد",
@@ -7538,9 +7493,9 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.e.req":"هذا الحقل مطلوب.","bk.e.mail":"يُرجى إدخال بريد إلكتروني صحيح، مثل name@company.com.",
 "bk.e.bot":"تعذّر تأكيد حجزك. يُرجى المحاولة مرة أخرى بعد قليل، أو مراسلتنا على [hello@ogbees.com].",
 "bk.book":"احجز الموعد","bk.req":"* حقل مطلوب. ستصلك رسالة التأكيد ورابط الاجتماع عبر البريد الإلكتروني فورًا.",
-"bk.ok.t":"تم تأكيد موعدك يا {n}!","bk.ok.p":"{t} · {d} (بتوقيت القاهرة) مع {h}. أرسلنا التفاصيل ورابط Google Meet إلى {e}.",
+"bk.ok.t":"تم تأكيد موعدك يا {n}!","bk.ok.p":"سيراجع فريقنا علامتك التجارية قبل المكالمة ويأتي بأفكار مصمّمة لك. نراك {d} (بتوقيت القاهرة). ستجد رابط الاجتماع {w}.","bk.ok.wa":"على واتساب","bk.ok.em":"في بريدك الإلكتروني",
 "bk.ok.rs":"تم! نقلنا موعدك إلى {d}، وأرسلنا لك التفاصيل الجديدة.",
-"bk.d.type":"نوع الموعد","bk.d.when":"الموعد (بتوقيت القاهرة)","bk.d.host":"المضيف","bk.d.where":"المكان","bk.d.meet":"Google Meet — الرابط في بريدك","bk.d.as":"تحجز بصفتك","bk.d.fa":"إجابات التحليل المجاني","bk.d.fa.v":"مرفقة",
+"bk.d.type":"نوع الموعد","bk.d.when":"الموعد (بتوقيت القاهرة)","bk.d.host":"المضيف","bk.d.where":"المكان","bk.d.meet":"Google Meet — الرابط في بريدك","bk.d.as":"تحجز بصفتك","bk.d.fa":"إجاباتك","bk.d.fa.v":"مرفقة",
 "bk.man":"رابط إدارة الموعد الخاص بك (في رسالة التأكيد):","bk.man.v":"[رابط إدارة خاص]",
 "bk.gcal":"أضف إلى تقويم Google","bk.resch":"تغيير الموعد","bk.cancel":"إلغاء الموعد","bk.explore":"تعرّف على طريقة عملنا",
 "bk.cx.q":"هل تريد إلغاء موعدك يوم {d}؟ سيصبح الموعد متاحًا لغيرك.","bk.cx.r":"السبب (اختياري)","bk.cx.yes":"نعم، ألغِ الموعد","bk.cx.keep":"أبقِ الموعد",
@@ -7569,7 +7524,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
       <p class="bk-need" hidden></p><div class="bk-sum" hidden><svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="bk-sum-t"></span><button type="button" class="bk-link" data-act="change" data-t="bk.change">Change</button></div>
       <fieldset class="ct-f bk-camp" data-f="camp"><legend><span data-t="bk.f.camp">Which campaign do you want?</span><i>*</i></legend><div class="bk-cg"></div><p class="ct-err" hidden></p></fieldset>
       <fieldset class="ct-f bk-camp bk-ax" data-f="addons"><legend data-t="bk.f.add">Add-ons (optional)</legend><div class="bk-al"></div></fieldset>
-      <div class="ct-f" data-f="client"><label for="bk-cl"><span data-t="ct.f.iam">I am a…</span><i>*</i></label><select id="bk-cl" name="client" required><option value="" data-t="ct.o.pick">Please select</option><option value="brand" data-t="ct.o.brand">Brand</option><option value="agency" data-t="ct.o.agency">Agency</option></select><span class="bk-pre" hidden data-t="bk.pre">Picked in your Free Audit.</span><p class="ct-err" hidden></p></div>
+      <div class="ct-f" data-f="client"><label for="bk-cl"><span data-t="ct.f.iam">I am a…</span><i>*</i></label><select id="bk-cl" name="client" required><option value="" data-t="ct.o.pick">Please select</option><option value="brand" data-t="ct.o.brand">Brand</option><option value="agency" data-t="ct.o.agency">Agency</option></select><span class="bk-pre" hidden data-t="bk.pre">Picked in the questions.</span><p class="ct-err" hidden></p></div>
       <div class="bk2-2">
         <div class="ct-f" data-f="fname"><label for="bk-fn"><span data-t="ct.f.fn">First name</span><i>*</i></label><input id="bk-fn" name="fname" autocomplete="given-name" required><p class="ct-err" hidden></p></div>
         <div class="ct-f" data-f="lname"><label for="bk-ln"><span data-t="ct.f.ln">Last name</span><i>*</i></label><input id="bk-ln" name="lname" autocomplete="family-name" required><p class="ct-err" hidden></p></div>
@@ -7731,15 +7686,15 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     "bk.f.add":"Add-ons (optional)","bk.d.add":"Add-ons","bk.unsure.d":"Not sure which fits? Pick this and we'll help you choose on the call.","bk.x1p":"500 EGP / video","bk.x2p":"1,500 EGP / post","bk.x3p":"2,000 EGP / post","bk.x4p":"3,000 EGP / creator","bk.x5p":"10,000 EGP / video","bk.x6p":"15,000 EGP / influencer",
     "bk.conf2":"Confirm meeting","bk.go3":"Send request","bk.ctm":"Please choose brand or agency.","bk.what":"What is this?","bk.i1":"Google Meet — link sent by email","bk.i3":"Confirmed instantly — free, no commitment","bk.need":"Add your details to confirm your meeting.","bk.tsel":"Pick a campaign type",
     "bk.prev":"Previous month","bk.next":"Next month",
-    "bk.sel":"Select a date","bk.tz.l":"Time zone","bk.org":"OG Bees","bk.pick":"Pick a time","bk.fa.on":"Free Audit answers attached","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
+    "bk.sel":"Select a date","bk.tz.l":"Time zone","bk.org":"OG Bees","bk.pick":"Pick a time","bk.fa.on":"Your answers are attached","bk.sel.p":"Pick a day to see free times.","bk.none":"No times left on this day. Please pick another day.",
     "bk.full":"We're fully booked for {t} right now. Email us at [hello@ogbees.com] and we'll find a time for you.","bk.email":"Email us","bk.try":"Try {t}","bk.subj":"Meeting request — {t}",
     "bk.cont":"Continue","bk.move":"Move my meeting","bk.rs":"Pick a new time for your meeting on {d}.","bk.rs.keep":"Keep current time",
-    "bk.fa.t":"Your Free Audit answers are attached","bk.fa.p":"Your account manager reads them before the call, and we email you a copy with your confirmation.","bk.fa.edit":"Edit answers","bk.fa.drop":"Don't attach",
+    "bk.fa.t":"Your answers are attached","bk.fa.p":"Your account manager reads them before the call, and we email you a copy with your confirmation.","bk.fa.edit":"Edit answers","bk.fa.drop":"Don't attach",
     "bk.sum":"{t} · {d} at {h} (Cairo)",
     "bk.ph.name":"Your full name","bk.ph.co":"https://yourbrand.com","bk.ph.ag":"https://youragency.com","bk.e.url":"Please enter your website link, like yourbrand.com.","bk.ph.brands":"Brand names, if you can share them","bk.ph.notes":"Goals, timing, links you'd like us to see",
     "bk.e.req":"Please fill in this field.","bk.e.mail":"Please enter a valid email, like name@company.com.",
-    "bk.ok.t":"You're booked, {n}!","bk.ok.p":"{t} · {d} (Cairo) with {h}. We sent the details and the Google Meet link to {e}.","bk.ok.rs":"Done! Your meeting moved to {d}. We emailed you the new details.",
-    "bk.d.type":"Meeting type","bk.d.when":"When (Cairo time)","bk.d.host":"Host","bk.d.where":"Where","bk.d.meet":"Google Meet — link in your email","bk.d.as":"Booking as","bk.d.fa":"Free Audit answers","bk.d.fa.v":"Attached",
+    "bk.ok.t":"You're booked, {n}!","bk.ok.p":"Our team will review your brand before the call and come prepared with ideas tailored to you. See you on {d} (Cairo). The meeting link is {w}.","bk.ok.wa":"on your WhatsApp","bk.ok.em":"in your email","bk.ok.rs":"Done! Your meeting moved to {d}. We emailed you the new details.",
+    "bk.d.type":"Meeting type","bk.d.when":"When (Cairo time)","bk.d.host":"Host","bk.d.where":"Where","bk.d.meet":"Google Meet — link in your email","bk.d.as":"Booking as","bk.d.fa":"Your answers","bk.d.fa.v":"Attached",
     "bk.brand":"A brand","bk.agency":"An agency",
     "bk.man":"Your private Manage link (in the confirmation email):","bk.man.v":"[private Manage link]",
     "bk.gcal":"Add to Google Calendar","bk.resch":"Reschedule","bk.cancel":"Cancel meeting","bk.explore":"Explore how we work",
@@ -7849,12 +7804,10 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   function faItems(){
     const Q = window.__ogbAuditQ; if(!Q || !st.answers) return "";
     const ag = st.preset==="agency", QQ = ag ? (window.__ogbAuditQA || []) : Q, l = L();
-    return (ag ? QQ.slice(0,5).map(q=>q.id) : ["goal","industry","campaign","platforms","videos"]).map(id=>{
-      const q = QQ.find(x=>x.id===id), v = st.answers[id], ids = Array.isArray(v) ? v : (v ? [v] : []);
-      const val = ids.length ? ids.map(i=>{ const o = q.o.find(o=>o.id===i); return o ? o.t[l] : i; }).join(l ? "، " : ", ") : "—";
-      return `<div><span>${esc(q.n[l])}</span><strong>${esc(val)}</strong></div>`; }).join("")
-      + (st.answers.pkg ? `<div><span>${esc(l ? "الباقة" : "Package")}</span><strong>${esc(st.answers.pkg==="unsure" ? campName0("unsure") : (campName0(st.answers.pkg) || campName(st.answers.pkg)).replace(/\s+/g," "))}</strong></div>` : "")
-      + (Array.isArray(st.answers.adds) && st.answers.adds.length ? `<div><span>${esc(l ? "الإضافات" : "Add-ons")}</span><strong>${esc(st.answers.adds.map(x=>addTxt(x,"t")).join(l ? "، " : ", "))}</strong></div>` : "");
+    return QQ.map(q=>{
+      const v = st.answers[q.id], ids = Array.isArray(v) ? v : (v ? [v] : []);
+      const val = q.pick==="text" && v ? "\u2066@" + v + "\u2069" : ids.length ? ids.map(i=>{ const o = q.o.find(o=>o.id===i); return o ? o.t[l] : i; }).join(l ? "، " : ", ") : "—";
+      return `<div><span>${esc(q.n[l])}</span><strong>${esc(val)}</strong></div>`; }).join("");
   }
   function renderFA(){
     const Q = window.__ogbAuditQ, fa = $(".bk-fa"), show = st.attached && st.answers && Q && st.step===2 && st.mode==="new";
@@ -7909,7 +7862,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     /* summary icons and lines for a meeting (the page notes now talk about the call-back request) */
     const IC = {1:'<svg class="bk-ic" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>', 2:'<svg class="bk-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', 3:'<svg class="bk-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
     const ic = i => IC[i] || "";
-    const tx = i => t(i===1 ? "bk.i1" : "bk.i3");
+    const tx = i => i===1 ? "Google Meet — " + t(F("phone").value.trim() ? "bk.ok.wa" : "bk.ok.em") : t("bk.i3");
     box.querySelector(".bk-cal").insertAdjacentHTML("beforeend", `<div class="bk-tzl"><b>${esc(t("bk.tz.l"))}</b><span>${ic(2)}${esc(t("bk.i2",{o:C.off}))}</span></div>`);
     /* left summary */
     const ty = TYPES.find(x=>x.id===st.type), fa = st.attached && st.answers && st.mode==="new";
@@ -7933,8 +7886,8 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     V.querySelectorAll(".bk2 .bk-lco").forEach(e=>e.hidden = ag); V.querySelectorAll(".bk2 .bk-lag").forEach(e=>e.hidden = !ag);
     form.querySelector("[data-ag]").hidden = !ag;
     /* industries come from the Free Audit list so both stay in sync */
-    const IQ = (window.__ogbAuditQ||[]).find(q=>q.id==="industry"), iv = st.ind || F("industry").value, l = L(); st.ind = null;
-    if(IQ) F("industry").innerHTML = `<option value="">${esc(t("bk.o.pick"))}</option>` + IQ.o.map(o=>`<option value="${o.id}">${esc(o.t[l])}</option>`).join("");
+    const IQ = window.__ogbInd, iv = F("industry").value, l = L();
+    if(IQ) F("industry").innerHTML = `<option value="">${esc(t("bk.o.pick"))}</option>` + IQ.map(o=>`<option value="${o.id}">${esc(o.t[l])}</option>`).join("");
     F("industry").value = iv;
     F("company").placeholder = ag ? t("bk.ph.ag") : t("bk.ph.co");
     F("brands").placeholder = t("bk.ph.brands"); F("notes").placeholder = t("bk.ph.notes");
@@ -7974,15 +7927,15 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
   function gcal(){
     const b = st.bk, x = ymd(b.day), pad = n => String(n).padStart(2,"0");
     const stamp = m => `${x.y}${pad(x.m+1)}${pad(x.d)}T${pad(Math.floor(m/60))}${pad(m%60)}00`;
-    const q = new URLSearchParams({action:"TEMPLATE", text:"OG Bees · " + tName(b.type), dates: stamp(b.min)+"/"+stamp(b.min+30), ctz:"Africa/Cairo", details: t("bk.d.meet"), location:"Google Meet"});
+    const q = new URLSearchParams({action:"TEMPLATE", text:"OG Bees · " + tName(b.type), dates: stamp(b.min)+"/"+stamp(b.min+30), ctz:"Africa/Cairo", details: "Google Meet — " + t(b.phone ? "bk.ok.wa" : "bk.ok.em"), location:"Google Meet"});
     return "https://calendar.google.com/calendar/render?" + q.toString();
   }
   function renderS3(){
     const b = st.bk, s3 = $(".bk-s3");
     if(b.kind==="meet"){ const dt = fDT(b.day, b.min), work = (L() ? "#ar-" : "#") + "work";
       s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok.t",{n:b.first}))}</h2>
-      <p class="bk-lead">${esc(t("bk.ok.p",{t:tName(b.type), d:dt, h:b.host, e:b.email}))}</p>
-      <div class="bk-dl"><div><span>${esc(t("bk.d.type"))}</span><strong>${esc(tName(b.type))}</strong></div><div><span>${esc(t("bk.d.when"))}</span><strong>${esc(dt)}</strong></div><div><span>${esc(t("bk.d.host"))}</span><strong>${esc(b.host)}</strong></div><div><span>${esc(t("bk.d.where"))}</span><strong>${esc(t("bk.d.meet"))}</strong></div>${b.client ? `<div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>` : ""}${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
+      <p class="bk-lead">${esc(t("bk.ok.p",{d:dt, w:t(b.phone ? "bk.ok.wa" : "bk.ok.em")}))}</p>
+      <div class="bk-dl"><div><span>${esc(t("bk.d.type"))}</span><strong>${esc(tName(b.type))}</strong></div><div><span>${esc(t("bk.d.when"))}</span><strong>${esc(dt)}</strong></div><div><span>${esc(t("bk.d.host"))}</span><strong>${esc(b.host)}</strong></div><div><span>${esc(t("bk.d.where"))}</span><strong>Google Meet — ${esc(t(b.phone ? "bk.ok.wa" : "bk.ok.em"))}</strong></div>${b.client ? `<div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>` : ""}${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
       <div class="bk-acts"><a class="bt bt-md bt-pri" href="${esc(gcal())}" target="_blank" rel="noopener">${esc(t("bk.gcal"))}</a><a class="bk-link" href="${work}">${esc(t("bk.explore"))}</a></div>`; return; }
     s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok2.t",{n:b.first}))}</h2>
       <p class="bk-lead">${esc(t("bk.ok2.p",{p:b.phone, e:b.email}))}</p>
@@ -8062,7 +8015,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     if(!slots(st.type, st.day).includes(st.slot)){ st.step = 1; render(); return; }
     const ty = TYPES.find(x=>x.id===st.type), host = ty.hosts.slice().sort((a,b)=>load[a]-load[b])[0]; load[host]++;
     booked.add(st.type+"|"+st.day+"|"+st.slot);
-    st.bk = {kind:"meet", type:st.type, day:st.day, min:st.slot, host, first:F("fname").value.trim().split(/\s+/)[0], email:F("email").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
+    st.bk = {kind:"meet", type:st.type, day:st.day, min:st.slot, host, first:F("fname").value.trim().split(/\s+/)[0], email:F("email").value.trim(), phone:F("phone").value.trim(), client:st.client, attached:!!(st.attached && st.answers)};
     st.needDet = false; st.step = 3; render(); top();
   }
   addEventListener("ogb:route", e=>{
@@ -8080,9 +8033,6 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
       st.answers = h.answers && Object.keys(h.answers).length ? h.answers : null; st.attached = !!st.answers; st.removed = false;
       /* the details given in the Free Audit fill the form */
       const I = h.info || {}; ["fname","lname","company","email","phone"].forEach(k=>{ if(I[k]) F(k).value = I[k]; });
-      st.ind = h.answers && typeof h.answers.industry==="string" ? h.answers.industry : null;
-      const AN = h.answers || {}; if(AN.brands) F("nbrands").value = AN.brands;
-      if(AN.pkg){ st.camp = AN.pkg; st.touched.camp = true; } if(Array.isArray(AN.adds)) st.addons = new Set(AN.adds);
     }
     if(window.__bkPick){ if(st.step===3){ st.bk = null; st.cancelled = false; st.msg = ""; st.mode = "new"; } st.meet = false; st.step = 2; st.camp = window.__bkPick; st.touched.camp = true; window.__bkPick = null; if(window.__bkAdds){ st.addons = new Set(window.__bkAdds); window.__bkAdds = null; } }
     render();
@@ -11910,7 +11860,7 @@ __ltBuild(); __ltLayout(); document.fonts && document.fonts.ready.then(()=>{ __l
       const ch = sticker ? st[n % st.length].cloneNode(true) : Object.assign(document.createElement("span"), {textContent:E[n % E.length]});
       el.appendChild(ch); box.appendChild(el); pool.push({el, ch, sc:Math.random()*.55 + .45, rot:R(2, 6), dl:Math.round(n/N*450 + R(0, 60)), sp:R(1100, 1700)}); } };
   addEventListener("load", ()=>setTimeout(build, 400)); document.fonts && document.fonts.ready.then(()=>setTimeout(build, 600));
-  window.__emoRain = ()=>{ if(done) return; done = true; build(); box.classList.add("on"); const H = innerHeight; let end = 0;
+  window.__emoRain = ()=>{ if(done || document.documentElement.classList.contains("au-noftr")) return; done = true; build(); box.classList.add("on"); const H = innerHeight; let end = 0;
     pool.forEach(o=>{ const a = o.el.animate([{transform:`translate3d(-50%,${H}px,0) scale(${o.sc})`}, {transform:`translate3d(-50%,-110%,0) scale(${o.sc})`}], {duration:o.sp, delay:o.dl, easing:"cubic-bezier(.45,0,.75,.4)", fill:"both"});
       o.ch.animate([{transform:`translate3d(-25%,0,0) rotate(${o.rot}deg)`}, {transform:`translate3d(25%,0,0) rotate(${-o.rot}deg)`}], {duration:800, delay:o.dl, iterations:Infinity, direction:"alternate", easing:"ease-in-out"});
       end = Math.max(end, o.dl + o.sp); });
