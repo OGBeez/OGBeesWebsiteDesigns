@@ -253,10 +253,10 @@ tbody tr.sel td{background:var(--brand-soft)}
 .frow{flex-wrap:wrap;justify-content:space-between}.frow .grp2,.frow .grp3{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.frow .grp3{flex:1 1 280px;justify-content:flex-end;min-width:0}.frow .search.sm{height:38px;font-size:13px;flex:1 1 150px;max-width:240px;min-width:130px}.frow .vt button{height:30px;width:34px}
 
 @media (max-width:760px){.frow .grp2{flex-wrap:wrap}.frow .grp3{flex-basis:100%}.frow .search.sm{max-width:none}}
-.ctab{min-width:0;table-layout:fixed;width:100%}.ctab th:nth-child(2){width:auto}.ctab th:nth-child(3){width:130px}.ctab th:nth-child(4){width:84px}.ctab th:nth-child(5){width:112px}.ctab th:nth-child(6){width:90px}.ctab th:nth-child(7){width:104px}.ctab th:nth-child(8){width:96px}.ctab th:nth-child(9){width:124px}.ctab th:nth-child(10){width:72px}.ctab td{overflow:hidden;text-overflow:ellipsis}.ctab td{height:76px;white-space:nowrap}.ctab td:nth-child(2){white-space:normal}
+.ctab{min-width:0;table-layout:fixed;width:100%}.ctab th:nth-child(2){width:auto}.ctab th:nth-child(3){width:150px}.ctab th:nth-child(4){width:100px}.ctab th:nth-child(5){width:130px}.ctab th:nth-child(6){width:110px}.ctab th:nth-child(7){width:130px}.ctab th:nth-child(8){width:196px}.ctab td{overflow:hidden;text-overflow:ellipsis}.ctab td{height:76px;white-space:nowrap}.ctab td:nth-child(2){white-space:normal}
 .ctab .who .nm .tier{margin-top:4px}.ctab .who .nm small{white-space:normal}.ctab .who .nm{min-width:0}
 @media (max-width:1366px){.ctab th:nth-child(3),.ctab td:nth-child(3){display:none}}
-@media (max-width:1100px){.ctab th:nth-child(5),.ctab td:nth-child(5),.ctab th:nth-child(9),.ctab td:nth-child(9){display:none}}
+@media (max-width:1100px){.ctab th:nth-child(5),.ctab td:nth-child(5),.ctab th:nth-child(6),.ctab td:nth-child(6){display:none}}
 @media (max-width:900px){.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}}
 @media (max-width:640px){.ctab{min-width:600px}}
 .fl2 .sp{flex:1}
@@ -2640,7 +2640,7 @@ dialog.m.ylc.yla{width:min(640px,calc(100vw - 32px))}
 .ycc select{min-width:76px}
 /* v78 · Figma 03/08/09 parity */
 .mnu .mg{text-align:left}.mnu button{text-align:left}
-.fl2 .srt{margin-left:auto}
+.fl2 .tright{margin-left:auto}
 .cc.sel{background:var(--brand-soft)}
 .cc:hover{border-color:var(--brand-text)}
 .cgrid.selecting .cc:not(.sel):not(:hover) .cs:not(:focus-within){opacity:0}
@@ -2759,6 +2759,10 @@ body[data-role=campaigns] .ngp[data-ng=app],body[data-role=campaigns] .ngp[data-
 .yldvb{display:flex;align-items:flex-end;gap:6px;height:48px;margin-bottom:6px}.yldvb i{width:22px;border-radius:4px 4px 0 0;background:var(--line-2)}
 .yldvb i:nth-child(1){height:30px}.yldvb i:nth-child(2){height:48px}.yldvb i:nth-child(3){height:40px}.yldvb i:nth-child(4){height:24px}.yldvb i:nth-child(5){height:16px}.yldvb i:nth-child(6){height:10px}
 #rail .ri,#rail .ngh{flex-shrink:0}
+/* Creators table: quick actions */
+.rqa{display:inline-flex;align-items:center;gap:2px}.rqa>.dots,.rqa .rmw>.dots{width:36px;height:36px;border-radius:10px}
+.rqa .dots.d{color:var(--red)}.rqa .dots.d:hover{background:var(--red-soft)}
+.rqa .dots .ic{width:18px;height:18px}
 /*@MODULE_CSS@*/
 </style>
 
@@ -2975,7 +2979,7 @@ function vCreators(){
   const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or add a creator.</p><div class="ebtn"><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`;
   const grid=`<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}${n?bulk:""}`;
   const list=`<section class="tcard"><div class="tw"><table class="ctab">
-    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="c">Actions</th></tr></thead>
+    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
       <td class="cb"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></td>
       <td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
@@ -2983,10 +2987,8 @@ function vCreators(){
       <td class="c">${c.approval==null?"—":c.approval+"%"}</td>
       <td class="c">${c.late?`<span class="chip red">${c.late} late</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
       <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
-      <td class="c">${c.sus?`<span class="chip red">${I("ban")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
-      <td class="c">${c.earn?egp(c.earn):"—"}</td>
       <td><span class="stat ${stCls(c.status)}">${c.status}</span></td>
-      <td class="c"><div class="rmw"><button class="dots" data-rowmenu="${c.id}" data-tip="More actions" aria-haspopup="menu" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
+      <td class="act"><div class="rqa"><button class="dots" data-profile="${c.id}" data-tip="View profile" aria-label="View profile: ${esc(c.name||"creator")}">${I("eye")}</button><button class="dots" data-act="edit" data-id="${c.id}" data-tip="Edit creator" aria-label="Edit ${esc(c.name||"creator")}">${I("edit-2")}</button><button class="dots d" data-act="delete" data-id="${c.id}" data-tip="Delete creator" aria-label="Delete ${esc(c.name||"creator")}">${I("trash")}</button><div class="rmw"><button class="dots" data-rowmenu="${c.id}" data-tip="More actions" aria-haspopup="menu" aria-label="Actions for ${esc(c.name||"creator")}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div></td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>

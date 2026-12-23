@@ -19,11 +19,11 @@ function cmpBrandName(x){ if(!x) return ""; if(typeof x.name==="string") return 
 function cmpBrands(){
   const ext=(typeof OB_BRANDS!=="undefined"&&Array.isArray(OB_BRANDS))?OB_BRANDS:[];
   const out=CMP_BRANDS_LOCAL.map(b=>{ const x=ext.find(e=>e&&(e.id===b.id||cmpBrandName(e).toLowerCase()===b.name.toLowerCase())); return x?{...b,id:x.id||b.id,name:cmpBrandName(x)||b.name}:b; });
-  ext.forEach(e=>{ if(!e||out.some(b=>b.id===e.id)) return; const nm=cmpBrandName(e); if(!nm) return; out.push({id:e.id,name:nm,ini:(e.logo||e.initials||nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2)),tone:"n",n:(e.campaigns&&e.campaigns.length)||0,interests:["Lifestyle","Beauty","Food","Tech"],tag:"@"+String(e.id)}); });
+  ext.forEach(e=>{ if(!e||out.some(b=>b.id===e.id)) return; const nm=cmpBrandName(e); if(!nm) return; out.push({id:e.id,name:nm,ini:(typeof e.initials==="string"&&e.initials.length<=3?e.initials:nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()),logo:typeof e.logo==="string"?e.logo:null,tone:e.tone||"n",n:OB_CAMPAIGNS.filter(c=>c.brandId===e.id&&!c.deleted).length,interests:Array.isArray(e.interests)&&e.interests.length?e.interests:["Lifestyle","Beauty","Food","Tech"],tag:"@"+String(e.id)}); });
   return out;
 }
 function cmpBrand(id){ return cmpBrands().find(b=>b.id===id)||{id,name:id||"Brand",ini:"?",tone:"n",n:0,interests:[]}; }
-const cmpLogo=(b,cls)=>`<span class="cmp-logo t-${b.tone||"n"}${cls?" "+cls:""}" aria-hidden="true">${esc(b.ini)}</span>`;
+const cmpLogo=(b,cls)=>`<span class="cmp-logo t-${b.tone||"n"}${cls?" "+cls:""}${b.logo?" im":""}" aria-hidden="true">${b.logo?`<img src="${esc(b.logo)}" alt="">`:esc(b.ini)}</span>`;
 
 /* ---- sample campaigns (8 rows stand in for page 1 of 325) ---- */
 var OB_CAMPAIGNS=[
@@ -67,11 +67,13 @@ const CMP_CONCEPTS_LOCAL={
 function cmpConcepts(c){
   const ext=(typeof OB_CONCEPTS!=="undefined"&&Array.isArray(OB_CONCEPTS))?OB_CONCEPTS.filter(x=>x&&!x.deleted&&(x.camp===c.id||x.campaignId===c.id||x.campaign===c.id)):[];
   const loc=CMP_CONCEPTS_LOCAL[c.id]||[];
-  if(!ext.length) return loc;
+  if(!ext.length) return loc.map(l=>{ const [att,sl]=String(l.cr).split("/").map(v=>+v.trim()); return {...l,tiers:[1,2,3].filter(t=>l.p[t-1]!=null),att,slots:sl,wait:l.wait||0,paused:CMP.cPaused.has(l.id)}; });
   return ext.map(x=>{ const nm=typeof x.en==="string"?x.en:typeof x.name==="string"?x.name:(x.name&&x.name.en)||x.nameEn||x.title||x.id;
     const L=loc.find(l=>l.name.toLowerCase()===String(nm).toLowerCase())||{}, tiers=Array.isArray(x.tiers)?x.tiers:[1,2,3], base=[1000,2000,3000];
     const tot=L.total??(x.vid?x.vid.total:(x.slots||0)), del=L.del??(x.vid?x.vid.done:0), late=L.late??(Array.isArray(x.team)?x.team.filter(t=>t&&t.late).length:0);
-    return {id:x.id,num:x.no||x.num||"",name:nm,type:x.type||"Product",status:x.status||"Published",cr:L.cr||(x.slots?`${Math.min(x.att||0,x.slots)} / ${x.slots}`:"—"),del,total:tot,late,p:L.p||[1,2,3].map(t=>tiers.includes(t)?base[t-1]:null)}; });
+    const reqs=(typeof OB_REQUESTS!=="undefined"&&Array.isArray(OB_REQUESTS))?OB_REQUESTS.filter(r=>r&&r.concept===x.id&&r.st==="Applicant").length:0;
+    return {id:x.id,num:x.no||x.num||"",name:nm,type:x.type||"Product",status:x.status||"Published",cr:L.cr||(x.slots?`${Math.min(x.att||0,x.slots)} / ${x.slots}`:"—"),del,total:tot,late,p:L.p||[1,2,3].map(t=>tiers.includes(t)?base[t-1]:null),
+      tiers,slots:x.slots,att:x.slots!=null?Math.min(x.att||0,x.slots):null,wait:(+x.wBase||0)+reqs,paused:CMP.cPaused.has(x.id)}; });
 }
 /* ---- tab totals: sample totals for 325 campaigns, kept in step with local changes ---- */
 const CMP_BASE={All:325,Draft:12,Published:52,Completed:248,Canceled:13};
@@ -81,7 +83,7 @@ const cmpCount=k=>CMP_BASE[k]-CMP_INIT[k]+OB_CAMPAIGNS.filter(c=>!c.deleted&&(k=
 /* ---- state ---- */
 const CMP={tab:"All",q:"",qf:{noupd:false,late:false,mine:false},view:"table",sort:{k:"created",dir:1},sel:new Set(),selAll:false,pop:null,
   f:{st:[],ty:[],br:[],am:"Any",from:"",to:"",del:"without"},fd:null,sheet:false,cols:{type:1,status:1,am:1,concepts:1,videos:1,timing:1},
-  forceEmpty:false,forceEmptyTab:false,lastHash:null,dlgHash:null,dlgBack:null,actF:"all",det:{},edit:null,per:"10",brOpen:false};
+  forceEmpty:false,forceEmptyTab:false,apps:{},appF:"",bsheet:null,cPaused:new Set(),lastHash:null,dlgHash:null,dlgBack:null,actF:"all",det:{},edit:null,per:"10",brOpen:false};
 const CMP_AMS=["Mariam Fouad","Omar Nabil","Salma Adel","Youssef Ali","Nada Samy","Gamal Admin"];
 const CMP_TABS=["overview","concepts","applications","pricing","requirements","translations","activity"];
 const cmpById=id=>OB_CAMPAIGNS.find(c=>c.id===id&&!c.deleted);
@@ -102,19 +104,22 @@ const cmpLE=n=>fmt(n)+" LE";
 /* ---------------------------------------------------------------------
    Routing
    --------------------------------------------------------------------- */
+const CMP_WZV=["1","2","3","4","5","6","3-blocked","done","leave","1-nomatch","1-addbrand","1-added","5-before","5-calculating"];
+const CMP_RX=/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(overview|concepts|concepts-menu|applications|applications-menu|menu|pricing|requirements|translations|activity|edit|delete|cancel|complete))?$/;
 const CMP_LISTV=["menu","selected","filters","cards","cards-selected","empty","noresults","emptytab"];
 MODROUTES.push(h=>{
   if(h==="campaigns"||CMP_LISTV.some(v=>h==="campaigns-"+v)) return {r:"campaigns"};
-  const w=h.match(/^campaign-new(?:-(1|2|3|4|5|6|3-blocked|done|leave))?$/); if(w) return {r:"campaign-new"};
+  const w=h.match(/^campaign-new(?:-(.+))?$/); if(w&&(!w[1]||CMP_WZV.includes(w[1]))) return {r:"campaign-new"};
   const wb=h.match(/^campaign-new-([a-z0-9-]+)$/); if(wb&&cmpBrands().some(b=>b.id===wb[1])) return {r:"campaign-new"};
-  const m=h.match(/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(overview|concepts|applications|pricing|requirements|translations|activity|edit|delete|cancel|complete))?$/);
+  const m=h.match(CMP_RX);
   if(m&&cmpById(m[1])) return {r:m[3]==="delete"?"campaigns":"campaign"};
   return null;
 });
 MODNAV["campaigns"]="campaigns"; MODNAV["campaign"]="campaigns"; MODNAV["campaign-new"]="campaigns";
 function cmpHash(){ return location.hash.slice(1); }
-function cmpParse(){ const m=cmpHash().match(/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(overview|concepts|applications|pricing|requirements|translations|activity|edit|delete|cancel|complete))?$/);
-  return m&&cmpById(m[1])?{id:m[1],as:m[2]?m[2][0].toUpperCase()+m[2].slice(1):null,sub:m[3]||"overview"}:null; }
+function cmpParse(){ const m=cmpHash().match(CMP_RX); if(!m||!cmpById(m[1])) return null;
+  let sub=m[3]||"overview", menu=null; if(sub==="menu"){ sub="overview"; menu="page"; } else if(/-menu$/.test(sub)){ sub=sub.slice(0,-5); menu=sub; }
+  return {id:m[1],as:m[2]?m[2][0].toUpperCase()+m[2].slice(1):null,sub,menu}; }
 
 /* presets for the per-frame hashes (applied once when the hash changes) */
 function cmpListPreset(h){
@@ -209,6 +214,7 @@ function cmpCards(rows){
     return `<article class="cmp-card${on?" sel":""}" aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}">${esc(c.en.t)}</a><span class="cmp-chip">${c.type}</span></div>
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
+      <div class="cmp-cam">${cmpAm(c)}</div>
       <div class="cmp-kp"><span><b>${c.del}/${c.total}</b>Videos</span><span><b>${c.concepts}</b>Concepts</span><span><b>${pct}%</b>Budget used</span></div>
       <div class="cmp-ca"><a class="btn pri" href="#campaign-${c.id}">${I("eye")}View</a><button type="button" class="cmp-rb" data-cmp="mi" data-a="addconcept" data-id="${c.id}" aria-label="Add a concept to ${esc(c.en.t)}">${I("plus")}</button><button type="button" class="cmp-rb" id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}" aria-label="Actions for ${esc(c.en.t)}">${I("ellipsis")}</button></div></div></article>`; }).join("")}</div>`;
 }
@@ -315,7 +321,7 @@ function cmpOverview(c,st){
     <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Creators &amp; applications</h2><p>Who applied and who got in</p></div>${cmpMore(base+"-applications","View applications")}</div>
       <div class="cmp-k3"><span><b>${c.slots[0]} of ${c.slots[1]}</b>creator slots filled</span><span>${ended?`<b>All</b>applications closed`:`<b class="${c.appsWaiting?"a":""}">${c.appsWaiting}</b>waiting for your answer`}</span><span><b>${c.accRate}%</b>of applicants accepted</span></div><p class="cmp-mut">${esc(c.appTxt)}</p></section></div>
   ${cmpConceptTable(c,"Concepts",cmpMore(base+"-concepts","View all concepts"))}
-  <section class="cmp-box cmp-pn"><div class="cmp-ph"><h2>Latest activity</h2>${cmpMore(base+"-activity","Full timeline")}</div><ul class="cmp-lat">${(c.id==="winter-glow"?CMP_LATEST:cmpAct(c).flatMap(g=>g.items).slice(0,3).map(i=>[i.who,i.txt,i.t])).map(([w,t,a])=>`<li><span><b>${esc(w)}</b> ${esc(t)}</span><small>${esc(a)}</small></li>`).join("")}</ul></section>`;
+  <section class="cmp-box cmp-pn" id="cmp-latest"><div class="cmp-ph"><h2>Latest activity</h2>${cmpMore(base+"-activity","Full timeline")}</div><ul class="cmp-lat">${(c.id==="winter-glow"?CMP_LATEST:cmpAct(c).flatMap(g=>g.items).slice(0,3).map(i=>[i.who,i.txt,i.t])).map(([w,t,a])=>`<li><span><b>${esc(w)}</b> ${esc(t)}</span><small>${esc(a)}</small></li>`).join("")}</ul></section>`;
 }
 function cmpActivity(c){
   const f=CMP.actF, groups=cmpAct(c).map(g=>({d:g.d,items:g.items.filter(i=>f==="all"||i.cat===f)})).filter(g=>g.items.length);
@@ -325,14 +331,6 @@ function cmpActivity(c){
   ${groups.map(g=>`<h3 class="cmp-ad">${esc(g.d)}</h3><ul class="cmp-tl">${g.items.map(i=>{ const open=i.k?(CMP.det[i.k]??i.k==="a1"):false; return `<li><span class="cmp-ai ${i.tone||"n"}">${I(i.ic)}</span><div><p><b>${esc(i.who)}</b> ${esc(i.txt)}</p><small>${esc(i.t)}</small>
     ${i.det?`${open?`<div class="cmp-diff">${i.det.map(([l,a,b])=>`<span>${esc(l)}</span><s>${esc(a)}</s>${I("arrow-right")}<b>${esc(b)}</b>`).join("")}</div>`:""}<button type="button" class="cmp-lk u sm" data-cmp="det" data-k="${i.k}" aria-expanded="${open}">${open?"Hide details":"Show details"}</button>`:""}</div></li>`; }).join("")}</ul>`).join("")||`<p class="cmp-none">Nothing of this type in the last 30 days.</p>`}
   <button type="button" class="btn sec" data-cmp="older">Load Older Activity</button></section>`;
-}
-function cmpApps(c){
-  const rows=[["Applied (waiting for you)",3],["Approved by admin",8,"g"],["Backup",1],["Rejected by admin",1],["Auto-rejected (tier or slots full)",2],["Canceled by creator",1],["Stopped / canceled by admin",0]];
-  const cs=cmpConcepts(c), n1=(cs[0]||{}).name||"—", n2=(cs[1]||cs[0]||{}).name||"—";
-  const apps=[["Mai Sami","@maisami · 42K",n1,"Tier 3","2 days ago","Applied"],["Youssef Ahmed","@youssef.a · 18K",n1,"Tier 2","3 days ago","Approved"],["Nour Hassan","@nourh · 9K",n2,"Tier 1","4 days ago","Backup"],["Karim Adel","@karim.adel · 6K",n2,"Tier 1","5 days ago","Auto-rejected"]];
-  return `<section class="cmp-box cmp-pn"><div class="cmp-ph"><h2>Applications by status</h2></div><div class="cmp-kvs n">${rows.map(([l,v,t])=>`<div class="cmp-kv"><span>${l}</span><b class="${t==="g"?"ok":""}">${v}</b></div>`).join("")}</div></section>
-  <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Latest applications</h2><p>${cs.length} concept${cs.length===1?"":"s"} in this campaign</p></div>${cmpMore("#concept-requests","Open concept requests")}</div>
-  <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Creator</th><th>Concept</th><th>Tier</th><th>Applied</th><th>Status</th></tr></thead><tbody>${apps.map(a=>`<tr><td><b class="cmp-nm">${a[0]}</b><small>${a[1]}</small></td><td>${esc(a[2])}</td><td>${a[3]}</td><td>${a[4]}</td><td>${cmpPill(a[5])}</td></tr>`).join("")}</tbody></table></div><p class="note cmp-pad">Sample applications.</p></section>`;
 }
 function cmpPricing(c){
   const cs=cmpConcepts(c), p=v=>v==null?"—":cmpLE(v);
@@ -354,23 +352,27 @@ function cmpTrans(c,ro){
 }
 function vCmpPage(){
   const p=cmpParse(); if(!p) return v404();
-  const h=cmpHash(); if(CMP.lastHash!==h){ CMP.lastHash=h; CMP.pop=null; if(p.sub!=="activity") CMP.actF="all"; }
-  const real=cmpById(p.id), c=p.as?{...real,as:p.as}:real, st=p.as||c.status;
+  const h=cmpHash(), real=cmpById(p.id), c=p.as?{...real,as:p.as}:real, st=p.as||c.status;
+  if(CMP.lastHash!==h){ CMP.lastHash=h; CMP.pop=null; CMP.appF=""; if(p.sub!=="activity") CMP.actF="all";
+    if(p.menu==="page") CMP.pop="page"; else if(p.menu==="concepts"){ const k=cmpConcepts(c)[0]; if(k) CMP.pop="cm:"+k.id; } else if(p.menu==="applications"){ const a=cmpApps(c)[0]; if(a) CMP.pop="am:"+a.id; } }
   if(p.sub==="edit") return cmpEdit(c);
   const sub=CMP_TABS.includes(p.sub)?p.sub:"overview", ro=st==="Completed"||st==="Canceled";
-  const body=sub==="concepts"?cmpConceptTable(c,`Concepts · ${cmpConcepts(c).length}`,ro?"":`<button type="button" class="cmp-more-l" data-cmp="mi" data-a="addconcept" data-id="${c.id}">Add concept${I("chevron-right")}</button>`)
-    :sub==="applications"?cmpApps(c):sub==="pricing"?cmpPricing(c):sub==="requirements"?cmpReq(c,ro):sub==="translations"?cmpTrans(c,ro):sub==="activity"?cmpActivity(c):cmpOverview(c,st);
-  const pm=CMP.pop==="page"?cmpMenu(st===c.status?c:{...c,status:st},"cmp-pmb"):"";
+  const body=sub==="concepts"?cmpCTab(c,ro)
+    :sub==="applications"?cmpAppsTab(c,ro):sub==="pricing"?cmpPricing(c):sub==="requirements"?cmpReq(c,ro):sub==="translations"?cmpTrans(c,ro):sub==="activity"?cmpActivity(c):cmpOverview(c,st);
+  let pm=CMP.pop==="page"?cmpPageMenu(c,st):"";
+  if(CMP.pop&&CMP.pop.startsWith("cm:")){ const k=cmpConcepts(c).find(x=>x.id===CMP.pop.slice(3)); if(k) pm=cmpCMenu(c,k,ro); }
+  if(CMP.pop&&CMP.pop.startsWith("am:")){ const a=cmpApps(c).find(x=>x.id===CMP.pop.slice(3)); if(a) pm=cmpAMenu(c,a,ro); }
   return `<div class="cmp-page">${cmpHeader(c,st,sub)}${body}${p.as?`<p class="note">Status sample: “${esc(c.en.t)}” shown as ${st}. The real campaign is ${real.status}.</p>`:`<p class="note">Sample data.</p>`}</div>${pm}`;
 }
 
 /* ---- 21.6 Edit campaign ---- */
-function cmpEditInit(c){ if(CMP.edit&&CMP.edit.id===c.id) return; CMP.edit={id:c.id,en:{...c.en},ar:{...c.ar},interests:[...c.interests],status:c.status,videos:String(c.total),budget:fmt(c.budget),tried:false}; }
+function cmpEditInit(c){ if(CMP.edit&&CMP.edit.id===c.id) return; CMP.edit={id:c.id,en:{...c.en,dh:c.en.dh??esc(c.en.d)},ar:{...c.ar,dh:c.ar.dh??esc(c.ar.d)},interests:[...c.interests],status:c.status,videos:String(c.total),budget:fmt(c.budget),tried:false}; }
 function cmpEdit(c){
   cmpEditInit(c); const E=CMP.edit, b=cmpBr(c), ro=c.status==="Completed"||c.status==="Canceled";
   const enOk=E.en.t.trim()&&E.en.d.trim(), arOk=E.ar.t.trim()&&E.ar.d.trim(), pubC=cmpConcepts(c).filter(k=>k.status==="Published").length;
   const err=(ok,msg)=>E.tried&&!ok?`<small class="cmp-err" role="alert">${msg}</small>`:"";
   const fld=(lang,k,label,ta)=>{ const v=E[lang][k], bad=E.tried&&!v.trim(), ar=lang==="ar"; const id=`cmp-e-${lang}-${k}`;
+    if(ta) return `<div class="cmp-f"${ar?' dir="rtl" lang="ar"':""}><span class="cmp-fl" id="${id}-l">${label} *</span>${cmpRte(id,`e-${lang}-d`,E[lang].dh,{ar,bad,ro,ph:ar?"اكتب هنا…":"Write here…",lab:label})}${bad?`<small class="cmp-err" id="${id}-e">${ar?"هذا الحقل مطلوب":"This field is required"}</small>`:""}</div>`;
     return `<label class="cmp-f" for="${id}"${ar?' dir="rtl" lang="ar"':""}><span class="cmp-fl">${label} *</span>${ta?`<textarea id="${id}" class="cmp-in${bad?" bad":""}" rows="3" data-cmpin="e-${lang}-${k}" ${ro?"disabled":""}${bad?' aria-invalid="true"':""}>${esc(v)}</textarea>`:`<input id="${id}" class="cmp-in${bad?" bad":""}" data-cmpin="e-${lang}-${k}" value="${esc(v)}" ${ro?"disabled":""}${bad?' aria-invalid="true"':""}>`}${bad?`<small class="cmp-err">${ar?"هذا الحقل مطلوب":"This field is required"}</small>`:""}</label>`; };
   const ints=[...new Set([...b.interests.slice(0,4),...E.interests])];
   const radio=(v,t,s,dis)=>`<label class="cmp-opt${E.status===v?" on":""}${dis?" off":""}"><input type="radio" name="cmp-est" value="${v}" data-cmpin="e-status" ${E.status===v?"checked":""} ${dis||ro?"disabled":""}><span class="cmp-rdot" aria-hidden="true">${I("check")}</span><span><b>${t}</b><small>${s}</small></span></label>`;
@@ -388,10 +390,127 @@ function cmpEdit(c){
   <div class="cmp-ef"><span class="note">Last saved Dec 13 by ${esc(c.am)}</span><span class="cmp-bsp"></span><a class="btn sec" href="#campaign-${c.id}">Cancel</a><button type="button" class="btn pri" data-cmp="ed-save" ${ro?"disabled":""}>Save Changes</button></div></div>`;
 }
 
+/* ---- rich text (descriptions): toolbar + contenteditable, stored as text (for counts) and cleaned HTML ---- */
+const CMP_RTE_B=[["bold","<b>B</b>","Bold"],["italic","<i>I</i>","Italic"],["underline","<u>U</u>","Underline"],["strikeThrough","<s>S</s>","Strikethrough"],["subscript","x₂","Subscript"],["superscript","x²","Superscript"],0,
+  ["link","ic:link","Add link"],["h2","H2","Heading 2"],["h3","H3","Heading 3"],0,["justifyLeft","ic:cmp-al","Align left"],["justifyCenter","ic:cmp-ac","Align center"],["justifyRight","ic:cmp-ar","Align right"],0,
+  ["quote","❝","Quote"],["code","&lt;/&gt;","Code"],["insertUnorderedList","ic:list","Bulleted list"],["insertOrderedList","ic:cmp-ol","Numbered list"],["table","ic:grid","Table"],["attach","ic:document-upload","Attach a file"],0,["undo","↶","Undo"],["redo","↷","Redo"]];
+function cmpRte(id,key,html,o){ o=o||{};
+  const btns=CMP_RTE_B.map((b,i)=>b===0?`<span class="cmp-rsep" aria-hidden="true"></span>`:`<button type="button" class="cmp-rtbtn" data-cmprtb="${b[0]}" data-for="${id}" aria-label="${b[2]}" title="${b[2]}" tabindex="${i===0?0:-1}"${o.ro?" disabled":""}>${String(b[1]).startsWith("ic:")?I(b[1].slice(3)):b[1]}</button>`).join("");
+  return `<div class="cmp-rte${o.bad?" bad":""}${o.ro?" ro":""}"><div class="cmp-rtb" role="toolbar" aria-label="Formatting: ${esc(o.lab||"")}" aria-controls="${id}" dir="ltr">${btns}</div><div id="${id}" class="cmp-rta"${o.ro?"":' contenteditable="true"'} role="textbox" aria-multiline="true" aria-labelledby="${id}-l" data-cmprte="${key}" data-ph="${esc(o.ph||"")}"${o.ar?' dir="rtl" lang="ar"':""}${o.bad?` aria-invalid="true" aria-describedby="${id}-e"`:""}>${html||""}</div></div>`; }
+function cmpClean(html){ const t=document.createElement("template"); t.innerHTML=html;
+  t.content.querySelectorAll("script,style,iframe,object,embed,img,svg,form,input").forEach(n=>n.remove());
+  t.content.querySelectorAll("*").forEach(n=>[...n.attributes].forEach(a=>{ const nm=a.name.toLowerCase();
+    if(nm==="href"&&/^https?:/i.test(a.value.trim())) return; if(nm==="style"&&/^\s*text-align:\s*(left|right|center|justify);?\s*$/i.test(a.value)) return; if(nm==="dir") return; n.removeAttribute(a.name); }));
+  return t.innerHTML; }
+function cmpRteTarget(key){ const m=key.match(/^(w|e)-(en|ar)-d$/); if(!m) return null; return m[1]==="w"?CMPW[m[2]]:CMP.edit&&CMP.edit[m[2]]; }
+function cmpRteSync(el){ const o=cmpRteTarget(el.dataset.cmprte); if(!o) return; const was=!!o.d.trim();
+  let txt=el.textContent.replace(/\u00a0/g," "); if(txt.length>3000){ toast("Descriptions can be up to 3,000 characters"); }
+  o.d=txt.slice(0,3000); o.dh=cmpClean(el.innerHTML); if(el.dataset.cmprte.startsWith("w")) CMPW.dirty=true;
+  const c=document.getElementById(el.id+"-c"); if(c) c.textContent=`${o.d.length}/3000`;
+  if(was!==!!o.d.trim()) render(true); else CMP.rteDirty=true; }
+function cmpRteCmd(cmd,el){ el.focus();
+  if(cmd==="link"){ const u=prompt("Link address (https://…)","https://"); if(u&&/^https?:\/\/\S+$/i.test(u.trim())) document.execCommand("createLink",false,u.trim()); else if(u) toast("Use a full link that starts with https://"); }
+  else if(cmd==="h2"||cmd==="h3") document.execCommand("formatBlock",false,cmd);
+  else if(cmd==="quote") document.execCommand("formatBlock",false,"blockquote");
+  else if(cmd==="code") document.execCommand("formatBlock",false,"pre");
+  else if(cmd==="table") document.execCommand("insertHTML",false,"<table><tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr></table><p><br></p>");
+  else if(cmd==="attach"){ toast("Files are attached after the campaign is created"); return; }
+  else document.execCommand(cmd,false,null);
+  cmpRteSync(el); }
+(function(){ const s=document.querySelector("svg symbol"); if(!s||document.getElementById("i-cmp-al")) return; s.parentNode.insertAdjacentHTML("beforeend",
+  '<symbol id="i-cmp-al" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol><symbol id="i-cmp-ac" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol><symbol id="i-cmp-ar" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol><symbol id="i-cmp-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5h1.5v3M4 11.5c.6-.7 2.2-.6 2 .6L4 14.5h2.5M4 17h2.2l-1 1.4c1 0 1.4 1.6 0 1.6H4"/></symbol>'); })();
+
+/* ---- 20.1c add-brand side sheet (creates the brand in OB_BRANDS, then selects it) ---- */
+const CMP_INTS=["Food & Beverage","Groceries","Delivery","Beauty","Skincare","Fashion","Tech","Home","Kids","Health","Lifestyle","Shopping"];
+const cmpBsNew=name=>({name:name||"",ar:"",briefEn:"",briefAr:"",ints:[],web:"",active:true,logo:null,logoName:"",open:false,tried:false,err:{}});
+const cmpBsSample=()=>Object.assign(cmpBsNew("Talabat"),{ar:"طلبات",briefEn:"Groceries and meals delivered in minutes.",briefAr:"بقالة ووجبات توصلك في دقائق.",ints:["Food & Beverage","Groceries"],web:"talabat.com/egypt"});
+function cmpBsErr(S){ const e={}; if(!S.name.trim()) e.name="Add the brand name in English"; else if(cmpBrands().some(b=>b.name.toLowerCase()===S.name.trim().toLowerCase())) e.name="A brand with this name already exists";
+  if(!S.ar.trim()) e.ar="أضف اسم العلامة بالعربية"; if(!S.briefEn.trim()) e.briefEn="Add a short brief in English"; if(!S.briefAr.trim()) e.briefAr="أضف وصفًا مختصرًا بالعربية"; if(!S.ints.length) e.ints="Pick at least one interest"; if(S.logoErr) e.logo=S.logoErr; return e; }
+function cmpBsheet(){ const S=CMP.bsheet; if(!S) return ""; const e=S.tried?cmpBsErr(S):{};
+  const inp=(k,lab,o={})=>{ const id="cmp-bs-"+k, bad=!!e[k]; return `<label class="cmp-f" for="${id}"${o.ar?' dir="rtl" lang="ar"':""}><span class="cmp-flr"><span>${lab}</span>${o.max?`<small>${S[k].length}/${o.max}</small>`:""}</span>${o.ta?`<textarea id="${id}" rows="2" maxlength="${o.max}" class="cmp-in${bad?" bad":""}" data-cmpin="bs-${k}"${bad?` aria-invalid="true" aria-describedby="${id}-e"`:""}>${esc(S[k])}</textarea>`:`<input id="${id}" class="cmp-in lg${bad?" bad":""}" data-cmpin="bs-${k}" value="${esc(S[k])}"${o.ph?` placeholder="${o.ph}"`:""}${bad?` aria-invalid="true" aria-describedby="${id}-e"`:""}>`}${bad?`<small class="cmp-err" id="${id}-e">${e[k]}</small>`:""}</label>`; };
+  return `<div class="cmp-scrim" data-cmp="bs-close"></div><aside class="cmp-sheet cmp-bsheet" role="dialog" aria-modal="true" aria-labelledby="cmp-bsT">
+    <div class="cmp-bsh"><span class="cmp-eic">${I("plus")}</span><button type="button" class="cmp-rb cmp-x" data-cmp="bs-close" aria-label="Close add brand">${I("x")}</button></div>
+    <div class="cmp-shb"><div><h2 id="cmp-bsT" tabindex="-1">Add a brand</h2><p class="cmp-mut">It’s added to Brands and selected for this campaign. You won’t lose what you entered.</p></div>
+      <div class="cmp-2c">${inp("name","Brand Name (English)*")}${inp("ar","اسم العلامة (Arabic)*",{ar:1})}</div>
+      <div class="cmp-2c">${inp("briefEn","Brief (English) *",{ta:1,max:500})}${inp("briefAr","الوصف المختصر *",{ta:1,max:500,ar:1})}</div>
+      <label class="cmp-drop${e.logo?" bad":""}" for="cmp-bs-logo">${S.logo?`<img src="${S.logo}" alt="">`:`<span class="cmp-eic">${I("plus")}</span>`}<span>${S.logo?`${esc(S.logoName)} · <u>Replace</u>`:"Logo · drop or browse — PNG, JPG, SVG or WebP, up to 100 KB"}</span><input id="cmp-bs-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" data-cmpin="bs-logo" class="cmp-sr"></label>${e.logo?`<small class="cmp-err">${e.logo}</small>`:""}
+      <div class="cmp-fg"><span class="cmp-fl" id="cmp-bs-il">Interests*</span><button type="button" class="cmp-sel${e.ints?" bad":""}" data-cmp="bs-ints" aria-expanded="${S.open}" aria-labelledby="cmp-bs-il cmp-bs-iv"><span id="cmp-bs-iv">${S.ints.length?esc(S.ints.join(", ")):"Pick interests"}</span>${I("chevron-down")}</button>
+        ${S.open?`<div class="cmp-brl" role="group" aria-labelledby="cmp-bs-il">${CMP_INTS.map(v=>`<label><input type="checkbox" class="ck" data-cmpin="bs-int" value="${esc(v)}" ${S.ints.includes(v)?"checked":""}>${esc(v)}</label>`).join("")}</div>`:""}${e.ints?`<small class="cmp-err">${e.ints}</small>`:""}</div>
+      ${inp("web","Website",{ph:"brand.com"})}
+      <div class="cmp-fg"><span class="cmp-fl">Status</span><label class="cmp-tog bd"><input type="checkbox" role="switch" data-cmpin="bs-active" ${S.active?"checked":""}><i aria-hidden="true"></i><span><b>Active</b><small>Can be picked for campaigns right away. Turn off to hide it.</small></span></label></div>
+      <p class="cmp-mut">Setup shows as “Not finished” until it has a branch and a product — you can add those after the campaign.</p></div>
+    <div class="cmp-shf eq"><button type="button" class="btn sec" data-cmp="bs-close">Cancel</button><button type="button" class="btn pri" data-cmp="bs-save">Add Brand &amp; Select</button></div></aside>`; }
+function cmpCreateBrand(S){
+  const ext=(typeof OB_BRANDS!=="undefined"&&Array.isArray(OB_BRANDS))?OB_BRANDS:null, has=id=>cmpBrands().some(b=>b.id===id);
+  const nm=S.name.trim(); let id=typeof br2Slug==="function"?br2Slug(nm,has):(nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"brand"); if(has(id)) id+="-"+Date.now()%1000;
+  const ini=typeof br2Ini==="function"?br2Ini(nm):nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  if(ext){ const num=Math.max(0,...ext.map(b=>+b.num||0))+1;
+    ext.unshift({id,num,name:nm,initials:ini,ar:S.ar.trim(),briefEn:S.briefEn.trim(),briefAr:S.briefAr.trim(),web:S.web.trim(),logo:S.logo||null,interests:S.ints.slice(),cat:S.ints[0],tone:"k",active:S.active,added:"Today",contact:"",portal:"",branches:[],products:[],log:[["Today","Brand created by Gamal Admin from New campaign"]]}); }
+  else CMP_BRANDS_LOCAL.unshift({id,name:nm,ini,tone:"k",n:0,interests:S.ints.slice(),tag:"@"+id,logo:S.logo||null});
+  return id; }
+function cmpBsSave(){ const S=CMP.bsheet; S.tried=true; const e=cmpBsErr(S);
+  if(Object.keys(e).length){ render(); const k=Object.keys(e)[0]; (document.getElementById("cmp-bs-"+k)||$(".cmp-bsheet [data-cmp=bs-ints]"))?.focus(); return; }
+  const id=cmpCreateBrand(S); CMP.bsheet=null; Object.assign(CMPW,{brand:id,justAdded:id,brq:"",dirty:true,interests:[]});
+  history.replaceState(null,"","#campaign-new-1-added"); CMP.lastHash="campaign-new-1-added"; cmpAfter.lh="campaign-new-1-added"; render();
+  const msg=`${S.name.trim()} added and selected`; typeof toastOk==="function"?toastOk(msg):toast(msg); $(`[data-cmp=w-brand][data-id="${id}"]`)?.focus(); }
+function cmpAddBrandSample(){ const ex=cmpBrands().find(b=>b.name.toLowerCase()==="talabat"); const id=ex?ex.id:cmpCreateBrand(cmpBsSample()); Object.assign(CMPW,{brand:id,justAdded:id,brq:""}); }
+
+/* ---- 21.10 Concepts tab (+ 21.10b concept ⋯ menu) ---- */
+const cmpCTone={Published:"g","Applications paused":"a",Completed:"b",Canceled:"r",Draft:"n"};
+const cmpCStatus=k=>k.status==="Published"&&k.paused?"Applications paused":k.status;
+const cmpTierTxt=k=>{ const t=(k.tiers||[]).slice().sort(); return t.length?(t.length===1?`Tier ${t[0]}`:`Tier ${t[0]}–${t[t.length-1]}`):""; };
+function cmpCGo(id,sx){ const h="concept-"+id+(sx?"-"+sx:""); if(MODROUTES.some(f=>{ try{ const m=f(h); return m&&m.r!=="notfound"; }catch(e){ return false; } })) location.hash=h; else toast("This sample concept isn’t in Concepts yet"); }
+function cmpCTab(c,ro){ const cs=cmpConcepts(c);
+  return `<section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Concepts · ${cs.length}</h2><p>${cs.length} concept${cs.length===1?"":"s"} in this campaign</p></div>${ro?"":`<button type="button" class="cmp-more-l" data-cmp="mi" data-a="addconcept" data-id="${c.id}">Add concept${I("chevron-right")}</button>`}</div>
+  <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Concept</th><th>Type</th><th>Status</th><th>Creators</th><th>Videos</th><th>Applications</th><th class="cmp-ac"><span class="cmp-sr">Actions</span></th></tr></thead><tbody>
+  ${cs.map(k=>{ const s=cmpCStatus(k), dr=k.status==="Draft", open=k.status==="Published"&&!k.paused; return `<tr data-cmpcgo="${esc(k.id)}"><td><button type="button" class="cmp-nm cmp-nb" data-cmp="cgo" data-k="${esc(k.id)}">${esc(k.name)}</button><small>#${k.num}${cmpTierTxt(k)?" · "+cmpTierTxt(k):""}</small></td><td>${esc(k.type)}</td><td><span class="cmp-pill ${cmpCTone[s]||"n"}"><i></i>${esc(s)}</span></td><td>${dr?"—":`${k.att??"—"} / ${k.slots??"—"}`}</td><td>${dr?"—":`${k.del} of ${k.total}`}</td><td>${dr?"—":open?(k.wait?`${k.wait} waiting`:"Open"):"Closed"}</td>
+    <td class="cmp-ac"><button type="button" class="cmp-rb sm" id="cmp-cm-${esc(k.id)}" data-cmp="cmenu" data-k="${esc(k.id)}" aria-haspopup="menu" aria-expanded="${CMP.pop==="cm:"+k.id}" aria-label="Actions for ${esc(k.name)}">${I("ellipsis")}</button></td></tr>`; }).join("")||`<tr><td colspan="7" class="cmp-none">No concepts yet.</td></tr>`}</tbody></table></div></section>`; }
+function cmpCMenu(c,k,ro){ const it=(ic,l,a,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="cmi" data-a="${a}" data-k="${esc(k.id)}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
+  const live=k.status==="Published"&&!ro, done=k.status==="Completed"||k.status==="Canceled"||ro, left=Math.max(0,(k.slots||0)-(k.att||0));
+  return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(k.name)}" data-for="cmp-cm-${esc(k.id)}">
+    <p class="cmp-mh">Open</p>${it("user","Concept tracking","tracking")}${it("user","View concept","view")}${it("clock","Applications","applications",k.wait?`${k.wait} waiting`:"")}
+    <p class="cmp-mh">Manage</p>${it("pencil","Edit concept","edit","",{off:done})}${it("cmp-cal","Attach creator","attach","",{off:!live})}${it("cmp-cal","Re-roll as a new draft","reroll")}${it("clipboard-check","Copy apply link","copy","",{off:!live})}
+    <p class="cmp-mh">Status</p>${it("circle-check",k.paused?"Resume applications":"Pause applications","pause",k.slots?`${left} of ${k.slots} slots left`:"",{off:!live})}${it("close-circle","Cancel concept","cancel","",{d:1,off:done})}</div>`; }
+
+/* ---- 21.11 Applications tab (+ 21.11b application ⋯ menu) — sample applicants ---- */
+const CMP_APPS0=[{id:"a1",name:"Mai Sami",h:"@maisami · 42K",face:"yara",ci:0,tier:3,ago:"2 days ago",st:"Applied"},{id:"a2",name:"Farida Nabil",h:"@farida.n · 12K",face:"salma",ci:1,tier:2,ago:"2 days ago",st:"Applied"},{id:"a3",name:"Nour Hassan",h:"@nourh · 9K",face:"nour",ci:1,tier:1,ago:"4 days ago",st:"Backup"},{id:"a4",name:"Youssef Ahmed",h:"@youssef.a · 18K",face:"hany",ci:0,tier:2,ago:"3 days ago",st:"Approved"},
+  {id:"a5",name:"Salma Reda",h:"@salma.r · 21K",face:"lina",ci:0,tier:2,ago:"5 days ago",st:"Rejected"},{id:"a6",name:"Karim Adel",h:"@karim.adel · 6K",face:"gamal",ci:1,tier:1,ago:"5 days ago",st:"Auto-rejected"},{id:"a7",name:"Nada Elsadany",h:"@nada.e · 30K",face:"mona",ci:0,tier:3,ago:"6 days ago",st:"Canceled by creator"},{id:"a8",name:"Omar Khalil",h:"@omar.k · 15K",face:"mariam",ci:1,tier:2,ago:"1 week ago",st:"Stopped by admin"}];
+const CMP_ABASE={Applied:3,Approved:8,Backup:1,Rejected:1,"Auto-rejected":2,"Canceled by creator":1,"Stopped by admin":0};
+const CMP_AG=[["Needs your review","Approve or reject before filming starts",[["Applied","Applied","Waiting for you","cmp-k-am"]]],["In the concept","Creators who will film",[["Approved","Approved by admin","","cmp-k-gr"],["Backup","Backup","Steps in if someone drops","cmp-k-br"]]],["Not joining","Closed applications",[["Rejected","Rejected by admin","","cmp-k-rd"],["Auto-rejected","Auto-rejected","Tier or slots full","cmp-k-rl"],["Canceled by creator","Canceled by creator","","cmp-k-gy"],["Stopped by admin","Stopped / canceled by admin","","cmp-k-dk"]]]];
+const cmpATone={Applied:"b",Approved:"g",Backup:"a",Rejected:"r","Auto-rejected":"n","Canceled by creator":"n","Stopped by admin":"a"};
+const cmpApps=c=>CMP.apps[c.id]||(CMP.apps[c.id]=CMP_APPS0.map(a=>({...a})));
+function cmpACounts(c){ const rows=cmpApps(c), o={}; Object.keys(CMP_ABASE).forEach(k=>{ o[k]=Math.max(0,CMP_ABASE[k]-CMP_APPS0.filter(a=>a.st===k).length+rows.filter(a=>a.st===k).length); }); return o; }
+function cmpAppsTab(c,ro){ const rows=cmpApps(c), N=cmpACounts(c), tot=Object.values(N).reduce((s,v)=>s+v,0), slots=12, filled=Math.min(slots,N.Approved), cs=cmpConcepts(c), f=CMP.appF;
+  const seg=[["Applied","cmp-k-am"],["Approved","cmp-k-gr"],["Backup","cmp-k-br"],["Rejected","cmp-k-rd"],["Auto-rejected","cmp-k-rl"],["Canceled by creator","cmp-k-gy"],["Stopped by admin","cmp-k-dk"]].filter(([k])=>N[k]);
+  const grp=CMP_AG.map(([h,s,items],gi)=>`<div class="cmp-ag"><b>${h}</b><small>${s}</small>${items.map(([k,l,sub,cl])=>`<button type="button" class="cmp-agr" aria-pressed="${f===k}" data-cmp="appf" data-v="${k}"><i class="${cl}" aria-hidden="true"></i><span><b>${l}</b>${sub?`<small>${sub}</small>`:""}</span><em class="${k==="Approved"?"g":""}">${N[k]}</em>${I("chevron-right")}</button>`).join("")}${gi===0&&!ro?`<a class="btn pri cmp-rev" href="#concept-requests">Review ${N.Applied}</a>`:""}</div>`).join("");
+  const list=rows.filter(a=>!f||a.st===f);
+  return `<section class="cmp-box cmp-pn"><div class="cmp-ph"><h2>Applications by status</h2></div>
+    <p class="cmp-big"><b>${tot}</b> applications for ${slots} creator slots · ${filled} filled, ${slots-filled} open</p>
+    <div class="cmp-abar" role="img" aria-label="${seg.map(([k])=>`${N[k]} ${k}`).join(", ")}">${seg.map(([k,cl])=>`<i class="${cl}" style="flex:${N[k]}"></i>`).join("")}</div>
+    <div class="cmp-ags">${grp}</div></section>
+  <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Applications · ${list.length}</h2><p>${f?`Showing “${esc(f)}” only · <button type="button" class="cmp-lk u sm" data-cmp="appf" data-v="">Show all</button>`:`${cs.length} concept${cs.length===1?"":"s"} in this campaign`}</p></div>${cmpMore("#concept-requests","Open concept requests")}</div>
+  <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Creator</th><th>Concept</th><th>Tier</th><th>Applied</th><th>Status</th><th class="cmp-ac"><span class="cmp-sr">Actions</span></th></tr></thead><tbody>${list.map(a=>{ const k=cs[a.ci]||cs[0]||{name:"—"}, s=a.st==="Auto-rejected"?"Auto-rejected · slots full":a.st;
+    return `<tr><td><div class="cmp-who"><img class="cmp-av" src="${A("face-"+a.face)}" alt=""><div><b class="cmp-nm">${esc(a.name)}</b><small>${esc(a.h)}</small></div></div></td><td>${esc(k.name)}</td><td>Tier ${a.tier}</td><td>${a.ago}</td><td><span class="cmp-pill ${cmpATone[a.st]||"n"}"><i></i>${esc(s)}</span></td>
+      <td class="cmp-ac"><button type="button" class="cmp-rb sm" id="cmp-am-${a.id}" data-cmp="amenu" data-k="${a.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="am:"+a.id}" aria-label="Actions for ${esc(a.name)}">${I("ellipsis")}</button></td></tr>`; }).join("")||`<tr><td colspan="6" class="cmp-none">No applications with this status.</td></tr>`}</tbody></table></div><p class="note cmp-pad">Sample applicants.</p></section>`; }
+function cmpAMenu(c,a,ro){ const cs=cmpConcepts(c), k=cs[a.ci]||cs[0]||{}, price=(k.p&&k.p[a.tier-1])||[1000,2000,3500][a.tier-1], can=!ro&&(a.st==="Applied"||a.st==="Backup");
+  const it=(ic,l,act,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="ami" data-a="${act}" data-k="${a.id}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
+  return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(a.name)}" data-for="cmp-am-${a.id}">
+    <p class="cmp-mh">Decide</p>${it("circle-check","Accept","accept",`Locks ${fmt(price)} LE`,{off:!can})}${it("clock","Move to backup","backup","",{off:ro||a.st!=="Applied"})}${it("close-circle","Reject…","reject","",{d:1,off:!can})}
+    <p class="cmp-mh">View</p>${it("user","Form answers","answers","4 answers")}${it("user","Creator profile","profile")}${it("cmp-cal","Concept","concept")}
+    <p class="cmp-mh">Share</p>${it("clipboard-check","Copy apply link","copy")}</div>`; }
+
+/* ---- 21.15 Campaign header ⋯ menu ---- */
+function cmpPageMenu(c,st){ const it=(ic,l,a,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="mi" data-a="${a}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
+  const ro=st==="Completed"||st==="Canceled";
+  return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="More actions for ${esc(c.en.t)}" data-for="cmp-pmb">
+    <p class="cmp-mh">Open</p>${it("user","Timeline","timeline")}${it("clock","Activity","activity")}
+    <p class="cmp-mh">Manage</p>${it("cmp-cal","Add a concept","addconcept","",{off:ro})}${it("clipboard-check","Copy campaign link","copy")}
+    <p class="cmp-mh">Status</p>${it("close-circle","Cancel campaign","cancel","",{d:1,off:st!=="Published"})}${it("trash","Delete campaign","delete",st==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:st!=="Draft"})}</div>`; }
+
 /* ---------------------------------------------------------------------
    20 · Create campaign wizard (EN + AR)
    --------------------------------------------------------------------- */
-const CMP_W0=()=>({brand:null,brq:"",type:null,interests:[],en:{t:"",d:""},ar:{t:"",d:""},post:null,pl:[],code:true,ins:true,videos:0,budget:"",opt:0,tried:{},created:null,dirty:false});
+const CMP_W0=()=>({brand:null,brq:"",type:null,interests:[],en:{t:"",d:""},ar:{t:"",d:""},post:null,pl:[],code:true,ins:true,videos:0,budget:"",opt:0,plans:null,ptab:"within",justAdded:null,tried:{},created:null,dirty:false});
 let CMPW=CMP_W0();
 const CMP_TIER=[1000,2000,3000];
 const CMP_SAMPLE={brand:"raw-african",type:"UGC",interests:["Skincare","Beauty"],en:{t:"Winter glow",d:"Show your winter skincare routine with Raw African’s serum — real skin, real light, no filters."},ar:{t:"توهّج الشتاء",d:"شاركينا روتين العناية ببشرتك في الشتاء مع سيروم جلوي — بشرة حقيقية وإضاءة طبيعية بدون فلاتر."},post:"yes",pl:["Instagram","TikTok"],videos:20,budget:"40,000"};
@@ -402,24 +521,32 @@ function cmpWzFill(upto,noAr){ const W=CMPW, S=CMP_SAMPLE;
   if(upto>=4&&!W.post){ W.post=S.post; W.pl=[...S.pl]; }
   if(upto>=5&&!W.videos){ W.videos=S.videos; W.budget=S.budget; } }
 const cmpNum=s=>+String(s||"").replace(/[^\d]/g,"")||0;
-function cmpWays(){ const n=CMPW.videos, B=cmpNum(CMPW.budget); if(!n||!B) return [];
-  const all=[]; for(let a=0;a<=n;a++) for(let b=0;a+b<=n;b++){ const c=n-a-b, cost=a*CMP_TIER[0]+b*CMP_TIER[1]+c*CMP_TIER[2]; if(cost<=B) all.push({a,b,c,cost,left:B-cost}); }
-  if(!all.length) return [];
-  const minL=Math.min(...all.map(x=>x.left)), best=all.filter(x=>x.left===minL);
-  const pick=[best.slice().sort((x,y)=>y.b-x.b)[0]], wide=best.slice().sort((x,y)=>y.a-x.a)[0];
-  if(!pick.includes(wide)) pick.push(wide);
-  const mid=best.find(x=>!pick.includes(x)&&x.a===Math.round(wide.a/2))||best.find(x=>!pick.includes(x))||all.sort((x,y)=>x.left-y.left).find(x=>!pick.includes(x));
-  if(mid) pick.push(mid); return pick.slice(0,3); }
-function cmpWzDone(s){ const W=CMPW; return s===1?!!W.brand:s===2?!!W.type:s===3?!!(W.en.t.trim()&&W.en.d.trim()&&W.ar.t.trim()&&W.ar.d.trim()):s===4?(W.post==="no"||(W.post==="yes"&&W.pl.length>0)):s===5?W.videos>0:false; }
+/* ---- 20.5 budget plans: every Tier 1/2/3 mix for N videos, closest to the budget first ---- */
+const CMP_PLANC={};
+function cmpPlans(n,B){ const key=n+"|"+B; if(CMP_PLANC[key]) return CMP_PLANC[key];
+  const within=[],over=[]; if(n>0&&B>0&&n<=300){ for(let c=0;c<=n;c++) for(let b=0;b+c<=n;b++){ const a=n-b-c, cost=a*CMP_TIER[0]+b*CMP_TIER[1]+c*CMP_TIER[2]; (cost<=B?within:over).push({a,b,c,cost,left:B-cost}); } }
+  within.sort((x,y)=>x.left-y.left||x.c-y.c); over.sort((x,y)=>x.cost-y.cost||x.c-y.c);
+  return CMP_PLANC[key]={within,over,total:within.length+over.length}; }
+const cmpTc=(t,v)=>`<span class="cmp-tc t${t}" aria-hidden="true"><i>${t}</i>${v}</span>`;
+function cmpPlanTable(P,n,B){ const W=CMPW, tab=W.ptab||"within", L=tab==="within"?P.within:P.over, MAX=200, shown=L.slice(0,MAX);
+  const head=`<div class="cmp-plh" aria-hidden="true"><span></span><span>#</span><span>Tier 1<small>1,000 LE each</small></span><span>Tier 2<small>2,000 LE each</small></span><span>Tier 3<small>3,000 LE each</small></span><span>Total cost</span><span>${tab==="within"?"Left in budget":"Over budget by"}</span><span></span></div>`;
+  const row=(x,i)=>{ const lbl=`Plan ${i+1}: ${x.a} Tier 1, ${x.b} Tier 2, ${x.c} Tier 3, ${fmt(x.cost)} LE, ${tab==="within"?fmt(x.left)+" LE left":fmt(-x.left)+" LE over budget"}`;
+    const inner=`<span class="cmp-prd" aria-hidden="true"></span><span class="cmp-pn2">${i+1}</span><span>${cmpTc(1,x.a)}</span><span>${cmpTc(2,x.b)}</span><span>${cmpTc(3,x.c)}</span><b>${fmt(x.cost)} LE</b><span>${tab==="within"?`<em class="cmp-left">${fmt(x.left)} LE left</em>`:`<em class="cmp-over">+${fmt(-x.left)} LE</em>`}</span><span>${tab==="within"&&i===0?`<span class="cmp-bf">Best fit</span>`:""}</span>`;
+    return tab==="within"?`<button type="button" role="radio" class="cmp-pr" aria-checked="${W.opt===i}" aria-label="${lbl}" data-cmp="w-opt" data-i="${i}" id="cmp-pr-${i}">${inner}</button>`:`<div class="cmp-pr ro" role="listitem" aria-label="${lbl}">${inner}</div>`; };
+  const nextCost=tab==="within"?(P.within.find(x=>x.cost<P.within[0].cost)||null):null, nextI=nextCost?P.within.indexOf(nextCost):-1;
+  return `<div class="cmp-plans"><div class="cmp-pth"><div class="cmp-ptabs2" role="tablist" aria-label="Plans"><button type="button" role="tab" aria-selected="${tab==="within"}" data-cmp="w-ptab" data-v="within">Within budget<span>${fmt(P.within.length)}</span></button><button type="button" role="tab" aria-selected="${tab==="over"}" data-cmp="w-ptab" data-v="over">Over budget<span class="r">${fmt(P.over.length)}</span></button></div><small>Same ${n} videos in every row · ${tab==="within"?"closest to budget first":"smallest extra first"}</small></div>
+    ${head}<div class="cmp-plist" ${tab==="within"?`role="radiogroup" aria-label="Plans within budget"`:`role="list" aria-label="Plans over budget"`} tabindex="-1">${shown.map(row).join("")||`<p class="cmp-none">No plans here.</p>`}</div>
+    <div class="cmp-pft"><span>Showing ${Math.min(5,L.length)} of ${fmt(L.length)} · ${L.length>MAX?`scroll to see the first ${MAX}`:"scroll the list to see every option"}</span>${nextCost?`<button type="button" class="cmp-lk g" data-cmp="w-opt" data-i="${nextI}" data-scroll="1">Next: ${fmt(nextCost.cost)} LE plans (${fmt(nextCost.left)} LE left)</button>`:""}</div></div>
+  ${tab==="within"&&P.over.length?`<button type="button" class="cmp-overt" data-cmp="w-ptab" data-v="over">${I("chevron-right")}<span><b>${fmt(P.over.length)} more combinations need a higher budget</b><small>Smallest extra first — e.g. ${P.over[0].a} × Tier 1 · ${P.over[0].b} × Tier 2 · ${P.over[0].c} × Tier 3 = ${fmt(P.over[0].cost)} LE (+${fmt(-P.over[0].left)} LE)</small></span><span class="cmp-pill r">Over budget</span></button>`:""}`; }
+function cmpWzDone(s){ const W=CMPW; return s===1?!!W.brand:s===2?!!W.type:s===3?!!(W.en.t.trim()&&W.en.d.trim()&&W.ar.t.trim()&&W.ar.d.trim()):s===4?(W.post==="no"||(W.post==="yes"&&W.pl.length>0)):s===5?(W.videos>0&&cmpNum(W.budget)>=W.videos*CMP_TIER[0]):false; }
 function cmpWzDetails(){ const W=CMPW; return [!!W.brand,!!W.type,W.interests.length>0,!!(W.en.t.trim()&&W.en.d.trim()),!!(W.ar.t.trim()&&W.ar.d.trim()),cmpWzDone(4)&&!!W.post,W.videos>0,cmpNum(W.budget)>0].filter(Boolean).length; }
 function cmpWzSummary(step,blocked,done){
   const W=CMPW, b=W.brand?cmpBrand(W.brand):null, set=cmpWzDetails(), ns="Not set yet";
   const en=W.en.t.trim()&&W.en.d.trim()?"✓ Title + description":W.en.t.trim()?"✓ Title":ns, arOk=W.ar.t.trim()&&W.ar.d.trim();
   const ar=blocked&&!arOk?`<b class="wn">Missing — add to continue</b>`:`<b dir="rtl" lang="ar">${arOk?"✓ العنوان + الوصف":W.ar.t.trim()?"✓ العنوان":`<span class="n" dir="ltr" lang="en">${ns}</span>`}</b>`;
-  const ways=cmpWays(), w=ways[W.opt]||null;
-  const rows=[["Brand",b?b.name:ns],["Type",W.type||ns],["Interests",W.interests.join(", ")||ns],["English",en],["Arabic",null],["Posting",W.post==="yes"?(W.pl.length?`Yes · ${W.pl.join(", ")}`:"Yes"):W.post==="no"?"No · videos only":ns],["Videos",W.videos?`${W.videos} videos`:ns],["Budget",cmpNum(W.budget)?`${fmt(cmpNum(W.budget))} LE${w&&W.opt===0?" · best fit":""}`:ns]];
+  const rows=[["Brand",b?b.name:ns],["Type",W.type||ns],["Interests",W.interests.join(", ")||ns],["English",en],["Arabic",null],["Posting",W.post==="yes"?(W.pl.length?`Yes · ${W.pl.join(", ")}`:"Yes"):W.post==="no"?"No · videos only":ns],["Videos",W.videos?`${W.videos} videos`:ns],["Budget",cmpNum(W.budget)?`${fmt(cmpNum(W.budget))} LE${W.plans==="shown"?(W.opt===0?" · best fit":` · plan ${W.opt+1}`):""}`:ns]];
   const chip=done?"Created":step===6?"Ready":"Preview";
-  return `<aside class="cmp-wsum" aria-label="Summary"><div class="cmp-wsh">${b?cmpLogo(b,"sm"):`<span class="cmp-logo t-n sm" aria-hidden="true">?</span>`}<span>Summary</span><span class="cmp-wchip">${chip}</span></div>
+  return `<aside class="cmp-wsum" aria-label="Summary"><div class="cmp-wsh">${b?cmpLogo(b,"sm"):""}<span>Summary</span><span class="cmp-wchip">${chip}</span></div>
     <h2>${esc(W.en.t.trim()||"Untitled campaign")}</h2><p class="cmp-war" dir="rtl" lang="ar">${W.ar.t.trim()?esc(W.ar.t):blocked?"⚠ العنوان بالعربي مطلوب":"العنوان بالعربي — لم يُكتب بعد"}</p>
     <p class="cmp-wset">${set} of 8 details set</p>${cmpBar(set,8,"sum")}
     <dl class="cmp-wdl">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${k==="Arabic"?ar:v===ns?`<span class="n">${ns}</span>`:`<b>${esc(v)}</b>`}</dd></div>`).join("")}</dl>
@@ -437,51 +564,72 @@ function cmpWzRail(step,blocked,done){
 }
 function cmpWzBody(step,blocked){
   const W=CMPW;
-  if(step===1){ const q=W.brq.trim().toLowerCase(), brs=cmpBrands().filter(b=>!q||b.name.toLowerCase().includes(q));
+  if(step===1){ const q=W.brq.trim(), ql=q.toLowerCase(), all=cmpBrands(), hits=all.filter(b=>b.name.toLowerCase().includes(ql));
+    const just=W.justAdded&&all.find(b=>b.id===W.justAdded);
+    const list=q?hits:(just?[just,...all.filter(b=>b.id!==just.id)]:all).slice(0,8);
+    const tile=b=>{ const on=W.brand===b.id, jn=just&&b.id===just.id; return `<button type="button" role="radio" aria-checked="${on}" data-cmp="w-brand" data-id="${b.id}">${cmpLogo(b,"md")}<span><b>${esc(b.name)}</b><small>${jn?"Just added":`${b.n} campaign${b.n===1?"":"s"}`}</small></span>${on?I("circle-check"):""}</button>`; };
+    const add=`<button type="button" class="cmp-addb" data-cmp="w-addbrand">${I("plus")}<span><b>Add new brand</b><small>Not in the list?</small></span></button>`;
+    const none=`<div class="cmp-nomatch" role="status"><span class="cmp-eic">${I("search")}</span><h2>No brand called “${esc(q)}”</h2><p>Check the spelling, or add it now. Only the name, logo and interests are needed — branches and products can be added later from Brands.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="w-brq-clear">Clear Search</button><button type="button" class="btn pri" data-cmp="w-addbrand">Add “${esc(q)}” As A New Brand</button></div></div>`;
+    const sub=q?`${hits.length} match${hits.length===1?"":"es"}`:`Recently used${just?` · ${esc(just.name)} was just added`:""}`;
     return {tag:"Brand",h:"Which brand is this campaign for?",p:"The brand can’t be changed after the campaign is saved.",body:`<label class="cmp-f" for="cmp-wbq"><span class="cmp-fl">Search Brands</span><input id="cmp-wbq" class="cmp-in lg" data-cmpin="w-brq" value="${esc(W.brq)}" placeholder="Search 155 brands by name" autocomplete="off"></label>
-      <p class="cmp-wsub">${q?`${brs.length} match${brs.length===1?"":"es"}`:"Recently used"}</p><div class="cmp-wbr" role="radiogroup" aria-label="Brand">${brs.map(b=>`<button type="button" role="radio" aria-checked="${W.brand===b.id}" data-cmp="w-brand" data-id="${b.id}">${cmpLogo(b,"md")}<span><b>${esc(b.name)}</b><small>${b.n} campaigns</small></span>${W.brand===b.id?I("circle-check"):""}</button>`).join("")||`<p class="cmp-none">No brand matches “${esc(W.brq)}”.</p>`}</div>${W.tried[1]&&!W.brand?`<p class="cmp-err" role="alert">Pick a brand to continue.</p>`:""}`}; }
+      ${q&&!hits.length?none:`<p class="cmp-wsub">${sub}</p><div class="cmp-wbr" role="radiogroup" aria-label="Brand">${list.map(tile).join("")}${q?"":add}</div>`}${W.tried[1]&&!W.brand?`<p class="cmp-err" role="alert">Pick a brand to continue.</p>`:""}`}; }
   if(step===2){ const b=cmpBrand(W.brand), opt=(v,ic,d)=>`<button type="button" role="radio" class="cmp-wopt" aria-checked="${W.type===v}" data-cmp="w-type" data-v="${v}"><span class="cmp-wic">${I(ic)}</span><span class="cmp-wrd" aria-hidden="true">${W.type===v?I("check"):""}</span><b>${v}</b><small>${d}</small></button>`;
     return {tag:"Type",h:"What kind of campaign is it?",p:"Pick one. You can add interests so the right creators see it first.",body:`<div class="cmp-wopts" role="radiogroup" aria-label="Campaign type">${opt("UGC","eye","Creators make videos at home for the brand to use in ads and social.")}${opt("Activation","location","Creators visit, try or attend something and share the experience.")}</div>${W.tried[2]&&!W.type?`<p class="cmp-err" role="alert">Pick a campaign type to continue.</p>`:""}
       <p class="cmp-wlab" id="cmp-wil"><b>Audience interests</b><small>Optional · from ${esc(b.name)}’s interests</small></p><div class="cmp-fcs" role="group" aria-labelledby="cmp-wil">${b.interests.map(v=>`<button type="button" class="cmp-fc" aria-pressed="${W.interests.includes(v)}" data-cmp="w-int" data-v="${esc(v)}">${W.interests.includes(v)?"✓ ":""}${esc(v)}</button>`).join("")}</div>`}; }
   if(step===3){ const t=W.tried[3], miss=(l,k)=>t&&!W[l][k].trim();
     const panel=(l)=>{ const ar=l==="ar", ok=W[l].t.trim()&&W[l].d.trim(), bad=t&&!ok;
-      const st=ok?`<span class="cmp-lb g">${I("circle-check")}${ar?"Complete":"Complete"}</span>`:bad?`<span class="cmp-lb r">${I("info-circle")}Required</span>`:"";
-      const f=(k,lab,max,ta)=>{ const id=`cmp-w-${l}-${k}`, m=miss(l,k), v=W[l][k];
-        const msg=ar?(k==="t"?"العنوان مطلوب — المبدعون الذين يستخدمون العربية سيرون بطاقة فارغة":"الوصف مطلوب"):(k==="t"?"Title is required":"Description is required");
-        return `<div class="cmp-f"><span class="cmp-flr"><label for="${id}">${lab} *</label><small>${v.length}/${max}</small></span>${ta?`<textarea id="${id}" rows="4" maxlength="${max}" class="cmp-in${m?" bad":""}" data-cmpin="w-${l}-${k}" placeholder="${ar?"اكتب هنا…":"Write here…"}"${m?` aria-invalid="true" aria-describedby="${id}-e"`:""}>${esc(v)}</textarea>`:`<input id="${id}" maxlength="${max}" class="cmp-in${m?" bad":""}" data-cmpin="w-${l}-${k}" value="${esc(v)}" placeholder="${ar?"اكتب هنا…":"Write here…"}"${m?` aria-invalid="true" aria-describedby="${id}-e"`:""}>`}${m?`<small class="cmp-err" id="${id}-e">${msg}</small>`:""}</div>`; };
-      return `<div class="cmp-lang${bad?" bad":""}"${ar?' dir="rtl" lang="ar"':""}><p class="cmp-lh" dir="ltr"><span class="cmp-lc">${ar?"AR":"EN"}</span>${ar?"العربية":"English"}${st}</p>${f("t",ar?"العنوان":"Title",70)}${f("d",ar?"الوصف":"Description",3000,1)}</div>`; };
+      const st=ok?`<span class="cmp-lb g">${I("circle-check")}Complete</span>`:bad?`<span class="cmp-lb r">${I("info-circle")}Required</span>`:"";
+      const msg=k=>ar?(k==="t"?"العنوان مطلوب — المبدعون الذين يستخدمون العربية سيرون بطاقة فارغة":"الوصف مطلوب"):(k==="t"?"Title is required":"Description is required");
+      const idT=`cmp-w-${l}-t`, idD=`cmp-w-${l}-d`, mT=miss(l,"t"), mD=miss(l,"d");
+      const title=`<div class="cmp-f"><span class="cmp-flr"><label for="${idT}">${ar?"العنوان":"Title"} *</label><small>${W[l].t.length}/70</small></span><input id="${idT}" maxlength="70" class="cmp-in${mT?" bad":""}" data-cmpin="w-${l}-t" value="${esc(W[l].t)}" placeholder="${ar?"اكتب هنا…":"Write here…"}"${mT?` aria-invalid="true" aria-describedby="${idT}-e"`:""}>${mT?`<small class="cmp-err" id="${idT}-e">${msg("t")}</small>`:""}</div>`;
+      const desc=`<div class="cmp-f"><span class="cmp-flr"><span id="${idD}-l">${ar?"الوصف":"Description"} *</span><small id="${idD}-c">${W[l].d.length}/3000</small></span>${cmpRte(idD,`w-${l}-d`,W[l].dh??esc(W[l].d),{ar,bad:mD,ph:ar?"اكتب هنا…":"Write here…",lab:ar?"الوصف":"Description"})}${mD?`<small class="cmp-err" id="${idD}-e">${msg("d")}</small>`:""}</div>`;
+      return `<div class="cmp-lang${bad?" bad":""}"${ar?' dir="rtl" lang="ar"':""}><p class="cmp-lh" dir="ltr"><span class="cmp-lc">${ar?"AR":"EN"}</span><span${ar?' lang="ar"':""}>${ar?"العربية":"English"}</span>${st}</p>${title}${desc}</div>`; };
     const arMiss=t&&!(W.ar.t.trim()&&W.ar.d.trim()), enMiss=t&&!(W.en.t.trim()&&W.en.d.trim());
-    return {tag:"Names",h:"Name it — in English and Arabic",p:"Both are required. Creators see the version that matches their app language.",body:`${arMiss||enMiss?`<div class="cmp-alert r" role="alert">${I("info-circle")}<span>${arMiss&&!enMiss?"Add the Arabic title and description to continue. Creators using the app in Arabic would see an empty card.":enMiss&&!arMiss?"Add the English title and description to continue. Creators using the app in English would see an empty card.":"Add the title and description in both languages to continue."}</span></div>`:""}<div class="cmp-g2 in">${panel("en")}${panel("ar")}</div>`}; }
+    return {tag:"Names",h:"Name it — in English and Arabic",p:"Both are required. Creators see the version that matches their app language.",body:`${arMiss||enMiss?`<div class="cmp-alert r" role="alert">${I("info-circle")}<span>${arMiss&&!enMiss?"Add the Arabic title and description to continue. Creators using the app in Arabic would see an empty card.":enMiss&&!arMiss?"Add the English title and description to continue. Creators using the app in English would see an empty card.":"Add the title and description in both languages to continue."}</span></div>`:""}<div class="cmp-stack">${panel("en")}${panel("ar")}</div>`}; }
   if(step===4){ const opt=(v,t,d)=>`<button type="button" role="radio" class="cmp-wopt sm" aria-checked="${W.post===v}" data-cmp="w-post" data-v="${v}"><span class="cmp-wrd" aria-hidden="true">${W.post===v?I("check"):""}</span><b>${t}</b><small>${d}</small></button>`;
     const tog=(k,t,d)=>`<label class="cmp-tog"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-cmpin="w-${k}" ${W[k]?"checked":""}><i aria-hidden="true"></i></label>`;
     return {tag:"Posting",h:"Do creators need to post it on social?",p:"If yes, choose where and what they must send back after posting.",body:`<div class="cmp-wopts" role="radiogroup" aria-label="Posting">${opt("yes","Yes, they post it","Creators publish on their own accounts, then share proof.")}${opt("no","No, videos only","Creators deliver the videos to the brand. Nothing is posted.")}</div>${W.tried[4]&&!W.post?`<p class="cmp-err" role="alert">Choose yes or no to continue.</p>`:""}
       ${W.post==="yes"?`<p class="cmp-wlab" id="cmp-wpl"><b>Where should they post?</b></p><div class="cmp-fcs" role="group" aria-labelledby="cmp-wpl">${["Instagram","TikTok","Snapchat","YouTube","Facebook"].map(v=>`<button type="button" class="cmp-fc" aria-pressed="${W.pl.includes(v)}" data-cmp="w-plat" data-v="${v}">${W.pl.includes(v)?"✓ ":""}${v}</button>`).join("")}</div>${W.tried[4]&&!W.pl.length?`<p class="cmp-err" role="alert">Pick at least one platform.</p>`:""}
       <p class="cmp-wlab"><b>After posting, creators must send</b></p>${tog("code","Discount code in the post","Creators add the brand’s code so sales can be tracked.")}${tog("ins","Insights screenshot","Reach and views from the post, a few days after it goes live.")}`:""}`}; }
-  if(step===5){ const ways=cmpWays(), B=cmpNum(W.budget);
-    return {tag:"Videos",h:"How many videos, and what’s the budget?",p:"Tier prices lock when you create it.",body:`<div class="cmp-g2 in"><div class="cmp-wbox"><span class="cmp-fl" id="cmp-wvl">Number of videos *</span><div class="cmp-step" role="group" aria-labelledby="cmp-wvl"><button type="button" class="cmp-rb lg" data-cmp="w-vid" data-d="-1" aria-label="Fewer videos"${W.videos<=1?" disabled":""}>−</button><input id="cmp-wv" class="cmp-stv" inputmode="numeric" aria-labelledby="cmp-wvl" data-cmpin="w-videos" value="${W.videos||""}" placeholder="0"><button type="button" class="cmp-rb lg" data-cmp="w-vid" data-d="1" aria-label="More videos">+</button></div>${W.tried[5]&&!W.videos?`<small class="cmp-err" role="alert">Add at least 1 video.</small>`:""}</div>
-      <div class="cmp-wbox"><label class="cmp-fl" for="cmp-wb">Total budget</label><span class="cmp-bud"><input id="cmp-wb" inputmode="numeric" data-cmpin="w-budget" value="${esc(W.budget)}" placeholder="0" style="width:${Math.max(1,W.budget.length)*0.62+0.4}em"><span>LE</span></span><small class="cmp-mut">Optional · for planning only</small></div></div>
-      <p class="cmp-tiers">${I("lock")}<span>Per video: Tier 1 · 1,000 LE</span><span>Tier 2 · 2,000 LE</span><span>Tier 3 · 3,000 LE</span><span>· Bonus day 1–2 +500 · Late day 5–6 −500</span></p>
-      ${W.videos&&B?(ways.length?`<p class="cmp-wlab"><b>Ways to spend ${fmt(B)} LE on ${W.videos} videos</b></p><div class="cmp-ways" role="radiogroup" aria-label="Ways to spend">${ways.map((x,i)=>`<button type="button" role="radio" aria-checked="${W.opt===i}" data-cmp="w-opt" data-i="${i}">${i===0?`<span class="cmp-bf">Best fit</span>`:""}<span class="cmp-wy">${x.a} × Tier 1 · ${x.b} × Tier 2 · ${x.c} × Tier 3</span><b>${fmt(x.cost)} LE</b><small>${fmt(x.left)} LE left</small></button>`).join("")}</div>`:`<div class="cmp-alert a">${I("info-circle")}<span>${fmt(B)} LE can’t cover ${W.videos} videos even at Tier 1 (${fmt(W.videos*CMP_TIER[0])} LE). Lower the videos or raise the budget.</span></div>`):""}`}; }
+  if(step===5){ const B=cmpNum(W.budget), n=W.videos, P=cmpPlans(n,B), ps=W.plans, t5=W.tried[5];
+    const low=n&&B&&!P.within.length, per=`Per video · Tier 1 1,000 · Tier 2 2,000 · Tier 3 3,000 LE · locked when you create it`;
+    const vids=`<div class="cmp-wbox"><span class="cmp-fl" id="cmp-wvl">Number of videos *</span><div class="cmp-step" role="group" aria-labelledby="cmp-wvl"><button type="button" class="cmp-rb lg" data-cmp="w-vid" data-d="-1" aria-label="Fewer videos"${n<=1?" disabled":""}>−</button><input id="cmp-wv" class="cmp-in lg cmp-c" inputmode="numeric" aria-labelledby="cmp-wvl" data-cmpin="w-videos" value="${n||""}" placeholder="0"><button type="button" class="cmp-rb lg" data-cmp="w-vid" data-d="1" aria-label="More videos">+</button></div>
+      <div class="cmp-vch" role="group" aria-label="Quick picks">${[10,20,30,50,100].map(v=>`<button type="button" class="cmp-vc" aria-pressed="${n===v}" data-cmp="w-vset" data-v="${v}">${v}</button>`).join("")}</div>${t5&&!n?`<small class="cmp-err" role="alert">Add at least 1 video.</small>`:""}</div>`;
+    const bud=`<div class="cmp-wbox"><label class="cmp-fl" for="cmp-wb">Total budget *</label><input id="cmp-wb" class="cmp-in lg" inputmode="numeric" data-cmpin="w-budget" value="${B?esc(W.budget)+" LE":""}" placeholder="e.g. 40,000 LE"${t5&&!B?' aria-invalid="true"':""}><small class="cmp-mut">Used to suggest tier mixes · planning only</small>${t5&&!B?`<small class="cmp-err" role="alert">Add a total budget.</small>`:""}</div>`;
+    let bar, list;
+    if(ps==="calc"){ bar=`<div><b>Calculating plans for ${n} videos · ${fmt(B)} LE…</b><small>${per}</small></div><button type="button" class="btn sec cmp-pb" disabled>${I("element-3")}Calculating…</button>`;
+      list=`<p class="cmp-wlab"><b>Finding the plans closest to your budget…</b></p><div class="cmp-skel" aria-busy="true" aria-label="Loading plans"><span class="on"><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></div>`; }
+    else if(ps==="shown"&&!low&&P.within.length){ bar=`<div><b>Showing plans for ${n} videos · ${fmt(B)} LE</b><small>${per}</small></div><button type="button" class="btn sec cmp-pb on" data-cmp="w-plans">${I("element-3")}Show Budget Plans</button>`; list=cmpPlanTable(P,n,B); }
+    else { bar=`<div><b>${n&&B?`${fmt(P.within.length)} plans fit ${fmt(B)} LE for ${n} videos · ${fmt(P.total)} in total · closest to budget first`:`${n?`${fmt((n+1)*(n+2)/2)} tier mixes for ${n} videos`:"No videos yet"} · closest to budget first`}</b><small>${n&&B?per:"Add the number of videos and a total budget first"}</small></div><button type="button" class="btn sec cmp-pb${n&&B&&!low?" on":""}" data-cmp="w-plans"${n&&B&&!low?"":" disabled"}>${I("element-3")}Show Budget Plans</button>`;
+      list=low?`<div class="cmp-alert a" role="alert">${I("info-circle")}<span>${fmt(B)} LE can’t cover ${n} videos even at Tier 1 (${fmt(n*CMP_TIER[0])} LE). Lower the videos or raise the budget.</span></div>`:`<div class="cmp-noplan"><b>No tier mixes yet</b><p>Add a total budget, then press Show budget plans to compare how many Tier 1, 2 and 3 creators fit it.</p></div>`; }
+    return {tag:"Videos",h:"How many videos, and what’s the budget?",p:"Tier prices lock when you create it.",body:`<div class="cmp-g2 in">${vids}${bud}</div><div class="cmp-pbar" aria-live="polite">${bar}</div>${list}`}; }
   const b=cmpBrand(W.brand), row=(l,v,s)=>`<div class="cmp-rv"><span class="cmp-rvi">${I("circle-check")}</span><b>${l}</b><span>${esc(v)}</span><button type="button" class="cmp-lk u" data-cmp="w-go" data-s="${s}">${I("pencil")}Edit</button></div>`;
   return {tag:"Review",h:"Everything looks good — create it?",p:"Check both languages one last time. It’s created with status Draft and goes live once its first concept is published.",body:`<div class="cmp-rvs">${row("Brand & type",`${b.name} · ${W.type}${W.interests.length?" · "+W.interests.join(", "):""}`,1)}${row("Posting",W.post==="yes"?`${W.pl.join(", ")}${W.code?" · code in post":""}${W.ins?" · insights":""}`:"No posting · videos only",4)}${row("Videos & budget",`${W.videos} videos${cmpNum(W.budget)?` · ${fmt(cmpNum(W.budget))} LE`:""} · pricing locks on create`,5)}</div>
     <div class="cmp-wlab sp"><b>How creators will see it</b><button type="button" class="cmp-lk u" data-cmp="w-go" data-s="3">${I("pencil")}Edit names</button></div>
-    <div class="cmp-g2 in"><div class="cmp-prev"><small>English app</small><b>${esc(W.en.t)}</b><p>${esc(W.en.d)}</p></div><div class="cmp-prev" dir="rtl" lang="ar"><small>التطبيق بالعربية</small><b>${esc(W.ar.t)}</b><p>${esc(W.ar.d)}</p></div></div>`}; }
+    <div class="cmp-g2 in"><div class="cmp-prev"><small>English app</small><b>${esc(W.en.t)}</b><div class="cmp-rtv">${W.en.dh??esc(W.en.d)}</div></div><div class="cmp-prev" dir="rtl" lang="ar"><small>التطبيق بالعربية</small><b>${esc(W.ar.t)}</b><div class="cmp-rtv">${W.ar.dh??esc(W.ar.d)}</div></div></div>`}; }
+const cmpWzV=()=>{ const m=cmpHash().match(/^campaign-new(?:-(.+))?$/); return (m&&m[1])||"1"; };
+const cmpWzStepOf=v=>v==="done"?6:v==="leave"?3:parseInt(v,10)||1;
 function vCmpNew(){
   let h=cmpHash(); const bm=h.match(/^campaign-new-([a-z0-9-]+)$/);
-  if(bm&&!/^(\d|3-blocked|done|leave)$/.test(bm[1])){ CMPW=CMP_W0(); CMPW.brand=bm[1]; CMPW.dirty=true; history.replaceState(null,"","#campaign-new-1"); h="campaign-new-1"; CMP.lastHash=h; }
-  const m=h.match(/^campaign-new(?:-(.+))?$/), v=(m&&m[1])||"1";
-  const done=v==="done", blocked=v==="3-blocked", leave=v==="leave";
-  let step=done?6:blocked||leave?3:+v||1;
+  if(bm&&!CMP_WZV.includes(bm[1])){ CMPW=CMP_W0(); CMPW.brand=bm[1]; CMPW.dirty=true; history.replaceState(null,"","#campaign-new-1"); h="campaign-new-1"; CMP.lastHash=h; }
+  const v=cmpWzV(), done=v==="done", blocked=v==="3-blocked", leave=v==="leave", step=cmpWzStepOf(v);
   if(CMP.lastHash!==h){ const prev=CMP.lastHash; CMP.lastHash=h;
     if(CMPW.created&&!done){ CMPW=CMP_W0(); }
+    if(step!==1) CMP.bsheet=null;
     if(blocked){ cmpWzFill(2); if(!CMPW.en.t) CMPW.en={...CMP_SAMPLE.en}; CMPW.ar={t:"",d:""}; CMPW.tried[3]=true; }
-    else if(done){ if(!CMPW.created) cmpWzFill(5); }
-    else cmpWzFill(step===5&&prev!=="campaign-new-4"?5:step-1);
-    if(leave) cmpWzFill(3);
-    if(leave) CMP.wantLeave=true;
+    else if(done){ if(!CMPW.created){ cmpWzFill(4); if(!CMPW.videos){ CMPW.videos=20; CMPW.budget=fmt(40000); CMPW.plans="shown"; CMPW.opt=0; } } }
+    else if(v==="1-nomatch"){ CMPW.brand=null; CMPW.brq="Talabat"; CMP.bsheet=null; }
+    else if(v==="1-addbrand"){ CMPW.brand=null; CMPW.brq="Talabat"; CMP.bsheet=cmpBsSample(); }
+    else if(v==="1-added"){ cmpAddBrandSample(); CMP.bsheet=null; }
+    else if(v==="5-before"){ cmpWzFill(4); CMPW.videos=CMPW.videos||20; CMPW.budget=""; CMPW.plans=null; }
+    else if(v==="5-calculating"){ cmpWzFill(4); CMPW.videos=20; CMPW.budget=fmt(40000); CMPW.plans="calc"; }
+    else if(step===5){ cmpWzFill(4); if(!CMPW.videos) CMPW.videos=20; if(CMPW.plans==="calc") CMPW.plans="shown"; if(prev!=="campaign-new-4"&&!cmpNum(CMPW.budget)){ CMPW.budget=fmt(40000); CMPW.plans="shown"; CMPW.opt=0; CMPW.ptab="within"; } }
+    else if(step===1){ CMP.bsheet=null; }
+    else cmpWzFill(prev&&prev.startsWith("campaign-new")?step-1:step);
+    if(leave){ cmpWzFill(3); CMP.wantLeave=true; }
   }
   const W=CMPW, ttl=done?`Created · #${W.created?W.created.num:371} · status Draft`:"Nothing is saved until the last step";
-  const head=`<header class="cmp-wh"><button type="button" class="cmp-rb" data-cmp="w-close" aria-label="Close new campaign">${I("x")}</button><div><b>New campaign</b><small>${ttl}</small></div>${done?"":`<span class="cmp-wst">${I("clock")}Step ${step} of 6 · about ${7-step} min left</span>`}</header>`;
+  const head=`<header class="cmp-wh"><button type="button" class="cmp-rb cmp-x" data-cmp="w-close" aria-label="Close new campaign">${I("close-circle")}</button><div><b>New campaign</b><small>${ttl}</small></div>${done?"":`<span class="cmp-wst">${I("clock")}Step ${step} of 6 · about ${7-step} min left</span>`}</header>`;
   let main;
   if(done){ const c=W.created, nm=c?c.en.t:W.en.t||"Winter glow";
     main=`<section class="cmp-wmain done"><div class="cmp-wdone"><span class="cmp-wok">${I("circle-check")}</span><h1 id="cmp-wT" tabindex="-1">${esc(nm)} is created</h1><p>Its status is Draft until the first concept is published. Add that concept now — what creators will actually make.</p>
@@ -489,20 +637,21 @@ function vCmpNew(){
   else { const B=cmpWzBody(step,blocked), arM=blocked||(W.tried[3]&&!(W.ar.t.trim()&&W.ar.d.trim()));
     const hint=step===6?`All steps done · EN ✓ AR ✓`:step===3&&arM?"1 thing left: Arabic title + description":`Enter ↵ to continue`;
     main=`<section class="cmp-wmain"><form id="cmp-wf" novalidate><span class="cmp-wtag">${B.tag}</span><h1 id="cmp-wT" tabindex="-1">${B.h}</h1><p class="cmp-wp">${B.p}</p><div class="cmp-wbody">${B.body}</div>
-      <div class="cmp-wf"><button type="button" class="btn sec" data-cmp="${step===1?"w-close":"w-back"}">${step===1?"Cancel":"Back"}</button><span class="cmp-bsp"></span><span class="cmp-whk">${hint}</span><button type="submit" class="btn pri">${step===6?"Create Campaign":"Continue"}</button></div></form></section>`; }
-  return `<div class="cmp-wz" role="region" aria-label="New campaign">${head}<div class="cmp-wgrid">${cmpWzRail(step,blocked,done)}${main}${cmpWzSummary(step,blocked,done)}</div><p class="note cmp-wsn">Sample data: brands and prices are samples.</p></div>`;
+      <div class="cmp-wf"><button type="button" class="btn ${step===1?"ylred":"sec"}" data-cmp="${step===1?"w-close":"w-back"}">${step===1?"Cancel":"Back"}</button><span class="cmp-bsp"></span><span class="cmp-whk">${hint}</span><button type="submit" class="btn pri"${step===1&&!W.brand?" disabled":""}>${step===6?"Create Campaign":"Continue"}</button></div></form></section>`; }
+  return `<div class="cmp-wz" role="region" aria-label="New campaign">${head}<div class="cmp-wgrid">${cmpWzRail(step,blocked,done)}${main}${cmpWzSummary(step,blocked,done)}</div><p class="note cmp-wsn">Sample data: brands and prices are samples.</p>${step===1?cmpBsheet():""}</div>`;
 }
 function cmpWzNext(){
-  const h=cmpHash(), m=h.match(/^campaign-new(?:-(.+))?$/), v=(m&&m[1])||"1", step=v==="3-blocked"||v==="leave"?3:+v||1, W=CMPW;
+  const v=cmpWzV(), step=cmpWzStepOf(v), W=CMPW;
   if(step===6){ cmpCreate(); return; }
   W.tried[step]=true;
-  if(!cmpWzDone(step)){ if(step===3&&W.en.t.trim()&&W.en.d.trim()&&v!=="3-blocked"){ location.hash="campaign-new-3-blocked"; return; } render(); const f=$(".cmp-wmain .bad, .cmp-wmain .cmp-err"); if(f&&f.focus) (f.matches("input,textarea")?f:$("#cmp-wT")).focus(); return; }
+  if(step===5&&W.videos>0&&cmpNum(W.budget)>=W.videos*CMP_TIER[0]&&W.plans!=="shown"){ W.plans="shown"; W.opt=0; W.ptab="within"; }
+  if(!cmpWzDone(step)){ if(step===3&&W.en.t.trim()&&W.en.d.trim()&&v!=="3-blocked"){ location.hash="campaign-new-3-blocked"; return; } render(); const f=$(".cmp-wmain .bad, .cmp-wmain [aria-invalid=true], .cmp-wmain .cmp-err"); if(f&&f.focus) (f.matches("input,textarea,[contenteditable]")?f:$("#cmp-wT")).focus(); return; }
   location.hash="campaign-new-"+(step+1);
 }
 function cmpCreate(){
   const W=CMPW, num=Math.max(371,...OB_CAMPAIGNS.filter(c=>c.num>=371).map(c=>c.num+1));
   let id=W.en.t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"campaign"; if(cmpById(id)||OB_CAMPAIGNS.some(c=>c.id===id)) id+="-"+num;
-  const c={id,num,brandId:W.brand,type:W.type,status:"Draft",created:"Dec 20",ts:20261220,am:"Gamal Admin",mine:true,en:{...W.en,r:""},ar:{...W.ar,r:""},concepts:0,waiting:0,del:0,total:W.videos,review:0,day:0,noUpd:0,lateN:0,budget:cmpNum(W.budget),spent:0,deduct:0,interests:[...W.interests],
+  const c={id,num,brandId:W.brand,type:W.type,status:"Draft",created:"Dec 20",ts:20261220,am:"Gamal Admin",mine:true,en:{t:W.en.t,d:W.en.d,dh:cmpClean(W.en.dh??esc(W.en.d)),r:""},ar:{t:W.ar.t,d:W.ar.d,dh:cmpClean(W.ar.dh??esc(W.ar.d)),r:""},concepts:0,waiting:0,del:0,total:W.videos,review:0,day:0,noUpd:0,lateN:0,budget:cmpNum(W.budget),spent:0,deduct:0,interests:[...W.interests],
     post:{on:W.post==="yes",pl:W.post==="yes"?[...W.pl]:[],code:W.post==="yes"&&W.code,ins:W.post==="yes"&&W.ins},media:[],more:0,dd:[0,0,0,0],slots:[0,W.videos],appsWaiting:0,accRate:0,appTxt:"No applications yet"};
   OB_CAMPAIGNS.unshift(c); CMP_ACT[id]=[{d:"Today · Dec 20",items:[{ic:"pencil",who:"Gamal Admin",txt:"created the campaign as a draft",t:"Just now",cat:"edits"}]}];
   W.created=c; W.dirty=false; location.hash="campaign-new-done";
@@ -531,6 +680,9 @@ function cmpDlg(kind,id,back){
     lcDlg({title:one?`Cancel “${esc(one.en.t)}”?`:`Cancel ${list.length} campaigns?`,sub:"Creators can’t apply anymore and open work stops. The campaign and its history stay visible. This can’t be undone.",
       body:`<div class="cmp-dbox"><b>What happens</b><ul><li>${cr} creators working on ${one?"it":"them"} get a notification</li><li>${ap} open applications are closed</li><li>Bonuses and late deductions stop counting</li><li>${fmt(sp)} LE already spent stays as it is</li></ul></div><label class="cmp-f" for="cmp-rsn"><span class="cmp-fl">Reason*</span><input id="cmp-rsn" class="cmp-in lg" data-cmpin="reason" placeholder="e.g. Brand paused its winter launch" autocomplete="off"></label><small class="cmp-mut">Creators see this reason.</small>`,
       foot:`<button type="button" class="btn sec" data-mclose>Keep Campaign${one?"":"s"}</button><button type="button" class="btn yldan" data-cmpd="cancel" data-ids="${list.map(x=>x.id).join(",")}" disabled>${I("trash")}Cancel campaign${one?"":"s"}</button>`}); M.classList.add("cmp-ldlg"); return; }
+  if(kind==="reject"){ const r=arguments[3]; CMP.dlgBack=null;
+    lcDlg({title:`Reject ${esc(r.name)}?`,sub:"They’re told in the app and can apply to other concepts. The slot stays open.",body:`<label class="cmp-f" for="cmp-rsn"><span class="cmp-fl">Reason*</span><input id="cmp-rsn" class="cmp-in lg" data-cmpin="reason" placeholder="e.g. Tier doesn’t match this concept" autocomplete="off"></label><small class="cmp-mut">The creator sees this reason.</small>`,
+      foot:`<button type="button" class="btn sec" data-mclose>Keep Application</button><button type="button" class="btn yldan" data-cmpd="reject" data-id="${id}" data-k="${r.id}" disabled>Reject</button>`}); M.classList.add("cmp-ldlg"); return; }
   if(kind==="bulkdelete"){ const list=[...CMP.sel].map(cmpById).filter(x=>x&&x.status==="Draft");
     return cmpCenterDlg("trash","r",`Delete ${list.length} draft${list.length===1?"":"s"}?`,"Drafts and their English and Arabic text are removed for good. It can’t be undone. Published campaigns in your selection are not touched.",`<div class="cmp-dc col">${list.map(x=>`<span><b>${esc(x.en.t)}</b><small>${esc(cmpBr(x).name)} · #${x.num}</small></span>`).join("")}</div>`,`<button type="button" class="btn sec" data-mclose>Keep Them</button><button type="button" class="btn ylred" data-cmpd="bulkdelete" data-ids="${list.map(x=>x.id).join(",")}">Delete draft${list.length===1?"":"s"}</button>`); }
   if(kind==="bulkam"){ lcDlg({title:"Change account manager",sub:`For ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} selected campaigns.`,body:`<label class="cmp-f" for="cmp-amsel"><span class="cmp-fl">New account manager</span><span class="cmp-selw"><select id="cmp-amsel" class="cmp-sel">${CMP_AMS.map(a=>`<option>${a}</option>`).join("")}</select>${I("chevron-down")}</span></label>`,foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="button" class="btn pri" data-cmpd="bulkam">Change Manager</button>`}); M.classList.add("cmp-ldlg"); }
@@ -564,6 +716,8 @@ function cmpCopy(t){ try{ navigator.clipboard.writeText(t).then(()=>toast("Campa
 function cmpAddConcept(id){ CMP.pop=null; if(MODROUTES.some(f=>{ try{ return f("concept-new-1"); }catch(e){ return false; } })){ location.hash="concept-new-1"; return; } toast("New concept for “"+(cmpById(id)||{en:{t:""}}).en.t+"” opens in Concepts"); location.hash="concepts"; }
 function cmpMenuAct(a,id){
   const c=cmpById(id); CMP.pop=null; if(!c) return;
+  if(a==="timeline"){ location.hash=`campaign-${id}-activity`; return; }
+  if(a==="activity"&&cmpParse()){ location.hash="campaign-"+id; setTimeout(()=>$("#cmp-latest")?.scrollIntoView({block:"start",behavior:"smooth"}),60); return; }
   if(a==="view") location.hash="campaign-"+id; else if(["concepts","applications","activity","edit","complete","cancel","delete"].includes(a)) location.hash=`campaign-${id}-${a}`;
   else if(a==="addconcept") cmpAddConcept(id); else if(a==="copy"){ render(); cmpCopy(location.href.split("#")[0]+"#campaign-"+id); }
   else if(a==="publish"){ render(); cmpPublish(c); }
@@ -571,8 +725,9 @@ function cmpMenuAct(a,id){
 function cmpPublish(c){ const n=cmpConcepts(c).filter(k=>k.status==="Published").length; if(!n){ yToast("warn","Add a concept first","A campaign goes live once at least one concept is published."); return; } c.status="Published"; cmpLog(c,"published the campaign","plus"); render(); yToast("ok","Published",`“${c.en.t}” is live for creators.`); }
 document.addEventListener("click",e=>{
   const h=cmpHash(); if(!(h==="campaigns"||h.startsWith("campaign"))) return;
-  const t=e.target.closest("[data-cmp],[data-cmpd],[data-cmpopen],[data-cmpgo]");
-  if(CMP.pop&&!e.target.closest("#cmp-pop")&&!(t&&(t.dataset.cmp==="rowmenu"||t.dataset.cmp==="pmenu"||t.dataset.cmp==="cols"))){ CMP.pop=null; if(!t){ render(); return; } }
+  const rb=e.target.closest("[data-cmprtb]"); if(rb){ const el=document.getElementById(rb.dataset.for); if(el&&!rb.disabled) cmpRteCmd(rb.dataset.cmprtb,el); return; }
+  const t=e.target.closest("[data-cmp],[data-cmpd],[data-cmpopen],[data-cmpgo],[data-cmpcgo]");
+  if(CMP.pop&&!e.target.closest("#cmp-pop")&&!(t&&["rowmenu","pmenu","cols","cmenu","amenu"].includes(t.dataset.cmp))){ CMP.pop=null; if(!t){ render(); return; } }
   if(!t) return;
   const d=t.dataset, a=d.cmp;
   if(d.cmpd){ const k=d.cmpd;
@@ -583,10 +738,12 @@ document.addEventListener("click",e=>{
     else if(k==="cancel"){ const ids=d.ids.split(","); CMP.dlgBack=null; M.close(); ids.map(cmpById).forEach(c=>{ if(!c) return; Object.assign(c,{status:"Canceled",reason:CMP.reason.trim(),by:"Gamal Admin",ended:"Dec 20",endedLong:"20 Dec 2026"}); cmpLog(c,`canceled the campaign — “${CMP.reason.trim()}”`,"close-circle","r"); CMP.sel.delete(c.id); });
       if(ids.length===1&&cmpHash().startsWith("campaign-")) location.hash="campaign-"+ids[0]; render(); yToast("ok",ids.length===1?"Campaign canceled":`${ids.length} campaigns canceled`,"Creators were notified."); }
     else if(k==="bulkdelete"){ const ids=d.ids.split(","); M.close(); ids.map(cmpById).forEach(c=>{ if(c){ c.deleted=true; CMP.sel.delete(c.id); } }); render(); yToast("ok",`${ids.length} draft${ids.length===1?"":"s"} deleted`,"They can’t be restored."); }
+    else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
     else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns.`); }
     return; }
   if(d.cmpopen&&!a&&!e.target.closest("a,button,input,label")){ location.hash="campaign-"+d.cmpopen; return; }
   if(d.cmpgo&&!a&&!e.target.closest("a,button,input")){ location.hash=d.cmpgo.slice(1); return; }
+  if(d.cmpcgo&&!a&&!e.target.closest("a,button,input")){ cmpCGo(d.cmpcgo,""); return; }
   if(!a) return;
   if(a==="tab"){ CMP.tab=d.v; CMP.forceEmptyTab=false; CMP.sel.clear(); CMP.selAll=false; render(); }
   else if(a==="qf"){ CMP.qf[d.v]=!CMP.qf[d.v]; render(); }
@@ -622,31 +779,56 @@ document.addEventListener("click",e=>{
   else if(a==="ed-save"){ const E=CMP.edit, c=cmpById(E.id); E.tried=true;
     const ok=E.en.t.trim()&&E.en.d.trim()&&E.ar.t.trim()&&E.ar.d.trim()&&+E.videos>0;
     if(!ok){ render(); $(".cmp-page .bad")?.focus(); yToast("err","Fix the highlighted fields","Both languages need a title and description."); return; }
-    Object.assign(c,{en:{...c.en,...E.en},ar:{...c.ar,...E.ar},interests:[...E.interests],status:E.status,total:+E.videos,budget:cmpNum(E.budget)});
+    Object.assign(c,{en:{...c.en,...E.en,dh:cmpClean(E.en.dh||"")},ar:{...c.ar,...E.ar,dh:cmpClean(E.ar.dh||"")},interests:[...E.interests],status:E.status,total:+E.videos,budget:cmpNum(E.budget)});
     if(c.attention&&c.ar.t) c.attention=c.attention.filter(x=>x!=="Arabic title missing");
     cmpLog(c,"changed the campaign details"); CMP.edit=null; location.hash="campaign-"+c.id; yToast("ok","Changes saved",`“${c.en.t}” is updated in English and Arabic.`); }
   /* wizard */
   else if(a==="w-close") cmpWzClose();
-  else if(a==="w-back"){ const v=(h.match(/^campaign-new-(\d)/)||[0,"2"])[1]; location.hash="campaign-new-"+Math.max(1,+v-1); }
+  else if(a==="cgo"){ cmpCGo(d.k,""); }
+  else if(a==="cmenu"||a==="amenu"){ const k=(a==="cmenu"?"cm:":"am:")+d.k; CMP.pop=CMP.pop===k?null:k; render(); if(CMP.pop) $("#cmp-pop button:not([disabled])")?.focus({preventScroll:true}); }
+  else if(a==="cmi"){ const c=cmpById(d.id), k=cmpConcepts(c).find(x=>x.id===d.k), act=d.a; CMP.pop=null;
+    if(act==="tracking") cmpCGo(d.k,"tracking"); else if(act==="view"||act==="edit") cmpCGo(d.k,""); else if(act==="applications") cmpCGo(d.k,"applications"); else if(act==="attach") cmpCGo(d.k,"attach"); else if(act==="reroll") cmpCGo(d.k,"reroll"); else if(act==="cancel") cmpCGo(d.k,"cancel");
+    else if(act==="copy"){ render(); try{ navigator.clipboard.writeText(location.href.split("#")[0]+"#concept-"+d.k+"-applyform").then(()=>toast("Apply link copied"),()=>toast("Apply link: #concept-"+d.k+"-applyform")); }catch(err){ toast("Apply link: #concept-"+d.k+"-applyform"); } }
+    else if(act==="pause"){ CMP.cPaused.has(d.k)?CMP.cPaused.delete(d.k):CMP.cPaused.add(d.k); render(); yToast("ok",CMP.cPaused.has(d.k)?"Applications paused":"Applications open again",`${k?k.name:"The concept"} ${CMP.cPaused.has(d.k)?"stops taking new applications. Creators already in keep working.":"takes new applications again."}`); $("#cmp-cm-"+d.k)?.focus(); } }
+  else if(a==="ami"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k), act=d.a, cs=cmpConcepts(c); CMP.pop=null;
+    if(act==="accept"){ if(cmpACounts(c).Approved>=12){ render(); yToast("warn","All 12 slots are filled","Move someone to backup first, or add slots on the concept."); return; } r.st="Approved"; cmpLog(c,`accepted ${r.name}’s application`,"plus"); render(); yToast("ok",`${r.name} is in`,"Their tier price is locked for this concept."); }
+    else if(act==="backup"){ r.st="Backup"; render(); yToast("ok",`${r.name} moved to backup`,"They step in if someone drops."); }
+    else if(act==="reject"){ render(); cmpDlg("reject",c.id,null,r); }
+    else if(act==="answers") location.hash="concept-requests-answers";
+    else if(act==="profile"){ render(); toast("Sample applicant — no creator profile in the sample data"); }
+    else if(act==="concept"){ const k=cs[r.ci]||cs[0]; if(k) cmpCGo(k.id,""); }
+    else if(act==="copy"){ render(); const k=cs[r.ci]||cs[0]; try{ navigator.clipboard.writeText(location.href.split("#")[0]+"#concept-"+(k?k.id:"")+"-applyform").then(()=>toast("Apply link copied"),()=>toast("Apply link copied")); }catch(err){ toast("Apply link copied"); } } }
+  else if(a==="appf"){ CMP.appF=CMP.appF===d.v?"":d.v; render(); }
+  else if(a==="w-addbrand"){ CMP.bsheet=cmpBsNew(CMPW.brq.trim().replace(/\b\w/g,x=>x.toUpperCase())); render(); $("#cmp-bsT")?.focus(); }
+  else if(a==="w-brq-clear"){ CMPW.brq=""; render(); $("#cmp-wbq")?.focus(); }
+  else if(a==="bs-close"){ CMP.bsheet=null; render(); ($("[data-cmp=w-addbrand]")||$("#cmp-wbq"))?.focus(); }
+  else if(a==="bs-ints"){ CMP.bsheet.open=!CMP.bsheet.open; render(); }
+  else if(a==="bs-save") cmpBsSave();
+  else if(a==="w-vset"){ CMPW.videos=+d.v; CMPW.opt=0; if(CMPW.plans) CMPW.plans=null; render(); }
+  else if(a==="w-plans"){ const W=CMPW, key=W.videos+"|"+W.budget; W.plans="calc"; W.opt=0; W.ptab="within"; render(); setTimeout(()=>{ if(W!==CMPW||W.plans!=="calc"||key!==W.videos+"|"+W.budget) return; W.plans="shown"; render(); $("#cmp-pr-0")?.focus({preventScroll:true}); },700); }
+  else if(a==="w-ptab"){ CMPW.ptab=d.v; render(); }
+  else if(a==="w-back"){ location.hash="campaign-new-"+Math.max(1,cmpWzStepOf(cmpWzV())-1); }
   else if(a==="w-brand"){ CMPW.brand=d.id; CMPW.interests=CMPW.interests.filter(x=>cmpBrand(d.id).interests.includes(x)); CMPW.dirty=true; render(); }
   else if(a==="w-type"){ CMPW.type=d.v; CMPW.dirty=true; render(); }
   else if(a==="w-int"||a==="w-plat"){ const L=a==="w-int"?CMPW.interests:CMPW.pl, i=L.indexOf(d.v); if(i<0) L.push(d.v); else L.splice(i,1); render(); }
   else if(a==="w-post"){ CMPW.post=d.v; render(); }
-  else if(a==="w-vid"){ CMPW.videos=Math.max(1,(CMPW.videos||0)+ +d.d); CMPW.opt=0; render(); }
-  else if(a==="w-opt"){ CMPW.opt=+d.i; render(); }
+  else if(a==="w-vid"){ CMPW.videos=Math.max(1,Math.min(300,(CMPW.videos||0)+ +d.d)); CMPW.opt=0; if(CMPW.plans) CMPW.plans=null; render(); }
+  else if(a==="w-opt"){ CMPW.opt=+d.i; render(); const r=$("#cmp-pr-"+d.i); if(r){ if(d.scroll) r.scrollIntoView({block:"nearest"}); r.focus({preventScroll:!d.scroll}); } }
   else if(a==="w-go"){ location.hash="campaign-new-"+d.s; }
   else if(a==="w-concept"){ cmpAddConcept(CMPW.created?CMPW.created.id:"winter-glow"); }
   else if(a==="w-another"){ CMPW=CMP_W0(); location.hash="campaign-new-1"; }
 });
 document.addEventListener("submit",e=>{ if(e.target.id!=="cmp-wf") return; e.preventDefault(); cmpWzNext(); });
 document.addEventListener("input",e=>{
+  const re=e.target.closest&&e.target.closest("[data-cmprte]"); if(re){ cmpRteSync(re); return; }
   const t=e.target, k=t.dataset&&t.dataset.cmpin; if(!k) return;
-  if(k==="reason"){ CMP.reason=t.value; const b=M.querySelector("[data-cmpd=complete],[data-cmpd=cancel]"); if(b) b.disabled=!t.value.trim(); return; }
+  if(k==="reason"){ CMP.reason=t.value; const b=M.querySelector("[data-cmpd=complete],[data-cmpd=cancel],[data-cmpd=reject]"); if(b) b.disabled=!t.value.trim(); return; }
   if(k==="q"){ CMP.q=t.value; CMP.sel.clear(); render(true); return; }
   if(k==="w-brq"){ CMPW.brq=t.value; render(true); return; }
+  let bs=k.match(/^bs-(name|ar|briefEn|briefAr|web)$/); if(bs&&CMP.bsheet){ CMP.bsheet[bs[1]]=t.value; if(CMP.bsheet.tried||/brief/.test(bs[1])) render(true); return; }
   let m=k.match(/^w-(en|ar)-(t|d)$/); if(m){ CMPW[m[1]][m[2]]=t.value; CMPW.dirty=true; render(true); return; }
-  if(k==="w-videos"){ CMPW.videos=Math.min(999,cmpNum(t.value)); CMPW.opt=0; render(true); return; }
-  if(k==="w-budget"){ const n=cmpNum(t.value); CMPW.budget=n?fmt(n):""; CMPW.opt=0; render(true); const el=$("#cmp-wb"); if(el) try{ el.setSelectionRange(el.value.length,el.value.length); }catch(_){} return; }
+  if(k==="w-videos"){ CMPW.videos=Math.min(300,cmpNum(t.value)); CMPW.opt=0; if(CMPW.plans) CMPW.plans=null; render(true); return; }
+  if(k==="w-budget"){ const n=Math.min(99999999,cmpNum(t.value)); CMPW.budget=n?fmt(n):""; CMPW.opt=0; if(CMPW.plans) CMPW.plans=null; render(true); const el=$("#cmp-wb"); if(el) try{ const L=Math.max(0,el.value.length-3); el.setSelectionRange(L,L); }catch(_){} return; }
   m=k.match(/^e-(en|ar)-(t|d)$/); if(m){ CMP.edit[m[1]][m[2]]=t.value; render(true); return; }
   if(k==="e-videos"){ CMP.edit.videos=t.value.replace(/\D/g,""); render(true); return; }
   if(k==="e-budget"){ const n=cmpNum(t.value); CMP.edit.budget=n?fmt(n):""; render(true); return; }
@@ -666,12 +848,23 @@ document.addEventListener("change",e=>{
   else if(k==="per"){ CMP.per=t.value; render(); }
   else if(k==="w-code"||k==="w-ins"){ CMPW[k.slice(2)]=t.checked; render(); }
   else if(k==="e-status"){ CMP.edit.status=t.value; render(); }
+  else if(k==="bs-int"){ const L=CMP.bsheet.ints, i=L.indexOf(t.value); if(i<0) L.push(t.value); else L.splice(i,1); render(); }
+  else if(k==="bs-active"){ CMP.bsheet.active=t.checked; render(); }
+  else if(k==="bs-logo"){ const f=t.files&&t.files[0], S=CMP.bsheet; if(!f) return; S.logoErr="";
+    if(!/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type)){ S.logoErr="Use a PNG, JPG, SVG or WebP file"; S.tried=true; render(); return; }
+    if(f.size>100*1024){ S.logoErr=`This file is ${Math.round(f.size/1024)} KB — keep it under 100 KB`; S.tried=true; render(); return; }
+    const fr=new FileReader(); fr.onload=()=>{ S.logo=String(fr.result); S.logoName=f.name; render(); }; fr.readAsDataURL(f); }
 });
 document.addEventListener("keydown",e=>{
   const h=cmpHash(); if(!(h==="campaigns"||h.startsWith("campaign"))||M.open) return;
-  if(e.key==="Escape"){ if(CMP.pop){ const was=CMP.pop; CMP.pop=null; render(); (was==="page"?$("#cmp-pmb"):was==="cols"?$("#cmp-colsb"):$("#cmp-mb-"+was.slice(4)))?.focus(); e.stopPropagation(); return; }
+  const tb=e.target.closest&&e.target.closest(".cmp-rtb"); if(tb&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){ e.preventDefault(); const it=[...tb.querySelectorAll("button:not([disabled])")], i=it.indexOf(document.activeElement), n=e.key==="Home"?0:e.key==="End"?it.length-1:(i+(e.key==="ArrowRight"?1:-1)+it.length)%it.length; it.forEach(b=>b.tabIndex=-1); it[n].tabIndex=0; it[n].focus(); return; }
+  if(e.key==="Escape"){ if(CMP.pop){ const anc=$("#cmp-pop")?.dataset.for; CMP.pop=null; render(); (anc&&document.getElementById(anc))?.focus(); e.stopPropagation(); return; }
+    if(CMP.bsheet){ CMP.bsheet=null; render(); ($("[data-cmp=w-addbrand]")||$("#cmp-wbq"))?.focus(); return; }
     if(CMP.sheet){ CMP.sheet=false; render(); $('[data-cmp="filters-open"]')?.focus(); return; }
     if(h.startsWith("campaign-new")){ cmpWzClose(); return; } }
   if(e.key==="Enter"&&h.startsWith("campaign-new")&&e.target.tagName!=="TEXTAREA"&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="A"&&!e.target.closest("form")&&!M.open){ e.preventDefault(); cmpWzNext(); }
   const m=e.target.closest&&e.target.closest("#cmp-pop[role=menu]"); if(m&&["ArrowDown","ArrowUp"].includes(e.key)){ e.preventDefault(); const it=[...m.querySelectorAll("button:not([disabled])")], i=it.indexOf(document.activeElement); it[(i+(e.key==="ArrowDown"?1:-1)+it.length)%it.length]?.focus(); }
 });
+
+document.addEventListener("mousedown",e=>{ if(e.target.closest&&e.target.closest("[data-cmprtb]")) e.preventDefault(); });
+document.addEventListener("focusout",e=>{ if(e.target.closest&&e.target.closest("[data-cmprte]")&&CMP.rteDirty){ CMP.rteDirty=false; setTimeout(()=>render(true),0); } });
