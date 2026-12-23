@@ -3060,6 +3060,12 @@ html[dir="rtl"] .fl-opt:hover .fl-go{transform:rotate(45deg)}
 .fl-alt-au{display:none;margin-inline:auto;margin-bottom:8px}
 html.au-via-meet .fl-alt-au{display:grid}
 .pk2-short,.pk2-tg,.pk2-sub{display:none}
+/* Pricing: small labels in the normal text font (readability) */
+#pr-slot .pr2-lb,#pr-slot .pr2-eb,#pr-slot .pk2-use b,#pr-slot .pr2c-tot span{font:700 var(--fs-p4)/1.35 var(--f-body);letter-spacing:0;text-transform:none}
+#pr-slot .pr2-eb{font-size:var(--fs-p3)}
+#pr-slot .pk2-use b,#pr-slot .pr2c-tot span{font-size:var(--fs-p5)}
+#pr-slot .pr2-lb{margin-bottom:8px}
+#pr-slot .pr2-dt-c p:not(.pr2-lb),#pr-slot .pr2-dt-b li,#pr-slot .pr2-st,#pr-slot .pr2-sub{letter-spacing:0;font-size:var(--fs-p4)}
 /* Home "Pick your campaign": three calm campaign cards */
 html.pk2-on #offer.of-short #pk2bar,html.pk2-on #offer.of-short #pk2bar2{display:none!important}
 html.pk2-on #offer.of-short .svc-wrap::after{display:none}
