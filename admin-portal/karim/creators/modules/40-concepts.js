@@ -210,7 +210,7 @@ function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDeci
   const it=(ic,t,a,h,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${a}${o.off?" disabled":""}>${I(ic)}<span class="mi">${t}</span>${h?`<em class="mx">${h}</em>`:""}</button>`;
   return `<div class="pop mnu fx cnc-pop" id="cncPop" role="menu" aria-label="Actions for ${esc(c.name)}’s application">
    <div class="mg" role="presentation">Decide</div>
-   ${it("circle-check","Accept",`data-cnc-acc="${r.id}"`,k.slots?`Slot ${Math.min(k.att+1,k.slots)} of ${k.slots}`:"",{off:!d})}${it("clock","Keep as backup",`data-cnc-backup="${r.id}"`,"",{off:r.st!=="Applicant"})}${it("close-circle","Reject…",`data-cnc-dlg="reject" data-id="${r.id}"`,"Reason required",{d:1,off:!d})}
+   ${it("circle-check","Accept",`data-cnc-acc="${r.id}"`,k.slots?`Slot ${Math.min(k.att+1,k.slots)} of ${k.slots}`:"",{off:!d})}${it("clock","Keep as backup",`data-cnc-backup="${r.id}"`,"",{off:r.st!=="Applicant"})}${it("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,"Reason required",{d:1,off:!d})}
    <div class="mg" role="presentation">Open</div>
    ${it("clipboard-check","Form answers",`data-cnc-ans="${r.id}"`,r.ans.length?cncPl(r.ans.length,"answer"):"No answers")}${it("user","Creator profile",`data-cnc-go="profile-${c.id}"`)}${it("lamp","View concept",`data-cnc-go="concept-${k.id}"`)}
    <div class="mg" role="presentation">Share</div>

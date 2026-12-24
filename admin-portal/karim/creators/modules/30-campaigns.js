@@ -498,7 +498,7 @@ function cmpAppsTab(c,ro){ const rows=cmpApps(c), N=cmpACounts(c), tot=Object.va
 function cmpAMenu(c,a,ro){ const cs=cmpConcepts(c), k=cs[a.ci]||cs[0]||{}, price=(k.p&&k.p[a.tier-1])||[1000,2000,3500][a.tier-1], can=!ro&&(a.st==="Applied"||a.st==="Backup");
   const it=(ic,l,act,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="ami" data-a="${act}" data-k="${a.id}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
   return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(a.name)}" data-for="cmp-am-${a.id}">
-    <p class="cmp-mh">Decide</p>${it("circle-check","Accept","accept",`Locks ${fmt(price)} LE`,{off:!can})}${it("clock","Move to backup","backup","",{off:ro||a.st!=="Applied"})}${it("close-circle","Reject…","reject","",{d:1,off:!can})}
+    <p class="cmp-mh">Decide</p>${it("circle-check","Accept","accept",`Locks ${fmt(price)} LE`,{off:!can})}${it("clock","Move to backup","backup","",{off:ro||a.st!=="Applied"})}${it("close-circle","Reject","reject","",{d:1,off:!can})}
     <p class="cmp-mh">View</p>${it("user","Form answers","answers","4 answers")}${it("user","Creator profile","profile")}${it("cmp-cal","Concept","concept")}
     <p class="cmp-mh">Share</p>${it("clipboard-check","Copy apply link","copy")}</div>`; }
 

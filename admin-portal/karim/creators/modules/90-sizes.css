@@ -120,3 +120,8 @@
 #view :is(.cmp-tabs,.br2tabs)>button{margin-bottom:-1px}
 @media (min-width:1321px) and (max-width:1365px){#view .cnc-tc th,#view .cnc-tc td{padding-left:6px;padding-right:6px}#view .cnc-tc .cnc-att{max-width:104px}}
 @media (min-width:1460px) and (max-width:1520px){#view .cnc-tc .h0{display:table-cell}}
+/* delete button in panels: red, same as in the confirm windows */
+#view .btn.adm-red{background:var(--red-btn);border-color:var(--red-btn);color:var(--on-red)}#view .btn.adm-red:hover{filter:brightness(.94)}
+/* sort arrow: shown on the sorted column, and on hover or keyboard focus */
+#view .lx-so:not(.on) .ic,#view .cmp-tab th:not([aria-sort]) .cmp-sh .ic{opacity:0;transition:opacity .15s}
+#view .lx-so:is(:hover,:focus-visible) .ic,#view .cmp-tab th .cmp-sh:is(:hover,:focus-visible) .ic{opacity:1}
