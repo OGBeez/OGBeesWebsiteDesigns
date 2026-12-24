@@ -75,10 +75,6 @@ a.br2gc:hover{background:var(--hover)}
 .br2gc b{font-size:14px;line-height:20px;margin-top:6px}.br2gc small{font-size:12px;line-height:18px;color:var(--t3)}
 .br2gm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--t2);flex-wrap:wrap}
 /* pagination */
-.br2pg{display:flex;align-items:center;gap:8px;padding:16px 16px 16px 24px;flex-wrap:wrap}
-.br2pgs{font-size:14px;color:var(--t3)}
-.br2pp{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--t2)}
-.br2pgb{display:flex;gap:8px;margin-left:auto}
 /* empty states */
 .br2empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 24px;gap:0}
 .br2eic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--head);color:var(--t2);margin-bottom:16px}
@@ -157,10 +153,6 @@ a.br2g:hover,a.br2o:hover{text-decoration:underline}
 .br2msp{left:0;right:auto;width:100%}
 .br2tg{display:inline-flex;align-items:flex-start;gap:12px;font-size:16px;line-height:24px;color:var(--t2);cursor:pointer;max-width:340px;position:relative}
 .br2tg input{position:absolute;opacity:0;width:44px;height:24px;margin:0}
-.br2sw{flex:none;position:relative;width:44px;height:24px;border-radius:999px;background:var(--line-2);transition:background .15s}
-.br2sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:var(--sh);transition:transform .15s}
-.br2tg input:checked+.br2sw{background:var(--brand)}
-.br2tg input:checked+.br2sw::after{transform:translateX(20px)}
 .br2tg input:focus-visible+.br2sw{outline:2px solid var(--brand-text);outline-offset:2px}
 .br2lw{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.br2lw>.br2f:first-child{max-width:370px}
 .br2up{position:relative;display:flex;align-items:center;gap:16px;padding:20px;border:1px dashed var(--line-2);border-radius:12px;background:var(--head);cursor:pointer;min-width:0}
@@ -229,7 +221,6 @@ dialog.m.br2dlg{width:min(456px,calc(100vw - 32px));border-radius:24px}
   .br2phr{flex-wrap:wrap}
   .br2pha{width:100%;flex-wrap:wrap}
   .br2ff{flex-direction:column;align-items:stretch}.br2ff>div{flex-direction:column-reverse}.br2ff .btn{width:100%}
-  .br2pg{padding:12px 16px}.br2pgb{margin-left:0;width:100%}.br2pgb .btn{flex:1}
   .br2kv{grid-template-columns:100px 1fr}
   .br2db .btn{flex:1}
   .br2imgs .br2up{width:100%}

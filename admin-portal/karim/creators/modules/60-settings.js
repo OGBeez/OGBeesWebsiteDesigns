@@ -254,7 +254,7 @@ function setParse(h){ let m;
     if(h.startsWith(d.one+"-")&&(m=h.slice(d.one.length+1).match(/^(\d+)(?:-(edit|delete))?$/))&&setOf(r,m[1])) return {...b,id:m[1],v:m[2]==="edit"?"form":"list",dlg:m[2]==="delete"?"delete":null,sheet:!m[2]}; }
   return null; }
 ADM_X.push(setParse);
-[...Object.keys(SET).map(r=>SET[r].s),"set-roles","set-sessions"].forEach(s=>{ BR2.tab[s]="All"; BR2.q[s]=""; BR2.chip[s]=null; BR2.flt[s]="Any"; BR2.hide[s]=/faqs|static|leave|roles|sessions/.test(s)&&s!=="set-roles-to-play"?[]:s==="set-countries"?["u","cur"]:["u"]; BR2.view[s]="list"; BR2.per[s]=20; BR2.page[s]=0; });
+[...Object.keys(SET).map(r=>SET[r].s),"set-roles","set-sessions"].forEach(s=>{ BR2.tab[s]="All"; BR2.q[s]=""; BR2.chip[s]=null; BR2.flt[s]="Any"; BR2.hide[s]=/faqs|static|leave|roles|sessions/.test(s)&&s!=="set-roles-to-play"?[]:s==="set-countries"?["u","cur"]:["u"]; BR2.view[s]="list"; BR2.per[s]=10; BR2.page[s]=0; });
 [...Object.keys(SET),"roles","user-sessions","platform-settings"].forEach(r=>{ MODNAV[r]=r; routes[r]=admView; });
 GOTO.push(["Admins","Administration","#admins","people"],["Roles","Administration","#roles","key"],["Activity logs","Administration","#activity-logs","activity"],["User activities","Administration","#user-activities","user-square"],["User sessions","Administration","#user-sessions","monitor"],["Account deletion requests","Administration","#deletion-requests","user-remove"],["Platform settings","Administration","#platform-settings","settings"],...Object.values(SET).map(d=>[d.title,d.g==="app"?"App content":"Content setup","#"+d.r,d.ic]));
 

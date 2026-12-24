@@ -302,8 +302,6 @@ tbody tr.sel td{background:var(--brand-soft)}
 .ib2:hover{border-color:var(--line-2);color:var(--t1)}.ib2 svg{width:16px;height:16px}
 .bulkc{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px 6px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--brand-text);box-shadow:var(--sh-pop)}
 .bulkc b{color:var(--brand-text);margin-right:4px}
-.pgc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}.pgc .info{flex:1;color:var(--t3)}
-.pgc .pages{display:flex;gap:4px}.pgc .pages button{min-width:34px;height:34px;border-radius:999px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--t2);font-weight:500}.pgc .pages button:disabled{opacity:.4;cursor:default}.pgc .pages button.on{background:var(--surface);border-color:var(--line);color:var(--t1)}
 @media (max-width:1100px){.search.sm{flex:1 1 200px;max-width:none}}
 @media (max-width:560px){.cgrid{grid-template-columns:1fr}.fl2>.seg{width:100%}}
 /* DS controls, specs read from Figma 25:8725 */
@@ -360,8 +358,7 @@ tbody tr.sel td{background:var(--brand-soft)}
 .ctab th{height:48px}
 .ctab .who{gap:12px}
 .tcard .bulk{padding:10px 20px}
-.cgrid+.empty,.tcard+.pgc,.cgrid~.pgc{margin-top:4px}
-.pgc{padding:0 4px}
+.cgrid+.empty{margin-top:4px}
 /* tablet fit (iPad) */
 .rqt,.tst,.bnt{min-width:0}
 .rqt .byl{display:none}
@@ -2003,10 +2000,7 @@ dialog.m[class*="dlg"]>form,dialog.m[class*="dlg"]>div{display:flex;flex-directi
 .xsi .ic{width:20px;height:20px}
 .xsr .sb.g{color:var(--t-strong);font-weight:500}
 .xmut{font-size:14px;line-height:20px;color:var(--t3)}
-.xsw{all:unset;box-sizing:border-box;position:relative;width:44px;height:24px;border-radius:999px;background:var(--line-2);cursor:pointer;flex:none;transition:background .15s}
-.xsw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:var(--sh);transition:transform .15s}
-.xsw[aria-checked=true]{background:var(--brand)}
-.xsw[aria-checked=true] i{transform:translateX(20px)}
+.xsw{all:unset}
 .xpre{display:flex;flex-direction:column;padding:0 20px 20px}
 .xpr{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
 .xpr:first-child{border-top:0}
@@ -2728,7 +2722,7 @@ dialog.m.au-sm{width:min(360px,calc(100vw - 32px));border-radius:20px}
 :root{--scrim:rgba(16,24,40,.55)}
 .usr{background:var(--brand-soft);border-color:transparent}
 .xacct{width:298px}.xacct .xami,.xacct .xamr{min-height:40px}.xkb{margin-left:auto;font-size:12px;color:var(--t3)}
-.xch{padding:16px 20px}.xsw[aria-checked=true]{box-shadow:0 0 0 4px var(--brand-soft)}
+.xch{padding:16px 20px}
 .xta{resize:none}
 .xnr.u{background:var(--brand-soft)}.xnot{max-height:min(820px,calc(100dvh - 80px))}
 .xph h1,.s9t h1{font-size:28px;line-height:36px;letter-spacing:-.4px}
@@ -2809,6 +2803,18 @@ const qActs=(btns,more="")=>`<div class="rqa">${btns.join("")}${more}</div>`;
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest('.rqa [aria-disabled="true"]')){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const A=n=>`assets/${n}.jpg`;
+/* ---- one pagination for every list: how many, rows per page, page numbers ----
+   pgSlice(key,rows,sig) gives the rows of the open page; pager(key,total,shown) draws the bar. sig: when it changes (tab, filter, search) the list goes back to page 1. */
+const PGS={};
+function pgSlice(k,rows,sig=""){ const s=PGS[k]||(PGS[k]={page:0,per:10,sig}); if(s.sig!==sig){ s.sig=sig; s.page=0; } s.len=rows.length; if(s.page*s.per>=rows.length) s.page=Math.max(0,Math.ceil(rows.length/s.per)-1); return rows.slice(s.page*s.per,(s.page+1)*s.per); }
+function pager(k,total,shown,st){ const {page,per}=st||PGS[k], n=Math.max(1,Math.ceil(total/per)), from=total?page*per+1:0, b=(to,l,x="")=>`<button type="button" data-pgr="${k}|${to}" ${x}>${l}</button>`;
+  const L=[...new Set([0,page-1,page,page+1,...(page<2?[1,2]:[]),...(page>n-3?[n-3,n-2]:[]),n-1])].filter(i=>i>=0&&i<n).sort((x,y)=>x-y); let last=-1;
+  const nums=L.map(i=>{ const gap=i-last>2?'<span class="pgr-g" aria-hidden="true">…</span>':i-last===2?b(i-1,i,`aria-label="Page ${i}"`):""; last=i; return gap+b(i,i+1,`aria-label="Page ${i+1}"${i===page?' class="on" aria-current="page"':""}`); }).join("");
+  return `<div class="pgr"><span class="pgr-i">Showing ${fmt(from)}–${fmt(page*per+shown)} of ${fmt(total)}</span><label class="pgr-p"><span>Rows per page</span><span class="br2selw sm"><select data-pgrper="${k}" aria-label="Rows per page">${[10,20,50].map(v=>`<option${v===per?" selected":""}>${v}</option>`).join("")}</select>${I("chevron-down")}</span></label><nav class="pgr-b" aria-label="Pages">${b(page-1,I("chevron-right"),`class="prev" aria-label="Previous page"${page?"":" disabled"}`)}${nums}${b(page+1,I("chevron-right"),`aria-label="Next page"${page<n-1?"":" disabled"}`)}</nav></div>`; }
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-pgr]"); if(!t) return; const [k,v]=t.dataset.pgr.split("|"), n=+v, s=PGS[k];
+  if(s){ if(n*s.per>=s.len){ toast("Sample data ends here. The real list loads the next page."); return; } s.page=n; } else BR2.page[k]=n;
+  render(); $('.pgr [aria-current="page"]')?.focus({preventScroll:true}); const top=$("#view table,#view .cgrid,#view .br2grid"), y=top?top.getBoundingClientRect().top:99; if(y<90) scrollBy(0,y-100); });
+document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.pgrper; if(!k) return; const s=PGS[k]; if(s){ s.per=+e.target.value; s.page=0; } else { BR2.per[k]=+e.target.value; BR2.page[k]=0; } render(); });
 const fmt=n=>Number(n).toLocaleString("en-US");
 const egp=n=>n>=1000?`EGP ${(n/1000).toFixed(1).replace(/\.0$/,"")}K`:`EGP ${n}`;
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
@@ -2982,7 +2988,7 @@ function ccard(c){
 }
 function vCreators(){
   const tabs=[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
-  const rows=creatorRows(), n=ui.sel.size;
+  const all=creatorRows(), rows=pgSlice("creators",all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
   const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=ui.selAll?ALL_TOTAL:n;
   const sumTxt=ui.selAll?`All ${fmt(ALL_TOTAL)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
   const lnk=ui.selAll?`<button class="lk" data-bulk="clear">Clear selection</button>`:`<button class="lk" data-bulk="all">Select all ${fmt(ALL_TOTAL)}${pageAll&&n>1?" matching":""}</button>`;
@@ -2990,6 +2996,7 @@ function vCreators(){
   const bulk=`<section class="fbar fb3" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${cntN>999?fmt(cntN):cntN}</span><span class="st" role="status" aria-live="polite">${sumTxt}</span>${lnk}</div><span class="dv" aria-hidden="true"></span><div class="acts"><button class="ba p" data-bulk="tier">${I("crown")}<span>Change tier</span></button><button class="ba s" data-bulk="password" aria-label="Send password instructions" data-tip="Send password instructions">${I("key-round")}<span>Password</span></button><button class="ba s" data-bulk="suspend">${I("ban")}<span>Suspend</span></button><span class="dv" aria-hidden="true"></span><button class="ba d" data-bulk="delete">${I("trash")}<span>Delete</span></button></div><button class="cl" data-bulk="clear" aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`;
   const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or add a creator.</p><div class="ebtn"><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`;
   const grid=`<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}${n?bulk:""}`;
+  const pgBar=rows.length?pager("creators",fActive()?all.length:tabCount(ui.tab),rows.length):"";
   const list=`<section class="tcard"><div class="tw"><table class="ctab">
     <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
@@ -3002,7 +3009,7 @@ function vCreators(){
       <td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>
       <td>${crPill(c.status)}</td>
-      <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
+      <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div>${pgBar}</section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
@@ -3013,12 +3020,9 @@ function vCreators(){
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add Creator</span></button></div>
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+(ui.csort==="Any"?"Top earners":esc(ui.csort)),["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners",true)}</span>${viewSw()}</div></div>
   ${filters}
-  <div class="chw">${fActive()?chipsRow(rows.length):""}</div>
-  ${ui.cview==="grid"?grid:list}
-  ${(()=>{ const PER=24, filtered=fActive(), total=filtered?rows.length:(tabs.find(t=>t[0]===ui.tab)||[0,0,rows.length])[2], pages=Math.ceil(total/PER);
-    if(pages<=1||!rows.length) return "";
-    return `<div class="pgc"><span class="info">Page 1 of ${pages} · ${fmt(total)} creators</span><div class="pages"><button aria-label="Previous page" disabled>‹</button><button class="on" aria-current="page">1</button>${pages>1?"<button>2</button>":""}${pages>2?"<button>3</button>":""}${pages>4?"<button disabled>…</button>":""}${pages>3?`<button>${pages}</button>`:""}<button aria-label="Next page">›</button></div></div>`; })()}
-  <p class="note">Sample data for design review: 24 sample creators stand in for page 1 of 1,220.</p>
+  <div class="chw">${fActive()?chipsRow(all.length):""}</div>
+  ${ui.cview==="grid"?grid+pgBar:list}
+  <p class="note">Sample data for design review: 24 sample creators stand in for the full list of 1,220.</p>
   <div class="fsroot">${ui.fsheet?fsheet():""}</div>`;
 }
 function rowMenu(c,inl){

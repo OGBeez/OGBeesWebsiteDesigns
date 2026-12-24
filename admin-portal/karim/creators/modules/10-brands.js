@@ -145,11 +145,7 @@ function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row
   const n=sel?rows.filter(on).length:0;
   return `<div class="br2tw${tot>(x?780:700)?" lx-wide":""}"><table class="br2t"><thead><tr>${sel?`<th scope="col" class="lx-c"><input type="checkbox" class="ck" data-lx-page="${k}" aria-label="Select all on this page"${n&&n===rows.length?" checked":""}${n&&n<rows.length?' data-mixed="1"':""}></th>`:""}${vis.map(c=>`<th scope="col" style="${w(c)}"${ac(c)}${x?lxAria(k,c):""}>${c.k==="act"?'Actions':x?lxTh(k,c):c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}${on(r)?' class="sel"':""}>${sel?`<td class="lx-c"><input type="checkbox" class="ck" data-lx-row="${k}|${esc(x.id(r))}" aria-label="Select ${esc(x.name(r))}"${on(r)?" checked":""}></td>`:""}${vis.map(c=>`<td${ac(c)}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
-function br2Pager(k,total,shown){
-  const per=BR2.per[k], pg=BR2.page[k], from=total?pg*per+1:0, to=pg*per+shown;
-  return `<div class="br2pg"><span class="br2pgs">Showing ${from}–${to} of ${fmt(total)}</span><label class="br2pp"><span>Rows per page</span><span class="br2selw sm"><select data-br2-per="${k}" aria-label="Rows per page">${[10,20,50].map(n=>`<option${n===per?" selected":""}>${n}</option>`).join("")}</select>${I("chevron-down")}</span></label>
-  <span class="br2pgb"><button type="button" class="btn sec" data-br2-pg="${k}|-1"${pg?"":" disabled"}>Previous</button><button type="button" class="btn sec" data-br2-pg="${k}|1"${to<total?"":" disabled"}>Next</button></span></div>`;
-}
+const br2Pager=(k,total,shown)=>pager(k,total,shown,{page:BR2.page[k],per:BR2.per[k]}); /* shared pagination in app.html */
 function br2Empty(icon,tone,title,body,btns){ return `<div class="br2empty"><span class="br2eic ${tone||""}">${icon}</span><h2>${title}</h2><p>${body}</p><div class="br2eb">${btns}</div></div>`; }
 function br2Page_(k,rows){ const per=BR2.per[k]; let pg=BR2.page[k]; if(pg*per>=rows.length) pg=BR2.page[k]=Math.max(0,Math.ceil(rows.length/per)-1); return rows.slice(pg*per,pg*per+per); }
 function br2Menu(kind,id,items,up){ const open=BR2.pop===`m-${kind}-${id}`;
@@ -410,7 +406,7 @@ M.addEventListener("click",e=>{ if(!M.classList.contains("br2dlg")) return;
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const h0=location.hash.slice(1); if(!BR2_HOST.some(f=>f(h0))&&(!BR2.cur||!/^(brands|brand-branches|brand-products)$/.test(br2Parse(h0)?.r||""))) return;
-  const t=e.target.closest("[data-br2-tab],[data-br2-chip],[data-br2-pop],[data-br2-flt],[data-br2-view],[data-br2-pg],[data-br2-clear],[data-br2-act],[data-br2-row],[data-br2-rmlogo],[data-br2-rmimg]");
+  const t=e.target.closest("[data-br2-tab],[data-br2-chip],[data-br2-pop],[data-br2-flt],[data-br2-view],[data-br2-clear],[data-br2-act],[data-br2-row],[data-br2-rmlogo],[data-br2-rmimg]");
   if(BR2.pop&&!e.target.closest(".br2pop")&&!(t&&t.dataset.br2Pop)){ BR2.pop=null; if(!t){ render(); return; } }
   if(!t) return; const d=t.dataset;
   if(d.br2Tab){ const [k,v]=d.br2Tab.split("|"); BR2.tab[k]=v; BR2.page[k]=0; render(); return; }
@@ -418,7 +414,6 @@ document.addEventListener("click",e=>{
   if(d.br2Pop){ e.stopPropagation(); BR2.pop=BR2.pop===d.br2Pop?null:d.br2Pop; render(); if(BR2.pop) $(".br2pop button,.br2pop input")?.focus(); return; }
   if(d.br2Flt){ const [k,v]=d.br2Flt.split("|"); BR2.flt[k]=v; BR2.pop=null; BR2.page[k]=0; render(); $(`[data-br2-pop="flt-${k}"]`)?.focus(); return; }
   if(d.br2View){ const [k,v]=d.br2View.split("|"); BR2.view[k]=v; render(); $(`[data-br2-view="${k}|${v}"]`)?.focus(); return; }
-  if(d.br2Pg){ const [k,s]=d.br2Pg.split("|"); BR2.page[k]=Math.max(0,BR2.page[k]+ +s); render(); return; }
   if(d.br2Clear){ const k=d.br2Clear; BR2.q[k]=""; BR2.chip[k]=null; BR2.flt[k]="Any"; BR2.fx[k]={}; BR2.tab[k]=(BR2.tabDef&&BR2.tabDef[k])||"All"; if(/-noresults$/.test(location.hash)) location.hash=location.hash.slice(1).replace(/-noresults$/,""); else render(); $(`#br2q-${k}`)?.focus(); return; }
   if(d.br2Rmlogo!==undefined){ BR2.form.v.logo=null; render(); return; }
   if(d.br2Rmimg!==undefined){ BR2.form.v.imgs.splice(+d.br2Rmimg,1); render(); return; }
@@ -440,7 +435,6 @@ document.addEventListener("input",e=>{ const t=e.target;
   if(t.dataset.br2In){ const k=t.dataset.br2In; f.v[k]=t.type==="checkbox"?t.checked:t.value; if(f.tried&&f.err[k]){ const e2=br2Validate(f); if(!e2[k]){ delete f.err[k]; render(true); } } if(t.tagName==="SELECT"||t.type==="radio"||t.type==="checkbox") render(true); return; }
 });
 document.addEventListener("change",e=>{ const t=e.target; if(!t.dataset) return;
-  if(t.dataset.br2Per){ const k=t.dataset.br2Per; BR2.per[k]=+t.value; BR2.page[k]=0; render(); return; }
   if(t.dataset.br2Col){ const [k,c]=t.dataset.br2Col.split("|"); const h=BR2.hide[k], i=h.indexOf(c); if(t.checked&&i>=0) h.splice(i,1); if(!t.checked&&i<0) h.push(c); render(); $(`[data-br2-col="${k}|${c}"]`)?.focus(); return; }
   if(t.dataset.br2Int){ const f=BR2.form, v=t.dataset.br2Int, a=f.v.interests, i=a.indexOf(v); if(t.checked&&i<0) a.push(v); if(!t.checked&&i>=0) a.splice(i,1); if(f.tried){ if(a.length) delete f.err.interests; else f.err.interests="Choose at least one interest"; } render(); $(`[data-br2-int="${CSS.escape(v)}"]`)?.focus(); return; }
   if(t.dataset.br2File){ const f=BR2.form, files=[...t.files]; if(!files.length) return;

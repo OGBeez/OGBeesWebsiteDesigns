@@ -97,8 +97,6 @@ a.cmp-nm:hover{text-decoration:underline}
 .cmp-rb:hover{background:var(--hover);color:var(--t1)}
 .cmp-rb:disabled{opacity:.45;cursor:not-allowed}
 .cmp-rb.lg{width:44px;height:44px;font-size:20px}
-.cmp-pg{display:flex;align-items:center;gap:8px;padding:14px 16px 16px 24px;color:var(--t3);font-size:14px;flex-wrap:wrap}
-.cmp-rpp{display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
 .cmp-selw{position:relative;display:inline-flex;align-items:center;width:100%}
 .cmp-selw.sm{width:auto}
 .cmp-selw>.ic{position:absolute;right:12px;pointer-events:none;color:var(--t3)}
@@ -408,10 +406,6 @@ li.err small{color:var(--red)}
 .cmp-tog b{font-size:14px;color:var(--t1)}
 .cmp-tog small{font-size:12px;color:var(--t2)}
 .cmp-tog input{position:absolute;opacity:0;width:44px;height:24px;right:16px;margin:0;cursor:pointer}
-.cmp-tog i{position:relative;width:44px;height:24px;border-radius:99px;background:var(--line-2);flex:none;transition:background .15s}
-.cmp-tog i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:var(--sh);transition:transform .15s}
-.cmp-tog input:checked+i{background:var(--brand)}
-.cmp-tog input:checked+i::after{transform:translateX(20px)}
 .cmp-tog input:focus-visible+i{outline:2px solid var(--brand-text);outline-offset:2px}
 .cmp-wbox{background:var(--head);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:10px}
 .cmp-wbox .cmp-fl{font-weight:500;margin:0}
@@ -513,7 +507,6 @@ dialog.m.cmp-ldlg .ylcf{padding-top:16px;border-top:1px solid var(--line)}
   .cmp-bulk{padding:12px 16px}
   .cmp-cards{grid-template-columns:1fr;padding:0 12px 8px}
   .cmp-chd{padding:0 12px 12px}
-  .cmp-pg{padding:12px 16px}
   .cmp-hd{padding:16px 16px 0}
   .cmp-hr{flex-wrap:wrap}
   .cmp-ha{width:100%;justify-content:flex-start}

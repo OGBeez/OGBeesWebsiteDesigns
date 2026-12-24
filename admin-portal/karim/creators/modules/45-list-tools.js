@@ -18,7 +18,7 @@ const lxAria=(k,c)=>{ const s=BR2.sort[k]; return c.s?` aria-sort="${s&&s.c===c.
 function lxSort(k,rows,cols){ const s=BR2.sort[k], c=s&&cols.find(x=>x.k===s.c); if(!c||!c.s) return rows;
   return rows.map((r,i)=>[c.s(r),i,r]).sort((a,b)=>{ const x=a[0], y=b[0]; if(x===y) return a[1]-b[1]; if(x==null||x==="") return 1; if(y==null||y==="") return -1; /* empty values stay last */
     return s.d*(typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"en",{numeric:true})); }).map(x=>x[2]); }
-const lxTg=(k,id,on,name)=>`<label class="br2tg lx-tg"><input type="checkbox" role="switch" data-lx-tg="${k}|${esc(id)}" aria-label="${esc(name)} is active"${on?" checked":""}><span class="br2sw"></span><span class="lx-tl">${on?"Active":"Inactive"}</span></label>`;
+const lxTg=(k,id,on,name)=>`<label class="br2tg lx-tg"><input type="checkbox" role="switch" data-lx-tg="${k}|${esc(id)}" aria-label="${esc(name)} is active"${on?" checked":""}><span class="br2sw" aria-hidden="true"></span></label>`;
 /* quick: [icon, tooltip, action, "d" for red, reason when it can't be used] */
 const lxActs=(k,id,quick,menu,i,n)=>qActs(quick.map(([ic,l,a,c,why])=>qBtn(ic,esc(l),`data-br2-act="${a}"`,{d:c==="d",why:why?esc(why):"",cls:"lx-q"})),menu?admMenu(k,id,menu,i,n):"");
 const lxShare=(n,max)=>`<span class="prog lx-sh"><span class="b"><i style="width:${max?Math.round(n/max*100):0}%"></i></span></span>`;

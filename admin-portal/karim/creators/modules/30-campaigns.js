@@ -83,7 +83,7 @@ const cmpCount=k=>CMP_BASE[k]-CMP_INIT[k]+OB_CAMPAIGNS.filter(c=>!c.deleted&&(k=
 /* ---- state ---- */
 const CMP={tab:"All",q:"",qf:{noupd:false,late:false,mine:false},view:"table",sort:{k:"created",dir:1},sel:new Set(),selAll:false,pop:null,
   f:{st:[],ty:[],br:[],am:"Any",from:"",to:"",del:"without"},fd:null,sheet:false,cols:{type:1,status:1,am:1,concepts:1,videos:1,timing:1},
-  forceEmpty:false,forceEmptyTab:false,apps:{},appF:"",bsheet:null,cPaused:new Set(),lastHash:null,dlgHash:null,dlgBack:null,actF:"all",det:{},edit:null,per:"10",brOpen:false};
+  forceEmpty:false,forceEmptyTab:false,apps:{},appF:"",bsheet:null,cPaused:new Set(),lastHash:null,dlgHash:null,dlgBack:null,actF:"all",det:{},edit:null,brOpen:false};
 const CMP_AMS=["Mariam Fouad","Omar Nabil","Salma Adel","Youssef Ali","Nada Samy","Gamal Admin"];
 const CMP_TABS=["overview","concepts","applications","pricing","requirements","translations","activity"];
 const cmpById=id=>OB_CAMPAIGNS.find(c=>c.id===id&&!c.deleted);
@@ -244,7 +244,7 @@ function vCmpList(){
   cmpSyncConcepts();
   const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
-  const rows=cmpRows(), tabs=["All","Draft","Published","Completed","Canceled"];
+  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,cmpFiltersOn()])), tabs=["All","Draft","Published","Completed","Canceled"];
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
   const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
   const tabsH=`<div class="cmp-tabs" role="tablist" aria-label="Campaign status">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${CMP.tab===t}" data-cmp="tab" data-v="${t}">${t}<span class="cmp-n">${fmt(cnt(t))}</span></button>`).join("")}</div>`;
@@ -263,8 +263,8 @@ function vCmpList(){
     else { const ql=CMP.q?`“${esc(CMP.q)}”`:"these filters"; const extra=CMP.qf.mine?` with the “My campaigns” filter on`:nOn?" with these filters on":"";
       body=`<div class="cmp-empty"><span class="cmp-eic a">${I("cmp-hex")}</span><h2>No campaigns match ${ql}</h2><p>Nothing in ${CMP.tab==="All"?"All":CMP.tab} campaigns matches this ${CMP.q?"search":"view"}${extra}. Check the spelling, search by campaign ID, or clear the filters.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="clear-filters">Clear Filters</button>${CMP.q?`<button type="button" class="btn sec" data-cmp="clear-search">Clear Search</button>`:""}</div></div>`; }
   } else body=CMP.view==="cards"?cmpCards(rows):cmpTable(rows);
-  const total=(CMP.q||nOn||CMP.qf.noupd||CMP.qf.late||CMP.qf.mine)?rows.length:cnt(CMP.tab);
-  const foot=rows.length?`<div class="cmp-pg"><span>Showing 1–${rows.length} of ${fmt(total)}</span><label class="cmp-rpp">Rows per page<span class="cmp-selw sm"><select class="cmp-sel sm" data-cmpin="per">${["10","25","50"].map(v=>`<option${CMP.per===v?" selected":""}>${v}</option>`).join("")}</select>${I("chevron-down")}</span></label><span class="cmp-bsp"></span><button type="button" class="btn sec" disabled>Previous</button><button type="button" class="btn sec" data-cmp="next"${total>rows.length?"":" disabled"}>Next</button></div>`:"";
+  const total=(CMP.q||nOn||CMP.qf.noupd||CMP.qf.late||CMP.qf.mine)?rowsAll.length:cnt(CMP.tab);
+  const foot=rows.length?pager("campaigns",total,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
   return `${head}<section class="cmp-box">${tabsH}${CMP.sel.size&&rows.length?cmpBulk(rows):tools}${body}${foot}</section>
@@ -774,7 +774,6 @@ document.addEventListener("click",e=>{
   else if(a==="clear-search"){ CMP.q=""; render(); $("#cmp-q")?.focus(); }
   else if(a==="view-all"){ CMP.tab="All"; CMP.forceEmptyTab=false; history.replaceState(null,"","#campaigns"); CMP.lastHash="campaigns"; render(); }
   else if(a==="how") toast("A campaign holds a brand’s concepts, budget and creators. It goes live once a concept is published.");
-  else if(a==="next") toast("Page 2 isn’t in the sample data");
   else if(a==="new"){ if(CMPW.created) CMPW=CMP_W0(); }
   else if(a==="publish"){ const c=cmpById(d.id); const p=cmpParse(); if(p&&p.as){ toast("This is a status sample — open the real draft to publish"); return; } cmpPublish(c); }
   else if(a==="actf"){ CMP.actF=d.v; render(); }
@@ -850,7 +849,6 @@ document.addEventListener("change",e=>{
   else if(k==="fam"){ CMP.fd.am=t.value; render(); }
   else if(k==="ffrom"){ CMP.fd.from=t.value; render(); } else if(k==="fto"){ CMP.fd.to=t.value; render(); }
   else if(k==="col"){ CMP.cols[t.value]=t.checked?1:0; render(); }
-  else if(k==="per"){ CMP.per=t.value; render(); }
   else if(k==="w-code"||k==="w-ins"){ CMPW[k.slice(2)]=t.checked; render(); }
   else if(k==="e-status"){ CMP.edit.status=t.value; render(); }
   else if(k==="bs-int"){ const L=CMP.bsheet.ints, i=L.indexOf(t.value); if(i<0) L.push(t.value); else L.splice(i,1); render(); }

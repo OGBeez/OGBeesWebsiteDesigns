@@ -72,12 +72,8 @@
 .cnc-av{flex:none;width:36px;height:36px;border-radius:999px;object-fit:cover;background:var(--head)}
 .cnc-av.ini{display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--t-strong);border:1px solid var(--line)}
 .cnc-t td.cnc-gr{color:var(--green-text)}
-.cnc-pg{display:flex;align-items:center;gap:8px;padding:16px 16px 16px 24px;font-size:14px;color:var(--t2);flex-wrap:wrap}
-.cnc-rpp{display:inline-flex;align-items:center;gap:8px;color:var(--t1)}
 .cnc-sel{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);font:inherit;font-weight:600;color:var(--t1);cursor:pointer}
 .cnc-sel .ic{width:14px;height:14px}
-.cnc-pg .btn{height:40px;font-weight:600}
-.cnc-pg .btn[disabled]{opacity:1;cursor:default}
 /* grid cards */
 .cnc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:0 16px 8px}
 .cnc-gc{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
@@ -284,10 +280,6 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 .cnc-prod>b{flex:1;font-size:14px;font-weight:600;color:var(--t1)}
 .cnc-pimg{width:36px;height:36px;border-radius:8px;background:var(--line);flex:none}
 .cnc-mode{border:0;background:none;font:inherit;font-size:12px;color:var(--t2);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.cnc-sw{flex:none;width:44px;height:24px;border-radius:999px;border:0;background:var(--line-2);position:relative;cursor:pointer;padding:0}
-.cnc-sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:999px;background:var(--surface);box-shadow:var(--sh);transition:left .15s}
-.cnc-sw[aria-checked=true]{background:var(--brand)}
-.cnc-sw[aria-checked=true]::after{left:22px}
 .cnc-add{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--t1);cursor:pointer;padding:4px 0}
 .cnc-add .ic{width:16px;height:16px;color:var(--brand-text)}
 .cnc-add span{text-decoration:underline;text-underline-offset:3px}
@@ -355,7 +347,6 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
   .cnc-tabs{padding:0 16px;gap:18px}.cnc-tabs.cnc-pgt{padding:0}
   .cnc-t td.cb,.cnc-t th.cb{padding-left:12px}.cnc-t th.cnc-acx,.cnc-t td.cnc-acx{padding-right:12px}.cnc-t td,.cnc-t th{padding-left:8px;padding-right:8px}
   .cnc-ct .cnc-logo{display:none}.cnc-who .cnc-av{width:32px;height:32px}
-  .cnc-pg{padding:12px}.cnc-pg .cnc-rpp{display:none}
   .cnc-hd,.cnc-sec{padding:18px}.cnc-hdr>.cnc-logo{width:44px;height:44px}.cnc-hda{width:100%}.cnc-hda .btn{flex:1}
   .cnc-kv>div,.cnc-2 .cnc-kv>div,.cnc-kv.sm>div{grid-template-columns:minmax(0,1fr);gap:2px}
   .cnc-big b{font-size:28px}
@@ -453,7 +444,6 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 .cnc-qempty p{margin:0;max-width:440px;font-size:14px;line-height:20px;color:var(--t2)}
 .cnc-eic.sm{width:48px;height:48px;background:var(--surface);color:var(--brand-text)}
 /* list: Active switch + round more button */
-.cnc-asw:disabled{opacity:.35;cursor:not-allowed}
 .cnc-dots.dots{width:36px;height:36px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface)}
 .cnc-dots.dots:hover{background:var(--hover)}
 /* dialogs: centered, X, two equal buttons */
@@ -470,7 +460,6 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 .btn.cnc-dan{background:var(--red-btn);border-color:var(--red-btn);color:var(--on-red)}
 .btn.cnc-dan:hover{background:var(--red)}
 .cnc-swi{pointer-events:none}
-.cnc-swi[data-on=false]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 @media (max-width:1100px){.cnc-wgrid{grid-template-columns:200px minmax(0,1fr)}}
 @media (max-width:900px){.cnc-wgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.cnc-wmain{padding:22px 18px}.cnc-orow{grid-template-columns:minmax(0,1fr) 28px}.cnc-orow .cnc-on{display:none}.cnc-orow .cnc-qin[dir=rtl]{grid-column:1}.cnc-orow .cnc-del{grid-row:1/3;grid-column:2}.cnc-wpw.up .cnc-wpop{width:100%}.cnc-wpop-qt{width:min(290px,calc(100vw - 80px))}.cnc-dbtn{grid-template-columns:1fr}}

@@ -136,7 +136,6 @@ function cncTabs(list,cur,attr,label){ return `<div class="cnc-tabs" role="tabli
 function cncPhead(title,desc,btn){ return `<div class="cnc-ph"><div><h1>${title}</h1><p>${desc}</p></div>${btn||""}</div>`; }
 function cncEmpty(ic,title,txt,btns){ return `<div class="cnc-empty"><span class="cnc-eic">${I(ic)}</span><h2>${title}</h2><p>${txt}</p>${btns?`<div class="cnc-ebtn">${btns}</div>`:""}</div>`; }
 function cncViewSw(v){ return `<div class="cnc-vsw" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="${v==="grid"}" data-cnc-view="grid" aria-label="Cards">${I("grid")}</button><button type="button" role="radio" aria-checked="${v==="table"}" data-cnc-view="table" aria-label="Table">${I("list")}</button></div>`; }
-function cncPager(n,total){ return `<div class="cnc-pg"><span>Showing 1–${n} of ${fmt(total)}</span><span class="cnc-rpp">Rows per page <button type="button" class="cnc-sel" data-toast="Rows per page: 10, 25 or 50">10${I("chevron-down")}</button></span><span class="cnc-sp"></span><button type="button" class="btn sec" disabled>Previous</button><button type="button" class="btn sec" data-toast="Next page loads from the server">Next</button></div>`; }
 function cncOpenCampGroup(){ const g=document.querySelector('#rail .ngp[data-ng="campaigns"]'); if(g&&!g.classList.contains("open")){ g.classList.add("open"); const h=g.querySelector(".ngh"); h&&h.setAttribute("aria-expanded","true"); } }
 
 /* ======================= 22.1 · Concepts list ======================= */
@@ -171,7 +170,7 @@ function vCncList(){
   const tabs=["All","Draft","Published","Active"].map(k=>[k,k,empty?0:cncCount(k)]);
   const head=cncPhead("Concepts","What creators make for each campaign — and who applied.",`<a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-tab","Concept status")}${cncEmpty("grid","No concepts yet","Concepts live inside a campaign. Open a campaign and add a concept, or start one here and pick its campaign on the first step.",`<a class="btn sec" href="#campaigns">Go To Campaigns</a><a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`)}</section>`;
-  const rows=cncRows(), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
+  const rows=pgSlice("concepts",cncRows(),JSON.stringify([CNC.tab,CNC.q,[...CNC.chips]])), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
   const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}">${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
   const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
   const allOn=rows.length&&rows.every(c=>CNC.sel.has(c.id));
@@ -185,7 +184,7 @@ function vCncList(){
    ${chip("needs","Needs creators",12)}${chip("apps","Has applications to review",9)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
    <button type="button" class="btn sec cnc-tbb" data-toast="Filters: type, tiers, campaign and brand">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw(CNC.view)}</div>
    ${n?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${n} selected</b><button type="button" class="btn sec sm" data-cnc-bulk="publish">Publish drafts</button><button type="button" class="btn sec sm" data-cnc-bulk="clear">Clear</button></div>`:""}
-   ${rows.length?(CNC.view==="grid"?grid:table)+cncPager(rows.length,cncCount(CNC.tab)):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
+   ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",CNC.q||CNC.chips.size?PGS.concepts.len:cncCount(CNC.tab),rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
   </section><p class="note">Sample data: ${OB_CONCEPTS.length} sample concepts stand in for page 1 of ${fmt(cncCount("All"))}.</p>${pop?cncConceptMenu(pop):""}`;
 }
 
@@ -230,12 +229,12 @@ function vCncReq(){
   const tb=`<div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncRQ" value="${esc(CNC.rq)}" placeholder="Creator, concept or ID" aria-label="Search applications"></label>${chip("ns","Not shared yet",41)}${chip("hw","High warnings",7)}${chip("mine","My campaigns")}<span class="cnc-sp"></span><button type="button" class="btn sec cnc-tbb" data-toast="Filters: concept, campaign, tier and status">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw("table")}</div>`;
   const qc=CNC.rqc&&cncOf(CNC.rqc);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-rtab","Application status")}${tb}${cncEmpty("clock","No applications yet","When creators apply to a published concept, they show up here for you to accept, reject or keep as backup. Share a concept’s apply link to get things moving.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/glow-serum">Copy Apply Link</button><button type="button" class="btn sec" data-cnc-attach-any>Attach Creator</button>`)}</section>${cncSheet()}`;
-  const rows=cncRRows(), allOn=rows.length&&rows.every(r=>CNC.rsel.has(r.id)), sel=[...CNC.rsel].map(cncReqOf).filter(Boolean), dec=sel.filter(cncCanDecide);
+  const rows=pgSlice("requests",cncRRows(),JSON.stringify([CNC.rtab,CNC.rq,[...CNC.rchips],CNC.rqc])), allOn=rows.length&&rows.every(r=>CNC.rsel.has(r.id)), sel=[...CNC.rsel].map(cncReqOf).filter(Boolean), dec=sel.filter(cncCanDecide);
   const pop=CNC.pop&&CNC.pop.startsWith("r:")?cncReqOf(CNC.pop.slice(2)):null;
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.rtab,"data-cnc-rtab","Application status")}${tb}
    ${qc?`<div class="cnc-bulk"><span>Showing applications for <b>${esc(qc.en)}</b></span><button type="button" class="btn sec sm" data-cnc-qc-clear>Show all</button></div>`:""}
    ${sel.length?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b><button type="button" class="btn pri sm" data-cnc-dlg="accept"${dec.length?"":" disabled"}>${I("circle-check")}Accept ${dec.length}</button><button type="button" class="btn sec sm" data-cnc-bulkbk${dec.length?"":" disabled"}>Keep as backup</button><button type="button" class="btn sec sm" data-cnc-rclear>Clear</button></div>`:""}
-   ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${cncPager(rows.length,cncRCount(CNC.rtab))}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
+   ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",CNC.rq||CNC.rchips.size||CNC.rqc?PGS.requests.len:cncRCount(CNC.rtab),rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
   </section><p class="note">Sample data: ${OB_REQUESTS.length} sample applications stand in for page 1 of ${fmt(cncRCount("All"))}. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
 }
 

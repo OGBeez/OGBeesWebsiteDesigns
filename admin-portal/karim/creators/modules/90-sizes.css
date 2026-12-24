@@ -1,7 +1,7 @@
 /* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
    Page title 28/36 · item title 24/32 · section title 18/26 · text 14/20 · small text 12/18
    Buttons, filters, search and view switch 40 · small buttons, chips and pills tabs 34 · form fields 48
-   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 36x20 */
+   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 56x26 */
 :root{--sz-ctl:40px;--sz-sm:34px;--sz-field:48px;--sz-th:44px;--sz-row:72px;--sz-ic:18px}
 
 /* page headers */
@@ -50,11 +50,18 @@
 #view .cmp-who,#view .cnc-ct,#view .br2who,#view .ctab .who{gap:12px}
 #view td .ck,#view th .ck{width:20px;height:20px;border-radius:6px}
 #view .cmp-pill,#view .ylpill.sm{height:22px;padding:0 8px;gap:5px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600}
-#view .cnc-asw{width:36px;height:20px}#view .cnc-asw::after{width:16px;height:16px}#view .cnc-asw[aria-checked=true]::after{left:18px}
 
 /* pager */
-#view .cmp-pg,#view .cnc-pg,#view .br2pg{min-height:72px;padding:16px 16px 16px 24px;font-size:14px;line-height:20px;color:var(--t3)}
-#view .cmp-pg select,#view .br2pg select,#view .cnc-rpp .cnc-sel{height:var(--sz-sm);border-radius:10px;font-size:14px;font-weight:500}
+.pgr{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;min-height:72px;box-sizing:border-box;padding:16px 16px 16px 24px;font-size:14px;line-height:20px;color:var(--t3)}
+.pgr-p{display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+#view .pgr select{height:var(--sz-sm);border-radius:10px;font-size:14px;line-height:20px;font-weight:500}
+.pgr-b{display:flex;align-items:center;gap:4px;margin-left:auto}
+.pgr-b button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:var(--sz-sm);height:var(--sz-sm);padding:0 6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2);text-align:center;cursor:pointer}
+.pgr-b button:hover{background:var(--hover)}.pgr-b button.on{background:var(--pri-bg);color:var(--pri-fg);font-weight:600}
+.pgr-b button:disabled{color:var(--t4);opacity:.6;background:none;cursor:not-allowed}.pgr-b button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+.pgr-b .ic{width:16px;height:16px}.pgr-b .prev .ic{transform:scaleX(-1)}.pgr-g{min-width:20px;text-align:center}
+.cgrid~.pgr{margin-top:16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh)}
+@media (max-width:640px){.pgr{padding:12px 16px;justify-content:space-between}.pgr-b{width:100%;margin:0;justify-content:center}}
 
 /* form fields */
 #view .cmp-in.lg,#view input.cnc-in,#view .br2f>input{height:var(--sz-field);padding:0 16px;border-radius:999px;font-size:16px;line-height:20px;font-weight:400}
@@ -132,3 +139,19 @@ button.cnc-nm,button.cmp-nm{appearance:none;background:none;border:0;padding:0;m
 tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
 /* sheet titles take focus for screen readers, no box needed */
 #view #cncShT:is(:focus,:focus-visible),#view #admShT:is(:focus,:focus-visible){outline:none}
+
+/* one ON / OFF switch everywhere: settings lists, concepts, forms, account */
+:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i){--sw-t:"OFF";--sw-l:auto;--sw-r:8px;--sw-x:3px;--sw-bg:transparent;--sw-bd:var(--t3);--sw-k:var(--t3);--sw-c:var(--t2);flex:none;display:block;box-sizing:border-box;position:relative;width:56px;height:26px;padding:0;border:0;border-radius:999px;background:var(--sw-bg);box-shadow:inset 0 0 0 1.5px var(--sw-bd);cursor:pointer;transition:background .15s,box-shadow .15s}
+:is(.xsw[aria-checked=true],.cnc-sw[aria-checked=true],input:checked+.br2sw,.cmp-tog input:checked+i,.cnc-swi[data-on=true]){--sw-t:"ON";--sw-l:10px;--sw-r:auto;--sw-x:33px;--sw-bg:var(--brand);--sw-bd:var(--brand);--sw-k:var(--on-brand);--sw-c:var(--on-brand)}
+:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i)::before{content:var(--sw-t);position:absolute;top:0;left:var(--sw-l);right:var(--sw-r);font-family:inherit;font-size:11px;line-height:26px;font-weight:600;font-style:normal;letter-spacing:.3px;color:var(--sw-c)}
+:is(.br2sw,.cnc-sw,.cmp-tog i)::after,.xsw i{content:"";position:absolute;top:3px;left:var(--sw-x);width:20px;height:20px;border-radius:50%;background:var(--sw-k);transition:left .15s}
+.cnc-sw:disabled,input:disabled+.br2sw,input:disabled+i{opacity:.45;cursor:not-allowed}
+.xsw:focus-visible,.cnc-sw:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+.br2tg input,.cmp-tog input{width:56px;height:26px;cursor:pointer}
+.cnc-sw.cnc-swi{width:34px;height:20px;--sw-x:3px}.cnc-sw.cnc-swi::before{content:none}.cnc-sw.cnc-swi::after{width:14px;height:14px}.cnc-sw.cnc-swi[data-on=true]{--sw-x:17px}
+
+/* page headers stack on narrow windows: title and button start at the same left edge */
+@media (max-width:640px){#view .br2h{align-items:stretch}#view .br2h>.btn,#view .br2h .br2nb{align-self:flex-start}}
+/* Creators on wide screens: columns share the width, status always fits */
+#view .ctab th:nth-child(9){width:126px}
+@media (min-width:1500px){#view .ctab th:nth-child(3){width:10.5%}#view .ctab th:nth-child(4){width:7.5%}#view .ctab th:nth-child(5){width:9.5%}#view .ctab th:nth-child(6){width:7.5%}#view .ctab th:nth-child(7),#view .ctab th:nth-child(8){width:8.5%}#view .ctab th:nth-child(9){width:10.5%}}
