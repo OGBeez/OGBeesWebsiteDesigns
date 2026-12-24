@@ -1,0 +1,201 @@
+/* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
+   Page title 28/36 · item title 24/32 · section title 18/26 · text 14/20 · small text 12/18
+   Buttons, filters, search and view switch 40 · small buttons, chips and pills tabs 34 · form fields 48
+   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 42x24 */
+:root{--sz-ctl:40px;--sz-sm:34px;--sz-field:48px;--sz-th:44px;--sz-row:72px;--sz-ic:18px}
+
+/* page headers */
+#view h1{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}
+#view .s9h,#view .br2h,#view .cnc-ph,#view .ph,#view .sph,#view .xph{align-items:center;gap:16px;min-height:60px}
+#view .s9h p,#view .br2h p,#view .cnc-ph p,#view .xph p,#view h1.greet small,#view .sph h1 small{margin:4px 0 0;font-size:14px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--t2)}
+#view h1.greet small,#view .sph h1 small{display:block}
+/* item pages: creator, campaign, concept, brand */
+#view .pfid h1,#view .cmp-ht h1,#view .cnc-hdt h1,#view .br2pn h1,#view .y404 h1{font-size:24px;line-height:32px;font-weight:600}
+#view .panel-h h2,#view .br2card h2,#view .cmp-ph h2,#view .cnc-card h2,#view .cmp-box h2,#view .adm-sht h2{font-weight:600}
+
+/* buttons */
+#view .btn:not(.sm):not(.mpop *):not(.dpop2 *),#view .sb:not(.sm),dialog .btn:not(.sm){height:var(--sz-ctl);padding:0 18px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600}
+#view .btn.sm,#view .sb.sm,#view .sph .sb.sm{height:var(--sz-sm);padding:0 14px;gap:6px;border-radius:999px;font-size:13px;line-height:20px;font-weight:600}
+#view .btn>.ic,#view .sb>.ic{width:var(--sz-ic);height:var(--sz-ic);flex:none}
+#view .btn.sm>.ic,#view .sb.sm>.ic{width:16px;height:16px}
+#view .pfact .sq,#view .cmp-rb,#view .cnc-more-b,#view .br2pha .br2dots{width:var(--sz-ctl);height:var(--sz-ctl)}
+
+/* list toolbars: filters, columns, search, quick filters, view switch */
+#view .cmp-tools,#view .cnc-tb,#view .br2tb{min-height:72px;padding:16px;gap:8px}
+#view .btn.fb,#view .btn.cmp-tb,#view .btn.cnc-tbb,#view .br2tbtn,#view .fl2 .dd>button,#view .ph .dd>button,#view .stb .dd>button{height:var(--sz-ctl);padding:0 16px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;color:var(--t2)}
+#view .btn.fb .ic,#view .cmp-tb .ic,#view .cnc-tbb .ic,#view .br2tbtn .ic{width:var(--sz-ic);height:var(--sz-ic)}
+#view .cmp-search,#view .cnc-srch,#view .br2srch,#view .search.sm,#view .ssr{height:var(--sz-ctl);padding:0 14px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:400}
+#view .cmp-search input,#view .cnc-srch input,#view .br2srch input,#view .search.sm input,#view .ssr input{font-size:14px;line-height:20px;font-weight:400}
+#view .cmp-search .ic,#view .cnc-srch .ic,#view .br2srch .ic,#view .search.sm .ic,#view .ssr .ic{width:var(--sz-ic);height:var(--sz-ic);flex:none}
+#view .cmp-qf,#view .cnc-chip,#view .br2tb .br2chip{height:var(--sz-sm);padding:0 12px;gap:6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;color:var(--t2)}
+#view .vt2,#view .cmp-vs,#view .cnc-vsw{height:var(--sz-ctl);padding:3px;gap:0;border-radius:999px;flex:none}
+#view .vt2 button,#view .cmp-vs button,#view .cnc-vsw button{width:42px;height:32px;border-radius:999px;padding:0}
+#view .vt2 .ic,#view .cmp-vs .ic,#view .cnc-vsw .ic{width:var(--sz-ic);height:var(--sz-ic)}
+
+/* tabs: underlined on lists and item pages, pills on top of a page */
+#view .cmp-tabs,#view .cnc-tabs,#view .br2tabs,#view .cmp-ptabs,#view .br2ptabs{gap:24px}
+#view :is(.cmp-tabs,.cnc-tabs,.br2tabs)>button,#view :is(.cmp-ptabs,.br2ptabs)>a,#view .ptabs>button{height:48px;font-size:14px;line-height:20px;font-weight:500}
+#view :is(.cmp-tabs,.cnc-tabs,.br2tabs,.cmp-ptabs,.br2ptabs,.ptabs)>:is([aria-selected=true],[aria-current=page],.on){font-weight:600}
+#view .cmp-n,#view .cnc-n,#view .br2n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border:0;border-radius:999px;background:var(--hover);font-size:12px;line-height:18px;font-weight:600;color:var(--t2)}
+#view .seg>button,#view .sseg>button,#view .xpill>button{height:var(--sz-sm);padding:0 12px;font-size:13px;line-height:20px;font-weight:600}
+
+/* cards and tables */
+#view .cmp-box,#view .cnc-card,#view .br2card,#view .tcard{border-radius:20px}
+#view .cmp-tab th,#view .cnc-t th,#view .br2t th,#view .ctab th{height:var(--sz-th);padding-top:0;padding-bottom:0;font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+#view .cmp-tab th button{font-size:12px;line-height:18px;font-weight:600;color:inherit}
+#view .cmp-tab td,#view .cnc-t td,#view .br2t td,#view .ctab td{height:var(--sz-row);padding-top:10px;padding-bottom:10px;font-size:14px;line-height:20px}
+#view .cmp-tab td .cmp-nm,#view .cnc-ct b,#view .br2nm,#view .br2b,#view .ctab .nm b,#view .cnc-t td .cnc-nm,#view .db2-cmp b{font-size:14px;line-height:20px;font-weight:600}
+#view .cmp-tab td small,#view .cnc-t td small,#view .br2t td small,#view .ctab td .nm small{font-size:12px;line-height:18px}
+#view .cmp-tab td .cmp-logo,#view .cnc-t td .cnc-logo,#view .br2t td .br2logo:not(.sm),#view .cnc-t td .av{width:36px;height:36px}
+#view .cmp-who,#view .cnc-ct,#view .br2who,#view .ctab .who{gap:12px}
+#view td .ck,#view th .ck{width:20px;height:20px;border-radius:6px}
+#view .cmp-pill,#view .ylpill.sm{height:22px;padding:0 8px;gap:5px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600}
+
+/* pager */
+.pgr{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;min-height:72px;box-sizing:border-box;padding:16px 16px 16px 24px;font-size:14px;line-height:20px;color:var(--t3)}
+.pgr-p{display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+#view .pgr select{height:var(--sz-sm);border-radius:10px;font-size:14px;line-height:20px;font-weight:500}
+.pgr-b{display:flex;align-items:center;gap:4px;margin-left:auto}
+.pgr-b button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:var(--sz-sm);height:var(--sz-sm);padding:0 6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2);text-align:center;cursor:pointer}
+.pgr-b button:hover{background:var(--hover)}.pgr-b button.on{background:var(--pri-bg);color:var(--pri-fg);font-weight:600}
+.pgr-b button:disabled{color:var(--t4);opacity:.6;background:none;cursor:not-allowed}.pgr-b button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+.pgr-b .ic{width:16px;height:16px}.pgr-b .prev .ic{transform:scaleX(-1)}.pgr-g{min-width:20px;text-align:center}
+.cgrid~.pgr{margin-top:16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh)}
+@media (max-width:640px){.pgr{padding:12px 16px;justify-content:space-between}.pgr-b{width:100%;margin:0;justify-content:center}}
+
+/* form fields */
+#view .cmp-in.lg,#view input.cnc-in,#view .br2f>input{height:var(--sz-field);padding:0 16px;border-radius:999px;font-size:16px;line-height:20px;font-weight:400}
+
+@media (max-width:560px){#view h1{font-size:24px;line-height:32px}#view .pfid h1,#view .cmp-ht h1,#view .cnc-hdt h1,#view .br2pn h1,#view .y404 h1{font-size:20px;line-height:28px}}
+
+/* Creators table with Suspensions and Earnings */
+#view .ctab th:nth-child(3){width:118px}#view .ctab th:nth-child(4){width:76px}#view .ctab th:nth-child(5){width:106px}#view .ctab th:nth-child(6){width:78px}#view .ctab th:nth-child(7){width:96px}#view .ctab th:nth-child(8){width:92px}#view .ctab th:nth-child(9){width:94px}#view .ctab th:nth-child(10){width:138px}
+#view .ctab th:not(:first-child):not(:nth-child(2)),#view .ctab td:not(:first-child):not(:nth-child(2)){padding-left:8px;padding-right:8px}#view .ctab th:last-child,#view .ctab td:last-child{padding-right:16px}
+#view .ctab th.c,#view .ctab td.c{text-align:center}
+@media (max-width:1366px){#view .ctab{min-width:950px}#view .ctab th:nth-child(n+4),#view .ctab td:nth-child(n+4){display:table-cell}#view .tcard .tw{overflow-x:auto}}
+@media (min-width:761px) and (max-width:1320px){#view .ctab th:last-child,#view .ctab td:last-child{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}#view .ctab td:last-child{background:var(--surface)}#view .ctab tr:hover td:last-child{background:var(--hover)}#view .ctab tr.sel td:last-child{background:var(--brand-soft)}}
+
+/* one row of filters on laptops and wider: the search box gives way first */
+#view .cmp-search,#view .cnc-srch,#view .br2srch{flex:0 1 230px;width:auto;min-width:150px}
+@media (min-width:1400px){#view .cmp-tools,#view .cnc-tb,#view .br2tb{flex-wrap:nowrap}#view :is(.cmp-tools,.cnc-tb,.br2tb)>:not(label){flex-shrink:0}}
+@media (max-width:1520px){#view .cmp-vd{max-width:84px}}
+@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:142px}}
+#view .ctab .prog .b{width:34px}
+#view .cmp-tr{margin-left:auto}
+#view .cmp-tabs button,#view .cmp-ptabs>a{box-sizing:border-box}
+#view :is(.cmp-tabs,.cnc-tabs,.br2tabs)>button[aria-selected=true]{color:var(--t1);border-bottom-color:var(--brand-text)}
+#view :is(.cmp-vs,.cnc-vsw,.vt2) button[aria-checked=true] .ic{color:var(--brand-text)}
+#view .ptab th{height:var(--sz-th);font-weight:600}#view .ptab td{height:var(--sz-row)}
+#view .s9h>div,#view .xph>div{gap:0}#view .s9h p{max-width:760px}
+
+/* ==== Same thing, same look, on every page ==== */
+/* type, role and log-name labels: always this grey label */
+.tytag,.cnc-tag,.cmp-chip,.br2tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--head);font-size:12px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--t-strong);white-space:nowrap;vertical-align:middle}
+/* in a table only the row's own name is bold; every other value is regular */
+#view :is(.cmp-tab,.cnc-t,.br2t,.ctab,.ptab,.db2-tbl) td{color:var(--t1)}
+#view .br2v{display:block;font-size:14px;line-height:20px;font-weight:400;color:var(--t1)}
+#view :is(.cmp-tab,.cnc-t,.br2t,.db2-tbl) td :is(.cmp-vd b,.cnc-att b,.cnc-num,.db2-pr b,.cnc-bar+b),#view .cmp-tab td .cmp-vd b,#view .cnc-t td .cnc-num{font-size:14px;line-height:20px;font-weight:400;color:var(--t1)}
+#view :is(.cmp-tab,.cnc-t,.br2t,.ctab,.ptab,.db2-tbl) td small{font-size:12px;line-height:18px;font-weight:400}
+#view .cnc-t td small:not(.cnc-wait):not(.w){color:var(--t3)}
+#view .ptab td{font-size:14px;line-height:20px}#view .ptab .rate{font-size:14px;font-weight:400}#view .ptab .nm b{font-size:14px;line-height:20px;font-weight:600}
+#view .ptab th.c,#view .ptab td.c{text-align:center}
+#view .db2-tbl th{height:var(--sz-th);padding-top:0;padding-bottom:0;color:var(--t3)}
+/* card titles, the line under them, and number cards */
+#view :is(.panel-h,.s9hd,.s9eh,.s9tch,.cwbh,.cnc-card,.cmp-box,.br2card,.adm-sht) h2,#view .xsec h2,#view .xcd h2{font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.1px}
+#view .xsec h2,#view section>div>h2,#view section>div>div>h2{font-size:18px;line-height:26px;font-weight:600}
+#view h2+p:not(.cmp-war):not(.cnc-war){font-size:12px;line-height:18px}
+#view .cmp-wsum h2,#view .cnc-wsum h2{font-weight:600}
+#view .skt>b,#view .pfk .pfs b,#view .pfs b{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px}#view .skt>b.lx-kt{font-size:20px!important}
+/* breadcrumbs */
+#view :is(.crumb,.cmp-crumb,.cnc-crumb,.br2crumb){display:flex;align-items:center;gap:8px;min-height:20px;margin:0;font-size:14px;line-height:20px;color:var(--t2)}
+#view :is(.crumb,.cmp-crumb,.cnc-crumb,.br2crumb) .ic{width:16px;height:16px;color:var(--t3);transform:none}
+#view .crumb button{padding:0;font-size:14px;line-height:20px;font-weight:400;color:var(--t2);border-radius:4px}#view .crumb button:hover{background:none;text-decoration:underline}
+#view :is(.crumb,.cmp-crumb,.cnc-crumb,.br2crumb) b{font-weight:600;color:var(--t1)}
+/* dashboard numbers */
+#view .kpi .kn b,#view .kpi b.kn,#view .db2-tv{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}
+#view .cnc-card b.cnc-am{font-weight:600}
+#view .s9t{max-width:none}
+#view .ptab th,#view .ptab td{padding-left:6px;padding-right:6px}#view .ptab th:first-child{padding-left:12px}
+#view .ptab th:nth-child(1){width:31%}#view .ptab th:nth-child(2),#view .ptab th:nth-child(3){width:11%}#view .ptab th:nth-child(4){width:13%}#view .ptab th:nth-child(5){width:9%}#view .ptab th:nth-child(6){width:10%}#view .ptab th:nth-child(7){width:15%}
+@media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:6px;padding-right:6px}#view .cmp-tab .cmp-am{gap:6px}#view .cmp-tab .cmp-vd{max-width:76px}}
+#view .xph:not(.row){align-items:flex-start;gap:0}
+@media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:5px;padding-right:5px}#view .cmp-tab th:first-child,#view .cmp-tab td:first-child{padding-left:16px}#view .cmp-tab th:last-child,#view .cmp-tab td:last-child{padding-right:12px}#view .cmp-tab .cmp-who{gap:10px}#view .cmp-tab .cmp-vd{max-width:72px}}
+/* row actions: View, Edit and the menu. Delete lives at the bottom of the menu. */
+@media (min-width:1401px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:152px}}
+#view .br2menu{min-width:200px}#view .br2menu .br2danger:last-child{position:relative;margin-top:9px}#view .br2menu .br2danger:last-child::before{content:"";position:absolute;left:0;right:0;top:-5px;height:1px;background:var(--line)}
+#view .cmp-tab th{border-top:0}#view .cmp-am{vertical-align:middle}
+#view :is(.cmp-tabs,.br2tabs)>button{margin-bottom:-1px}
+@media (min-width:1321px) and (max-width:1365px){#view .cnc-tc th,#view .cnc-tc td{padding-left:6px;padding-right:6px}#view .cnc-tc .cnc-att{max-width:104px}}
+@media (min-width:1460px) and (max-width:1520px){#view .cnc-tc .h0{display:table-cell}}
+/* delete button in panels: red, same as in the confirm windows */
+#view .btn.adm-red{background:var(--red-btn);border-color:var(--red-btn);color:var(--on-red)}#view .btn.adm-red:hover{filter:brightness(.94)}
+/* sort arrow: shown on the sorted column, and on hover or keyboard focus */
+#view .lx-so:not(.on) .ic,#view .cmp-tab th:not([aria-sort]) .cmp-sh .ic{opacity:0;transition:opacity .15s}
+#view .lx-so:is(:hover,:focus-visible) .ic,#view .cmp-tab th .cmp-sh:is(:hover,:focus-visible) .ic{opacity:1}
+/* accept and reject in rows: soft round buttons (Figma 23.1) */
+.rqa .dots.rnd{width:32px;height:32px;border-radius:50%;margin-right:6px}.rqa .dots.rnd.ok{background:var(--green-soft)}.rqa .dots.rnd.d{background:var(--red-soft)}
+.rqa .dots.rnd.ok:hover{box-shadow:inset 0 0 0 1px var(--green-text)}.rqa .dots.rnd.d:hover{box-shadow:inset 0 0 0 1px var(--red)}
+button.cnc-nm,button.cmp-nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start;cursor:pointer;color:var(--t1)}button.cmp-nm:hover{text-decoration:underline;text-underline-offset:3px}
+tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
+/* sheet titles take focus for screen readers, no box needed */
+#view #cncShT:is(:focus,:focus-visible),#view #admShT:is(:focus,:focus-visible){outline:none}
+
+/* one switch everywhere: settings lists, concepts, forms, account. On is filled, off is an outline */
+:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i){--sw-x:3px;--sw-bg:transparent;--sw-bd:var(--t3);--sw-k:var(--t3);flex:none;display:block;box-sizing:border-box;position:relative;width:42px;height:24px;padding:0;border:0;border-radius:999px;background:var(--sw-bg);box-shadow:inset 0 0 0 1.5px var(--sw-bd);cursor:pointer;transition:background .15s,box-shadow .15s}
+:is(.xsw[aria-checked=true],.cnc-sw[aria-checked=true],input:checked+.br2sw,.cmp-tog input:checked+i,.cnc-swi[data-on=true]){--sw-x:21px;--sw-bg:var(--green);--sw-bd:var(--green);--sw-k:var(--on-brand)}
+:is(.br2sw,.cnc-sw,.cmp-tog i)::after,.xsw i{content:"";position:absolute;top:3px;left:var(--sw-x);width:18px;height:18px;border-radius:50%;background:var(--sw-k);transition:left .15s}
+.cnc-sw:disabled,input:disabled+.br2sw,input:disabled+i{opacity:.45;cursor:not-allowed}
+.xsw:focus-visible,.cnc-sw:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+.br2tg input,.cmp-tog input{width:42px;height:24px;cursor:pointer}
+.cnc-sw.cnc-swi{width:34px;height:20px;--sw-x:3px}.cnc-sw.cnc-swi::after{width:14px;height:14px}.cnc-sw.cnc-swi[data-on=true]{--sw-x:17px}
+
+/* page headers stack on narrow windows: title and button start at the same left edge */
+@media (max-width:640px){#view .br2h{align-items:stretch}#view .br2h>.btn,#view .br2h .br2nb{align-self:flex-start}}
+/* Creators on wide screens: columns share the width, status always fits */
+#view .ctab th:nth-child(9){width:126px}
+@media (min-width:1500px){#view .ctab th:nth-child(3){width:10.5%}#view .ctab th:nth-child(4){width:7.5%}#view .ctab th:nth-child(5){width:9.5%}#view .ctab th:nth-child(6){width:7.5%}#view .ctab th:nth-child(7),#view .ctab th:nth-child(8){width:8.5%}#view .ctab th:nth-child(9){width:10.5%}}
+
+/* ---------- side sheets: one shell for all of them, taken from the creator sheet (Figma 25:9863) ---------- */
+:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){top:16px;right:16px;bottom:16px;left:auto;width:min(468px,calc(100vw - 32px));border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);animation:fsIn .2s cubic-bezier(.2,.8,.2,1)}
+:is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh,.cnc-sheet .cnc-shh){display:flex;align-items:flex-start;gap:12px;padding:14px 14px 12px 24px;border:0}
+.cmp-sheet .cmp-bsh{padding:14px 14px 0 24px}
+:is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh)>:first-child,.cnc-sheet .cnc-shh>:first-child{flex:1;min-width:0}
+#view :is(.fsheet header,.srd .srh,.cmp-shh,.cnc-shh,.adm-sht,.cmp-bsheet .cmp-shb) h2,:is(.fsheet header,.srd .srh,.cmp-shh,.cnc-shh,.cmp-bsheet .cmp-shb) h2{margin:0;padding-top:5px;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.3px;color:var(--t1)}
+:is(.srd .srh,.cmp-shh,.adm-sht) p{margin:2px 0 0;font-size:13px;line-height:20px;color:var(--t2)}
+:is(aside.fsheet .xb,.srd .srx,.srd .srx.rd,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x){flex:none;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--t1);box-shadow:0 2px 8px rgba(16,24,40,.18);cursor:pointer}
+:is(aside.fsheet .xb,.srd .srx,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x):hover{background:var(--head)}
+:is(aside.fsheet .xb,.srd .srx,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x) .ic{width:18px;height:18px}
+:is(aside.fsheet .rs,.cmp-shh .cmp-lk){height:40px;padding:0 8px}
+:is(aside.fsheet .fb2,.srd .srbd,.cmp-sheet .cmp-shb,.cnc-sheet .cnc-shb){padding:8px 24px 24px}
+.cnc-sheet .cnc-shb{display:flex;flex-direction:column;gap:16px}.cnc-sheet .cnc-shb>*{margin:0;flex:none}
+.cnc-sheet .dscroll .cnc-shb{padding-top:16px;overflow:visible;gap:12px}.cnc-sheet .dscroll{padding-bottom:0}.cnc-sheet .dcov{height:160px}
+.shc-t{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+:is(aside.fsheet footer,.srd .srf,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf){display:flex;flex-wrap:wrap;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+:is(aside.fsheet footer,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf)>.btn{flex:1 1 0;min-width:max-content;padding-inline:14px}
+/* facts in a card: label left, value right, like "Creator info" */
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm){display:flex;flex-direction:column;gap:12px;margin:0;padding:16px;border:1px solid var(--line);border-radius:20px}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm)>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm) dt{flex:none;max-width:55%;font-size:13px;line-height:20px;color:var(--t3)}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm) dd{margin:0;min-width:0;font-size:13px;line-height:20px;font-weight:400;text-align:right;overflow-wrap:anywhere}
+.cnc-sheet :is(.cnc-qa.st>div,.cnc-qa>.st){display:block}.cnc-sheet :is(.cnc-qa.st,.cnc-qa>.st) dt{max-width:none}.cnc-sheet :is(.cnc-qa.st,.cnc-qa>.st) dd{margin-top:2px;text-align:start}.cnc-sheet .cnc-qa.st dd{font-size:14px;font-weight:600}
+@media (max-width:560px){:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:20px}
+ :is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh,.cnc-sheet .cnc-shh){padding-left:20px}:is(aside.fsheet .fb2,.srd .srbd,.cmp-sheet .cmp-shb,.cnc-sheet .cnc-shb){padding-inline:20px}:is(aside.fsheet footer,.srd .srf,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf){padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){animation:none}}
+/* small parts inside the sheets */
+:is(.fsheet,.srd,.cmp-sheet,.cnc-sheet) :is(h2,.srey):is(:focus,:focus-visible){outline:0}
+.srd .srht{gap:4px}.srd .srht .srbs{margin-top:8px}.srd .srht .srbs+h2{padding-top:0}.srd .srht .cwsw{margin-top:6px}
+.srd .cwht .cwsw{max-width:calc(100% + 42px)}
+.cnc-sheet .cnc-shh .cnc-more{height:40px;margin:0;flex:none}
+.cnc-sheet .cnc-qa .set-ar{text-align:right}
+.cnc-sheet .cnc-qa dd img{margin-inline-start:auto}
+.fsheet .sdl,.fsheet label,.cmp-sheet .cmp-shb :is(legend,.cmp-fl){padding:0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.cmp-shh .cmp-lk.red{color:var(--brand-text)}
+.fsheet .two{grid-template-columns:repeat(2,minmax(0,1fr))}.fsheet .two input{min-width:0;width:100%;box-sizing:border-box}
+.cmp-sheet input[type=date]{border-radius:999px}
+/* summary sheet: rows that open it, and a brand logo in place of the creator photo */
+[data-sum]{cursor:pointer}
+button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start}
+.sum h2:is(:focus,:focus-visible){outline:0}.sum .dnm h2>span:first-child{white-space:normal}
+.sum .dav{background:var(--surface);padding:0}.sum .dav>span{width:100%;height:100%;border:0;border-radius:50%;display:grid;place-items:center;font-size:28px;overflow:hidden}.sum .dav img{width:100%;height:100%;object-fit:contain}
+.sum .dst b{white-space:nowrap}.sum .dkv>div>span{flex:none;max-width:62%}.sum .dkv>div>b{min-width:0;overflow-wrap:anywhere}
+.sum-n{color:var(--t1)}.sum-n small{display:block;color:var(--t3)}.sum-p{margin:0;font-size:13px;line-height:20px;color:var(--t2)}

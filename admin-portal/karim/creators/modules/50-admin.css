@@ -1,0 +1,33 @@
+/* ==== Admins, Activity & Requests (adm) — tokens only; the rest comes from 10-brands.css and 40-concepts.css ==== */
+.adm-av{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand-soft);color:var(--brand-text);font-size:13px;font-weight:700}
+.ylpill.adm-b{background:var(--blue-soft);color:var(--blue)}.ylpill.adm-b i{background:currentColor}
+.adm-sht{flex:1;min-width:0}.adm-sht h2{outline:0;overflow-wrap:anywhere}
+.adm-sht p{margin:2px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
+.adm-sh .cnc-shh{align-items:flex-start}.adm-sh .cnc-more{flex:none;margin-top:4px}
+.adm-sh .cnc-shf .btn{height:40px}.adm-sh .cnc-shf .ic{width:20px;height:20px}
+.btn.adm-red{color:var(--red)}
+.adm-pt{margin:0 -24px}
+.adm-all{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.adm-gs{display:flex;flex-direction:column;gap:16px}
+.adm-g{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 24px;align-items:center;border:0;margin:0;padding:0;min-width:0}
+.adm-g legend{float:left;width:180px;padding:0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.adm-g>div{grid-column:2;display:flex;flex-wrap:wrap;gap:10px 24px}
+.adm-cb{display:inline-flex;align-items:center;gap:10px;min-width:104px;min-height:24px;font-size:14px;line-height:20px;color:var(--t2);cursor:pointer}
+.adm-cb input{width:20px;height:20px;border-radius:6px;flex:none}
+.adm-cb:has(input:disabled){cursor:default;opacity:.7}
+.adm-as b{font-weight:600}
+@media (max-width:640px){
+  .adm-pt{margin:0 -16px}
+  .adm-g{display:block}.adm-g legend{float:none;width:auto;margin-bottom:8px}
+  .adm-cb{min-width:calc(50% - 12px)}
+  .adm-sh .cnc-shh{padding:24px 16px 12px}.adm-sh .cnc-shb{padding:8px 16px 24px}.adm-sh .cnc-shf{padding:16px}
+}
+/* messages sit beside the open sheet, never on top of its buttons */
+@media (min-width:1000px){body:has(.adm-sh) #toast{right:504px;left:auto;transform:none}}
+@media (max-width:999px){body:has(.adm-sh) #toast{top:16px;bottom:auto}}
+body:has(#admform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+@media (min-width:641px){.adm-sh .cnc-shf{gap:8px}.adm-sh .cnc-shf .btn{padding-inline:12px}}
+.adm-nw{white-space:nowrap}
+.adm-rt{display:flex;flex-wrap:wrap;gap:4px}
+.adm-ro{display:flex;flex:1;justify-content:space-between;gap:12px;align-items:baseline}.adm-ro small{font-size:12px;color:var(--t3)}
+.br2msb:disabled{background:var(--head);color:var(--t3);cursor:not-allowed}
