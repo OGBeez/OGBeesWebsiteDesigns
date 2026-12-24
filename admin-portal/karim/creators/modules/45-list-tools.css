@@ -11,10 +11,8 @@
 .br2tg.lx-tg{display:flex;align-items:center;gap:8px;max-width:none;font-size:14px;line-height:20px}
 .lx-tg .br2sw{width:36px;height:20px}.lx-tg .br2sw::after{width:16px;height:16px}
 .lx-tg input{width:36px;height:20px;cursor:pointer}.lx-tg input:checked+.br2sw::after{transform:translateX(16px)}
-.br2t th.br2ac.lx-w,.br2t td.br2ac.lx-w{width:176px}
+.br2t th.br2ac.lx-w,.br2t td.br2ac.lx-w{width:190px}
 .br2t th.br2ac.lx-w1,.br2t td.br2ac.lx-w1{width:76px}
-.lx-qa{gap:2px}.lx-q.d{color:var(--red)}.lx-q.d:hover{background:var(--red-soft);border-color:var(--red-soft)}
-.lx-q[aria-disabled=true]{color:var(--t4);opacity:.6;cursor:not-allowed}.lx-q[aria-disabled=true]:hover{background:none;border-color:transparent}
 .lx-sh{display:flex;margin-top:6px}.lx-sh .b{width:72px}
 .lx-fl{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:middle;border-radius:50%;color:var(--amber);cursor:default}
 .lx-fl .ic{width:16px;height:16px}.lx-fl:focus-visible{outline:2px solid var(--brand-text)}
@@ -29,9 +27,15 @@
 .lx-more{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .lx-more a{display:flex;justify-content:space-between;gap:12px;color:var(--t1);text-decoration:none;font-weight:500}.lx-more a:hover{text-decoration:underline}.lx-more time{flex:none;color:var(--t3);font-weight:400}
 .lx-bar{z-index:25}
-@media (max-width:1400px){.adm .br2t th,.adm .br2t td{padding-left:8px;padding-right:8px}.adm .br2t th:last-child,.adm .br2t td:last-child{padding-right:16px}.adm .br2t th:first-child,.adm .br2t td:first-child{padding-left:20px}}
+@media (max-width:1400px){.br2card .br2t th,.br2card .br2t td{padding-left:8px;padding-right:8px}.br2card .br2t th:last-child,.br2card .br2t td:last-child{padding-right:16px}.br2card .br2t th:first-child,.br2card .br2t td:first-child{padding-left:20px}}
 /* wide tables scroll sideways instead of squeezing */
 @media (max-width:1320px){.lx-wide{overflow-x:auto}.lx-wide .br2t{min-width:1080px}}
-/* narrower screens keep the three-dot menu, which has the same actions */
-@media (max-width:1320px){.lx-qa .lx-q:not(.keep){display:none}.br2t th.br2ac.lx-w,.br2t td.br2ac.lx-w{width:64px}}
+/* the action column stays in reach while a wide table scrolls */
+@media (min-width:761px) and (max-width:1320px){.lx-wide th.br2ac,.lx-wide td.br2ac{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.lx-wide td.br2ac{background:var(--surface)}.lx-wide td.br2ac:has([aria-expanded=true]){z-index:6}}
 @media (max-width:640px){.lx-k .skp{padding:12px}.lx-k .ski{display:none}.lx-on{padding:0 16px 12px}}
+/* room for the row actions in the campaign and concept tables */
+@media (max-width:1520px){.cmp-tab th,.cmp-tab td,.cmp-tab.sm th,.cmp-tab.sm td{padding-left:8px;padding-right:8px}.cmp-vd{max-width:104px;min-width:0}.cnc-tc th,.cnc-tc td{padding-left:8px;padding-right:8px}.cnc-tc .h0{display:none}}
+@media (max-width:1400px){.cmp-h1{display:none}}
+@media (max-width:1320px){.cmp-h2{display:none}}
+@media (min-width:761px) and (max-width:1000px){.br2tw{overflow-x:auto}.br2t{min-width:820px}}
+@media (min-width:761px) and (max-width:1320px){.cmp-tab .cmp-ac,.cnc-t th.cnc-acx,.cnc-t td.cnc-acx{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.cmp-tab td.cmp-ac,.cnc-t tbody td.cnc-acx{background:var(--surface)}.cmp-tab tbody tr:hover td.cmp-ac,.cnc-t tbody tr:hover td.cnc-acx{background:var(--hover)}.cmp-tab tbody tr.sel td.cmp-ac,.cnc-t tbody tr.sel td.cnc-acx{background:var(--brand-soft)}}

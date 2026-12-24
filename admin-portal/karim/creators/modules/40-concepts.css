@@ -71,11 +71,6 @@
 .cnc-nm:hover{text-decoration:underline;text-underline-offset:3px}
 .cnc-av{flex:none;width:36px;height:36px;border-radius:999px;object-fit:cover;background:var(--head)}
 .cnc-av.ini{display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--t-strong);border:1px solid var(--line)}
-.cnc-ra{display:inline-flex;align-items:center;gap:6px}
-.cnc-ib{width:32px;height:32px;border-radius:999px;border:0;display:grid;place-items:center;cursor:pointer}
-.cnc-ib .ic{width:18px;height:18px}
-.cnc-ib.ok{background:var(--green-soft);color:var(--green-text)}.cnc-ib.no{background:var(--red-soft);color:var(--red)}
-.cnc-ib:hover{box-shadow:inset 0 0 0 1px currentColor}
 .cnc-t td.cnc-gr{color:var(--green-text)}
 .cnc-pg{display:flex;align-items:center;gap:8px;padding:16px 16px 16px 24px;font-size:14px;color:var(--t2);flex-wrap:wrap}
 .cnc-rpp{display:inline-flex;align-items:center;gap:8px;color:var(--t1)}

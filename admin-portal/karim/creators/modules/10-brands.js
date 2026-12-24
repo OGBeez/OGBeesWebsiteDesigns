@@ -140,10 +140,10 @@ function br2Toolbar(k,ph,chips,fltLabel,fltOpts,cols,more){ /* more: extra filte
     <div class="vt2 br2vt" role="radiogroup" aria-label="Layout" data-v="${BR2.view[k]==="grid"?"grid":"list"}"><button type="button" role="radio" data-br2-view="${k}|grid" aria-checked="${BR2.view[k]==="grid"}" aria-label="Cards">${I("grid")}</button><button type="button" role="radio" data-br2-view="${k}|list" aria-checked="${BR2.view[k]!=="grid"}" aria-label="Table">${I("list")}</button></div></span></div>`;
 }
 function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row), act:"lx-w"} → checkboxes, sorting, widths that share the space */
-  const vis=cols.filter(c=>!(BR2.hide[k]||[]).includes(c.k)), sel=x&&x.id&&lxSel(k), on=r=>sel&&sel.has(String(x.id(r))), tot=x&&vis.reduce((a,c)=>a+(c.k==="act"?0:c.w||120),0);
-  const w=c=>c.k==="act"?(x?"":`width:${c.w}px`):x?`width:${((c.w||120)/tot*100).toFixed(2)}%`:c.w?`width:${c.w}px`:"", ac=c=>c.k==="act"?` class="br2ac${x?" "+(x.act||""):""}"`:"";
+  const vis=cols.filter(c=>!(BR2.hide[k]||[]).includes(c.k)), sel=x&&x.id&&lxSel(k), on=r=>sel&&sel.has(String(x.id(r))), tot=vis.reduce((a,c)=>a+(c.k==="act"?0:c.w||120),0);
+  const w=c=>c.k==="act"?"":x?`width:${((c.w||120)/tot*100).toFixed(2)}%`:c.w?`width:${c.w}px`:"", ac=c=>c.k==="act"?` class="br2ac${x?" "+(x.act||""):" lx-w"}"`:"";
   const n=sel?rows.filter(on).length:0;
-  return `<div class="br2tw${tot>880?" lx-wide":""}"><table class="br2t"><thead><tr>${sel?`<th scope="col" class="lx-c"><input type="checkbox" class="ck" data-lx-page="${k}" aria-label="Select all on this page"${n&&n===rows.length?" checked":""}${n&&n<rows.length?' data-mixed="1"':""}></th>`:""}${vis.map(c=>`<th scope="col" style="${w(c)}"${ac(c)}${x?lxAria(k,c):""}>${c.k==="act"?'<span class="br2sr">Actions</span>':x?lxTh(k,c):c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}${on(r)?' class="sel"':""}>${sel?`<td class="lx-c"><input type="checkbox" class="ck" data-lx-row="${k}|${esc(x.id(r))}" aria-label="Select ${esc(x.name(r))}"${on(r)?" checked":""}></td>`:""}${vis.map(c=>`<td${ac(c)}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="br2tw${tot>(x?780:700)?" lx-wide":""}"><table class="br2t"><thead><tr>${sel?`<th scope="col" class="lx-c"><input type="checkbox" class="ck" data-lx-page="${k}" aria-label="Select all on this page"${n&&n===rows.length?" checked":""}${n&&n<rows.length?' data-mixed="1"':""}></th>`:""}${vis.map(c=>`<th scope="col" style="${w(c)}"${ac(c)}${x?lxAria(k,c):""}>${c.k==="act"?'Actions':x?lxTh(k,c):c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}${on(r)?' class="sel"':""}>${sel?`<td class="lx-c"><input type="checkbox" class="ck" data-lx-row="${k}|${esc(x.id(r))}" aria-label="Select ${esc(x.name(r))}"${on(r)?" checked":""}></td>`:""}${vis.map(c=>`<td${ac(c)}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function br2Pager(k,total,shown){
   const per=BR2.per[k], pg=BR2.page[k], from=total?pg*per+1:0, to=pg*per+shown;
@@ -153,7 +153,7 @@ function br2Pager(k,total,shown){
 function br2Empty(icon,tone,title,body,btns){ return `<div class="br2empty"><span class="br2eic ${tone||""}">${icon}</span><h2>${title}</h2><p>${body}</p><div class="br2eb">${btns}</div></div>`; }
 function br2Page_(k,rows){ const per=BR2.per[k]; let pg=BR2.page[k]; if(pg*per>=rows.length) pg=BR2.page[k]=Math.max(0,Math.ceil(rows.length/per)-1); return rows.slice(pg*per,pg*per+per); }
 function br2Menu(kind,id,items,up){ const open=BR2.pop===`m-${kind}-${id}`;
-  return `<span class="br2pw"><button type="button" class="br2dots" data-br2-pop="m-${kind}-${id}" aria-haspopup="menu" aria-expanded="${open}" aria-label="Actions">${I("ellipsis")}</button>${open?`<div class="br2pop br2menu${up?" up":""}" role="menu">${items.map(([l,a,cls,why])=>`<button type="button" role="menuitem" class="${cls||""}" ${why?`disabled`:`data-br2-act="${a}"`}>${l}${why?`<small>${why}</small>`:""}</button>`).join("")}</div>`:""}</span>`; }
+  return `<span class="br2pw"><button type="button" class="dots br2dots" data-br2-pop="m-${kind}-${id}" data-tip="More actions" aria-haspopup="menu" aria-expanded="${open}" aria-label="More actions">${I("ellipsis")}</button>${open?`<div class="br2pop br2menu${up?" up":""}" role="menu">${items.map(([l,a,cls,why])=>`<button type="button" role="menuitem" class="${cls||""}" ${why?`disabled`:`data-br2-act="${a}"`}>${l}${why?`<small>${why}</small>`:""}</button>`).join("")}</div>`:""}</span>`; }
 const br2Note=t=>`<p class="br2note">Sample data: ${t}</p>`;
 
 /* ---------- 25.1–25.3 Brands list ---------- */
@@ -170,9 +170,10 @@ function br2BList(p){
   const head=br2Head("Brands","Every brand you run campaigns for — its branches, products and contact.",btn);
   if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("element-3"),"","No brands yet","Add the first brand you work with. Then add its branches and products — you need both before you can create its first campaign.",`<a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`)}</section>`;
   const rows=br2BRows(), page=br2Page_("b",rows);
-  const cols=[{k:"brand",l:"Brand",w:260,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}">${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
-    {k:"int",l:"Interests",w:170,f:b=>esc(b.interests.join(", "))},{k:"br",l:"Branches",w:90,f:b=>b.branches.length},{k:"pr",l:"Products",w:90,f:b=>b.products.length},
-    {k:"cmp",l:"Campaigns",w:110,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:170,f:b=>b.contact?`<b class="br2b">${esc(b.contact)}</b><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",f:b=>br2Pill(br2St(b))}];
+  const cols=[{k:"brand",l:"Brand",w:210,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}">${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
+    {k:"int",l:"Interests",w:130,f:b=>esc(b.interests.join(", "))},{k:"br",l:"Branches",w:78,f:b=>b.branches.length},{k:"pr",l:"Products",w:78,f:b=>b.products.length},
+    {k:"cmp",l:"Campaigns",w:92,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:136,f:b=>b.contact?`<b class="br2b">${esc(b.contact)}</b><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",f:b=>br2Pill(br2St(b))},
+    {k:"act",l:"",f:(b,i,n)=>{ const c=br2Cmp(b).length; return lxActs("bl",b.id,[["eye","View brand","go:brand-"+b.id],["edit-2","Edit brand",`go:brand-${b.id}-edit`],["trash","Delete brand","bdel:"+b.id,"d",c?`Has ${c} campaign${c>1?"s":""}, so it can’t be deleted`:""]],[["View","go:brand-"+b.id],["Edit",`go:brand-${b.id}-edit`],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id],[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id]],i,n); }}];
   const chips=[["Has live campaigns",OB_BRANDS.filter(b=>br2Cmp(b).some(x=>br2Live(x.status))).length],["No branches yet",OB_BRANDS.filter(b=>!b.branches.length).length],["Arabic missing",null]];
   const q=BR2.q.b.trim();
   const body=!rows.length?(q?br2Empty(I("br2-hex"),"amber",`No brands match “${esc(q)}”`,"Try part of the name, the brand ID, or the Arabic name. If it’s a new brand, add it.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Search</button><a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`):br2Empty(I("filter"),"","No brands match these filters","Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Filters</button>`))
@@ -188,11 +189,11 @@ function br2RRows(){ let r=br2AllR();
   if(BR2.flt.r!=="Any") r=r.filter(x=>x._b.name===BR2.flt.r);
   const q=BR2.q.r.trim().toLowerCase(); if(q) r=r.filter(x=>(x.name+" "+x.ar+" "+x._b.name+" "+x.area+" "+x.desc).toLowerCase().includes(q));
   return r; }
-function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:250,f:r=>`<b class="br2b">${esc(r.name)}</b><small>${esc(r.desc||r.area)}</small>`},
-  ...(withBrand?[{k:"brand",l:"Brand",w:200,f:r=>`<div class="br2who sm">${br2Logo(r._b,"sm")}<div><a class="br2nm" href="#brand-${r._b.id}">${esc(r._b.name)}</a><small>#${r._b.num}</small></div></div>`}]:[]),
-  {k:"loc",l:"Location",w:140,f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:`<span class="ylpill sm a"><i></i>Link missing</span>`},
-  {k:"used",l:"Used in",w:150,f:r=>r.used?`${r.used} concept${r.used>1?"s":""}`:"—"},{k:"next",l:"Next visit",w:130,f:r=>r.next||"—"},{k:"st",l:"Status",f:r=>br2Pill(r.status)},
-  {k:"act",l:"",w:56,f:(r,i,n)=>br2Menu("r",r.id,[["Edit","redit:"+r.id],[r.status==="Active"?"Deactivate":"Activate","rtoggle:"+r.id],["Delete","rdel:"+r.id,"br2danger"]],n>3&&i>=n-2)}]; }
+function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<b class="br2b">${esc(r.name)}</b><small>${esc(r.desc||r.area)}</small>`},
+  ...(withBrand?[{k:"brand",l:"Brand",w:170,f:r=>`<div class="br2who sm">${br2Logo(r._b,"sm")}<div><a class="br2nm" href="#brand-${r._b.id}">${esc(r._b.name)}</a><small>#${r._b.num}</small></div></div>`}]:[]),
+  {k:"loc",l:"Location",w:130,f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:`<span class="ylpill sm a"><i></i>Link missing</span>`},
+  {k:"used",l:"Used in",w:110,f:r=>r.used?`${r.used} concept${r.used>1?"s":""}`:"—"},{k:"next",l:"Next visit",w:124,f:r=>r.next||"—"},{k:"st",l:"Status",f:r=>br2Pill(r.status)},
+  {k:"act",l:"",f:(r,i,n)=>lxActs("r",r.id,[["edit-2","Edit branch","redit:"+r.id],["trash","Delete branch","rdel:"+r.id,"d"]],[["Edit","redit:"+r.id],[r.status==="Active"?"Deactivate":"Activate","rtoggle:"+r.id],["Delete","rdel:"+r.id,"br2danger"]],i,n)}]; }
 function br2RList(p){
   const all=p.empty?[]:br2AllR();
   const tabs=br2Tabs("r",[["All",all.length],["Active",all.filter(x=>x.status==="Active").length],["Inactive",all.filter(x=>x.status==="Inactive").length]],"Branch status");
@@ -215,10 +216,10 @@ function br2PRows(){ let r=br2AllP(); const t=BR2.tab.p;
   return r; }
 function br2Thumb(p){ return `<span class="br2th" aria-hidden="true">${p.img?`<img src="${p.img.startsWith("data:")?p.img:A(p.img)}" alt="">`:I("box")}</span>`; }
 function br2Type(p){ return `<span class="br2type ${p.type==="Digital"?"d":"p"}"><i></i>${p.type}</span>`; }
-function br2PCols(withBrand){ return [{k:"name",l:"Product",w:280,f:p=>`<div class="br2who">${br2Thumb(p)}<div><b class="br2b">${esc(p.name)}</b><small>${esc(p.desc)}</small></div></div>`},
-  ...(withBrand?[{k:"brand",l:"Brand",w:190,f:p=>`<div class="br2who sm">${br2Logo(p._b,"sm")}<div><a class="br2nm" href="#brand-${p._b.id}">${esc(p._b.name)}</a><small>#${p._b.num}</small></div></div>`}]:[]),
-  {k:"type",l:"Type",w:120,f:br2Type},{k:"gift",l:"Gift",w:90,f:p=>p.type==="Digital"?"—":p.gift?"Yes":"No"},{k:"used",l:"Used in",w:140,f:p=>p.used?`${p.used} concept${p.used>1?"s":""}`:"—"},{k:"st",l:"Status",f:p=>br2Pill(p.status)},
-  {k:"act",l:"",w:56,f:(p,i,n)=>br2Menu("p",p.id,[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],...(p.used?[]:[["Delete","pdel:"+p.id,"br2danger"]])],n>3&&i>=n-2)}]; }
+function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><b class="br2b">${esc(p.name)}</b><small>${esc(p.desc)}</small></div></div>`},
+  ...(withBrand?[{k:"brand",l:"Brand",w:180,f:p=>`<div class="br2who sm">${br2Logo(p._b,"sm")}<div><a class="br2nm" href="#brand-${p._b.id}">${esc(p._b.name)}</a><small>#${p._b.num}</small></div></div>`}]:[]),
+  {k:"type",l:"Type",w:110,f:br2Type},{k:"gift",l:"Gift",w:70,f:p=>p.type==="Digital"?"—":p.gift?"Yes":"No"},{k:"used",l:"Used in",w:120,f:p=>p.used?`${p.used} concept${p.used>1?"s":""}`:"—"},{k:"st",l:"Status",f:p=>br2Pill(p.status)},
+  {k:"act",l:"",f:(p,i,n)=>lxActs("p",p.id,[["edit-2","Edit product","pedit:"+p.id],["trash","Delete product","pdel:"+p.id,"d",p.used?`Used in ${p.used} concept${p.used>1?"s":""}, so it can’t be deleted`:""]],[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],...(p.used?[]:[["Delete","pdel:"+p.id,"br2danger"]])],i,n)}]; }
 function br2PList(p){
   const all=p.empty?[]:br2AllP(), act=all.filter(x=>x.status==="Active");
   const tabs=br2Tabs("p",[["All",all.length],["Physical",act.filter(x=>x.type==="Physical").length],["Digital",act.filter(x=>x.type==="Digital").length],["Inactive",all.filter(x=>x.status==="Inactive").length]],"Product type");

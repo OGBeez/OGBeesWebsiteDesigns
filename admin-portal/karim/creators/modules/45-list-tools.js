@@ -20,7 +20,7 @@ function lxSort(k,rows,cols){ const s=BR2.sort[k], c=s&&cols.find(x=>x.k===s.c);
     return s.d*(typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"en",{numeric:true})); }).map(x=>x[2]); }
 const lxTg=(k,id,on,name)=>`<label class="br2tg lx-tg"><input type="checkbox" role="switch" data-lx-tg="${k}|${esc(id)}" aria-label="${esc(name)} is active"${on?" checked":""}><span class="br2sw"></span><span class="lx-tl">${on?"Active":"Inactive"}</span></label>`;
 /* quick: [icon, tooltip, action, "d" for red, reason when it can't be used] */
-const lxActs=(k,id,quick,menu,i,n)=>`<span class="rqa lx-qa">${quick.map(([ic,l,a,c,why])=>`<button type="button" class="br2dots lx-q${c?" "+c:""}" data-tip="${esc(why||l)}" aria-label="${esc(l)}"${why?' aria-disabled="true"':` data-br2-act="${a}"`}>${I(ic)}</button>`).join("")}${menu?admMenu(k,id,menu,i,n):""}</span>`;
+const lxActs=(k,id,quick,menu,i,n)=>qActs(quick.map(([ic,l,a,c,why])=>qBtn(ic,esc(l),`data-br2-act="${a}"`,{d:c==="d",why:why?esc(why):"",cls:"lx-q"})),menu?admMenu(k,id,menu,i,n):"");
 const lxShare=(n,max)=>`<span class="prog lx-sh"><span class="b"><i style="width:${max?Math.round(n/max*100):0}%"></i></span></span>`;
 const lxFlag=w=>w.length?`<span class="lx-fl" role="img" tabindex="0" aria-label="Needs attention: ${esc(w.join(", "))}" data-tip="${esc(w.join(" · "))}">${I("warning-2")}</span>`:"";
 
