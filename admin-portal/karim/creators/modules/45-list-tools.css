@@ -1,0 +1,37 @@
+/* ==== List tools (lx) — tokens only; bulk bar, icon buttons and summary cards come from app.html ==== */
+.br2t th.lx-c,.br2t td.lx-c{width:52px;padding-right:0;padding-left:24px}
+.br2t th.lx-c+th,.br2t td.lx-c+td{padding-left:8px}
+.lx-c .ck{display:grid;width:20px;height:20px;border-radius:6px;cursor:pointer}
+.br2t tr.sel td{background:var(--brand-soft)}
+.lx-so{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:2px;padding:4px 6px;margin:-4px -6px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.lx-so .ic{flex:none;width:14px;height:14px;color:var(--t4)}
+.lx-so:hover{background:var(--hover);color:var(--t1)}.lx-so.on,.lx-so.on .ic{color:var(--t1)}
+.lx-so:focus-visible{outline:2px solid var(--brand-text);outline-offset:0}
+.lx-tl{white-space:nowrap}
+.br2tg.lx-tg{display:flex;align-items:center;gap:8px;max-width:none;font-size:14px;line-height:20px}
+.lx-tg .br2sw{width:36px;height:20px}.lx-tg .br2sw::after{width:16px;height:16px}
+.lx-tg input{width:36px;height:20px;cursor:pointer}.lx-tg input:checked+.br2sw::after{transform:translateX(16px)}
+.br2t th.br2ac.lx-w,.br2t td.br2ac.lx-w{width:176px}
+.br2t th.br2ac.lx-w1,.br2t td.br2ac.lx-w1{width:76px}
+.lx-qa{gap:2px}.lx-q.d{color:var(--red)}.lx-q.d:hover{background:var(--red-soft);border-color:var(--red-soft)}
+.lx-q[aria-disabled=true]{color:var(--t4);opacity:.6;cursor:not-allowed}.lx-q[aria-disabled=true]:hover{background:none;border-color:transparent}
+.lx-sh{display:flex;margin-top:6px}.lx-sh .b{width:72px}
+.lx-fl{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:middle;border-radius:50%;color:var(--amber);cursor:default}
+.lx-fl .ic{width:16px;height:16px}.lx-fl:focus-visible{outline:2px solid var(--brand-text)}
+.lx-k .skp .skt{max-width:100%}
+.lx-kt{font-size:16px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lx-on{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 16px 16px;font-size:12px;line-height:18px;color:var(--t3)}
+.lx-on .br2chip{height:28px;padding:0 8px 0 10px;font-size:12px;background:var(--brand-soft);border-color:transparent;color:var(--brand-text)}.lx-on .br2chip .ic{width:14px;height:14px}
+.lx-lk{padding:4px;border:0;border-radius:6px;background:none;font:inherit;font-weight:600;color:var(--brand-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.br2pop>b:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:12px}
+.lx-ul{margin:0;padding:0 0 0 16px}.lx-ul li{margin:0}
+.lx-warn{margin:0;padding:0;list-style:none;color:var(--amber)}
+.lx-more{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.lx-more a{display:flex;justify-content:space-between;gap:12px;color:var(--t1);text-decoration:none;font-weight:500}.lx-more a:hover{text-decoration:underline}.lx-more time{flex:none;color:var(--t3);font-weight:400}
+.lx-bar{z-index:25}
+@media (max-width:1400px){.adm .br2t th,.adm .br2t td{padding-left:8px;padding-right:8px}.adm .br2t th:last-child,.adm .br2t td:last-child{padding-right:16px}.adm .br2t th:first-child,.adm .br2t td:first-child{padding-left:20px}}
+/* wide tables scroll sideways instead of squeezing */
+@media (max-width:1320px){.lx-wide{overflow-x:auto}.lx-wide .br2t{min-width:1080px}}
+/* narrower screens keep the three-dot menu, which has the same actions */
+@media (max-width:1320px){.lx-qa .lx-q:not(.keep){display:none}.br2t th.br2ac.lx-w,.br2t td.br2ac.lx-w{width:64px}}
+@media (max-width:640px){.lx-k .skp{padding:12px}.lx-k .ski{display:none}.lx-on{padding:0 16px 12px}}

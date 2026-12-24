@@ -28,3 +28,6 @@
 body:has(#admform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (min-width:641px){.adm-sh .cnc-shf{gap:8px}.adm-sh .cnc-shf .btn{padding-inline:12px}}
 .adm-nw{white-space:nowrap}
+.adm-rt{display:flex;flex-wrap:wrap;gap:4px}
+.adm-ro{display:flex;flex:1;justify-content:space-between;gap:12px;align-items:baseline}.adm-ro small{font-size:12px;color:var(--t3)}
+.br2msb:disabled{background:var(--head);color:var(--t3);cursor:not-allowed}

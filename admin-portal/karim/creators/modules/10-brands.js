@@ -131,17 +131,19 @@ function br2After(){
 /* ---------- list framework ---------- */
 function br2Head(title,desc,btn){ return `<div class="br2h"><div><h1>${title}</h1><p>${desc}</p></div>${btn}</div>`; }
 function br2Tabs(k,list,label){ return `<div class="br2tabs" role="tablist" aria-label="${label}">${list.map(([t,n])=>`<button type="button" role="tab" aria-selected="${BR2.tab[k]===t}" data-br2-tab="${k}|${t}">${t}<span class="br2n">${fmt(n)}</span></button>`).join("")}</div>`; }
-function br2Toolbar(k,ph,chips,fltLabel,fltOpts,cols){
+function br2Toolbar(k,ph,chips,fltLabel,fltOpts,cols,more){ /* more: extra filter groups, see 45-list-tools.js */
   const ch=chips.map(([t,n])=>`<button type="button" class="br2chip" aria-pressed="${BR2.chip[k]===t}" data-br2-chip="${k}|${t}">${t}${n!=null?`<span>${n}</span>`:""}</button>`).join("");
-  const fo=BR2.pop==="flt-"+k, co=BR2.pop==="col-"+k, fon=BR2.flt[k]!=="Any";
+  const fo=BR2.pop==="flt-"+k, co=BR2.pop==="col-"+k, fon=(BR2.flt[k]!=="Any"?1:0)+lxFon(k,more);
   return `<div class="br2tb"><label class="br2srch">${I("search")}<span class="br2sr">Search</span><input id="br2q-${k}" data-br2-q="${k}" value="${esc(BR2.q[k])}" placeholder="${ph}" autocomplete="off"></label>${ch}
-    <span class="br2tbr">${fltOpts.length?`<span class="br2pw"><button type="button" class="br2tbtn${fon?" on":""}" data-br2-pop="flt-${k}" aria-expanded="${fo}" aria-haspopup="true">${I("setting-4")}Filters${fon?" · 1":""}</button>${fo?`<div class="br2pop" role="group" aria-label="${fltLabel}"><b>${fltLabel}</b>${["Any",...fltOpts].map(o=>`<button type="button" role="menuitemradio" aria-checked="${BR2.flt[k]===o}" data-br2-flt="${k}|${esc(o)}">${o==="Any"?"All":esc(o)}${BR2.flt[k]===o?I("check"):""}</button>`).join("")}</div>`:""}</span>`:""}
-    <span class="br2pw"><button type="button" class="br2tbtn" data-br2-pop="col-${k}" aria-expanded="${co}" aria-haspopup="true">${I("element-3")}Columns</button>${co?`<div class="br2pop" role="group" aria-label="Columns"><b>Show columns</b>${cols.slice(1).map(c=>`<label><input type="checkbox" data-br2-col="${k}|${c.k}" ${BR2.hide[k].includes(c.k)?"":"checked"}>${c.l}</label>`).join("")}</div>`:""}</span>
+    <span class="br2tbr">${fltOpts.length||more?.length?`<span class="br2pw"><button type="button" class="br2tbtn${fon?" on":""}" data-br2-pop="flt-${k}" aria-expanded="${fo}" aria-haspopup="true">${I("setting-4")}Filters${fon?" · "+fon:""}</button>${fo?`<div class="br2pop" role="group" aria-label="${fltLabel||"Filters"}">${fltOpts.length?`<b>${fltLabel}</b>${["Any",...fltOpts].map(o=>`<button type="button" role="menuitemradio" aria-checked="${BR2.flt[k]===o}" data-br2-flt="${k}|${esc(o)}">${o==="Any"?"All":esc(o)}${BR2.flt[k]===o?I("check"):""}</button>`).join("")}`:""}${lxGroups(k,more)}</div>`:""}</span>`:""}
+    <span class="br2pw"><button type="button" class="br2tbtn" data-br2-pop="col-${k}" aria-expanded="${co}" aria-haspopup="true">${I("element-3")}Columns</button>${co?`<div class="br2pop" role="group" aria-label="Columns"><b>Show columns</b>${(cols.some(c=>c.fix)?cols.filter(c=>!c.fix):cols.slice(1)).map(c=>`<label><input type="checkbox" data-br2-col="${k}|${c.k}" ${BR2.hide[k].includes(c.k)?"":"checked"}>${c.l}</label>`).join("")}</div>`:""}</span>
     <div class="vt2 br2vt" role="radiogroup" aria-label="Layout" data-v="${BR2.view[k]==="grid"?"grid":"list"}"><button type="button" role="radio" data-br2-view="${k}|grid" aria-checked="${BR2.view[k]==="grid"}" aria-label="Cards">${I("grid")}</button><button type="button" role="radio" data-br2-view="${k}|list" aria-checked="${BR2.view[k]!=="grid"}" aria-label="Table">${I("list")}</button></div></span></div>`;
 }
-function br2Table(k,cols,rows,rowAttr){
-  const vis=cols.filter(c=>!(BR2.hide[k]||[]).includes(c.k));
-  return `<div class="br2tw"><table class="br2t"><thead><tr>${vis.map(c=>`<th scope="col" style="${c.w?`width:${c.w}px`:""}"${c.k==="act"?' class="br2ac"':""}>${c.k==="act"?'<span class="br2sr">Actions</span>':c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}>${vis.map(c=>`<td${c.k==="act"?' class="br2ac"':""}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row), act:"lx-w"} → checkboxes, sorting, widths that share the space */
+  const vis=cols.filter(c=>!(BR2.hide[k]||[]).includes(c.k)), sel=x&&x.id&&lxSel(k), on=r=>sel&&sel.has(String(x.id(r))), tot=x&&vis.reduce((a,c)=>a+(c.k==="act"?0:c.w||120),0);
+  const w=c=>c.k==="act"?(x?"":`width:${c.w}px`):x?`width:${((c.w||120)/tot*100).toFixed(2)}%`:c.w?`width:${c.w}px`:"", ac=c=>c.k==="act"?` class="br2ac${x?" "+(x.act||""):""}"`:"";
+  const n=sel?rows.filter(on).length:0;
+  return `<div class="br2tw${tot>880?" lx-wide":""}"><table class="br2t"><thead><tr>${sel?`<th scope="col" class="lx-c"><input type="checkbox" class="ck" data-lx-page="${k}" aria-label="Select all on this page"${n&&n===rows.length?" checked":""}${n&&n<rows.length?' data-mixed="1"':""}></th>`:""}${vis.map(c=>`<th scope="col" style="${w(c)}"${ac(c)}${x?lxAria(k,c):""}>${c.k==="act"?'<span class="br2sr">Actions</span>':x?lxTh(k,c):c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}${on(r)?' class="sel"':""}>${sel?`<td class="lx-c"><input type="checkbox" class="ck" data-lx-row="${k}|${esc(x.id(r))}" aria-label="Select ${esc(x.name(r))}"${on(r)?" checked":""}></td>`:""}${vis.map(c=>`<td${ac(c)}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function br2Pager(k,total,shown){
   const per=BR2.per[k], pg=BR2.page[k], from=total?pg*per+1:0, to=pg*per+shown;
@@ -416,10 +418,10 @@ document.addEventListener("click",e=>{
   if(d.br2Flt){ const [k,v]=d.br2Flt.split("|"); BR2.flt[k]=v; BR2.pop=null; BR2.page[k]=0; render(); $(`[data-br2-pop="flt-${k}"]`)?.focus(); return; }
   if(d.br2View){ const [k,v]=d.br2View.split("|"); BR2.view[k]=v; render(); $(`[data-br2-view="${k}|${v}"]`)?.focus(); return; }
   if(d.br2Pg){ const [k,s]=d.br2Pg.split("|"); BR2.page[k]=Math.max(0,BR2.page[k]+ +s); render(); return; }
-  if(d.br2Clear){ const k=d.br2Clear; BR2.q[k]=""; BR2.chip[k]=null; BR2.flt[k]="Any"; BR2.tab[k]=(BR2.tabDef&&BR2.tabDef[k])||"All"; if(/-noresults$/.test(location.hash)) location.hash=location.hash.slice(1).replace(/-noresults$/,""); else render(); $(`#br2q-${k}`)?.focus(); return; }
+  if(d.br2Clear){ const k=d.br2Clear; BR2.q[k]=""; BR2.chip[k]=null; BR2.flt[k]="Any"; BR2.fx[k]={}; BR2.tab[k]=(BR2.tabDef&&BR2.tabDef[k])||"All"; if(/-noresults$/.test(location.hash)) location.hash=location.hash.slice(1).replace(/-noresults$/,""); else render(); $(`#br2q-${k}`)?.focus(); return; }
   if(d.br2Rmlogo!==undefined){ BR2.form.v.logo=null; render(); return; }
   if(d.br2Rmimg!==undefined){ BR2.form.v.imgs.splice(+d.br2Rmimg,1); render(); return; }
-  if(d.br2Row){ if(e.target.closest("a,button")) return; location.hash=d.br2Row.slice(1); return; }
+  if(d.br2Row){ if(e.target.closest("a,button,input,label,.lx-c")) return; location.hash=d.br2Row.slice(1); return; }
   if(d.br2Act){ const [a,id]=d.br2Act.split(/:(.+)/); BR2.pop=null;
     if(a==="go"){ location.hash=id; return; }
     if(a==="redit"){ location.hash="branch-edit-"+id; return; } if(a==="pedit"){ location.hash="product-edit-"+id; return; }

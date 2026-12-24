@@ -22,3 +22,10 @@ div.set-w:not(.br2f){display:grid;gap:16px 24px}div.set-w.two{grid-template-colu
 .set-lk{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;line-height:20px;color:var(--t2)}.set-lk .ic{width:18px;height:18px}
 body:has(#setform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (max-width:640px){div.set-w.two{grid-template-columns:minmax(0,1fr)}.set-w.br2f{max-width:none}}
+.set-no{color:var(--t4)}
+.set-op{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;line-height:18px;font-weight:600;color:var(--t2);text-decoration:none}.set-op:hover{color:var(--brand-text);text-decoration:underline}.set-op .ic{width:14px;height:14px}
+.set-pvw{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}.set-pvw figure{margin:0;min-width:0}
+.set-pvw figcaption{margin-bottom:8px;font-size:12px;line-height:18px;color:var(--t3)}
+.set-pvw figure>div{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:var(--head);border:1px solid var(--line);text-align:center;font-size:14px;line-height:20px;color:var(--t2)}
+.set-pvw b{font-size:16px;line-height:24px;color:var(--t1)}.set-pvw p{margin:0;overflow-wrap:anywhere}.set-pvw span{padding:8px;font-weight:600;color:var(--t2)}.set-pvw span.on{border-radius:999px;background:var(--pri-bg);color:var(--pri-fg)}
+@media (max-width:640px){.set-pvw{grid-template-columns:minmax(0,1fr)}}
