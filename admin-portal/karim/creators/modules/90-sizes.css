@@ -1,7 +1,7 @@
 /* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
    Page title 28/36 · item title 24/32 · section title 18/26 · text 14/20 · small text 12/18
    Buttons, filters, search and view switch 40 · small buttons, chips and pills tabs 34 · form fields 48
-   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 56x26 */
+   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 42x24 */
 :root{--sz-ctl:40px;--sz-sm:34px;--sz-field:48px;--sz-th:44px;--sz-row:72px;--sz-ic:18px}
 
 /* page headers */
@@ -140,18 +140,62 @@ tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
 /* sheet titles take focus for screen readers, no box needed */
 #view #cncShT:is(:focus,:focus-visible),#view #admShT:is(:focus,:focus-visible){outline:none}
 
-/* one ON / OFF switch everywhere: settings lists, concepts, forms, account */
-:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i){--sw-t:"OFF";--sw-l:auto;--sw-r:8px;--sw-x:3px;--sw-bg:transparent;--sw-bd:var(--t3);--sw-k:var(--t3);--sw-c:var(--t2);flex:none;display:block;box-sizing:border-box;position:relative;width:56px;height:26px;padding:0;border:0;border-radius:999px;background:var(--sw-bg);box-shadow:inset 0 0 0 1.5px var(--sw-bd);cursor:pointer;transition:background .15s,box-shadow .15s}
-:is(.xsw[aria-checked=true],.cnc-sw[aria-checked=true],input:checked+.br2sw,.cmp-tog input:checked+i,.cnc-swi[data-on=true]){--sw-t:"ON";--sw-l:10px;--sw-r:auto;--sw-x:33px;--sw-bg:var(--brand);--sw-bd:var(--brand);--sw-k:var(--on-brand);--sw-c:var(--on-brand)}
-:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i)::before{content:var(--sw-t);position:absolute;top:0;left:var(--sw-l);right:var(--sw-r);font-family:inherit;font-size:11px;line-height:26px;font-weight:600;font-style:normal;letter-spacing:.3px;color:var(--sw-c)}
-:is(.br2sw,.cnc-sw,.cmp-tog i)::after,.xsw i{content:"";position:absolute;top:3px;left:var(--sw-x);width:20px;height:20px;border-radius:50%;background:var(--sw-k);transition:left .15s}
+/* one switch everywhere: settings lists, concepts, forms, account. On is filled, off is an outline */
+:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i){--sw-x:3px;--sw-bg:transparent;--sw-bd:var(--t3);--sw-k:var(--t3);flex:none;display:block;box-sizing:border-box;position:relative;width:42px;height:24px;padding:0;border:0;border-radius:999px;background:var(--sw-bg);box-shadow:inset 0 0 0 1.5px var(--sw-bd);cursor:pointer;transition:background .15s,box-shadow .15s}
+:is(.xsw[aria-checked=true],.cnc-sw[aria-checked=true],input:checked+.br2sw,.cmp-tog input:checked+i,.cnc-swi[data-on=true]){--sw-x:21px;--sw-bg:var(--green);--sw-bd:var(--green);--sw-k:var(--on-brand)}
+:is(.br2sw,.cnc-sw,.cmp-tog i)::after,.xsw i{content:"";position:absolute;top:3px;left:var(--sw-x);width:18px;height:18px;border-radius:50%;background:var(--sw-k);transition:left .15s}
 .cnc-sw:disabled,input:disabled+.br2sw,input:disabled+i{opacity:.45;cursor:not-allowed}
 .xsw:focus-visible,.cnc-sw:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
-.br2tg input,.cmp-tog input{width:56px;height:26px;cursor:pointer}
-.cnc-sw.cnc-swi{width:34px;height:20px;--sw-x:3px}.cnc-sw.cnc-swi::before{content:none}.cnc-sw.cnc-swi::after{width:14px;height:14px}.cnc-sw.cnc-swi[data-on=true]{--sw-x:17px}
+.br2tg input,.cmp-tog input{width:42px;height:24px;cursor:pointer}
+.cnc-sw.cnc-swi{width:34px;height:20px;--sw-x:3px}.cnc-sw.cnc-swi::after{width:14px;height:14px}.cnc-sw.cnc-swi[data-on=true]{--sw-x:17px}
 
 /* page headers stack on narrow windows: title and button start at the same left edge */
 @media (max-width:640px){#view .br2h{align-items:stretch}#view .br2h>.btn,#view .br2h .br2nb{align-self:flex-start}}
 /* Creators on wide screens: columns share the width, status always fits */
 #view .ctab th:nth-child(9){width:126px}
 @media (min-width:1500px){#view .ctab th:nth-child(3){width:10.5%}#view .ctab th:nth-child(4){width:7.5%}#view .ctab th:nth-child(5){width:9.5%}#view .ctab th:nth-child(6){width:7.5%}#view .ctab th:nth-child(7),#view .ctab th:nth-child(8){width:8.5%}#view .ctab th:nth-child(9){width:10.5%}}
+
+/* ---------- side sheets: one shell for all of them, taken from the creator sheet (Figma 25:9863) ---------- */
+:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){top:16px;right:16px;bottom:16px;left:auto;width:min(468px,calc(100vw - 32px));border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);animation:fsIn .2s cubic-bezier(.2,.8,.2,1)}
+:is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh,.cnc-sheet .cnc-shh){display:flex;align-items:flex-start;gap:12px;padding:14px 14px 12px 24px;border:0}
+.cmp-sheet .cmp-bsh{padding:14px 14px 0 24px}
+:is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh)>:first-child,.cnc-sheet .cnc-shh>:first-child{flex:1;min-width:0}
+#view :is(.fsheet header,.srd .srh,.cmp-shh,.cnc-shh,.adm-sht,.cmp-bsheet .cmp-shb) h2,:is(.fsheet header,.srd .srh,.cmp-shh,.cnc-shh,.cmp-bsheet .cmp-shb) h2{margin:0;padding-top:5px;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.3px;color:var(--t1)}
+:is(.srd .srh,.cmp-shh,.adm-sht) p{margin:2px 0 0;font-size:13px;line-height:20px;color:var(--t2)}
+:is(aside.fsheet .xb,.srd .srx,.srd .srx.rd,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x){flex:none;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--t1);box-shadow:0 2px 8px rgba(16,24,40,.18);cursor:pointer}
+:is(aside.fsheet .xb,.srd .srx,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x):hover{background:var(--head)}
+:is(aside.fsheet .xb,.srd .srx,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x) .ic{width:18px;height:18px}
+:is(aside.fsheet .rs,.cmp-shh .cmp-lk){height:40px;padding:0 8px}
+:is(aside.fsheet .fb2,.srd .srbd,.cmp-sheet .cmp-shb,.cnc-sheet .cnc-shb){padding:8px 24px 24px}
+.cnc-sheet .cnc-shb{display:flex;flex-direction:column;gap:16px}.cnc-sheet .cnc-shb>*{margin:0;flex:none}
+.cnc-sheet .dscroll .cnc-shb{padding-top:16px;overflow:visible;gap:12px}.cnc-sheet .dscroll{padding-bottom:0}.cnc-sheet .dcov{height:160px}
+.shc-t{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+:is(aside.fsheet footer,.srd .srf,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf){display:flex;flex-wrap:wrap;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+:is(aside.fsheet footer,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf)>.btn{flex:1 1 0;min-width:max-content;padding-inline:14px}
+/* facts in a card: label left, value right, like "Creator info" */
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm){display:flex;flex-direction:column;gap:12px;margin:0;padding:16px;border:1px solid var(--line);border-radius:20px}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm)>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm) dt{flex:none;max-width:55%;font-size:13px;line-height:20px;color:var(--t3)}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm) dd{margin:0;min-width:0;font-size:13px;line-height:20px;font-weight:400;text-align:right;overflow-wrap:anywhere}
+.cnc-sheet :is(.cnc-qa.st>div,.cnc-qa>.st){display:block}.cnc-sheet :is(.cnc-qa.st,.cnc-qa>.st) dt{max-width:none}.cnc-sheet :is(.cnc-qa.st,.cnc-qa>.st) dd{margin-top:2px;text-align:start}.cnc-sheet .cnc-qa.st dd{font-size:14px;font-weight:600}
+@media (max-width:560px){:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:20px}
+ :is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh,.cnc-sheet .cnc-shh){padding-left:20px}:is(aside.fsheet .fb2,.srd .srbd,.cmp-sheet .cmp-shb,.cnc-sheet .cnc-shb){padding-inline:20px}:is(aside.fsheet footer,.srd .srf,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf){padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){animation:none}}
+/* small parts inside the sheets */
+:is(.fsheet,.srd,.cmp-sheet,.cnc-sheet) :is(h2,.srey):is(:focus,:focus-visible){outline:0}
+.srd .srht{gap:4px}.srd .srht .srbs{margin-top:8px}.srd .srht .srbs+h2{padding-top:0}.srd .srht .cwsw{margin-top:6px}
+.srd .cwht .cwsw{max-width:calc(100% + 42px)}
+.cnc-sheet .cnc-shh .cnc-more{height:40px;margin:0;flex:none}
+.cnc-sheet .cnc-qa .set-ar{text-align:right}
+.cnc-sheet .cnc-qa dd img{margin-inline-start:auto}
+.fsheet .sdl,.fsheet label,.cmp-sheet .cmp-shb :is(legend,.cmp-fl){padding:0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.cmp-shh .cmp-lk.red{color:var(--brand-text)}
+.fsheet .two{grid-template-columns:repeat(2,minmax(0,1fr))}.fsheet .two input{min-width:0;width:100%;box-sizing:border-box}
+.cmp-sheet input[type=date]{border-radius:999px}
+/* summary sheet: rows that open it, and a brand logo in place of the creator photo */
+[data-sum]{cursor:pointer}
+button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start}
+.sum h2:is(:focus,:focus-visible){outline:0}.sum .dnm h2>span:first-child{white-space:normal}
+.sum .dav{background:var(--surface);padding:0}.sum .dav>span{width:100%;height:100%;border:0;border-radius:50%;display:grid;place-items:center;font-size:28px;overflow:hidden}.sum .dav img{width:100%;height:100%;object-fit:contain}
+.sum .dst b{white-space:nowrap}.sum .dkv>div>span{flex:none;max-width:62%}.sum .dkv>div>b{min-width:0;overflow-wrap:anywhere}
+.sum-n{color:var(--t1)}.sum-n small{display:block;color:var(--t3)}.sum-p{margin:0;font-size:13px;line-height:20px;color:var(--t2)}

@@ -65,20 +65,19 @@ const CMP_CONCEPTS_LOCAL={
   "back-to-school":[{id:"school-look",num:347,name:"School look",type:"Product",status:"Published",cr:"5 / 5",del:5,total:10,late:1,p:[1000,2000,3000]},{id:"pyjama-night",num:348,name:"Pyjama night",type:"Product",status:"Published",cr:"4 / 4",del:4,total:8,late:0,p:[1000,2000,3000]}],
   "yellow-friday":[{id:"yellow-friday-haul",num:344,name:"Yellow Friday haul",type:"Product",status:"Canceled",cr:"4 / 8",del:2,total:8,late:0,p:[1000,2000,3000]}]};
 function cmpConcepts(c){
-  const ext=(typeof OB_CONCEPTS!=="undefined"&&Array.isArray(OB_CONCEPTS))?OB_CONCEPTS.filter(x=>x&&!x.deleted&&(x.camp===c.id||x.campaignId===c.id||x.campaign===c.id)):[];
+  const ext=(typeof OB_CONCEPTS!=="undefined"&&Array.isArray(OB_CONCEPTS))?OB_CONCEPTS.concat(CNC_MORE).filter(x=>x&&!x.deleted&&(x.camp===c.id||x.campaignId===c.id||x.campaign===c.id)):[];
   const loc=CMP_CONCEPTS_LOCAL[c.id]||[];
   if(!ext.length) return loc.map(l=>{ const [att,sl]=String(l.cr).split("/").map(v=>+v.trim()); return {...l,tiers:[1,2,3].filter(t=>l.p[t-1]!=null),att,slots:sl,wait:l.wait||0,paused:CMP.cPaused.has(l.id)}; });
   return ext.map(x=>{ const nm=typeof x.en==="string"?x.en:typeof x.name==="string"?x.name:(x.name&&x.name.en)||x.nameEn||x.title||x.id;
     const L=loc.find(l=>l.name.toLowerCase()===String(nm).toLowerCase())||{}, tiers=Array.isArray(x.tiers)?x.tiers:[1,2,3], base=[1000,2000,3000];
     const tot=L.total??(x.vid?x.vid.total:(x.slots||0)), del=L.del??(x.vid?x.vid.done:0), late=L.late??(Array.isArray(x.team)?x.team.filter(t=>t&&t.late).length:0);
-    const reqs=(typeof OB_REQUESTS!=="undefined"&&Array.isArray(OB_REQUESTS))?OB_REQUESTS.filter(r=>r&&r.concept===x.id&&r.st==="Applicant").length:0;
+    const reqs=(typeof OB_REQUESTS!=="undefined"&&Array.isArray(OB_REQUESTS))?OB_REQUESTS.concat(REQ_MORE).filter(r=>r&&r.concept===x.id&&r.st==="Applicant").length:0;
     return {id:x.id,num:x.no||x.num||"",name:nm,type:x.type||"Product",status:x.status||"Published",cr:L.cr||(x.slots?`${Math.min(x.att||0,x.slots)} / ${x.slots}`:"—"),del,total:tot,late,p:L.p||[1,2,3].map(t=>tiers.includes(t)?base[t-1]:null),
       tiers,slots:x.slots,att:x.slots!=null?Math.min(x.att||0,x.slots):null,wait:(+x.wBase||0)+reqs,paused:CMP.cPaused.has(x.id)}; });
 }
-/* ---- tab totals: sample totals for 325 campaigns, kept in step with local changes ---- */
+/* ---- Figma totals; 42-more-samples.js fills CMP_MORE up to them ---- */
 const CMP_BASE={All:325,Draft:12,Published:52,Completed:248,Canceled:13};
-const CMP_INIT={}; ["All","Draft","Published","Completed","Canceled"].forEach(k=>CMP_INIT[k]=OB_CAMPAIGNS.filter(c=>k==="All"||c.status===k).length);
-const cmpCount=k=>CMP_BASE[k]-CMP_INIT[k]+OB_CAMPAIGNS.filter(c=>!c.deleted&&(k==="All"||c.status===k)).length;
+const cmpAll=()=>OB_CAMPAIGNS.concat(CMP_MORE), cmpCount=k=>cmpAll().filter(c=>!c.deleted&&(k==="All"||c.status===k)).length;
 
 /* ---- state ---- */
 const CMP={tab:"All",q:"",qf:{noupd:false,late:false,mine:false},view:"table",sort:{k:"created",dir:1},sel:new Set(),selAll:false,pop:null,
@@ -86,7 +85,7 @@ const CMP={tab:"All",q:"",qf:{noupd:false,late:false,mine:false},view:"table",so
   forceEmpty:false,forceEmptyTab:false,apps:{},appF:"",bsheet:null,cPaused:new Set(),lastHash:null,dlgHash:null,dlgBack:null,actF:"all",det:{},edit:null,brOpen:false};
 const CMP_AMS=["Mariam Fouad","Omar Nabil","Salma Adel","Youssef Ali","Nada Samy","Gamal Admin"];
 const CMP_TABS=["overview","concepts","applications","pricing","requirements","translations","activity"];
-const cmpById=id=>OB_CAMPAIGNS.find(c=>c.id===id&&!c.deleted);
+const cmpById=id=>OB_CAMPAIGNS.find(c=>c.id===id&&!c.deleted)||CMP_MORE.find(c=>c.id===id&&!c.deleted);
 function cmpSyncConcepts(){ OB_CAMPAIGNS.forEach(c=>{ const n=cmpConcepts(c).length; if(n||CMP_CONCEPTS_LOCAL[c.id]) c.concepts=n; }); }
 const cmpBr=c=>cmpBrand(c.brandId);
 const cmpTone={Published:"b",Draft:"n",Completed:"g",Canceled:"r",Applied:"b",Approved:"g",Backup:"a","Auto-rejected":"n",Rejected:"r"};
@@ -145,7 +144,7 @@ function cmpListPreset(h){
    --------------------------------------------------------------------- */
 function cmpRows(){
   if(CMP.forceEmpty) return [];
-  let r=OB_CAMPAIGNS.filter(c=>{ const del=!!c.deleted; return CMP.f.del==="with"?true:CMP.f.del==="only"?del:!del; });
+  let r=cmpAll().filter(c=>{ const del=!!c.deleted; return CMP.f.del==="with"?true:CMP.f.del==="only"?del:!del; });
   if(CMP.tab!=="All") r=r.filter(c=>c.status===CMP.tab);
   if(CMP.forceEmptyTab) r=r.filter(c=>c.status!=="Canceled");
   const q=CMP.q.trim().toLowerCase();
@@ -182,11 +181,11 @@ function cmpMenu(c,ctx){
     <p class="cmp-mh">Status</p>${c.status==="Draft"?it("circle-check","Publish","publish",c.concepts?"":"Needs a concept"):it("circle-check","Mark as completed","complete",`${c.del}/${c.total} done`,{off:!live})}${it("close-circle","Cancel campaign","cancel","",{d:1,off:!live})}${it("trash","Delete campaign","delete",c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}</div>`;
 }
 function cmpBulk(rows){
-  const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=CMP.selAll?cmpCount(CMP.tab):ids.length;
+  const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=ids.length;
   const cancelL=dr&&pub?`Cancel ${pub} published`:`Cancel ${pub} campaign${pub===1?"":"s"}`;
   const delL=dr?`Delete ${dr} draft${dr===1?"":"s"}`:"Delete (drafts only)";
   return `<div class="cmp-bulk" role="region" aria-label="Bulk actions"><span class="cmp-bn" role="status" aria-live="polite"><b>${fmt(n)} selected</b></span>
-    ${CMP.selAll?"":`<button type="button" class="cmp-lk u" data-cmp="bulk-all">Select all ${fmt(cmpCount(CMP.tab))}</button>`}<button type="button" class="cmp-lk" data-cmp="bulk-clear">Clear</button>
+    ${CMP.selAll?"":`<button type="button" class="cmp-lk u" data-cmp="bulk-all">Select all ${fmt(cmpRows().length)}</button>`}<button type="button" class="cmp-lk" data-cmp="bulk-clear">Clear</button>
     <span class="cmp-bsp"></span><button type="button" class="btn sec" data-cmp="bulk-am">Change Account Manager</button><button type="button" class="btn sec" data-cmp="bulk-export">Export List</button>
     <button type="button" class="btn ylred" data-cmp="bulk-cancel"${pub?"":" disabled"}>${pub?cancelL:"Cancel (published only)"}</button><button type="button" class="btn ylred" data-cmp="bulk-delete"${dr?"":" disabled"}>${delL}</button></div>`;
 }
@@ -197,11 +196,11 @@ function cmpTable(rows){
   return `<div class="cmp-tw"><table class="cmp-tab"><thead><tr>
     <th class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="page" aria-label="Select all on this page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}"></th>
     <th${ari("created")}>${sh("created","Campaign · created")}</th>${C.type?`<th class="cmp-h1">Type</th>`:""}${C.status?`<th${ari("status")}>${sh("status","Status")}</th>`:""}${C.am?`<th class="cmp-h2">Account manager</th>`:""}${C.concepts?`<th${ari("concepts")}>${sh("concepts","Concepts")}</th>`:""}${C.videos?`<th${ari("videos")}>${sh("videos","Videos delivered")}</th>`:""}${C.timing?"<th>Timing</th>":""}<th class="cmp-ac">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id); return `<tr class="${on?"sel":""}" data-cmpopen="${c.id}">
+    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id); return `<tr class="${on?"sel":""}" data-cmpopen="${c.id}" ${sumRow("camp",c.id)}>
       <td class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></td>
-      <td><div class="cmp-who">${cmpLogo(b)}<div><a href="#campaign-${c.id}" class="cmp-nm">${esc(c.en.t)}</a><small>${esc(b.name)} · #${c.num} · ${esc(c.created)}</small></div></div></td>
+      <td><div class="cmp-who">${cmpLogo(b)}<div><a href="#campaign-${c.id}" class="cmp-nm" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a><small>${esc(b.name)} · #${c.num} · ${esc(c.created)}</small></div></div></td>
       ${C.type?`<td class="cmp-h1">${typeTag(c.type)}</td>`:""}${C.status?`<td>${cmpPill(c.status)}</td>`:""}${C.am?`<td class="cmp-h2">${cmpAm(c)}</td>`:""}
-      ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"?`<small>add one</small>`:""}</div></td>`:""}
+      ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"&&!c.concepts?`<small>add one</small>`:""}</div></td>`:""}
       ${C.videos?`<td><div class="cmp-vd"><b>${c.del} of ${c.total}</b>${cmpBar(c.del,c.total,c.status==="Canceled"?"mut":"")}</div></td>`:""}
       ${C.timing?`<td><div class="cmp-two">${cmpTiming(c)}</div></td>`:""}
       <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
@@ -213,8 +212,8 @@ function cmpCards(rows){
   <div class="cmp-cards${CMP.sel.size?" selecting":""}">${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), pct=c.budget?Math.round(c.spent/c.budget*100):0;
     const media=c.media.length?`<div class="cmp-md n${Math.min(c.media.length+(c.more?1:0),3)}">${c.media.map(m=>`<span class="cmp-th"><img src="${A("ugc-"+m)}" alt=""><i></i></span>`).join("")}${c.more?`<span class="cmp-more">+${c.more}${c.flag?`<em class="${c.flag==="Late"?"r":"a"}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span>`:""}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
-    return `<article class="cmp-card${on?" sel":""}" aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
-      <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}">${esc(c.en.t)}</a>${typeTag(c.type)}</div>
+    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
+      <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
       <div class="cmp-cam">${cmpAm(c)}</div>
       <div class="cmp-kp"><span><b>${c.del}/${c.total}</b>Videos</span><span><b>${c.concepts}</b>Concepts</span><span><b>${pct}%</b>Budget used</span></div>
@@ -228,7 +227,7 @@ function cmpSheet(){
   const brs=cmpBrands(), brTxt=d.br.length?d.br.map(i=>cmpBrand(i).name).join(", "):"All brands";
   const rad=(v,l)=>`<label class="cmp-rad${d.del===v?" on":""}"><input type="radio" name="cmp-fdel" value="${v}" data-cmpin="fdel" ${d.del===v?"checked":""}><span class="cmp-rdot" aria-hidden="true">${I("check")}</span>${l}</label>`;
   return `<div class="cmp-scrim" data-cmp="filters-close"></div><aside class="cmp-sheet" role="dialog" aria-modal="true" aria-labelledby="cmp-fT">
-    <div class="cmp-shh"><div><h2 id="cmp-fT" tabindex="-1">Filters</h2><p>${n} filter${n===1?"":"s"} on · ${m} campaign${m===1?"":"s"} match</p></div><button type="button" class="cmp-lk red" data-cmp="filters-reset">Reset</button></div>
+    <div class="cmp-shh"><div><h2 id="cmp-fT" tabindex="-1">Filters</h2><p>${n} filter${n===1?"":"s"} on · ${m} campaign${m===1?"":"s"} match</p></div><button type="button" class="cmp-lk red" data-cmp="filters-reset">Reset</button><button type="button" class="cnc-x" data-cmp="filters-close" aria-label="Close filters">${I("x")}</button></div>
     <div class="cmp-shb">
       <fieldset><legend>Status</legend><div class="cmp-fcs">${["Draft","Published","Completed","Canceled"].map(v=>chip("st",v)).join("")}</div></fieldset>
       <fieldset><legend>Campaign type</legend><div class="cmp-fcs">${["UGC","Activation"].map(v=>chip("ty",v)).join("")}</div></fieldset>
@@ -244,13 +243,13 @@ function vCmpList(){
   cmpSyncConcepts();
   const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
-  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,cmpFiltersOn()])), tabs=["All","Draft","Published","Completed","Canceled"];
+  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"];
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
   const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
   const tabsH=`<div class="cmp-tabs" role="tablist" aria-label="Campaign status">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${CMP.tab===t}" data-cmp="tab" data-v="${t}">${t}<span class="cmp-n">${fmt(cnt(t))}</span></button>`).join("")}</div>`;
   if(CMP.forceEmpty) return `${head}<section class="cmp-box">${tabsH}<div class="cmp-empty"><span class="cmp-eic">${I("element-3")}</span><h2>No campaigns yet</h2><p>A campaign groups a brand’s concepts, budget and creators in one place. Create the first one — it starts as a Draft, so nothing goes live until you publish it.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="how">How Campaigns Work</button><a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a></div></div></section><p class="note">Sample state: no campaigns exist yet.</p>`;
   const qf=(k,l,n)=>`<button type="button" class="cmp-qf" aria-pressed="${CMP.qf[k]}" data-cmp="qf" data-v="${k}">${l}${n!=null?`<span>${n}</span>`:""}</button>`;
-  const all=OB_CAMPAIGNS.filter(c=>!c.deleted), nOn=cmpFiltersOn();
+  const all=cmpAll().filter(c=>!c.deleted), nOn=cmpFiltersOn();
   const tools=`<div class="cmp-tools"><label class="cmp-search">${I("search")}<span class="cmp-sr">Search campaigns</span><input id="cmp-q" data-cmpin="q" value="${esc(CMP.q)}" placeholder="Campaign, brand or ID" autocomplete="off"></label>
     <div class="cmp-qfs">${qf("noupd","No update 10+ days",all.filter(c=>c.noUpd>=10).length)}${qf("late","Late creators",all.reduce((s,c)=>s+(c.lateN||0),0))}${qf("mine","My campaigns")}</div>
     <div class="cmp-tr"><button type="button" class="btn sec cmp-tb${nOn?" on":""}" data-cmp="filters-open" aria-haspopup="dialog">${I("setting-4")}Filters${nOn?`<span class="cmp-n">${nOn}</span>`:""}</button>
@@ -263,12 +262,11 @@ function vCmpList(){
     else { const ql=CMP.q?`“${esc(CMP.q)}”`:"these filters"; const extra=CMP.qf.mine?` with the “My campaigns” filter on`:nOn?" with these filters on":"";
       body=`<div class="cmp-empty"><span class="cmp-eic a">${I("cmp-hex")}</span><h2>No campaigns match ${ql}</h2><p>Nothing in ${CMP.tab==="All"?"All":CMP.tab} campaigns matches this ${CMP.q?"search":"view"}${extra}. Check the spelling, search by campaign ID, or clear the filters.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="clear-filters">Clear Filters</button>${CMP.q?`<button type="button" class="btn sec" data-cmp="clear-search">Clear Search</button>`:""}</div></div>`; }
   } else body=CMP.view==="cards"?cmpCards(rows):cmpTable(rows);
-  const total=(CMP.q||nOn||CMP.qf.noupd||CMP.qf.late||CMP.qf.mine)?rowsAll.length:cnt(CMP.tab);
-  const foot=rows.length?pager("campaigns",total,rows.length):"";
+  const foot=rows.length?pager("campaigns",rowsAll.length,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
   return `${head}<section class="cmp-box">${tabsH}${CMP.sel.size&&rows.length?cmpBulk(rows):tools}${body}${foot}</section>
-  <p class="note">Sample data: ${OB_CAMPAIGNS.filter(c=>!c.deleted).length} campaigns stand in for page 1 of ${fmt(cmpCount("All"))}.</p>
+  <p class="note">Sample data: all ${fmt(cmpCount("All"))} campaigns are made up.</p>
   ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
 }
 
@@ -466,7 +464,7 @@ function cmpCGo(id,sx){ const h="concept-"+id+(sx?"-"+sx:""); if(MODROUTES.some(
 function cmpCTab(c,ro){ const cs=cmpConcepts(c);
   return `<section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Concepts · ${cs.length}</h2><p>${cs.length} concept${cs.length===1?"":"s"} in this campaign</p></div>${ro?"":`<button type="button" class="cmp-more-l" data-cmp="mi" data-a="addconcept" data-id="${c.id}">Add concept${I("chevron-right")}</button>`}</div>
   <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Concept</th><th>Type</th><th>Status</th><th>Creators</th><th>Videos</th><th>Applications</th><th class="cmp-ac">Actions</th></tr></thead><tbody>
-  ${cs.map(k=>{ const s=cmpCStatus(k), dr=k.status==="Draft", open=k.status==="Published"&&!k.paused; return `<tr data-cmpcgo="${esc(k.id)}"><td><button type="button" class="cmp-nm cmp-nb" data-cmp="cgo" data-k="${esc(k.id)}">${esc(k.name)}</button><small>#${k.num}${cmpTierTxt(k)?" · "+cmpTierTxt(k):""}</small></td><td>${typeTag(k.type)}</td><td><span class="cmp-pill ${cmpCTone[s]||"n"}"><i></i>${esc(s)}</span></td><td>${dr?"—":`${k.att??"—"} / ${k.slots??"—"}`}</td><td>${dr?"—":`${k.del} of ${k.total}`}</td><td>${dr?"—":open?(k.wait?`${k.wait} waiting`:"Open"):"Closed"}</td>
+  ${cs.map(k=>{ const s=cmpCStatus(k), dr=k.status==="Draft", open=k.status==="Published"&&!k.paused; const sm=cncOf(k.id); return `<tr ${sm?sumRow("conc",k.id):`data-cmpcgo="${esc(k.id)}"`}><td><button type="button" class="cmp-nm cmp-nb" ${sm?sumLink("conc",k.id):`data-cmp="cgo" data-k="${esc(k.id)}"`}>${esc(k.name)}</button><small>#${k.num}${cmpTierTxt(k)?" · "+cmpTierTxt(k):""}</small></td><td>${typeTag(k.type)}</td><td><span class="cmp-pill ${cmpCTone[s]||"n"}"><i></i>${esc(s)}</span></td><td>${dr?"—":`${k.att??"—"} / ${k.slots??"—"}`}</td><td>${dr?"—":`${k.del} of ${k.total}`}</td><td>${dr?"—":open?(k.wait?`${k.wait} waiting`:"Open"):"Closed"}</td>
     <td class="cmp-ac">${qActs([qBtn("eye","View concept",`data-cmp="cmi" data-a="view" data-k="${esc(k.id)}" data-id="${c.id}"`),qBtn("edit-2","Edit concept",`data-cmp="cmi" data-a="edit" data-k="${esc(k.id)}" data-id="${c.id}"`)],qBtn("ellipsis","More actions",`id="cmp-cm-${esc(k.id)}" data-cmp="cmenu" data-k="${esc(k.id)}" aria-haspopup="menu" aria-expanded="${CMP.pop==="cm:"+k.id}"`,{aria:"Actions for "+esc(k.name)}))}</td></tr>`; }).join("")||`<tr><td colspan="7" class="cmp-none">No concepts yet.</td></tr>`}</tbody></table></div></section>`; }
 function cmpCMenu(c,k,ro){ const it=(ic,l,a,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="cmi" data-a="${a}" data-k="${esc(k.id)}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
   const live=k.status==="Published"&&!ro, done=k.status==="Completed"||k.status==="Canceled"||ro, left=Math.max(0,(k.slots||0)-(k.att||0));
@@ -654,7 +652,7 @@ function cmpWzNext(){
 }
 function cmpCreate(){
   const W=CMPW, num=Math.max(371,...OB_CAMPAIGNS.filter(c=>c.num>=371).map(c=>c.num+1));
-  let id=W.en.t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"campaign"; if(cmpById(id)||OB_CAMPAIGNS.some(c=>c.id===id)) id+="-"+num;
+  let id=W.en.t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"campaign"; if(cmpById(id)||cmpAll().some(c=>c.id===id)) id+="-"+num;
   const c={id,num,brandId:W.brand,type:W.type,status:"Draft",created:"Dec 20",ts:20261220,am:"Gamal Admin",mine:true,en:{t:W.en.t,d:W.en.d,dh:cmpClean(W.en.dh??esc(W.en.d)),r:""},ar:{t:W.ar.t,d:W.ar.d,dh:cmpClean(W.ar.dh??esc(W.ar.d)),r:""},concepts:0,waiting:0,del:0,total:W.videos,review:0,day:0,noUpd:0,lateN:0,budget:cmpNum(W.budget),spent:0,deduct:0,interests:[...W.interests],
     post:{on:W.post==="yes",pl:W.post==="yes"?[...W.pl]:[],code:W.post==="yes"&&W.code,ins:W.post==="yes"&&W.ins},media:[],more:0,dd:[0,0,0,0],slots:[0,W.videos],appsWaiting:0,accRate:0,appTxt:"No applications yet"};
   OB_CAMPAIGNS.unshift(c); CMP_ACT[id]=[{d:"Today · Dec 20",items:[{ic:"pencil",who:"Gamal Admin",txt:"created the campaign as a draft",t:"Just now",cat:"edits"}]}];
@@ -689,7 +687,7 @@ function cmpDlg(kind,id,back){
       foot:`<button type="button" class="btn sec" data-mclose>Keep Application</button><button type="button" class="btn yldan" data-cmpd="reject" data-id="${id}" data-k="${r.id}" disabled>Reject</button>`}); M.classList.add("cmp-ldlg"); return; }
   if(kind==="bulkdelete"){ const list=[...CMP.sel].map(cmpById).filter(x=>x&&x.status==="Draft");
     return cmpCenterDlg("trash","r",`Delete ${list.length} draft${list.length===1?"":"s"}?`,"Drafts and their English and Arabic text are removed for good. It can’t be undone. Published campaigns in your selection are not touched.",`<div class="cmp-dc col">${list.map(x=>`<span><b>${esc(x.en.t)}</b><small>${esc(cmpBr(x).name)} · #${x.num}</small></span>`).join("")}</div>`,`<button type="button" class="btn sec" data-mclose>Keep Them</button><button type="button" class="btn ylred" data-cmpd="bulkdelete" data-ids="${list.map(x=>x.id).join(",")}">Delete draft${list.length===1?"":"s"}</button>`); }
-  if(kind==="bulkam"){ lcDlg({title:"Change account manager",sub:`For ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} selected campaigns.`,body:`<label class="cmp-f" for="cmp-amsel"><span class="cmp-fl">New account manager</span><span class="cmp-selw"><select id="cmp-amsel" class="cmp-sel">${CMP_AMS.map(a=>`<option>${a}</option>`).join("")}</select>${I("chevron-down")}</span></label>`,foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="button" class="btn pri" data-cmpd="bulkam">Change Manager</button>`}); M.classList.add("cmp-ldlg"); }
+  if(kind==="bulkam"){ lcDlg({title:"Change account manager",sub:`For ${fmt(CMP.sel.size)} selected campaigns.`,body:`<label class="cmp-f" for="cmp-amsel"><span class="cmp-fl">New account manager</span><span class="cmp-selw"><select id="cmp-amsel" class="cmp-sel">${CMP_AMS.map(a=>`<option>${a}</option>`).join("")}</select>${I("chevron-down")}</span></label>`,foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="button" class="btn pri" data-cmpd="bulkam">Change Manager</button>`}); M.classList.add("cmp-ldlg"); }
 }
 M.addEventListener("close",()=>{ M.classList.remove("cmp-ldlg"); CMP.dlgOwn=null; const b=CMP.dlgBack; CMP.dlgBack=null; CMP.dlgHash=null; if(b&&location.hash!=="#"+b) location.hash=b; });
 
@@ -743,9 +741,8 @@ document.addEventListener("click",e=>{
       if(ids.length===1&&cmpHash().startsWith("campaign-")) location.hash="campaign-"+ids[0]; render(); yToast("ok",ids.length===1?"Campaign canceled":`${ids.length} campaigns canceled`,"Creators were notified."); }
     else if(k==="bulkdelete"){ const ids=d.ids.split(","); M.close(); ids.map(cmpById).forEach(c=>{ if(c){ c.deleted=true; CMP.sel.delete(c.id); } }); render(); yToast("ok",`${ids.length} draft${ids.length===1?"":"s"} deleted`,"They can’t be restored."); }
     else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); CNC.sheet=null; if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
-    else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns.`); }
+    else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${fmt(CMP.sel.size)} campaigns.`); }
     return; }
-  if(d.cmpopen&&!a&&!e.target.closest("a,button,input,label")){ location.hash="campaign-"+d.cmpopen; return; }
   if(d.cmpgo&&!a&&!e.target.closest("a,button,input")){ location.hash=d.cmpgo.slice(1); return; }
   if(d.cmpans){ if(!e.target.closest("a,button,input,.cmp-ac")) cmpAnswers(d.id,d.cmpans); return; }
   if(d.cmpcgo&&!a&&!e.target.closest("a,button,input")){ cmpCGo(d.cmpcgo,""); return; }
@@ -760,7 +757,7 @@ document.addEventListener("click",e=>{
   else if(a==="mi"){ e.preventDefault(); cmpMenuAct(d.a,d.id); }
   else if(a==="bulk-all"){ CMP.selAll=true; cmpRows().forEach(c=>CMP.sel.add(c.id)); render(); }
   else if(a==="bulk-clear"){ CMP.sel.clear(); CMP.selAll=false; render(); }
-  else if(a==="bulk-export"){ toast(`Exported ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns (sample CSV)`); }
+  else if(a==="bulk-export"){ toast(`Exported ${fmt(CMP.sel.size)} campaigns (sample CSV)`); }
   else if(a==="bulk-cancel") cmpDlg("bulkcancel");
   else if(a==="bulk-delete") cmpDlg("bulkdelete");
   else if(a==="bulk-am") cmpDlg("bulkam");
@@ -839,7 +836,7 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target, d=t.dataset||{};
-  if(d.cmpsel){ const h=cmpHash(); if(!h.startsWith("campaign")) return; const rows=cmpRows();
+  if(d.cmpsel){ const h=cmpHash(); if(!h.startsWith("campaign")) return; const rows=pgRows("campaigns",cmpRows());
     if(d.cmpsel==="page"){ const all=rows.every(c=>CMP.sel.has(c.id)); rows.forEach(c=>all?CMP.sel.delete(c.id):CMP.sel.add(c.id)); }
     else { CMP.sel.has(d.cmpsel)?CMP.sel.delete(d.cmpsel):CMP.sel.add(d.cmpsel); }
     if(!CMP.sel.size) CMP.selAll=false; render(); return; }

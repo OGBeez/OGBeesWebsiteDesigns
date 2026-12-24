@@ -166,15 +166,15 @@ function br2BList(p){
   const head=br2Head("Brands","Every brand you run campaigns for — its branches, products and contact.",btn);
   if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("element-3"),"","No brands yet","Add the first brand you work with. Then add its branches and products — you need both before you can create its first campaign.",`<a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`)}</section>`;
   const rows=br2BRows(), page=br2Page_("b",rows);
-  const cols=[{k:"brand",l:"Brand",w:226,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}">${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
+  const cols=[{k:"brand",l:"Brand",w:226,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}" ${sumLink("brand",b.id)}>${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
     {k:"int",l:"Interests",w:138,f:b=>esc(b.interests.join(", "))},{k:"br",l:"Branches",w:72,f:b=>b.branches.length},{k:"pr",l:"Products",w:72,f:b=>b.products.length},
     {k:"cmp",l:"Campaigns",w:84,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:142,f:b=>b.contact?`<span class="br2v">${esc(b.contact)}</span><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",w:152,f:b=>br2Pill(br2St(b))},
     {k:"act",l:"",f:(b,i,n)=>{ const c=br2Cmp(b).length; return lxActs("bl",b.id,[["eye","View brand","go:brand-"+b.id],["edit-2","Edit brand",`go:brand-${b.id}-edit`]],[["View","go:brand-"+b.id],["Edit",`go:brand-${b.id}-edit`],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id],[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id],["Delete brand","bdel:"+b.id,"br2danger",c?`Has ${c} campaign${c>1?"s":""}`:""]],i,n); }}];
   const chips=[["Has live campaigns",OB_BRANDS.filter(b=>br2Cmp(b).some(x=>br2Live(x.status))).length],["No branches yet",OB_BRANDS.filter(b=>!b.branches.length).length],["Arabic missing",null]];
   const q=BR2.q.b.trim();
   const body=!rows.length?(q?br2Empty(I("br2-hex"),"amber",`No brands match “${esc(q)}”`,"Try part of the name, the brand ID, or the Arabic name. If it’s a new brand, add it.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Search</button><a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`):br2Empty(I("filter"),"","No brands match these filters","Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Filters</button>`))
-    :BR2.view.b==="grid"?`<div class="br2grid">${page.map(b=>`<a class="br2gc" href="#brand-${b.id}">${br2Logo(b,"lg")}<b>${esc(b.name)}</b><small>#${b.num} · ${esc(b.interests.join(", "))}</small><span class="br2gm"><span>${b.branches.length} branches · ${b.products.length} products</span>${br2Pill(br2St(b))}</span></a>`).join("")}</div>${br2Pager("b",rows.length,page.length)}`
-    :br2Table("b",cols,page,b=>`data-br2-row="#brand-${b.id}"`)+br2Pager("b",rows.length,page.length);
+    :BR2.view.b==="grid"?`<div class="br2grid">${page.map(b=>`<a class="br2gc" href="#brand-${b.id}" ${sumLink("brand",b.id)}>${br2Logo(b,"lg")}<b>${esc(b.name)}</b><small>#${b.num} · ${esc(b.interests.join(", "))}</small><span class="br2gm"><span>${b.branches.length} branches · ${b.products.length} products</span>${br2Pill(br2St(b))}</span></a>`).join("")}</div>${br2Pager("b",rows.length,page.length)}`
+    :br2Table("b",cols,page,b=>sumRow("brand",b.id))+br2Pager("b",rows.length,page.length);
   return head+`<section class="br2card">${tabs}${br2Toolbar("b","Brand name or ID",chips,"Interest",BR2_INT,cols)}${body}</section>${br2Note("8 brands stand in for the full list.")}`;
 }
 
@@ -185,7 +185,7 @@ function br2RRows(){ let r=br2AllR();
   if(BR2.flt.r!=="Any") r=r.filter(x=>x._b.name===BR2.flt.r);
   const q=BR2.q.r.trim().toLowerCase(); if(q) r=r.filter(x=>(x.name+" "+x.ar+" "+x._b.name+" "+x.area+" "+x.desc).toLowerCase().includes(q));
   return r; }
-function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<b class="br2b">${esc(r.name)}</b><small>${esc(r.desc||r.area)}</small>`},
+function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<button type="button" class="br2nm" ${sumLink("branch",r.id)}>${esc(r.name)}</button><small>${esc(r.desc||r.area)}</small>`},
   ...(withBrand?[{k:"brand",l:"Brand",w:170,f:r=>`<div class="br2who sm">${br2Logo(r._b,"sm")}<div><a class="br2nm br2v" href="#brand-${r._b.id}">${esc(r._b.name)}</a><small>#${r._b.num}</small></div></div>`}]:[]),
   {k:"loc",l:"Location",w:130,f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:`<span class="ylpill sm a"><i></i>Link missing</span>`},
   {k:"used",l:"Used in",w:110,f:r=>r.used?`${r.used} concept${r.used>1?"s":""}`:"—"},{k:"next",l:"Next visit",w:124,f:r=>r.next||"—"},{k:"st",l:"Status",f:r=>br2Pill(r.status)},
@@ -198,8 +198,8 @@ function br2RList(p){
   const rows=br2RRows(), page=br2Page_("r",rows), cols=br2RCols(true);
   const chips=[["Location link missing",all.filter(x=>!x.map).length],["Used in live concepts",all.filter(x=>x.live&&x.used).reduce((s,x)=>s+x.used,0)]];
   const body=!rows.length?br2Empty(I("search"),"","No branches match",BR2.q.r?`Nothing matches “${esc(BR2.q.r)}”. Try the area or the brand name.`:"Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="r">Clear Search</button>`)
-    :BR2.view.r==="grid"?`<div class="br2grid">${page.map(r=>`<div class="br2gc">${br2Logo(r._b,"lg")}<b>${esc(r.name)}</b><small>${esc(r._b.name)} · ${esc(r.desc||r.area)}</small><span class="br2gm"><span>${r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}</a>`:"Link missing"}</span>${br2Pill(r.status)}</span></div>`).join("")}</div>${br2Pager("r",rows.length,page.length)}`
-    :br2Table("r",cols,page)+br2Pager("r",rows.length,page.length);
+    :BR2.view.r==="grid"?`<div class="br2grid">${page.map(r=>`<div class="br2gc" ${sumRow("branch",r.id)}>${br2Logo(r._b,"lg")}<b>${esc(r.name)}</b><small>${esc(r._b.name)} · ${esc(r.desc||r.area)}</small><span class="br2gm"><span>${r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}</a>`:"Link missing"}</span>${br2Pill(r.status)}</span></div>`).join("")}</div>${br2Pager("r",rows.length,page.length)}`
+    :br2Table("r",cols,page,r=>sumRow("branch",r.id))+br2Pager("r",rows.length,page.length);
   return head+`<section class="br2card">${tabs}${br2Toolbar("r","Branch, brand or area",chips,"Brand",OB_BRANDS.map(b=>b.name),cols)}${body}</section>${br2Note(`${all.length} branches across ${OB_BRANDS.length} brands stand in for the full list.`)}`;
 }
 
@@ -212,7 +212,7 @@ function br2PRows(){ let r=br2AllP(); const t=BR2.tab.p;
   return r; }
 function br2Thumb(p){ return `<span class="br2th" aria-hidden="true">${p.img?`<img src="${p.img.startsWith("data:")?p.img:A(p.img)}" alt="">`:I("box")}</span>`; }
 function br2Type(p){ return typeTag(p.type); }
-function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><b class="br2b">${esc(p.name)}</b><small>${esc(p.desc)}</small></div></div>`},
+function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><button type="button" class="br2nm" ${sumLink("product",p.id)}>${esc(p.name)}</button><small>${esc(p.desc)}</small></div></div>`},
   ...(withBrand?[{k:"brand",l:"Brand",w:180,f:p=>`<div class="br2who sm">${br2Logo(p._b,"sm")}<div><a class="br2nm br2v" href="#brand-${p._b.id}">${esc(p._b.name)}</a><small>#${p._b.num}</small></div></div>`}]:[]),
   {k:"type",l:"Type",w:110,f:br2Type},{k:"gift",l:"Gift",w:70,f:p=>p.type==="Digital"?"—":p.gift?"Yes":"No"},{k:"used",l:"Used in",w:120,f:p=>p.used?`${p.used} concept${p.used>1?"s":""}`:"—"},{k:"st",l:"Status",f:p=>br2Pill(p.status)},
   {k:"act",l:"",f:(p,i,n)=>lxActs("p",p.id,[["edit-2","Edit product","pedit:"+p.id]],[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],["Delete","pdel:"+p.id,"br2danger",p.used?`Used in ${p.used} concept${p.used>1?"s":""}`:""]],i,n)}]; }
@@ -224,8 +224,8 @@ function br2PList(p){
   const rows=br2PRows(), page=br2Page_("p",rows), cols=br2PCols(true);
   const chips=[["Gifts",all.filter(x=>x.gift).length],["No image",all.filter(x=>!x.img).length]];
   const body=!rows.length?br2Empty(I("search"),"","No products match",BR2.q.p?`Nothing matches “${esc(BR2.q.p)}”. Try the brand name or product ID.`:"Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="p">Clear Search</button>`)
-    :BR2.view.p==="grid"?`<div class="br2grid">${page.map(x=>`<div class="br2gc">${br2Thumb(x).replace("br2th","br2th lg")}<b>${esc(x.name)}</b><small>${esc(x._b.name)} · ${esc(x.desc)}</small><span class="br2gm">${br2Type(x)}${br2Pill(x.status)}</span></div>`).join("")}</div>${br2Pager("p",rows.length,page.length)}`
-    :br2Table("p",cols,page)+br2Pager("p",rows.length,page.length);
+    :BR2.view.p==="grid"?`<div class="br2grid">${page.map(x=>`<div class="br2gc" ${sumRow("product",x.id)}>${br2Thumb(x).replace("br2th","br2th lg")}<b>${esc(x.name)}</b><small>${esc(x._b.name)} · ${esc(x.desc)}</small><span class="br2gm">${br2Type(x)}${br2Pill(x.status)}</span></div>`).join("")}</div>${br2Pager("p",rows.length,page.length)}`
+    :br2Table("p",cols,page,x=>sumRow("product",x.id))+br2Pager("p",rows.length,page.length);
   return head+`<section class="br2card">${tabs}${br2Toolbar("p","Product, brand or ID",chips,"Brand",OB_BRANDS.map(b=>b.name),cols)}${body}</section>${br2Note(`${all.length} products across ${OB_BRANDS.length} brands stand in for the full list.`)}`;
 }
 
@@ -241,7 +241,7 @@ function br2Page(p){
     ${br2Menu("b",b.id,[[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id]].concat(cmp.length?[]:[["Delete brand","bdel:"+b.id,"br2danger"]]))}</div></div>
     ${att.length?`<div class="br2att" id="br2att">${I("info-circle")}<b>Needs attention:</b><ul>${att.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`:""}
     <div class="br2ptabs" role="tablist" aria-label="Brand sections">${tabs.map(([k,l,n])=>`<a role="tab" href="#brand-${b.id}${k==="overview"?"":"-"+k}" aria-selected="${p.tab===k}">${l}${n!=null?`<span class="br2n">${n}</span>`:""}</a>`).join("")}</div></section>`;
-  const cmpT=cmp.length?br2Table("x",[{k:"n",l:"Campaign",w:300,f:c=>{const hr=br2CmpHref(c);return `${hr?`<a class="br2nm" href="${hr}">${esc(c.name)}</a>`:`<b class="br2b">${esc(c.name)}</b>`}<small>#${c.num} · ${esc(c.type)}</small>`}},{k:"s",l:"Status",w:140,f:c=>`<span class="ylpill sm ${br2Live(c.status)?"g":/draft/i.test(c.status)?"a":"n"}"><i></i>${esc(c.status)}</span>`},{k:"c",l:"Concepts",w:120,f:c=>c.concepts},{k:"v",l:"Videos",w:160,f:c=>esc(c.videos)},{k:"bu",l:"Budget used",f:c=>esc(c.budget)}],cmp):"";
+  const cmpT=cmp.length?br2Table("x",[{k:"n",l:"Campaign",w:300,f:c=>{const hr=br2CmpHref(c);return `${hr?`<a class="br2nm" href="${hr}" ${sumLink("camp",c.id)}>${esc(c.name)}</a>`:`<b class="br2b">${esc(c.name)}</b>`}<small>#${c.num} · ${esc(c.type)}</small>`}},{k:"s",l:"Status",w:140,f:c=>`<span class="ylpill sm ${br2Live(c.status)?"g":/draft/i.test(c.status)?"a":"n"}"><i></i>${esc(c.status)}</span>`},{k:"c",l:"Concepts",w:120,f:c=>c.concepts},{k:"v",l:"Videos",w:160,f:c=>esc(c.videos)},{k:"bu",l:"Budget used",f:c=>esc(c.budget)}],cmp,c=>br2CmpHref(c)?sumRow("camp",c.id):""):"";
   const rT=b.branches.length?br2Table("x",[{k:"n",l:"Branch",w:260,f:r=>`<b class="br2b">${esc(r.name)}</b><small>${esc(r.area.split(",")[0])}</small>`},{k:"l",l:"Location",f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}</a>`:"Missing link"}],b.branches.slice(0,3)):"";
   const pT=b.products.length?br2Table("x",[{k:"n",l:"Product",w:260,f:x=>`<b class="br2b">${esc(x.name)}</b><small>${x.type==="Digital"?esc(x.desc):x.gift?"Gift":"Not a gift"}</small>`},{k:"t",l:"Type",f:br2Type}],b.products.slice(0,3)):"";
   const sub=(n,one,many,extra)=>`<p class="br2cs">${n} ${n===1?one:many}${extra?` · ${extra}`:""}</p>`;
@@ -265,8 +265,8 @@ function br2Page(p){
         ${card("Products",sub(b.products.length,"product","products",`${phys} physical, ${b.products.length-phys} digital`),lk("product-new-"+b.id,"Add product"),b.products.length?pT+(b.products.length>3?`<a class="br2more" href="#brand-${b.id}-products">View all ${b.products.length}</a>`:""):ePr)}</div>`;
     }
   } else if(p.tab==="campaigns") body=card("Campaigns",sub(cmp.length,"campaign","campaigns",live?`${live} live`:""),ready?lk(br2NewCmpHash(b),"New campaign"):"",cmp.length?cmpT:eCm);
-  else if(p.tab==="branches") body=card("Branches",sub(b.branches.length,"branch","branches",nolink?`${nolink} missing a location link`:""),lk("branch-new-"+b.id,"Add branch"),b.branches.length?br2Table("r",br2RCols(false),b.branches.map(r=>({...r,_b:b}))):eBr);
-  else if(p.tab==="products") body=card("Products",sub(b.products.length,"product","products",`${phys} physical, ${b.products.length-phys} digital`),lk("product-new-"+b.id,"Add product"),b.products.length?br2Table("p",br2PCols(false),b.products.map(x=>({...x,_b:b}))):ePr);
+  else if(p.tab==="branches") body=card("Branches",sub(b.branches.length,"branch","branches",nolink?`${nolink} missing a location link`:""),lk("branch-new-"+b.id,"Add branch"),b.branches.length?br2Table("r",br2RCols(false),b.branches.map(r=>({...r,_b:b})),r=>sumRow("branch",r.id)):eBr);
+  else if(p.tab==="products") body=card("Products",sub(b.products.length,"product","products",`${phys} physical, ${b.products.length-phys} digital`),lk("product-new-"+b.id,"Add product"),b.products.length?br2Table("p",br2PCols(false),b.products.map(x=>({...x,_b:b})),x=>sumRow("product",x.id)):ePr);
   else body=card("Activity","",``,`<ol class="br2act">${(b.log||[]).slice().reverse().map(([d,m])=>`<li><span>${esc(d)}</span>${esc(m)}</li>`).join("")}</ol>`);
   return br2Crumb("Brands","brands",b.name)+head+body+br2Note("brand, contact and campaign figures are samples.");
 }

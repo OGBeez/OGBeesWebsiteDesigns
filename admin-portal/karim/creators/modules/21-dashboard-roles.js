@@ -148,7 +148,7 @@ function db3Deletion(D){
   return db3C("Account deletion requests","Why creators leave (from the live dashboard)",db3Go("View requests",DB3_L.del),`${db3Tiles(2,[db3T("Requests",D.delReq,"All time",m),db3T("Waiting to be processed",0,"Now",m)])}
     <h3 class="db3-h3 tr">Top reasons</h3><ul class="db3-rs">${[["Other / Custom",5,83.3],["I’m not getting selected for bees",1,16.7]].map(r=>`<li><span>${r[0]}</span><i><u style="width:${r[2]}%"></u></i><b>${r[1]} · ${r[2]}%</b></li>`).join("")}</ul>`,"del");
 }
-const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ev">${[["updated","test tst","User","2 hours ago"],["created","Mohamed Elsherbiny","Address","21 hours ago"],["updated","Mohamed Elsherbiny","Address","21 hours ago"],["deleted","Mohamed Elsherbiny","Address","22 hours ago"],["created","Mohamed Elsherbiny","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
+const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ev">${[["updated","Laila Mounir","User","2 hours ago"],["created","Tarek Zidan","Address","21 hours ago"],["updated","Tarek Zidan","Address","21 hours ago"],["deleted","Tarek Zidan","Address","22 hours ago"],["created","Tarek Zidan","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
 function db3Trends(D,role){
   const T=D.tr, box=(cls,t,s,b)=>`<div class="db3-mini ${cls}"><h3>${t}</h3><p>${s}</p>${b}</div>`;
   const kc={Draft:"rest",Published:"sky",Completed:"brand",Cancelled:"red"};
@@ -242,7 +242,7 @@ function db3Main(charts){
   const br=db3C("Brands &amp; team","Who OG Bees works with, and the portal team",db2Link(DB3_L.brands,"View brands",true),charts
     ?`<div class="db3-dn">${db3Ring({size:104,w:14,segs:[["Active",31,"brand"]],total:155,label:"20% of brands have a running campaign",center:"<b>20%</b><small>active</small>"})}${db3Dl([["Brands with a running campaign",31,"brand"],["Brands with nothing running",124,"track"],["Portal admins",16]])}</div>${brMore}`
     :db3K3([[D.brandsN,"brands"],[D.brandsAct,"active brands"],[D.admins,"portal admins"]])+brMore,"br");
-  const ev=[["TT","test tst","updated a user","2 hours ago"],["ME","Mohamed Elsherbiny","added an address","21 hours ago"],["ME","Mohamed Elsherbiny","deleted an address","22 hours ago","r"]];
+  const ev=[["TT","Laila Mounir","updated a user","2 hours ago"],["ME","Tarek Zidan","added an address","21 hours ago"],["ME","Tarek Zidan","deleted an address","22 hours ago","r"]];
   const act=db3C("Recent activity","Latest changes across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ra${charts?" pic":""}">${ev.map(e=>`<li>${charts?`<i class="${e[4]||""}" aria-hidden="true">${e[0]}</i>`:""}<span><b>${e[1]}</b> ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>${db3More("6 account deletion requests · top reason: Other")}`,"ra");
   const mon=DB2_MONL[D.p.e.getMonth()];
   const cols=db3C("Campaigns started each month","Last 6 months","",db3Cols(T,{h:120,avg:charts,cls:charts?"dash":""})+db3More(T.inProg?(charts?`Dashed bar: ${mon} is still in progress · dashed line: 6-month average`:`${mon} is still in progress.`):charts?"Dashed line: 6-month average":"Full months."),"cols");

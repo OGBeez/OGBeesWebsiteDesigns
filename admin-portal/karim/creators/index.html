@@ -4779,7 +4779,6 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 .lx-so:focus-visible{outline:2px solid var(--brand-text);outline-offset:0}
 .br2tg.lx-tg{display:flex;align-items:center;gap:8px;max-width:none;font-size:14px;line-height:20px}
 .br2t th.br2ac.lx-w,.br2t td.br2ac.lx-w{width:190px}
-.br2t th.br2ac.lx-w1,.br2t td.br2ac.lx-w1{width:76px}
 .lx-sh{display:flex;margin-top:6px}.lx-sh .b{width:72px}
 .lx-fl{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:middle;border-radius:50%;color:var(--amber);cursor:default}
 .lx-fl .ic{width:16px;height:16px}.lx-fl:focus-visible{outline:2px solid var(--brand-text)}
@@ -4879,7 +4878,7 @@ body:has(#setform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 /* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
    Page title 28/36 · item title 24/32 · section title 18/26 · text 14/20 · small text 12/18
    Buttons, filters, search and view switch 40 · small buttons, chips and pills tabs 34 · form fields 48
-   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 56x26 */
+   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 42x24 */
 :root{--sz-ctl:40px;--sz-sm:34px;--sz-field:48px;--sz-th:44px;--sz-row:72px;--sz-ic:18px}
 
 /* page headers */
@@ -5018,21 +5017,65 @@ tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
 /* sheet titles take focus for screen readers, no box needed */
 #view #cncShT:is(:focus,:focus-visible),#view #admShT:is(:focus,:focus-visible){outline:none}
 
-/* one ON / OFF switch everywhere: settings lists, concepts, forms, account */
-:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i){--sw-t:"OFF";--sw-l:auto;--sw-r:8px;--sw-x:3px;--sw-bg:transparent;--sw-bd:var(--t3);--sw-k:var(--t3);--sw-c:var(--t2);flex:none;display:block;box-sizing:border-box;position:relative;width:56px;height:26px;padding:0;border:0;border-radius:999px;background:var(--sw-bg);box-shadow:inset 0 0 0 1.5px var(--sw-bd);cursor:pointer;transition:background .15s,box-shadow .15s}
-:is(.xsw[aria-checked=true],.cnc-sw[aria-checked=true],input:checked+.br2sw,.cmp-tog input:checked+i,.cnc-swi[data-on=true]){--sw-t:"ON";--sw-l:10px;--sw-r:auto;--sw-x:33px;--sw-bg:var(--brand);--sw-bd:var(--brand);--sw-k:var(--on-brand);--sw-c:var(--on-brand)}
-:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i)::before{content:var(--sw-t);position:absolute;top:0;left:var(--sw-l);right:var(--sw-r);font-family:inherit;font-size:11px;line-height:26px;font-weight:600;font-style:normal;letter-spacing:.3px;color:var(--sw-c)}
-:is(.br2sw,.cnc-sw,.cmp-tog i)::after,.xsw i{content:"";position:absolute;top:3px;left:var(--sw-x);width:20px;height:20px;border-radius:50%;background:var(--sw-k);transition:left .15s}
+/* one switch everywhere: settings lists, concepts, forms, account. On is filled, off is an outline */
+:is(.xsw,.br2sw,.cnc-sw,.cmp-tog i){--sw-x:3px;--sw-bg:transparent;--sw-bd:var(--t3);--sw-k:var(--t3);flex:none;display:block;box-sizing:border-box;position:relative;width:42px;height:24px;padding:0;border:0;border-radius:999px;background:var(--sw-bg);box-shadow:inset 0 0 0 1.5px var(--sw-bd);cursor:pointer;transition:background .15s,box-shadow .15s}
+:is(.xsw[aria-checked=true],.cnc-sw[aria-checked=true],input:checked+.br2sw,.cmp-tog input:checked+i,.cnc-swi[data-on=true]){--sw-x:21px;--sw-bg:var(--green);--sw-bd:var(--green);--sw-k:var(--on-brand)}
+:is(.br2sw,.cnc-sw,.cmp-tog i)::after,.xsw i{content:"";position:absolute;top:3px;left:var(--sw-x);width:18px;height:18px;border-radius:50%;background:var(--sw-k);transition:left .15s}
 .cnc-sw:disabled,input:disabled+.br2sw,input:disabled+i{opacity:.45;cursor:not-allowed}
 .xsw:focus-visible,.cnc-sw:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
-.br2tg input,.cmp-tog input{width:56px;height:26px;cursor:pointer}
-.cnc-sw.cnc-swi{width:34px;height:20px;--sw-x:3px}.cnc-sw.cnc-swi::before{content:none}.cnc-sw.cnc-swi::after{width:14px;height:14px}.cnc-sw.cnc-swi[data-on=true]{--sw-x:17px}
+.br2tg input,.cmp-tog input{width:42px;height:24px;cursor:pointer}
+.cnc-sw.cnc-swi{width:34px;height:20px;--sw-x:3px}.cnc-sw.cnc-swi::after{width:14px;height:14px}.cnc-sw.cnc-swi[data-on=true]{--sw-x:17px}
 
 /* page headers stack on narrow windows: title and button start at the same left edge */
 @media (max-width:640px){#view .br2h{align-items:stretch}#view .br2h>.btn,#view .br2h .br2nb{align-self:flex-start}}
 /* Creators on wide screens: columns share the width, status always fits */
 #view .ctab th:nth-child(9){width:126px}
 @media (min-width:1500px){#view .ctab th:nth-child(3){width:10.5%}#view .ctab th:nth-child(4){width:7.5%}#view .ctab th:nth-child(5){width:9.5%}#view .ctab th:nth-child(6){width:7.5%}#view .ctab th:nth-child(7),#view .ctab th:nth-child(8){width:8.5%}#view .ctab th:nth-child(9){width:10.5%}}
+
+/* ---------- side sheets: one shell for all of them, taken from the creator sheet (Figma 25:9863) ---------- */
+:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){top:16px;right:16px;bottom:16px;left:auto;width:min(468px,calc(100vw - 32px));border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);animation:fsIn .2s cubic-bezier(.2,.8,.2,1)}
+:is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh,.cnc-sheet .cnc-shh){display:flex;align-items:flex-start;gap:12px;padding:14px 14px 12px 24px;border:0}
+.cmp-sheet .cmp-bsh{padding:14px 14px 0 24px}
+:is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh)>:first-child,.cnc-sheet .cnc-shh>:first-child{flex:1;min-width:0}
+#view :is(.fsheet header,.srd .srh,.cmp-shh,.cnc-shh,.adm-sht,.cmp-bsheet .cmp-shb) h2,:is(.fsheet header,.srd .srh,.cmp-shh,.cnc-shh,.cmp-bsheet .cmp-shb) h2{margin:0;padding-top:5px;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.3px;color:var(--t1)}
+:is(.srd .srh,.cmp-shh,.adm-sht) p{margin:2px 0 0;font-size:13px;line-height:20px;color:var(--t2)}
+:is(aside.fsheet .xb,.srd .srx,.srd .srx.rd,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x){flex:none;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--t1);box-shadow:0 2px 8px rgba(16,24,40,.18);cursor:pointer}
+:is(aside.fsheet .xb,.srd .srx,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x):hover{background:var(--head)}
+:is(aside.fsheet .xb,.srd .srx,.cnc-sheet .cnc-x,.cmp-sheet .cnc-x,.cmp-sheet .cmp-rb.cmp-x) .ic{width:18px;height:18px}
+:is(aside.fsheet .rs,.cmp-shh .cmp-lk){height:40px;padding:0 8px}
+:is(aside.fsheet .fb2,.srd .srbd,.cmp-sheet .cmp-shb,.cnc-sheet .cnc-shb){padding:8px 24px 24px}
+.cnc-sheet .cnc-shb{display:flex;flex-direction:column;gap:16px}.cnc-sheet .cnc-shb>*{margin:0;flex:none}
+.cnc-sheet .dscroll .cnc-shb{padding-top:16px;overflow:visible;gap:12px}.cnc-sheet .dscroll{padding-bottom:0}.cnc-sheet .dcov{height:160px}
+.shc-t{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+:is(aside.fsheet footer,.srd .srf,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf){display:flex;flex-wrap:wrap;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+:is(aside.fsheet footer,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf)>.btn{flex:1 1 0;min-width:max-content;padding-inline:14px}
+/* facts in a card: label left, value right, like "Creator info" */
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm){display:flex;flex-direction:column;gap:12px;margin:0;padding:16px;border:1px solid var(--line);border-radius:20px}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm)>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm) dt{flex:none;max-width:55%;font-size:13px;line-height:20px;color:var(--t3)}
+.cnc-sheet :is(.cnc-qa,.cnc-kv.sm) dd{margin:0;min-width:0;font-size:13px;line-height:20px;font-weight:400;text-align:right;overflow-wrap:anywhere}
+.cnc-sheet :is(.cnc-qa.st>div,.cnc-qa>.st){display:block}.cnc-sheet :is(.cnc-qa.st,.cnc-qa>.st) dt{max-width:none}.cnc-sheet :is(.cnc-qa.st,.cnc-qa>.st) dd{margin-top:2px;text-align:start}.cnc-sheet .cnc-qa.st dd{font-size:14px;font-weight:600}
+@media (max-width:560px){:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:20px}
+ :is(aside.fsheet header,.srd .srh,.cmp-sheet .cmp-shh,.cnc-sheet .cnc-shh){padding-left:20px}:is(aside.fsheet .fb2,.srd .srbd,.cmp-sheet .cmp-shb,.cnc-sheet .cnc-shb){padding-inline:20px}:is(aside.fsheet footer,.srd .srf,.cmp-sheet .cmp-shf,.cnc-sheet .cnc-shf){padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){:is(aside.drawer,aside.fsheet,.srd,.ydd.ylsj2,.cmp-sheet,.cmp-bsheet,.cnc-sheet){animation:none}}
+/* small parts inside the sheets */
+:is(.fsheet,.srd,.cmp-sheet,.cnc-sheet) :is(h2,.srey):is(:focus,:focus-visible){outline:0}
+.srd .srht{gap:4px}.srd .srht .srbs{margin-top:8px}.srd .srht .srbs+h2{padding-top:0}.srd .srht .cwsw{margin-top:6px}
+.srd .cwht .cwsw{max-width:calc(100% + 42px)}
+.cnc-sheet .cnc-shh .cnc-more{height:40px;margin:0;flex:none}
+.cnc-sheet .cnc-qa .set-ar{text-align:right}
+.cnc-sheet .cnc-qa dd img{margin-inline-start:auto}
+.fsheet .sdl,.fsheet label,.cmp-sheet .cmp-shb :is(legend,.cmp-fl){padding:0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.cmp-shh .cmp-lk.red{color:var(--brand-text)}
+.fsheet .two{grid-template-columns:repeat(2,minmax(0,1fr))}.fsheet .two input{min-width:0;width:100%;box-sizing:border-box}
+.cmp-sheet input[type=date]{border-radius:999px}
+/* summary sheet: rows that open it, and a brand logo in place of the creator photo */
+[data-sum]{cursor:pointer}
+button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start}
+.sum h2:is(:focus,:focus-visible){outline:0}.sum .dnm h2>span:first-child{white-space:normal}
+.sum .dav{background:var(--surface);padding:0}.sum .dav>span{width:100%;height:100%;border:0;border-radius:50%;display:grid;place-items:center;font-size:28px;overflow:hidden}.sum .dav img{width:100%;height:100%;object-fit:contain}
+.sum .dst b{white-space:nowrap}.sum .dkv>div>span{flex:none;max-width:62%}.sum .dkv>div>b{min-width:0;overflow-wrap:anywhere}
+.sum-n{color:var(--t1)}.sum-n small{display:block;color:var(--t3)}.sum-p{margin:0;font-size:13px;line-height:20px;color:var(--t2)}
 
 </style>
 
@@ -5080,13 +5123,14 @@ const A=n=>`assets/${n}.jpg`;
 /* ---- one pagination for every list: how many, rows per page, page numbers ----
    pgSlice(key,rows,sig) gives the rows of the open page; pager(key,total,shown) draws the bar. sig: when it changes (tab, filter, search) the list goes back to page 1. */
 const PGS={};
-function pgSlice(k,rows,sig=""){ const s=PGS[k]||(PGS[k]={page:0,per:10,sig}); if(s.sig!==sig){ s.sig=sig; s.page=0; } s.len=rows.length; if(s.page*s.per>=rows.length) s.page=Math.max(0,Math.ceil(rows.length/s.per)-1); return rows.slice(s.page*s.per,(s.page+1)*s.per); }
+function pgSlice(k,rows,sig=""){ const s=PGS[k]||(PGS[k]={page:0,per:10,sig}); if(s.sig!==sig){ s.sig=sig; s.page=0; } s.len=rows.length; if(s.page*s.per>=rows.length) s.page=Math.max(0,Math.ceil(rows.length/s.per)-1); return pgRows(k,rows); }
+const pgRows=(k,rows)=>{ const s=PGS[k]; return s?rows.slice(s.page*s.per,(s.page+1)*s.per):rows.slice(0,10); };
 function pager(k,total,shown,st){ const {page,per}=st||PGS[k], n=Math.max(1,Math.ceil(total/per)), from=total?page*per+1:0, b=(to,l,x="")=>`<button type="button" data-pgr="${k}|${to}" ${x}>${l}</button>`;
   const L=[...new Set([0,page-1,page,page+1,...(page<2?[1,2]:[]),...(page>n-3?[n-3,n-2]:[]),n-1])].filter(i=>i>=0&&i<n).sort((x,y)=>x-y); let last=-1;
   const nums=L.map(i=>{ const gap=i-last>2?'<span class="pgr-g" aria-hidden="true">…</span>':i-last===2?b(i-1,i,`aria-label="Page ${i}"`):""; last=i; return gap+b(i,i+1,`aria-label="Page ${i+1}"${i===page?' class="on" aria-current="page"':""}`); }).join("");
   return `<div class="pgr"><span class="pgr-i">Showing ${fmt(from)}–${fmt(page*per+shown)} of ${fmt(total)}</span><label class="pgr-p"><span>Rows per page</span><span class="br2selw sm"><select data-pgrper="${k}" aria-label="Rows per page">${[10,20,50].map(v=>`<option${v===per?" selected":""}>${v}</option>`).join("")}</select>${I("chevron-down")}</span></label><nav class="pgr-b" aria-label="Pages">${b(page-1,I("chevron-right"),`class="prev" aria-label="Previous page"${page?"":" disabled"}`)}${nums}${b(page+1,I("chevron-right"),`aria-label="Next page"${page<n-1?"":" disabled"}`)}</nav></div>`; }
 document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-pgr]"); if(!t) return; const [k,v]=t.dataset.pgr.split("|"), n=+v, s=PGS[k];
-  if(s){ if(n*s.per>=s.len){ toast("Sample data ends here. The real list loads the next page."); return; } s.page=n; } else BR2.page[k]=n;
+  if(s){ if(n*s.per>=s.len) return; s.page=n; } else BR2.page[k]=n;
   render(); $('.pgr [aria-current="page"]')?.focus({preventScroll:true}); const top=$("#view table,#view .cgrid,#view .br2grid"), y=top?top.getBoundingClientRect().top:99; if(y<90) scrollBy(0,y-100); });
 document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.pgrper; if(!k) return; const s=PGS[k]; if(s){ s.per=+e.target.value; s.page=0; } else { BR2.per[k]=+e.target.value; BR2.page[k]=0; } render(); });
 const fmt=n=>Number(n).toLocaleString("en-US");
@@ -5098,16 +5142,16 @@ document.addEventListener("click",e=>{const h=e.target.closest(".ngh"); if(!h) r
 /* ---------- Sample data (marked as sample) ---------- */
 const tiers=[{min:0,max:10,price:1000,count:214},{min:11,max:20,price:2000,count:96},{min:21,max:30,price:3000,count:41}];
 const rules={bF:1,bT:2,bonus:500,nF:3,nT:4,dF:5,dT:6,ded:500,wExp:7,wN:3};
-var XC=[];
+var XC=[], CX=[], CMP_MORE=[], CNC_MORE=[], REQ_MORE=[]; /* CX and the *_MORE lists are made-up rows behind page 1, so every page of a list opens */
 const C=[
- {id:"mariam",warn:0,sus:0,name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 295 5637",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
- {id:"yara",warn:1,sus:0,name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 104 456 7293",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
+ {id:"mariam",warn:0,sus:0,name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 000 0710",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
+ {id:"yara",warn:1,sus:0,name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 100 000 0736",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
  {id:"nour",warn:1,sus:0,name:"Nour Hassan",niche:"Fashion",city:"Dubai, UAE",pf:"IG",tier:2,status:"In review",concepts:9,apps:14,approval:90,late:1,due:0,earn:9600,joined:"Aug 30, 2026",phone:"+971 50 118 3302",payout:"Bank transfer · verified",ugc:["jeans","handbag","suitcase","perfume"],face:"nour",gender:"Female",tags:["Fashion","Travel"]},
  {id:"salma",warn:2,sus:1,name:"Salma Fathy",niche:"Lifestyle",city:"Riyadh, KSA",pf:"TT",tier:1,status:"Active",concepts:7,apps:12,approval:81,late:2,due:0,earn:7900,joined:"Oct 2, 2026",phone:"+966 55 210 4471",payout:"Not added",ugc:["plant","candle","acai","yoga"],face:"salma",gender:"Female",tags:["Lifestyle"]},
- {id:"mona",warn:0,sus:0,name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 114 627 2790",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
- {id:"lina",warn:3,sus:2,name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 155 033 3731",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
+ {id:"mona",warn:0,sus:0,name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 100 000 0749",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
+ {id:"lina",warn:3,sus:2,name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 100 000 0762",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
  {id:"hany",warn:0,sus:0,name:"Hany Mostafa",niche:"Home",city:"Mansoura, Egypt",pf:"IG",tier:1,status:"In review",concepts:1,apps:2,approval:100,late:0,due:0,earn:650,joined:"Nov 22, 2026",phone:"+20 100 771 2290",payout:"Not added",ugc:["gamepad","yoga","running","plant"],face:"hany",gender:"Male",tags:["Home","Gaming"]},
- {id:"c348",warn:0,sus:0,name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 101 942 6886",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
+ {id:"c348",warn:0,sus:0,name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 100 000 0723",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
 /* Sample data: status requests (Figma 08 · Status requests) */
 const R=[
  {id:46,c:"salma",type:"Suspension",reason:"Missed 3 delivery deadlines in a row",by:"Ops Team · Karim S.",at:"Nov 24, 2026",time:"09:30",hrs:18,left:"in 18h",due:"Nov 28, 09:30",meta:"2 active warnings · 3 late in 30 days",ev:{t:"Repeated late deliveries",i:["3 late deliveries in the last 30 days","2 active warnings (expire Nov 29, Dec 02)","Avg. delivery 5.4 days (target ≤ 4)"]},msg:"Hi Salma, your last 3 videos were late. Your account will be paused while we review.",note:"Talked to her Nov 20, no reply. Glowy asked to replace her on Holiday kit.",status:"Pending"},
@@ -5127,7 +5171,7 @@ const GLYPH={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
   tt:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
 function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" data-tip="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
 const ui={dsec:{},pid:null,ptab:"overview",vf:"All",hf:"All",vlimit:12,from:"creators",orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"list",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",ft:[],fs:[],fi:[],fd:null,mdraft:null,sort:"desc",fx:{social:"Any",eng:"Any",del:"Any"},sd:null,selAll:false,lastSel:null,pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"All",rout:"All",rsort:"Deadline first",rhsort:"Newest decided",rseg:"review",rrev:null,rpast:null,rdec:"approve",rcm:"",rerr:0,raise:null,tDirty:false,bDirty:false,pT:1,pD:2};
-const cOf=id=>C.find(c=>c.id===id)||XC.find(c=>c.id===id);
+const cOf=id=>C.find(c=>c.id===id)||XC.find(c=>c.id===id)||CX.find(c=>c.id===id), crAll=()=>C.concat(CX), crArr=c=>CX.includes(c)?CX:C;
 const ME="Gamal Admin";
 const rc=r=>cOf(r.c)||{id:null,name:r.nm||"",face:r.face||null,niche:"",tier:1,status:"Active",warn:r.warn||0,phone:r.phone||"",joined:""};
 const verb=r=>r.type==="Suspension"?"Suspend":"Activate";
@@ -5155,7 +5199,7 @@ function fsheet(){
   <div class="fb2">${multi("ft","Tier","All tiers")}${multi("fs","Status","All statuses")}
   <div class="two"><label class="sdf"><span class="sdl">Joined from</span><input type="date" data-sdd="from" value="${isoD(d.from)}"></label><label class="sdf"><span class="sdl">Until</span><input type="date" data-sdd="to" value="${isoD(d.to)}"></label></div>
   ${multi("fi","Interests","All interests")}${one("social","Social class",SOC3,"All")}${one("eng","English level",ENG3,"All")}${one("del","Account deletion request",["No request","Requested"],"All")}${one("country","Country",["Egypt","UAE","KSA"],"All countries")}</div>
-  <footer><button class="btn sec" data-fsheet="close">Cancel</button><button class="btn pri" data-fsheet="apply"${n?"":" disabled"}>${n?`Show ${n} creator${n===1?"":"s"}`:"No creators match"}</button></footer></aside>`;
+  <footer><button class="btn sec" data-fsheet="close">Cancel</button><button class="btn pri" data-fsheet="apply"${n?"":" disabled"}>${n?`Show ${fmt(n)} creator${n===1?"":"s"}`:"No creators match"}</button></footer></aside>`;
 }
 
 document.addEventListener("change",e=>{ const t=e.target; if(!ui.sd||!ui.fsheet) return; if(t.dataset.sdx){ const k=t.dataset.sdx; if(k==="country") ui.sd.country=t.value; else ui.sd.fx[k]=t.value; render(); } else if(t.dataset.sdd){ const v=t.value?Date.parse(t.value+"T00:00:00Z"):null; ui.sd[t.dataset.sdd]=v; render(); } });
@@ -5221,12 +5265,11 @@ function dd(key,label,options,right,anyText,fixed){ const v=ui[key],on=!fixed&&v
 
 /* ---------- Creators ---------- */
 const isTop=c=>c.approval>=88&&!c.late&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="In review"||c.status==="Incomplete";
-const ALL_TOTAL=1220;
-function tabCount(k){ return k==="All"?ALL_TOTAL:k==="In review"?C.filter(isReview).length:k==="Top performers"?C.filter(isTop).length:k==="Inactive"?C.filter(isInactive).length:C.filter(c=>c.status==="Suspended").length; }
+function tabCount(k){ const a=crAll(); return k==="All"?a.length:a.filter(k==="In review"?isReview:k==="Top performers"?isTop:k==="Inactive"?isInactive:c=>c.status==="Suspended").length; }
 const SOC3=["A \u2014 Upper","B \u2014 Upper middle","C \u2014 Middle"], ENG3=["Fluent","Good","Basic"];
-function xf(c){ const i=C.indexOf(c); return {social:SOC3[i%3],eng:ENG3[(i+1)%3],del:i===5||i===11?"Requested":"No request"}; }
+function xf(c){ const i=c.xi??C.indexOf(c); return {social:SOC3[i%3],eng:ENG3[(i+1)%3],del:c.xi==null&&(i===5||i===11)?"Requested":"No request"}; }
 function creatorRows(){
-  let r=C.slice();
+  let r=crAll();
   if(ui.tab==="In review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
   if(ui.fs.length) r=r.filter(c=>ui.fs.some(v=>MD.fs.test(v,c)));
   if(ui.att==="late") r=r.filter(c=>c.late>0); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="In review"||c.status==="Incomplete");
@@ -5263,14 +5306,14 @@ function ccard(c){
 function vCreators(){
   const tabs=[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
   const all=creatorRows(), rows=pgSlice("creators",all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
-  const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=ui.selAll?ALL_TOTAL:n;
-  const sumTxt=ui.selAll?`All ${fmt(ALL_TOTAL)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
-  const lnk=ui.selAll?`<button class="lk" data-bulk="clear">Clear selection</button>`:`<button class="lk" data-bulk="all">Select all ${fmt(ALL_TOTAL)}${pageAll&&n>1?" matching":""}</button>`;
-  const cntN=ui.selAll?ALL_TOTAL:n;
+  const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=n;
+  const sumTxt=ui.selAll?`All ${fmt(n)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
+  const lnk=ui.selAll?`<button class="lk" data-bulk="clear">Clear selection</button>`:`<button class="lk" data-bulk="all">Select all ${fmt(all.length)}${pageAll&&n>1?" matching":""}</button>`;
+  const cntN=n;
   const bulk=`<section class="fbar fb3" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${cntN>999?fmt(cntN):cntN}</span><span class="st" role="status" aria-live="polite">${sumTxt}</span>${lnk}</div><span class="dv" aria-hidden="true"></span><div class="acts"><button class="ba p" data-bulk="tier">${I("crown")}<span>Change tier</span></button><button class="ba s" data-bulk="password" aria-label="Send password instructions" data-tip="Send password instructions">${I("key-round")}<span>Password</span></button><button class="ba s" data-bulk="suspend">${I("ban")}<span>Suspend</span></button><span class="dv" aria-hidden="true"></span><button class="ba d" data-bulk="delete">${I("trash")}<span>Delete</span></button></div><button class="cl" data-bulk="clear" aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`;
   const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or add a creator.</p><div class="ebtn"><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`;
   const grid=`<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}${n?bulk:""}`;
-  const pgBar=rows.length?pager("creators",fActive()?all.length:tabCount(ui.tab),rows.length):"";
+  const pgBar=rows.length?pager("creators",all.length,rows.length):"";
   const list=`<section class="tcard"><div class="tw"><table class="ctab">
     <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
@@ -5296,7 +5339,7 @@ function vCreators(){
   ${filters}
   <div class="chw">${fActive()?chipsRow(all.length):""}</div>
   ${ui.cview==="grid"?grid+pgBar:list}
-  <p class="note">Sample data for design review: 24 sample creators stand in for the full list of 1,220.</p>
+  <p class="note">Sample data for design review: all ${fmt(crAll().length)} creators are made up.</p>
   <div class="fsroot">${ui.fsheet?fsheet():""}</div>`;
 }
 function rowMenu(c,inl){
@@ -5325,6 +5368,13 @@ function rowMenu(c,inl){
   </div>`; }
 
 /* ---------- Drawer ---------- */
+/* top of the creator side sheet, shared with the answers sheet: cover + photo, name row, 4 numbers */
+function crCover(c,x,xl){ return `<div class="dcov n${vids(c,4).length}">${vids(c,4).length?vids(c,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
+      <button type="button" class="dx" ${x} aria-label="${xl}">${I("x")}</button>
+      <span class="dav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span></div>`; }
+function crName(c,btns="",hid=""){ const nm=esc(c.name||"Unnamed creator"), rt=RATE[c.id]; return `<div class="dhd"><div class="dnm"><h2${hid?` id="${hid}" tabindex="-1"`:""}><span>${nm}</span>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h2>
+          <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>${btns}</div>`; }
+function crStats(c){ const dl=DEL[c.id]; return `<div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>`; }
 function drawer(){
   const c=cOf(ui.open); if(!c) return "";
   const nt=nextTier(c), rt=RATE[c.id], dl=DEL[c.id], ds=ui.dsec, nm=esc(c.name||"Unnamed creator");
@@ -5345,16 +5395,12 @@ function drawer(){
   return `<div class="scrim" data-close></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="${nm}">
    <div class="dscroll">
-    <div class="dcov n${vids(c,4).length}">${vids(c,4).length?vids(c,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
-      <button class="dx" data-close aria-label="Close profile">${I("x")}</button>
-      <span class="dav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span></div>
+    ${crCover(c,"data-close","Close profile")}
     <div class="dc">
-      <div class="dhd"><div class="dnm"><h2><span>${nm}</span>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h2>
-          <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
-        <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" data-tip="Message">${I("whatsapp")}</button>
-          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" data-tip="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
+      ${crName(c,`<div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" data-tip="Message">${I("whatsapp")}</button>
+          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" data-tip="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div>`)}
       ${dActiveRestr(c)?`<div class="drec red">${I("ban")}<span><b>Restricted until Dec 12</b> \u00b7 ${c.warn} active warning${c.warn===1?"":"s"}</span><button class="lnk2" data-dtab="Warnings">View history</button></div>`:c.warn?`<div class="drec">${I("warning-2")}<span><b>${c.warn} warning${c.warn===1?"":"s"}</b> on record</span><button class="lnk2" data-dtab="Warnings">View history</button></div>`:""}
-      <div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>
+      ${crStats(c)}
       ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
       ${chips.length||SOC[c.id]?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}${Object.keys(SOC[c.id]||{}).map(k=>`<a class="schip" href="${SOCU[k](SOC[c.id][k])}" target="_blank" rel="noopener noreferrer" data-ext data-tip="Open on ${SOCN[k]}"><span class="pfb ${k}">${GLYPH[k]}</span>@${SOC[c.id][k]}${I("chevron-right")}</a>`).join("")}</div>`:""}
       <button class="btn out vpf" data-profile="${c.id}">Open Full Profile</button>
@@ -5386,6 +5432,7 @@ function spark(pts,cls,fmtv){
       <path d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/><path class="ln" d="${d}"/></svg>
     ${P.map((q,i)=>`<span class="td${i===n-1?" end":""}" style="left:${q.x}%;top:${q.y/H*100}%" data-tip="Week of ${WEEKS[i+8-n]||""} · ${f(pts[i])}"></span>`).join("")}</div>`;
 }
+const CR_TOTAL=1220; /* Figma total */
 const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, DEL={mariam:1.8,yara:2.1,nour:2.3,salma:2.9,mona:3.1,lina:4.2,hany:1.5};
 /* more sample creators: 8 hand-written above + 16 generated here. Only 8 face photos exist, so these show initials. */
 (function(){
@@ -5419,6 +5466,15 @@ const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, 
     if(rating!=null){ RATE[id]=rating; DEL[id]=del; }
     SOC[id]=soc;
   });
+  /* the rest of the 1,220: made-up active creators, so the pages after the samples above open too. They add nothing to the other tabs or the dashboard alerts. */
+  const F="Aya,Amr,Mai,Hossam,Nada,Tarek,Reham,Sherif,Malak,Adham,Shahd,Bassem,Nesma,Wael,Rowan,Hazem,Sandy,Ramy,Ghada,Fady,Heba,Seif,Doaa,Marwan,Lamia,Nader,Ingy,Yehia,Amira,Khalil,Radwa,Hatem,Judy,Anas,Basma,Zeyad,Menna,Sami,Nihal,Eyad,Passant,Ashraf,Mirna,Taha".split(","), L="Sabry,Helmy,Zaki,Ragab,Shawky,Lotfy,Badawy,Hamed,Kamel,Naguib,Selim,Fawzy,Osman,Wagdy,Rizk,Barakat,Saleh,Mahrous,Tawfik,Ezzat,Galal,Hafez,Ramzy,Shaker,Darwish,Attia,Eid,Metwally,Soliman,Abbas".split(","), N=Object.keys(U), CT=["Cairo, Egypt","Giza, Egypt","Alexandria, Egypt","Cairo, Egypt","Mansoura, Egypt","Dubai, UAE","Cairo, Egypt","Riyadh, KSA","Tanta, Egypt","Jeddah, KSA","Giza, Egypt"], MO="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), D0=Date.UTC(2026,7,7);
+  for(let i=0;C.length+CX.length<CR_TOTAL;i++){
+    const f=i%44, name=F[f]+" "+L[((i/44|0)+f*7)%30], id="s"+(i+1), niche=N[(i*5+(i/7|0))%7], city=CT[(i*3+(i/11|0))%11], tier=i%25===7?3:i%9<2?2:1, concepts=tier===3?21+i%5:tier===2?11+i*3%9:2+i*7%9, d=new Date(D0-Math.floor(i*.35)*864e5), h=name.toLowerCase().replace(" ","."), pf=i%2?"TT":"IG";
+    CX.push({id,xi:i,warn:i%97===20?2:i%23===5?1:0,sus:0,name,v:i%4===0?1:0,niche,city,pf,tier,status:"Active",concepts,apps:concepts+2+i%5,approval:62+i*11%26,late:0,due:0,earn:Math.min(10500,concepts*(tier===3?430:tier===2?560:700)+i*37%300),joined:`${MO[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`,
+      phone:(city.endsWith("UAE")?"+971 50 ":city.endsWith("KSA")?"+966 55 ":["+20 100 ","+20 101 ","+20 111 ","+20 122 ","+20 114 "][i%5])+(100+i*53%890)+" "+(1000+i*733%8999),
+      payout:i%2?"Instapay · verified":"Bank transfer · verified",ugc:U[niche].slice(0,3),face:null,gender:f%2?"Male":"Female",tags:TG[niche]});
+    RATE[id]=+(4+i*7%10/10).toFixed(1); DEL[id]=+(1.6+i*3%20/10).toFixed(1); SOC[id]=pf==="IG"?{ig:h}:{tt:h};
+  }
 })();
 
 function vOverview(){
@@ -5525,8 +5581,8 @@ function revDrawer(){
     <div class="srms"><h3>Messages</h3><div class="srm1"><span class="h">${I("whatsapp")}To creator (WhatsApp, sent if approved)</span><p>${esc(r.msg)}</p></div><div class="srm1"><span class="h">${I("lock")}Internal note</span><p>${esc(r.note)}</p></div></div>
     ${r.mine?`<div class="srdc"><b>Waiting for another admin</b><p>You raised this request, so another admin has to decide it. You can still cancel it.</p></div>`
     :`<div class="srdc"><b id="srdL">Your decision</b><div class="srop" role="radiogroup" aria-labelledby="srdL">
-      <button role="radio" aria-checked="${dec==="approve"}" data-sr="dec" data-v="approve"><i>${I("check")}</i><span><b>Approve</b><small>${sp?`Suspend ${esc(first)} now`:`Activate ${esc(first)} now`}</small></span></button>
-      <button role="radio" aria-checked="${dec==="reject"}" data-sr="dec" data-v="reject"><i>${I("check")}</i><span><b>Reject</b><small>${esc(first)} stays ${sp?"active":"inactive"}</small></span></button></div>
+      <button role="radio" aria-checked="${dec==="reject"}" data-sr="dec" data-v="reject"><i>${I("check")}</i><span><b>Reject</b><small>${esc(first)} stays ${sp?"active":"inactive"}</small></span></button>
+      <button role="radio" aria-checked="${dec==="approve"}" data-sr="dec" data-v="approve"><i>${I("check")}</i><span><b>Approve</b><small>${sp?`Suspend ${esc(first)} now`:`Activate ${esc(first)} now`}</small></span></button></div>
       <textarea id="rcm" class="srta${ui.rerr?" bad":""}" placeholder="Add a comment for the requester (required to reject)…" aria-label="Comment for the requester"${ui.rerr?' aria-invalid="true" aria-describedby="rcmE"':""}>${esc(ui.rcm)}</textarea>${ui.rerr?`<small class="srer" id="rcmE" role="alert">Add a comment so ${esc(r.by.split(" · ").pop())} knows why.</small>`:""}</div>`}
   </div>
   <footer class="srf"><span class="srk">${i+1} of ${qu.length} · ↑ ↓ to move</span><span class="ssp"></span>${r.mine
@@ -5560,7 +5616,7 @@ const RSN={Suspension:["Repeated late deliveries","Off-brief content","Unrespons
 const PKS=[["All","All statuses"],["Active","Active"],["Pending","Incomplete"],["Suspended","Suspended"]];
 function pickRes(f){
   const q=f.pq.trim().toLowerCase(), qd=q.replace(/\D/g,"");
-  return C.filter(c=>c.name&&(f.pst==="All"||(f.pst==="Pending"?["In review","Incomplete"].includes(c.status):c.status===f.pst))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd)))).slice(0,6);
+  return crAll().filter(c=>c.name&&(f.pst==="All"||(f.pst==="Pending"?["In review","Incomplete"].includes(c.status):c.status===f.pst))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd)))).slice(0,6);
 }
 function raiseDlg(){
   const f=ui.raise, sp=f.type==="Suspension", c=f.cid?cOf(f.cid):null, res=f.pk?pickRes(f):[];
@@ -5830,8 +5886,8 @@ function cwDrawer(c){ const W=cwOf(c,px(c)); if(!W.length) return ""; const pi=M
       return `<li class="${s}"${s==="n"?' aria-current="step"':""}><span class="rl"><span class="dt">${s==="d"?I("check"):s==="n"?"<i></i>":I("lock")}</span><span class="ln"></span></span><span class="ct"><b>${t}</b><small>${s==="d"?esc(k.d[i]||"Done"):s==="n"?esc(k.now):TURN[w]}</small>${s==="n"?`<span class="turn t-${w}">${TURN[w]}</span>`:""}</span></li>`; }).join("")}</ol></section>`;
   const list=ui.cw.k==null;
   return `<div class="srsc" data-cw="close"></div><aside class="srd cwd" role="dialog" aria-modal="true" aria-labelledby="cwT">
-  <header class="srh"><div class="srht cwht"><h2 id="cwT" tabindex="-1">Current work · ${W.length} ${W.length>1?"projects":"project"}</h2>${W.length>1?`<div class="cwsw" role="tablist" aria-label="Projects">${W.map((x,i)=>`<button role="tab" data-cw="tab" data-p="${i}" aria-selected="${i===pi}">${esc(x.proj)} · ${esc(x.brand)}</button>`).join("")}</div>`:""}</div><button class="sb s ycwop" data-toast="Project page opens here: #${p.code}">Open Project</button><button class="srx" data-cw="close" aria-label="Close">${I("x")}</button></header>
-  <div class="srbd cwbd">${list?`
+  <header class="srh"><div class="srht cwht"><h2 id="cwT" tabindex="-1">Current work · ${W.length} ${W.length>1?"projects":"project"}</h2>${W.length>1?`<div class="cwsw" role="tablist" aria-label="Projects">${W.map((x,i)=>`<button role="tab" data-cw="tab" data-p="${i}" aria-selected="${i===pi}">${esc(x.proj)} · ${esc(x.brand)}</button>`).join("")}</div>`:""}</div><button class="srx" data-cw="close" aria-label="Close">${I("x")}</button></header>
+  <div class="srbd cwbd">${list?`<button type="button" class="btn out vpf" data-toast="Project page opens here: #${p.code}">Open Project</button>
     <div class="cwbr"><img src="${A("ugc-"+p.logo)}" alt=""><div><b>${esc(p.proj)}</b><span>${esc(p.brand)} · ${esc(p.cat)} · Project #${p.code}</span></div>${sbg(p.st,p.sk,1)}</div>
     <div class="cwkf"><div><span>Concept</span><b>${p.act+1} of ${p.cons.length}</b></div><div><span>Due</span><b class="am">${p.due}</b></div><div><span>Fee</span><b>${p.fee}</b></div></div>
     <div class="cwdw"><b>Delivery window · day ${p.day} of 6</b><div class="cwdays" role="img" aria-label="Days 1 to 2 bonus, 3 to 4 full price, 5 to 6 deduction. Today is day ${p.day}.">${[1,2,3,4,5,6].map(d=>`<i class="${zone(d)}${d===p.day?" now":""}"></i>`).join("")}</div><p>${p.win}</p></div>
@@ -6025,7 +6081,7 @@ function render(keep){
   $$(".ri[data-r]").forEach(n=>n.dataset.r===(r==="profile"?"creators":MODNAV[r]||r)?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending"&&!x.mine).length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
   const dsc=$(".dscroll"), keepTop=dsc&&render.lastOpen===open?dsc.scrollTop:0; render.lastOpen=open; if(!open) ui.dsec={};
-  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open||ui.rrev||ui.rpast||ui.raise||ui.cw||ui.dlv||ui.sd2?"hidden":"";
+  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open||ui.rrev||ui.rpast||ui.raise||ui.cw||ui.dlv||ui.sd2||ui.sum?"hidden":"";
   const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
   const rp=$("#rowPop"); if(rp){
@@ -6055,7 +6111,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-ext]")){ e.stopPropagation(); return; }
   if(e.target.matches(".ck")) { e.stopPropagation(); return; }
   const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
-    const N=ui.selAll?ALL_TOTAL:list.length, NT=fmt(N);
+    const N=list.length, NT=fmt(N);
     if(k==="clear"){ui.sel.clear();ui.selAll=false;render();} else if(k==="all"){ creatorRows().forEach(c=>ui.sel.add(c.id)); ui.selAll=true; render(); }
     else if(k==="password") caPass(list,N);
     else if(k==="delete") caDelete(list,N); else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") caSuspend(list,N); return; }
@@ -6231,7 +6287,7 @@ function hl(t,q){ if(!q) return esc(t); const i=t.toLowerCase().indexOf(q.toLowe
 function gRender(){
   const q=$("#gq").value.trim(), pop=$("#gsPop"); if(!q){ pop.hidden=true; $("#gq").setAttribute("aria-expanded","false"); return; }
   const ql=q.toLowerCase(), qd=q.replace(/\D/g,"");
-  const cs=C.filter(c=>(c.name||"unnamed creator").toLowerCase().includes(ql)||c.id.includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))||(c.niche||"").toLowerCase().includes(ql)||(c.city||"").toLowerCase().includes(ql)).slice(0,6);
+  const cs=crAll().filter(c=>(c.name||"unnamed creator").toLowerCase().includes(ql)||c.id.includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))||(c.niche||"").toLowerCase().includes(ql)||(c.city||"").toLowerCase().includes(ql)).slice(0,6);
   const rs=R.filter(r=>String(r.id).includes(qd||"~")||(rc(r).name||"").toLowerCase().includes(ql)||r.reason.toLowerCase().includes(ql)||r.type.toLowerCase().includes(ql)).slice(0,4);
   gItems=[...cs.map(c=>({href:"#creator-"+c.id})),...rs.map(r=>({href:"#status-requests"}))]; gIdx=Math.min(gIdx,Math.max(0,gItems.length-1));
   let k=-1;
@@ -6594,8 +6650,8 @@ function cfForce(){ const c=cOf(CF.id), nm=c.name||"this creator", P=projectsOf(
     <label class="xf"><span class="xl st">Type The Creator’s Full Name<i class="yreq">*</i></span><span class="xin yin"><input id="yfdn" autocomplete="off" placeholder="${esc(nm)}"></span></label>
     <div class="ycb2"><button type="button" class="sb s" data-cfo="keep">Cancel</button><button type="submit" class="sb d" id="yfdgo" disabled>${I("trash")}Force delete</button></div></form></div>`; icons(); $("#yfdn").focus();
   $("#yfdn").addEventListener("input",e=>{ $("#yfdgo").disabled=e.target.value.trim().toLowerCase()!==nm.toLowerCase(); });
-  $("#yfdf").addEventListener("submit",e=>{ e.preventDefault(); if($("#yfdgo").disabled) return; const i=C.indexOf(c); C.splice(i,1); CF=null; M.close(); if(/^#(profile|creator)-/.test(location.hash)) location.hash="creators"; else render();
-    yToast("ok","Creator deleted",`${nm} was removed.`,"Undo",()=>{ C.splice(i,0,c); render(); yToast("ok","Creator restored",`${nm} is back.`); },10); }); }
+  $("#yfdf").addEventListener("submit",e=>{ e.preventDefault(); if($("#yfdgo").disabled) return; const ar=crArr(c), i=ar.indexOf(c); ar.splice(i,1); CF=null; M.close(); if(/^#(profile|creator)-/.test(location.hash)) location.hash="creators"; else render();
+    yToast("ok","Creator deleted",`${nm} was removed.`,"Undo",()=>{ ar.splice(i,0,c); render(); yToast("ok","Creator restored",`${nm} is back.`); },10); }); }
 M.addEventListener("close",()=>{ if(M.classList.contains("ycdlg")){ CF=null; M.oncancel=null; } });
 M.addEventListener("input",e=>{ if(!CF) return; const k=e.target.dataset.cf; if(!k) return; let v=e.target.value; if(k==="proj"){ const d=v.replace(/\D/g,""); if(d!==v){ v=d; e.target.value=d; } } if(k==="phone"){ v=v.replace(/\D/g,"").slice(0,CF.code==="+20"?10:9); const f=cfFmt(v,CF.code); if(f!==e.target.value) e.target.value=f; } CF[k]=v; if(CF.err[k]&&CF.tried){ const e2=cfCheck(); if(!e2[k]){ delete CF.err[k]; cfPaint(); } } });
 M.addEventListener("change",e=>{ if(!CF) return; if(e.target.id==="cf-code"){ CF.code=e.target.value; cfPaint(); return; } if(e.target.id==="cf-eng"){ CF.eng=e.target.value; if(CF.err.eng){ delete CF.err.eng; cfPaint(); } }
@@ -6680,7 +6736,7 @@ document.addEventListener("click",e=>{ const s=e.target.closest("[data-ystate]")
 const GOTO=[["Overview","Dashboard","#overview","house"],["Creators","Creators","#creators","users"],["Status requests","Creators","#status-requests","clipboard-check"],["Tier settings","Settings","#tier-settings","crown"],["Bonus & deductions","Settings","#bonus-deductions","dollar-circle"],["Notifications","Account","#notifications","bell"],["Account settings","Account","#account-settings","settings"]];
 let KX={q:"",i:0,items:[]};
 function cmdkPaint(){ const q=KX.q.trim(), ql=q.toLowerCase(), qd=q.replace(/\D/g,""), box=$("#ycmdk .ykl");
-  const cs=q?C.filter(c=>(c.name||"").toLowerCase().includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))).slice(0,5):[];
+  const cs=q?crAll().filter(c=>(c.name||"").toLowerCase().includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))).slice(0,5):[];
   const rs=q?R.filter(r=>(rc(r).name||"").toLowerCase().includes(ql)||String(r.id)===qd).slice(0,3):[];
   const gm=GOTO.filter(g=>!q||g[0].toLowerCase().includes(ql)||g[1].toLowerCase().includes(ql)), gs=(q&&!gm.length?GOTO.filter(g=>/Tier settings|Overview|Dashboard/.test(g[0])):gm).slice(0,q?3:7);
   const stl=c=>c.status;
@@ -7167,15 +7223,15 @@ function br2BList(p){
   const head=br2Head("Brands","Every brand you run campaigns for — its branches, products and contact.",btn);
   if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("element-3"),"","No brands yet","Add the first brand you work with. Then add its branches and products — you need both before you can create its first campaign.",`<a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`)}</section>`;
   const rows=br2BRows(), page=br2Page_("b",rows);
-  const cols=[{k:"brand",l:"Brand",w:226,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}">${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
+  const cols=[{k:"brand",l:"Brand",w:226,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}" ${sumLink("brand",b.id)}>${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
     {k:"int",l:"Interests",w:138,f:b=>esc(b.interests.join(", "))},{k:"br",l:"Branches",w:72,f:b=>b.branches.length},{k:"pr",l:"Products",w:72,f:b=>b.products.length},
     {k:"cmp",l:"Campaigns",w:84,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:142,f:b=>b.contact?`<span class="br2v">${esc(b.contact)}</span><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",w:152,f:b=>br2Pill(br2St(b))},
     {k:"act",l:"",f:(b,i,n)=>{ const c=br2Cmp(b).length; return lxActs("bl",b.id,[["eye","View brand","go:brand-"+b.id],["edit-2","Edit brand",`go:brand-${b.id}-edit`]],[["View","go:brand-"+b.id],["Edit",`go:brand-${b.id}-edit`],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id],[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id],["Delete brand","bdel:"+b.id,"br2danger",c?`Has ${c} campaign${c>1?"s":""}`:""]],i,n); }}];
   const chips=[["Has live campaigns",OB_BRANDS.filter(b=>br2Cmp(b).some(x=>br2Live(x.status))).length],["No branches yet",OB_BRANDS.filter(b=>!b.branches.length).length],["Arabic missing",null]];
   const q=BR2.q.b.trim();
   const body=!rows.length?(q?br2Empty(I("br2-hex"),"amber",`No brands match “${esc(q)}”`,"Try part of the name, the brand ID, or the Arabic name. If it’s a new brand, add it.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Search</button><a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`):br2Empty(I("filter"),"","No brands match these filters","Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Filters</button>`))
-    :BR2.view.b==="grid"?`<div class="br2grid">${page.map(b=>`<a class="br2gc" href="#brand-${b.id}">${br2Logo(b,"lg")}<b>${esc(b.name)}</b><small>#${b.num} · ${esc(b.interests.join(", "))}</small><span class="br2gm"><span>${b.branches.length} branches · ${b.products.length} products</span>${br2Pill(br2St(b))}</span></a>`).join("")}</div>${br2Pager("b",rows.length,page.length)}`
-    :br2Table("b",cols,page,b=>`data-br2-row="#brand-${b.id}"`)+br2Pager("b",rows.length,page.length);
+    :BR2.view.b==="grid"?`<div class="br2grid">${page.map(b=>`<a class="br2gc" href="#brand-${b.id}" ${sumLink("brand",b.id)}>${br2Logo(b,"lg")}<b>${esc(b.name)}</b><small>#${b.num} · ${esc(b.interests.join(", "))}</small><span class="br2gm"><span>${b.branches.length} branches · ${b.products.length} products</span>${br2Pill(br2St(b))}</span></a>`).join("")}</div>${br2Pager("b",rows.length,page.length)}`
+    :br2Table("b",cols,page,b=>sumRow("brand",b.id))+br2Pager("b",rows.length,page.length);
   return head+`<section class="br2card">${tabs}${br2Toolbar("b","Brand name or ID",chips,"Interest",BR2_INT,cols)}${body}</section>${br2Note("8 brands stand in for the full list.")}`;
 }
 
@@ -7186,7 +7242,7 @@ function br2RRows(){ let r=br2AllR();
   if(BR2.flt.r!=="Any") r=r.filter(x=>x._b.name===BR2.flt.r);
   const q=BR2.q.r.trim().toLowerCase(); if(q) r=r.filter(x=>(x.name+" "+x.ar+" "+x._b.name+" "+x.area+" "+x.desc).toLowerCase().includes(q));
   return r; }
-function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<b class="br2b">${esc(r.name)}</b><small>${esc(r.desc||r.area)}</small>`},
+function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<button type="button" class="br2nm" ${sumLink("branch",r.id)}>${esc(r.name)}</button><small>${esc(r.desc||r.area)}</small>`},
   ...(withBrand?[{k:"brand",l:"Brand",w:170,f:r=>`<div class="br2who sm">${br2Logo(r._b,"sm")}<div><a class="br2nm br2v" href="#brand-${r._b.id}">${esc(r._b.name)}</a><small>#${r._b.num}</small></div></div>`}]:[]),
   {k:"loc",l:"Location",w:130,f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:`<span class="ylpill sm a"><i></i>Link missing</span>`},
   {k:"used",l:"Used in",w:110,f:r=>r.used?`${r.used} concept${r.used>1?"s":""}`:"—"},{k:"next",l:"Next visit",w:124,f:r=>r.next||"—"},{k:"st",l:"Status",f:r=>br2Pill(r.status)},
@@ -7199,8 +7255,8 @@ function br2RList(p){
   const rows=br2RRows(), page=br2Page_("r",rows), cols=br2RCols(true);
   const chips=[["Location link missing",all.filter(x=>!x.map).length],["Used in live concepts",all.filter(x=>x.live&&x.used).reduce((s,x)=>s+x.used,0)]];
   const body=!rows.length?br2Empty(I("search"),"","No branches match",BR2.q.r?`Nothing matches “${esc(BR2.q.r)}”. Try the area or the brand name.`:"Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="r">Clear Search</button>`)
-    :BR2.view.r==="grid"?`<div class="br2grid">${page.map(r=>`<div class="br2gc">${br2Logo(r._b,"lg")}<b>${esc(r.name)}</b><small>${esc(r._b.name)} · ${esc(r.desc||r.area)}</small><span class="br2gm"><span>${r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}</a>`:"Link missing"}</span>${br2Pill(r.status)}</span></div>`).join("")}</div>${br2Pager("r",rows.length,page.length)}`
-    :br2Table("r",cols,page)+br2Pager("r",rows.length,page.length);
+    :BR2.view.r==="grid"?`<div class="br2grid">${page.map(r=>`<div class="br2gc" ${sumRow("branch",r.id)}>${br2Logo(r._b,"lg")}<b>${esc(r.name)}</b><small>${esc(r._b.name)} · ${esc(r.desc||r.area)}</small><span class="br2gm"><span>${r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}</a>`:"Link missing"}</span>${br2Pill(r.status)}</span></div>`).join("")}</div>${br2Pager("r",rows.length,page.length)}`
+    :br2Table("r",cols,page,r=>sumRow("branch",r.id))+br2Pager("r",rows.length,page.length);
   return head+`<section class="br2card">${tabs}${br2Toolbar("r","Branch, brand or area",chips,"Brand",OB_BRANDS.map(b=>b.name),cols)}${body}</section>${br2Note(`${all.length} branches across ${OB_BRANDS.length} brands stand in for the full list.`)}`;
 }
 
@@ -7213,7 +7269,7 @@ function br2PRows(){ let r=br2AllP(); const t=BR2.tab.p;
   return r; }
 function br2Thumb(p){ return `<span class="br2th" aria-hidden="true">${p.img?`<img src="${p.img.startsWith("data:")?p.img:A(p.img)}" alt="">`:I("box")}</span>`; }
 function br2Type(p){ return typeTag(p.type); }
-function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><b class="br2b">${esc(p.name)}</b><small>${esc(p.desc)}</small></div></div>`},
+function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><button type="button" class="br2nm" ${sumLink("product",p.id)}>${esc(p.name)}</button><small>${esc(p.desc)}</small></div></div>`},
   ...(withBrand?[{k:"brand",l:"Brand",w:180,f:p=>`<div class="br2who sm">${br2Logo(p._b,"sm")}<div><a class="br2nm br2v" href="#brand-${p._b.id}">${esc(p._b.name)}</a><small>#${p._b.num}</small></div></div>`}]:[]),
   {k:"type",l:"Type",w:110,f:br2Type},{k:"gift",l:"Gift",w:70,f:p=>p.type==="Digital"?"—":p.gift?"Yes":"No"},{k:"used",l:"Used in",w:120,f:p=>p.used?`${p.used} concept${p.used>1?"s":""}`:"—"},{k:"st",l:"Status",f:p=>br2Pill(p.status)},
   {k:"act",l:"",f:(p,i,n)=>lxActs("p",p.id,[["edit-2","Edit product","pedit:"+p.id]],[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],["Delete","pdel:"+p.id,"br2danger",p.used?`Used in ${p.used} concept${p.used>1?"s":""}`:""]],i,n)}]; }
@@ -7225,8 +7281,8 @@ function br2PList(p){
   const rows=br2PRows(), page=br2Page_("p",rows), cols=br2PCols(true);
   const chips=[["Gifts",all.filter(x=>x.gift).length],["No image",all.filter(x=>!x.img).length]];
   const body=!rows.length?br2Empty(I("search"),"","No products match",BR2.q.p?`Nothing matches “${esc(BR2.q.p)}”. Try the brand name or product ID.`:"Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="p">Clear Search</button>`)
-    :BR2.view.p==="grid"?`<div class="br2grid">${page.map(x=>`<div class="br2gc">${br2Thumb(x).replace("br2th","br2th lg")}<b>${esc(x.name)}</b><small>${esc(x._b.name)} · ${esc(x.desc)}</small><span class="br2gm">${br2Type(x)}${br2Pill(x.status)}</span></div>`).join("")}</div>${br2Pager("p",rows.length,page.length)}`
-    :br2Table("p",cols,page)+br2Pager("p",rows.length,page.length);
+    :BR2.view.p==="grid"?`<div class="br2grid">${page.map(x=>`<div class="br2gc" ${sumRow("product",x.id)}>${br2Thumb(x).replace("br2th","br2th lg")}<b>${esc(x.name)}</b><small>${esc(x._b.name)} · ${esc(x.desc)}</small><span class="br2gm">${br2Type(x)}${br2Pill(x.status)}</span></div>`).join("")}</div>${br2Pager("p",rows.length,page.length)}`
+    :br2Table("p",cols,page,x=>sumRow("product",x.id))+br2Pager("p",rows.length,page.length);
   return head+`<section class="br2card">${tabs}${br2Toolbar("p","Product, brand or ID",chips,"Brand",OB_BRANDS.map(b=>b.name),cols)}${body}</section>${br2Note(`${all.length} products across ${OB_BRANDS.length} brands stand in for the full list.`)}`;
 }
 
@@ -7242,7 +7298,7 @@ function br2Page(p){
     ${br2Menu("b",b.id,[[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id]].concat(cmp.length?[]:[["Delete brand","bdel:"+b.id,"br2danger"]]))}</div></div>
     ${att.length?`<div class="br2att" id="br2att">${I("info-circle")}<b>Needs attention:</b><ul>${att.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`:""}
     <div class="br2ptabs" role="tablist" aria-label="Brand sections">${tabs.map(([k,l,n])=>`<a role="tab" href="#brand-${b.id}${k==="overview"?"":"-"+k}" aria-selected="${p.tab===k}">${l}${n!=null?`<span class="br2n">${n}</span>`:""}</a>`).join("")}</div></section>`;
-  const cmpT=cmp.length?br2Table("x",[{k:"n",l:"Campaign",w:300,f:c=>{const hr=br2CmpHref(c);return `${hr?`<a class="br2nm" href="${hr}">${esc(c.name)}</a>`:`<b class="br2b">${esc(c.name)}</b>`}<small>#${c.num} · ${esc(c.type)}</small>`}},{k:"s",l:"Status",w:140,f:c=>`<span class="ylpill sm ${br2Live(c.status)?"g":/draft/i.test(c.status)?"a":"n"}"><i></i>${esc(c.status)}</span>`},{k:"c",l:"Concepts",w:120,f:c=>c.concepts},{k:"v",l:"Videos",w:160,f:c=>esc(c.videos)},{k:"bu",l:"Budget used",f:c=>esc(c.budget)}],cmp):"";
+  const cmpT=cmp.length?br2Table("x",[{k:"n",l:"Campaign",w:300,f:c=>{const hr=br2CmpHref(c);return `${hr?`<a class="br2nm" href="${hr}" ${sumLink("camp",c.id)}>${esc(c.name)}</a>`:`<b class="br2b">${esc(c.name)}</b>`}<small>#${c.num} · ${esc(c.type)}</small>`}},{k:"s",l:"Status",w:140,f:c=>`<span class="ylpill sm ${br2Live(c.status)?"g":/draft/i.test(c.status)?"a":"n"}"><i></i>${esc(c.status)}</span>`},{k:"c",l:"Concepts",w:120,f:c=>c.concepts},{k:"v",l:"Videos",w:160,f:c=>esc(c.videos)},{k:"bu",l:"Budget used",f:c=>esc(c.budget)}],cmp,c=>br2CmpHref(c)?sumRow("camp",c.id):""):"";
   const rT=b.branches.length?br2Table("x",[{k:"n",l:"Branch",w:260,f:r=>`<b class="br2b">${esc(r.name)}</b><small>${esc(r.area.split(",")[0])}</small>`},{k:"l",l:"Location",f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}</a>`:"Missing link"}],b.branches.slice(0,3)):"";
   const pT=b.products.length?br2Table("x",[{k:"n",l:"Product",w:260,f:x=>`<b class="br2b">${esc(x.name)}</b><small>${x.type==="Digital"?esc(x.desc):x.gift?"Gift":"Not a gift"}</small>`},{k:"t",l:"Type",f:br2Type}],b.products.slice(0,3)):"";
   const sub=(n,one,many,extra)=>`<p class="br2cs">${n} ${n===1?one:many}${extra?` · ${extra}`:""}</p>`;
@@ -7266,8 +7322,8 @@ function br2Page(p){
         ${card("Products",sub(b.products.length,"product","products",`${phys} physical, ${b.products.length-phys} digital`),lk("product-new-"+b.id,"Add product"),b.products.length?pT+(b.products.length>3?`<a class="br2more" href="#brand-${b.id}-products">View all ${b.products.length}</a>`:""):ePr)}</div>`;
     }
   } else if(p.tab==="campaigns") body=card("Campaigns",sub(cmp.length,"campaign","campaigns",live?`${live} live`:""),ready?lk(br2NewCmpHash(b),"New campaign"):"",cmp.length?cmpT:eCm);
-  else if(p.tab==="branches") body=card("Branches",sub(b.branches.length,"branch","branches",nolink?`${nolink} missing a location link`:""),lk("branch-new-"+b.id,"Add branch"),b.branches.length?br2Table("r",br2RCols(false),b.branches.map(r=>({...r,_b:b}))):eBr);
-  else if(p.tab==="products") body=card("Products",sub(b.products.length,"product","products",`${phys} physical, ${b.products.length-phys} digital`),lk("product-new-"+b.id,"Add product"),b.products.length?br2Table("p",br2PCols(false),b.products.map(x=>({...x,_b:b}))):ePr);
+  else if(p.tab==="branches") body=card("Branches",sub(b.branches.length,"branch","branches",nolink?`${nolink} missing a location link`:""),lk("branch-new-"+b.id,"Add branch"),b.branches.length?br2Table("r",br2RCols(false),b.branches.map(r=>({...r,_b:b})),r=>sumRow("branch",r.id)):eBr);
+  else if(p.tab==="products") body=card("Products",sub(b.products.length,"product","products",`${phys} physical, ${b.products.length-phys} digital`),lk("product-new-"+b.id,"Add product"),b.products.length?br2Table("p",br2PCols(false),b.products.map(x=>({...x,_b:b})),x=>sumRow("product",x.id)):ePr);
   else body=card("Activity","",``,`<ol class="br2act">${(b.log||[]).slice().reverse().map(([d,m])=>`<li><span>${esc(d)}</span>${esc(m)}</li>`).join("")}</ol>`);
   return br2Crumb("Brands","brands",b.name)+head+body+br2Note("brand, contact and campaign figures are samples.");
 }
@@ -7888,7 +7944,7 @@ function db3Deletion(D){
   return db3C("Account deletion requests","Why creators leave (from the live dashboard)",db3Go("View requests",DB3_L.del),`${db3Tiles(2,[db3T("Requests",D.delReq,"All time",m),db3T("Waiting to be processed",0,"Now",m)])}
     <h3 class="db3-h3 tr">Top reasons</h3><ul class="db3-rs">${[["Other / Custom",5,83.3],["I’m not getting selected for bees",1,16.7]].map(r=>`<li><span>${r[0]}</span><i><u style="width:${r[2]}%"></u></i><b>${r[1]} · ${r[2]}%</b></li>`).join("")}</ul>`,"del");
 }
-const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ev">${[["updated","test tst","User","2 hours ago"],["created","Mohamed Elsherbiny","Address","21 hours ago"],["updated","Mohamed Elsherbiny","Address","21 hours ago"],["deleted","Mohamed Elsherbiny","Address","22 hours ago"],["created","Mohamed Elsherbiny","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
+const db3Activity=()=>db3C("Latest activity","Who changed what, across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ev">${[["updated","Laila Mounir","User","2 hours ago"],["created","Tarek Zidan","Address","21 hours ago"],["updated","Tarek Zidan","Address","21 hours ago"],["deleted","Tarek Zidan","Address","22 hours ago"],["created","Tarek Zidan","Address","22 hours ago"]].map(e=>`<li><em class="${e[0]}">${e[0]}</em><span><b>${e[1]}</b> · ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>`,"act");
 function db3Trends(D,role){
   const T=D.tr, box=(cls,t,s,b)=>`<div class="db3-mini ${cls}"><h3>${t}</h3><p>${s}</p>${b}</div>`;
   const kc={Draft:"rest",Published:"sky",Completed:"brand",Cancelled:"red"};
@@ -7982,7 +8038,7 @@ function db3Main(charts){
   const br=db3C("Brands &amp; team","Who OG Bees works with, and the portal team",db2Link(DB3_L.brands,"View brands",true),charts
     ?`<div class="db3-dn">${db3Ring({size:104,w:14,segs:[["Active",31,"brand"]],total:155,label:"20% of brands have a running campaign",center:"<b>20%</b><small>active</small>"})}${db3Dl([["Brands with a running campaign",31,"brand"],["Brands with nothing running",124,"track"],["Portal admins",16]])}</div>${brMore}`
     :db3K3([[D.brandsN,"brands"],[D.brandsAct,"active brands"],[D.admins,"portal admins"]])+brMore,"br");
-  const ev=[["TT","test tst","updated a user","2 hours ago"],["ME","Mohamed Elsherbiny","added an address","21 hours ago"],["ME","Mohamed Elsherbiny","deleted an address","22 hours ago","r"]];
+  const ev=[["TT","Laila Mounir","updated a user","2 hours ago"],["ME","Tarek Zidan","added an address","21 hours ago"],["ME","Tarek Zidan","deleted an address","22 hours ago","r"]];
   const act=db3C("Recent activity","Latest changes across the portal and apps",db3Go("View activity log",DB3_L.act),`<ul class="db3-ra${charts?" pic":""}">${ev.map(e=>`<li>${charts?`<i class="${e[4]||""}" aria-hidden="true">${e[0]}</i>`:""}<span><b>${e[1]}</b> ${e[2]}</span><time>${e[3]}</time></li>`).join("")}</ul>${db3More("6 account deletion requests · top reason: Other")}`,"ra");
   const mon=DB2_MONL[D.p.e.getMonth()];
   const cols=db3C("Campaigns started each month","Last 6 months","",db3Cols(T,{h:120,avg:charts,cls:charts?"dash":""})+db3More(T.inProg?(charts?`Dashed bar: ${mon} is still in progress · dashed line: 6-month average`:`${mon} is still in progress.`):charts?"Dashed line: 6-month average":"Full months."),"cols");
@@ -8076,20 +8132,19 @@ const CMP_CONCEPTS_LOCAL={
   "back-to-school":[{id:"school-look",num:347,name:"School look",type:"Product",status:"Published",cr:"5 / 5",del:5,total:10,late:1,p:[1000,2000,3000]},{id:"pyjama-night",num:348,name:"Pyjama night",type:"Product",status:"Published",cr:"4 / 4",del:4,total:8,late:0,p:[1000,2000,3000]}],
   "yellow-friday":[{id:"yellow-friday-haul",num:344,name:"Yellow Friday haul",type:"Product",status:"Canceled",cr:"4 / 8",del:2,total:8,late:0,p:[1000,2000,3000]}]};
 function cmpConcepts(c){
-  const ext=(typeof OB_CONCEPTS!=="undefined"&&Array.isArray(OB_CONCEPTS))?OB_CONCEPTS.filter(x=>x&&!x.deleted&&(x.camp===c.id||x.campaignId===c.id||x.campaign===c.id)):[];
+  const ext=(typeof OB_CONCEPTS!=="undefined"&&Array.isArray(OB_CONCEPTS))?OB_CONCEPTS.concat(CNC_MORE).filter(x=>x&&!x.deleted&&(x.camp===c.id||x.campaignId===c.id||x.campaign===c.id)):[];
   const loc=CMP_CONCEPTS_LOCAL[c.id]||[];
   if(!ext.length) return loc.map(l=>{ const [att,sl]=String(l.cr).split("/").map(v=>+v.trim()); return {...l,tiers:[1,2,3].filter(t=>l.p[t-1]!=null),att,slots:sl,wait:l.wait||0,paused:CMP.cPaused.has(l.id)}; });
   return ext.map(x=>{ const nm=typeof x.en==="string"?x.en:typeof x.name==="string"?x.name:(x.name&&x.name.en)||x.nameEn||x.title||x.id;
     const L=loc.find(l=>l.name.toLowerCase()===String(nm).toLowerCase())||{}, tiers=Array.isArray(x.tiers)?x.tiers:[1,2,3], base=[1000,2000,3000];
     const tot=L.total??(x.vid?x.vid.total:(x.slots||0)), del=L.del??(x.vid?x.vid.done:0), late=L.late??(Array.isArray(x.team)?x.team.filter(t=>t&&t.late).length:0);
-    const reqs=(typeof OB_REQUESTS!=="undefined"&&Array.isArray(OB_REQUESTS))?OB_REQUESTS.filter(r=>r&&r.concept===x.id&&r.st==="Applicant").length:0;
+    const reqs=(typeof OB_REQUESTS!=="undefined"&&Array.isArray(OB_REQUESTS))?OB_REQUESTS.concat(REQ_MORE).filter(r=>r&&r.concept===x.id&&r.st==="Applicant").length:0;
     return {id:x.id,num:x.no||x.num||"",name:nm,type:x.type||"Product",status:x.status||"Published",cr:L.cr||(x.slots?`${Math.min(x.att||0,x.slots)} / ${x.slots}`:"—"),del,total:tot,late,p:L.p||[1,2,3].map(t=>tiers.includes(t)?base[t-1]:null),
       tiers,slots:x.slots,att:x.slots!=null?Math.min(x.att||0,x.slots):null,wait:(+x.wBase||0)+reqs,paused:CMP.cPaused.has(x.id)}; });
 }
-/* ---- tab totals: sample totals for 325 campaigns, kept in step with local changes ---- */
+/* ---- Figma totals; 42-more-samples.js fills CMP_MORE up to them ---- */
 const CMP_BASE={All:325,Draft:12,Published:52,Completed:248,Canceled:13};
-const CMP_INIT={}; ["All","Draft","Published","Completed","Canceled"].forEach(k=>CMP_INIT[k]=OB_CAMPAIGNS.filter(c=>k==="All"||c.status===k).length);
-const cmpCount=k=>CMP_BASE[k]-CMP_INIT[k]+OB_CAMPAIGNS.filter(c=>!c.deleted&&(k==="All"||c.status===k)).length;
+const cmpAll=()=>OB_CAMPAIGNS.concat(CMP_MORE), cmpCount=k=>cmpAll().filter(c=>!c.deleted&&(k==="All"||c.status===k)).length;
 
 /* ---- state ---- */
 const CMP={tab:"All",q:"",qf:{noupd:false,late:false,mine:false},view:"table",sort:{k:"created",dir:1},sel:new Set(),selAll:false,pop:null,
@@ -8097,7 +8152,7 @@ const CMP={tab:"All",q:"",qf:{noupd:false,late:false,mine:false},view:"table",so
   forceEmpty:false,forceEmptyTab:false,apps:{},appF:"",bsheet:null,cPaused:new Set(),lastHash:null,dlgHash:null,dlgBack:null,actF:"all",det:{},edit:null,brOpen:false};
 const CMP_AMS=["Mariam Fouad","Omar Nabil","Salma Adel","Youssef Ali","Nada Samy","Gamal Admin"];
 const CMP_TABS=["overview","concepts","applications","pricing","requirements","translations","activity"];
-const cmpById=id=>OB_CAMPAIGNS.find(c=>c.id===id&&!c.deleted);
+const cmpById=id=>OB_CAMPAIGNS.find(c=>c.id===id&&!c.deleted)||CMP_MORE.find(c=>c.id===id&&!c.deleted);
 function cmpSyncConcepts(){ OB_CAMPAIGNS.forEach(c=>{ const n=cmpConcepts(c).length; if(n||CMP_CONCEPTS_LOCAL[c.id]) c.concepts=n; }); }
 const cmpBr=c=>cmpBrand(c.brandId);
 const cmpTone={Published:"b",Draft:"n",Completed:"g",Canceled:"r",Applied:"b",Approved:"g",Backup:"a","Auto-rejected":"n",Rejected:"r"};
@@ -8156,7 +8211,7 @@ function cmpListPreset(h){
    --------------------------------------------------------------------- */
 function cmpRows(){
   if(CMP.forceEmpty) return [];
-  let r=OB_CAMPAIGNS.filter(c=>{ const del=!!c.deleted; return CMP.f.del==="with"?true:CMP.f.del==="only"?del:!del; });
+  let r=cmpAll().filter(c=>{ const del=!!c.deleted; return CMP.f.del==="with"?true:CMP.f.del==="only"?del:!del; });
   if(CMP.tab!=="All") r=r.filter(c=>c.status===CMP.tab);
   if(CMP.forceEmptyTab) r=r.filter(c=>c.status!=="Canceled");
   const q=CMP.q.trim().toLowerCase();
@@ -8193,11 +8248,11 @@ function cmpMenu(c,ctx){
     <p class="cmp-mh">Status</p>${c.status==="Draft"?it("circle-check","Publish","publish",c.concepts?"":"Needs a concept"):it("circle-check","Mark as completed","complete",`${c.del}/${c.total} done`,{off:!live})}${it("close-circle","Cancel campaign","cancel","",{d:1,off:!live})}${it("trash","Delete campaign","delete",c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}</div>`;
 }
 function cmpBulk(rows){
-  const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=CMP.selAll?cmpCount(CMP.tab):ids.length;
+  const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=ids.length;
   const cancelL=dr&&pub?`Cancel ${pub} published`:`Cancel ${pub} campaign${pub===1?"":"s"}`;
   const delL=dr?`Delete ${dr} draft${dr===1?"":"s"}`:"Delete (drafts only)";
   return `<div class="cmp-bulk" role="region" aria-label="Bulk actions"><span class="cmp-bn" role="status" aria-live="polite"><b>${fmt(n)} selected</b></span>
-    ${CMP.selAll?"":`<button type="button" class="cmp-lk u" data-cmp="bulk-all">Select all ${fmt(cmpCount(CMP.tab))}</button>`}<button type="button" class="cmp-lk" data-cmp="bulk-clear">Clear</button>
+    ${CMP.selAll?"":`<button type="button" class="cmp-lk u" data-cmp="bulk-all">Select all ${fmt(cmpRows().length)}</button>`}<button type="button" class="cmp-lk" data-cmp="bulk-clear">Clear</button>
     <span class="cmp-bsp"></span><button type="button" class="btn sec" data-cmp="bulk-am">Change Account Manager</button><button type="button" class="btn sec" data-cmp="bulk-export">Export List</button>
     <button type="button" class="btn ylred" data-cmp="bulk-cancel"${pub?"":" disabled"}>${pub?cancelL:"Cancel (published only)"}</button><button type="button" class="btn ylred" data-cmp="bulk-delete"${dr?"":" disabled"}>${delL}</button></div>`;
 }
@@ -8208,11 +8263,11 @@ function cmpTable(rows){
   return `<div class="cmp-tw"><table class="cmp-tab"><thead><tr>
     <th class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="page" aria-label="Select all on this page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}"></th>
     <th${ari("created")}>${sh("created","Campaign · created")}</th>${C.type?`<th class="cmp-h1">Type</th>`:""}${C.status?`<th${ari("status")}>${sh("status","Status")}</th>`:""}${C.am?`<th class="cmp-h2">Account manager</th>`:""}${C.concepts?`<th${ari("concepts")}>${sh("concepts","Concepts")}</th>`:""}${C.videos?`<th${ari("videos")}>${sh("videos","Videos delivered")}</th>`:""}${C.timing?"<th>Timing</th>":""}<th class="cmp-ac">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id); return `<tr class="${on?"sel":""}" data-cmpopen="${c.id}">
+    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id); return `<tr class="${on?"sel":""}" data-cmpopen="${c.id}" ${sumRow("camp",c.id)}>
       <td class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></td>
-      <td><div class="cmp-who">${cmpLogo(b)}<div><a href="#campaign-${c.id}" class="cmp-nm">${esc(c.en.t)}</a><small>${esc(b.name)} · #${c.num} · ${esc(c.created)}</small></div></div></td>
+      <td><div class="cmp-who">${cmpLogo(b)}<div><a href="#campaign-${c.id}" class="cmp-nm" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a><small>${esc(b.name)} · #${c.num} · ${esc(c.created)}</small></div></div></td>
       ${C.type?`<td class="cmp-h1">${typeTag(c.type)}</td>`:""}${C.status?`<td>${cmpPill(c.status)}</td>`:""}${C.am?`<td class="cmp-h2">${cmpAm(c)}</td>`:""}
-      ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"?`<small>add one</small>`:""}</div></td>`:""}
+      ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"&&!c.concepts?`<small>add one</small>`:""}</div></td>`:""}
       ${C.videos?`<td><div class="cmp-vd"><b>${c.del} of ${c.total}</b>${cmpBar(c.del,c.total,c.status==="Canceled"?"mut":"")}</div></td>`:""}
       ${C.timing?`<td><div class="cmp-two">${cmpTiming(c)}</div></td>`:""}
       <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
@@ -8224,8 +8279,8 @@ function cmpCards(rows){
   <div class="cmp-cards${CMP.sel.size?" selecting":""}">${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), pct=c.budget?Math.round(c.spent/c.budget*100):0;
     const media=c.media.length?`<div class="cmp-md n${Math.min(c.media.length+(c.more?1:0),3)}">${c.media.map(m=>`<span class="cmp-th"><img src="${A("ugc-"+m)}" alt=""><i></i></span>`).join("")}${c.more?`<span class="cmp-more">+${c.more}${c.flag?`<em class="${c.flag==="Late"?"r":"a"}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span>`:""}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
-    return `<article class="cmp-card${on?" sel":""}" aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
-      <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}">${esc(c.en.t)}</a>${typeTag(c.type)}</div>
+    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
+      <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
       <div class="cmp-cam">${cmpAm(c)}</div>
       <div class="cmp-kp"><span><b>${c.del}/${c.total}</b>Videos</span><span><b>${c.concepts}</b>Concepts</span><span><b>${pct}%</b>Budget used</span></div>
@@ -8239,7 +8294,7 @@ function cmpSheet(){
   const brs=cmpBrands(), brTxt=d.br.length?d.br.map(i=>cmpBrand(i).name).join(", "):"All brands";
   const rad=(v,l)=>`<label class="cmp-rad${d.del===v?" on":""}"><input type="radio" name="cmp-fdel" value="${v}" data-cmpin="fdel" ${d.del===v?"checked":""}><span class="cmp-rdot" aria-hidden="true">${I("check")}</span>${l}</label>`;
   return `<div class="cmp-scrim" data-cmp="filters-close"></div><aside class="cmp-sheet" role="dialog" aria-modal="true" aria-labelledby="cmp-fT">
-    <div class="cmp-shh"><div><h2 id="cmp-fT" tabindex="-1">Filters</h2><p>${n} filter${n===1?"":"s"} on · ${m} campaign${m===1?"":"s"} match</p></div><button type="button" class="cmp-lk red" data-cmp="filters-reset">Reset</button></div>
+    <div class="cmp-shh"><div><h2 id="cmp-fT" tabindex="-1">Filters</h2><p>${n} filter${n===1?"":"s"} on · ${m} campaign${m===1?"":"s"} match</p></div><button type="button" class="cmp-lk red" data-cmp="filters-reset">Reset</button><button type="button" class="cnc-x" data-cmp="filters-close" aria-label="Close filters">${I("x")}</button></div>
     <div class="cmp-shb">
       <fieldset><legend>Status</legend><div class="cmp-fcs">${["Draft","Published","Completed","Canceled"].map(v=>chip("st",v)).join("")}</div></fieldset>
       <fieldset><legend>Campaign type</legend><div class="cmp-fcs">${["UGC","Activation"].map(v=>chip("ty",v)).join("")}</div></fieldset>
@@ -8255,13 +8310,13 @@ function vCmpList(){
   cmpSyncConcepts();
   const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
-  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,cmpFiltersOn()])), tabs=["All","Draft","Published","Completed","Canceled"];
+  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"];
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
   const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
   const tabsH=`<div class="cmp-tabs" role="tablist" aria-label="Campaign status">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${CMP.tab===t}" data-cmp="tab" data-v="${t}">${t}<span class="cmp-n">${fmt(cnt(t))}</span></button>`).join("")}</div>`;
   if(CMP.forceEmpty) return `${head}<section class="cmp-box">${tabsH}<div class="cmp-empty"><span class="cmp-eic">${I("element-3")}</span><h2>No campaigns yet</h2><p>A campaign groups a brand’s concepts, budget and creators in one place. Create the first one — it starts as a Draft, so nothing goes live until you publish it.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="how">How Campaigns Work</button><a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a></div></div></section><p class="note">Sample state: no campaigns exist yet.</p>`;
   const qf=(k,l,n)=>`<button type="button" class="cmp-qf" aria-pressed="${CMP.qf[k]}" data-cmp="qf" data-v="${k}">${l}${n!=null?`<span>${n}</span>`:""}</button>`;
-  const all=OB_CAMPAIGNS.filter(c=>!c.deleted), nOn=cmpFiltersOn();
+  const all=cmpAll().filter(c=>!c.deleted), nOn=cmpFiltersOn();
   const tools=`<div class="cmp-tools"><label class="cmp-search">${I("search")}<span class="cmp-sr">Search campaigns</span><input id="cmp-q" data-cmpin="q" value="${esc(CMP.q)}" placeholder="Campaign, brand or ID" autocomplete="off"></label>
     <div class="cmp-qfs">${qf("noupd","No update 10+ days",all.filter(c=>c.noUpd>=10).length)}${qf("late","Late creators",all.reduce((s,c)=>s+(c.lateN||0),0))}${qf("mine","My campaigns")}</div>
     <div class="cmp-tr"><button type="button" class="btn sec cmp-tb${nOn?" on":""}" data-cmp="filters-open" aria-haspopup="dialog">${I("setting-4")}Filters${nOn?`<span class="cmp-n">${nOn}</span>`:""}</button>
@@ -8274,12 +8329,11 @@ function vCmpList(){
     else { const ql=CMP.q?`“${esc(CMP.q)}”`:"these filters"; const extra=CMP.qf.mine?` with the “My campaigns” filter on`:nOn?" with these filters on":"";
       body=`<div class="cmp-empty"><span class="cmp-eic a">${I("cmp-hex")}</span><h2>No campaigns match ${ql}</h2><p>Nothing in ${CMP.tab==="All"?"All":CMP.tab} campaigns matches this ${CMP.q?"search":"view"}${extra}. Check the spelling, search by campaign ID, or clear the filters.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="clear-filters">Clear Filters</button>${CMP.q?`<button type="button" class="btn sec" data-cmp="clear-search">Clear Search</button>`:""}</div></div>`; }
   } else body=CMP.view==="cards"?cmpCards(rows):cmpTable(rows);
-  const total=(CMP.q||nOn||CMP.qf.noupd||CMP.qf.late||CMP.qf.mine)?rowsAll.length:cnt(CMP.tab);
-  const foot=rows.length?pager("campaigns",total,rows.length):"";
+  const foot=rows.length?pager("campaigns",rowsAll.length,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
   return `${head}<section class="cmp-box">${tabsH}${CMP.sel.size&&rows.length?cmpBulk(rows):tools}${body}${foot}</section>
-  <p class="note">Sample data: ${OB_CAMPAIGNS.filter(c=>!c.deleted).length} campaigns stand in for page 1 of ${fmt(cmpCount("All"))}.</p>
+  <p class="note">Sample data: all ${fmt(cmpCount("All"))} campaigns are made up.</p>
   ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
 }
 
@@ -8477,7 +8531,7 @@ function cmpCGo(id,sx){ const h="concept-"+id+(sx?"-"+sx:""); if(MODROUTES.some(
 function cmpCTab(c,ro){ const cs=cmpConcepts(c);
   return `<section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Concepts · ${cs.length}</h2><p>${cs.length} concept${cs.length===1?"":"s"} in this campaign</p></div>${ro?"":`<button type="button" class="cmp-more-l" data-cmp="mi" data-a="addconcept" data-id="${c.id}">Add concept${I("chevron-right")}</button>`}</div>
   <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Concept</th><th>Type</th><th>Status</th><th>Creators</th><th>Videos</th><th>Applications</th><th class="cmp-ac">Actions</th></tr></thead><tbody>
-  ${cs.map(k=>{ const s=cmpCStatus(k), dr=k.status==="Draft", open=k.status==="Published"&&!k.paused; return `<tr data-cmpcgo="${esc(k.id)}"><td><button type="button" class="cmp-nm cmp-nb" data-cmp="cgo" data-k="${esc(k.id)}">${esc(k.name)}</button><small>#${k.num}${cmpTierTxt(k)?" · "+cmpTierTxt(k):""}</small></td><td>${typeTag(k.type)}</td><td><span class="cmp-pill ${cmpCTone[s]||"n"}"><i></i>${esc(s)}</span></td><td>${dr?"—":`${k.att??"—"} / ${k.slots??"—"}`}</td><td>${dr?"—":`${k.del} of ${k.total}`}</td><td>${dr?"—":open?(k.wait?`${k.wait} waiting`:"Open"):"Closed"}</td>
+  ${cs.map(k=>{ const s=cmpCStatus(k), dr=k.status==="Draft", open=k.status==="Published"&&!k.paused; const sm=cncOf(k.id); return `<tr ${sm?sumRow("conc",k.id):`data-cmpcgo="${esc(k.id)}"`}><td><button type="button" class="cmp-nm cmp-nb" ${sm?sumLink("conc",k.id):`data-cmp="cgo" data-k="${esc(k.id)}"`}>${esc(k.name)}</button><small>#${k.num}${cmpTierTxt(k)?" · "+cmpTierTxt(k):""}</small></td><td>${typeTag(k.type)}</td><td><span class="cmp-pill ${cmpCTone[s]||"n"}"><i></i>${esc(s)}</span></td><td>${dr?"—":`${k.att??"—"} / ${k.slots??"—"}`}</td><td>${dr?"—":`${k.del} of ${k.total}`}</td><td>${dr?"—":open?(k.wait?`${k.wait} waiting`:"Open"):"Closed"}</td>
     <td class="cmp-ac">${qActs([qBtn("eye","View concept",`data-cmp="cmi" data-a="view" data-k="${esc(k.id)}" data-id="${c.id}"`),qBtn("edit-2","Edit concept",`data-cmp="cmi" data-a="edit" data-k="${esc(k.id)}" data-id="${c.id}"`)],qBtn("ellipsis","More actions",`id="cmp-cm-${esc(k.id)}" data-cmp="cmenu" data-k="${esc(k.id)}" aria-haspopup="menu" aria-expanded="${CMP.pop==="cm:"+k.id}"`,{aria:"Actions for "+esc(k.name)}))}</td></tr>`; }).join("")||`<tr><td colspan="7" class="cmp-none">No concepts yet.</td></tr>`}</tbody></table></div></section>`; }
 function cmpCMenu(c,k,ro){ const it=(ic,l,a,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="cmi" data-a="${a}" data-k="${esc(k.id)}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
   const live=k.status==="Published"&&!ro, done=k.status==="Completed"||k.status==="Canceled"||ro, left=Math.max(0,(k.slots||0)-(k.att||0));
@@ -8665,7 +8719,7 @@ function cmpWzNext(){
 }
 function cmpCreate(){
   const W=CMPW, num=Math.max(371,...OB_CAMPAIGNS.filter(c=>c.num>=371).map(c=>c.num+1));
-  let id=W.en.t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"campaign"; if(cmpById(id)||OB_CAMPAIGNS.some(c=>c.id===id)) id+="-"+num;
+  let id=W.en.t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"campaign"; if(cmpById(id)||cmpAll().some(c=>c.id===id)) id+="-"+num;
   const c={id,num,brandId:W.brand,type:W.type,status:"Draft",created:"Dec 20",ts:20261220,am:"Gamal Admin",mine:true,en:{t:W.en.t,d:W.en.d,dh:cmpClean(W.en.dh??esc(W.en.d)),r:""},ar:{t:W.ar.t,d:W.ar.d,dh:cmpClean(W.ar.dh??esc(W.ar.d)),r:""},concepts:0,waiting:0,del:0,total:W.videos,review:0,day:0,noUpd:0,lateN:0,budget:cmpNum(W.budget),spent:0,deduct:0,interests:[...W.interests],
     post:{on:W.post==="yes",pl:W.post==="yes"?[...W.pl]:[],code:W.post==="yes"&&W.code,ins:W.post==="yes"&&W.ins},media:[],more:0,dd:[0,0,0,0],slots:[0,W.videos],appsWaiting:0,accRate:0,appTxt:"No applications yet"};
   OB_CAMPAIGNS.unshift(c); CMP_ACT[id]=[{d:"Today · Dec 20",items:[{ic:"pencil",who:"Gamal Admin",txt:"created the campaign as a draft",t:"Just now",cat:"edits"}]}];
@@ -8700,7 +8754,7 @@ function cmpDlg(kind,id,back){
       foot:`<button type="button" class="btn sec" data-mclose>Keep Application</button><button type="button" class="btn yldan" data-cmpd="reject" data-id="${id}" data-k="${r.id}" disabled>Reject</button>`}); M.classList.add("cmp-ldlg"); return; }
   if(kind==="bulkdelete"){ const list=[...CMP.sel].map(cmpById).filter(x=>x&&x.status==="Draft");
     return cmpCenterDlg("trash","r",`Delete ${list.length} draft${list.length===1?"":"s"}?`,"Drafts and their English and Arabic text are removed for good. It can’t be undone. Published campaigns in your selection are not touched.",`<div class="cmp-dc col">${list.map(x=>`<span><b>${esc(x.en.t)}</b><small>${esc(cmpBr(x).name)} · #${x.num}</small></span>`).join("")}</div>`,`<button type="button" class="btn sec" data-mclose>Keep Them</button><button type="button" class="btn ylred" data-cmpd="bulkdelete" data-ids="${list.map(x=>x.id).join(",")}">Delete draft${list.length===1?"":"s"}</button>`); }
-  if(kind==="bulkam"){ lcDlg({title:"Change account manager",sub:`For ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} selected campaigns.`,body:`<label class="cmp-f" for="cmp-amsel"><span class="cmp-fl">New account manager</span><span class="cmp-selw"><select id="cmp-amsel" class="cmp-sel">${CMP_AMS.map(a=>`<option>${a}</option>`).join("")}</select>${I("chevron-down")}</span></label>`,foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="button" class="btn pri" data-cmpd="bulkam">Change Manager</button>`}); M.classList.add("cmp-ldlg"); }
+  if(kind==="bulkam"){ lcDlg({title:"Change account manager",sub:`For ${fmt(CMP.sel.size)} selected campaigns.`,body:`<label class="cmp-f" for="cmp-amsel"><span class="cmp-fl">New account manager</span><span class="cmp-selw"><select id="cmp-amsel" class="cmp-sel">${CMP_AMS.map(a=>`<option>${a}</option>`).join("")}</select>${I("chevron-down")}</span></label>`,foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="button" class="btn pri" data-cmpd="bulkam">Change Manager</button>`}); M.classList.add("cmp-ldlg"); }
 }
 M.addEventListener("close",()=>{ M.classList.remove("cmp-ldlg"); CMP.dlgOwn=null; const b=CMP.dlgBack; CMP.dlgBack=null; CMP.dlgHash=null; if(b&&location.hash!=="#"+b) location.hash=b; });
 
@@ -8754,9 +8808,8 @@ document.addEventListener("click",e=>{
       if(ids.length===1&&cmpHash().startsWith("campaign-")) location.hash="campaign-"+ids[0]; render(); yToast("ok",ids.length===1?"Campaign canceled":`${ids.length} campaigns canceled`,"Creators were notified."); }
     else if(k==="bulkdelete"){ const ids=d.ids.split(","); M.close(); ids.map(cmpById).forEach(c=>{ if(c){ c.deleted=true; CMP.sel.delete(c.id); } }); render(); yToast("ok",`${ids.length} draft${ids.length===1?"":"s"} deleted`,"They can’t be restored."); }
     else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); CNC.sheet=null; if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
-    else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns.`); }
+    else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${fmt(CMP.sel.size)} campaigns.`); }
     return; }
-  if(d.cmpopen&&!a&&!e.target.closest("a,button,input,label")){ location.hash="campaign-"+d.cmpopen; return; }
   if(d.cmpgo&&!a&&!e.target.closest("a,button,input")){ location.hash=d.cmpgo.slice(1); return; }
   if(d.cmpans){ if(!e.target.closest("a,button,input,.cmp-ac")) cmpAnswers(d.id,d.cmpans); return; }
   if(d.cmpcgo&&!a&&!e.target.closest("a,button,input")){ cmpCGo(d.cmpcgo,""); return; }
@@ -8771,7 +8824,7 @@ document.addEventListener("click",e=>{
   else if(a==="mi"){ e.preventDefault(); cmpMenuAct(d.a,d.id); }
   else if(a==="bulk-all"){ CMP.selAll=true; cmpRows().forEach(c=>CMP.sel.add(c.id)); render(); }
   else if(a==="bulk-clear"){ CMP.sel.clear(); CMP.selAll=false; render(); }
-  else if(a==="bulk-export"){ toast(`Exported ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns (sample CSV)`); }
+  else if(a==="bulk-export"){ toast(`Exported ${fmt(CMP.sel.size)} campaigns (sample CSV)`); }
   else if(a==="bulk-cancel") cmpDlg("bulkcancel");
   else if(a==="bulk-delete") cmpDlg("bulkdelete");
   else if(a==="bulk-am") cmpDlg("bulkam");
@@ -8850,7 +8903,7 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target, d=t.dataset||{};
-  if(d.cmpsel){ const h=cmpHash(); if(!h.startsWith("campaign")) return; const rows=cmpRows();
+  if(d.cmpsel){ const h=cmpHash(); if(!h.startsWith("campaign")) return; const rows=pgRows("campaigns",cmpRows());
     if(d.cmpsel==="page"){ const all=rows.every(c=>CMP.sel.has(c.id)); rows.forEach(c=>all?CMP.sel.delete(c.id):CMP.sel.add(c.id)); }
     else { CMP.sel.has(d.cmpsel)?CMP.sel.delete(d.cmpsel):CMP.sel.add(d.cmpsel); }
     if(!CMP.sel.size) CMP.selAll=false; render(); return; }
@@ -8937,7 +8990,7 @@ function cncBrand(id){
 function cncCamp(id){
   const L=CNC_CP[id]||{name:id,brand:"",no:0,videos:0,free:0};
   const all=typeof OB_CAMPAIGNS!=="undefined"&&Array.isArray(OB_CAMPAIGNS)?OB_CAMPAIGNS:[];
-  const x=all.find(c=>c&&(c.id===id||cncLow(cncNm(c))===cncLow(L.name)));
+  const x=all.find(c=>c&&(c.id===id||cncLow(cncNm(c))===cncLow(L.name)))||CMP_MORE.find(c=>c.id===id);
   return {...L,key:id,id:x?x.id:id,no:(x&&+x.num)||L.no,name:(x&&cncNm(x))||L.name,brand:(x&&(x.brandId||x.brand))||L.brand||""};
 }
 const cncCampLink=(cid,txt)=>{ const c=cncCamp(cid); return `<a class="cnc-lk" href="#campaign-${esc(c.id)}">${esc(txt||c.name)}</a>`; };
@@ -8986,20 +9039,19 @@ var OB_REQUESTS=[
  {id:"r6",c:"mona",concept:"gym-promo",st:"Admin approved",link:"Shared",at:"Dec 13",ago:"1 week ago",ans:[["Which gym do you go to?","Gold’s Gym Alexandria"],["How often do you train?","4 times a week"]]},
  {id:"r7",c:"hany",concept:"school-haul",st:"Cancelled by creator",link:"—",at:"Dec 12",ago:"1 week ago",ans:[]}];
 
-/* Figma totals stand in for the full lists; the sample rows above are page 1. */
+/* Figma totals; 42-more-samples.js fills CNC_MORE and REQ_MORE up to them. */
 const CNC_TOT={All:330,Draft:18,Published:290,Active:22};
 const CNC_RTOT={All:507,Waiting:64,Approved:312,Backup:18,Rejected:85};
-const CNC_BASE0={All:OB_CONCEPTS.length,Draft:OB_CONCEPTS.filter(c=>c.status==="Draft").length,Published:OB_CONCEPTS.filter(c=>c.status==="Published").length,Active:OB_CONCEPTS.filter(c=>c.active).length};
 const CNC_RTAB={All:()=>true,Waiting:r=>r.st==="Applicant",Approved:r=>r.st==="Admin approved",Backup:r=>r.st==="Backup",Rejected:r=>r.st==="Admin rejected"};
-const CNC_RBASE0=Object.fromEntries(Object.keys(CNC_RTAB).map(k=>[k,OB_REQUESTS.filter(CNC_RTAB[k]).length]));
 
 /* ---------- module state ---------- */
 const CNC={tab:"All",chips:new Set(),q:"",view:"table",sel:new Set(),pop:null,last:null,
   rtab:"All",rchips:new Set(),rq:"",rsel:new Set(),sheet:null,w:null,stage:"before",keepY:null};
 
 /* ---------- small helpers ---------- */
-const cncOf=id=>OB_CONCEPTS.find(c=>c.id===id);
-const cncReqOf=id=>OB_REQUESTS.find(r=>r.id===id);
+const cncAll=()=>OB_CONCEPTS.concat(CNC_MORE), cncReqAll=()=>OB_REQUESTS.concat(REQ_MORE);
+const cncOf=id=>cncAll().find(c=>c.id===id);
+const cncReqOf=id=>cncReqAll().find(r=>r.id===id);
 const cncCr=id=>(typeof cOf==="function"&&cOf(id))||{id,name:id,tier:1,warn:0,face:null};
 const cncPrice=c=>(typeof tiers!=="undefined"&&tiers[(c.tier||1)-1]?tiers[(c.tier||1)-1].price:1000*(c.tier||1));
 const cncLE=n=>fmt(n)+" LE";
@@ -9010,9 +9062,9 @@ const CNC_ST={Published:"cnc-b",Draft:"n",Completed:"g",Canceled:"r",Running:"cn
 const cncSt=t=>cncPill(t,CNC_ST[t]||"n");
 const cncTiers=a=>a.length?"Tier "+a.slice().sort().join(", "):"—";
 const cncTierRange=a=>{ const s=a.slice().sort(); return s.length>1&&s[s.length-1]-s[0]===s.length-1?`Tier ${s[0]}–${s[s.length-1]}`:cncTiers(s); };
-const cncWaiting=c=>c.wBase+OB_REQUESTS.filter(r=>r.concept===c.id&&r.st==="Applicant").length;
-const cncApps=c=>c.appsBase+OB_REQUESTS.filter(r=>r.concept===c.id).length;
-const cncInCamp=c=>OB_CONCEPTS.filter(x=>x.camp===c.camp&&x.status!=="Canceled").length;
+const cncWaiting=c=>c.wBase+cncReqAll().filter(r=>r.concept===c.id&&r.st==="Applicant").length;
+const cncApps=c=>c.appsBase+cncReqAll().filter(r=>r.concept===c.id).length;
+const cncInCamp=c=>cncAll().filter(x=>x.camp===c.camp&&x.status!=="Canceled").length;
 const cncQB=c=>c.qs.filter(q=>q.stage==="before").length, cncQA=c=>c.qs.filter(q=>q.stage==="after").length;
 const cncPl=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 function cncHere(h){ return location.hash.slice(1)===h; }
@@ -9026,13 +9078,14 @@ function cncOpenCampGroup(){ const g=document.querySelector('#rail .ngp[data-ng=
 
 /* ======================= 22.1 · Concepts list ======================= */
 const CNC_TABF={All:()=>true,Draft:c=>c.status==="Draft",Published:c=>c.status==="Published",Active:c=>c.active};
-function cncRows(){ let L=OB_CONCEPTS.filter(CNC_TABF[CNC.tab]||CNC_TABF.All);
-  if(CNC.chips.has("needs")) L=L.filter(c=>c.att<c.slots&&c.status!=="Completed"&&c.status!=="Canceled");
+function cncRows(){ let L=cncAll().filter(CNC_TABF[CNC.tab]||CNC_TABF.All);
+  if(CNC.chips.has("needs")) L=L.filter(cncNeeds);
   if(CNC.chips.has("apps")) L=L.filter(c=>cncWaiting(c)>0);
   if(CNC.chips.has("branch")) L=L.filter(c=>c.type==="Branch visit");
   const q=cncLow(CNC.q); if(q) L=L.filter(c=>cncLow(c.en+" "+cncCamp(c.camp).name+" #"+c.no+" "+c.id).includes(q));
-  return L.slice(0,10); }
-function cncCount(k){ return Math.max(0,CNC_TOT[k]-CNC_BASE0[k]+OB_CONCEPTS.filter(CNC_TABF[k]).length); }
+  return L; }
+const cncNeeds=c=>c.status==="Published"&&c.att<c.slots;
+function cncCount(k){ return cncAll().filter(CNC_TABF[k]).length; }
 function cncBar(c){ const p=c.slots?Math.round(c.att/c.slots*100):0; return `<div class="cnc-att"><b>${c.att} of ${c.slots} attached</b><span class="cnc-bar" role="img" aria-label="${p}% of slots attached"><i style="width:${Math.max(p,2)}%"></i></span></div>`; }
 function cncActSw(c){ const ok=c.status==="Published"; return `<button type="button" role="switch" class="cnc-sw cnc-asw" data-cnc-act="${c.id}" aria-checked="${!!(ok&&c.active)}"${ok?"":" disabled"} aria-label="${esc(c.en)} active${ok?"":" — only published concepts can be switched on"}"></button>`; }
 function cncConceptMenu(c){
@@ -9057,26 +9110,26 @@ function vCncList(){
   const head=cncPhead("Concepts","What creators make for each campaign — and who applied.",`<a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-tab","Concept status")}${cncEmpty("grid","No concepts yet","Concepts live inside a campaign. Open a campaign and add a concept, or start one here and pick its campaign on the first step.",`<a class="btn sec" href="#campaigns">Go To Campaigns</a><a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`)}</section>`;
   const rows=pgSlice("concepts",cncRows(),JSON.stringify([CNC.tab,CNC.q,[...CNC.chips]])), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
-  const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}">${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
+  const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}" ${sumLink("conc",c.id)}>${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
   const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
   const allOn=rows.length&&rows.every(c=>CNC.sel.has(c.id));
   const table=`<div class="cnc-tw"><table class="cnc-t cnc-tc"><thead><tr><th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="c" aria-label="Select all concepts on this page"${allOn?" checked":""}></th><th>Concept · campaign</th><th class="h2">Type</th><th>Status</th><th class="h1">Tiers</th><th class="h2">Creators</th><th class="h0">Questions</th><th class="h3">Applications</th><th>Active</th><th class="cnc-acx">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>`<tr${CNC.sel.has(c.id)?' class="sel"':""}><td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-sel="${c.id}" aria-label="Select ${esc(c.en)}"${CNC.sel.has(c.id)?" checked":""}></td><td>${pc(c)}</td><td class="h2">${typeTag(c.type)}</td><td>${cncSt(c.status)}</td><td class="h1">${cncTiers(c.tiers)}</td><td class="h2">${cncBar(c)}</td><td class="h0">${c.qs.length}</td><td class="h3">${appsCell(c)}</td><td>${cncActSw(c)}</td><td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${c.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`)],qBtn("ellipsis","More actions",`data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}"`,{aria:"Actions for "+esc(c.en)}))}</td></tr>`).join("")}</tbody></table></div>`;
-  const grid=`<div class="cnc-grid">${rows.map(c=>`<article class="cnc-gc"><div class="cnc-gch">${pc(c)}<button type="button" class="dots" data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}" aria-label="Actions for ${esc(c.en)}">${I("ellipsis")}</button></div><div class="cnc-gcm">${cncActSw(c)}${cncSt(c.status)}${typeTag(c.type)}<span class="cnc-mut">${cncTiers(c.tiers)}</span></div>${cncBar(c)}<div class="cnc-gcf"><span>${cncPl(c.qs.length,"question")}</span><span>${cncApps(c)} applications${cncWaiting(c)?` · <em class="cnc-wait">${cncWaiting(c)} waiting</em>`:""}</span></div></article>`).join("")}</div>`;
+    ${rows.map(c=>`<tr ${sumRow("conc",c.id)}${CNC.sel.has(c.id)?' class="sel"':""}><td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-sel="${c.id}" aria-label="Select ${esc(c.en)}"${CNC.sel.has(c.id)?" checked":""}></td><td>${pc(c)}</td><td class="h2">${typeTag(c.type)}</td><td>${cncSt(c.status)}</td><td class="h1">${cncTiers(c.tiers)}</td><td class="h2">${cncBar(c)}</td><td class="h0">${c.qs.length}</td><td class="h3">${appsCell(c)}</td><td>${cncActSw(c)}</td><td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${c.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`)],qBtn("ellipsis","More actions",`data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}"`,{aria:"Actions for "+esc(c.en)}))}</td></tr>`).join("")}</tbody></table></div>`;
+  const grid=`<div class="cnc-grid">${rows.map(c=>`<article class="cnc-gc" ${sumRow("conc",c.id)}><div class="cnc-gch">${pc(c)}<button type="button" class="dots" data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}" aria-label="Actions for ${esc(c.en)}">${I("ellipsis")}</button></div><div class="cnc-gcm">${cncActSw(c)}${cncSt(c.status)}${typeTag(c.type)}<span class="cnc-mut">${cncTiers(c.tiers)}</span></div>${cncBar(c)}<div class="cnc-gcf"><span>${cncPl(c.qs.length,"question")}</span><span>${cncApps(c)} applications${cncWaiting(c)?` · <em class="cnc-wait">${cncWaiting(c)} waiting</em>`:""}</span></div></article>`).join("")}</div>`;
   const pop=CNC.pop&&CNC.pop.startsWith("c:")?cncOf(CNC.pop.slice(2)):null;
   const n=CNC.sel.size;
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.tab,"data-cnc-tab","Concept status")}
    <div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncQ" value="${esc(CNC.q)}" placeholder="Concept, campaign or ID" aria-label="Search concepts"></label>
-   ${chip("needs","Needs creators",12)}${chip("apps","Has applications to review",9)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
+   ${chip("needs","Needs creators",cncAll().filter(cncNeeds).length)}${chip("apps","Has applications to review",cncAll().filter(c=>cncWaiting(c)>0).length)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
    <button type="button" class="btn sec cnc-tbb" data-toast="Filters: type, tiers, campaign and brand">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw(CNC.view)}</div>
    ${n?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${n} selected</b><button type="button" class="btn sec sm" data-cnc-bulk="publish">Publish drafts</button><button type="button" class="btn sec sm" data-cnc-bulk="clear">Clear</button></div>`:""}
-   ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",CNC.q||CNC.chips.size?PGS.concepts.len:cncCount(CNC.tab),rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
-  </section><p class="note">Sample data: ${OB_CONCEPTS.length} sample concepts stand in for page 1 of ${fmt(cncCount("All"))}.</p>${pop?cncConceptMenu(pop):""}`;
+   ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",PGS.concepts.len,rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
+  </section><p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
 }
 
 /* ======================= 23 · Concept requests ======================= */
-function cncRCount(k){ return Math.max(0,CNC_RTOT[k]-CNC_RBASE0[k]+OB_REQUESTS.filter(CNC_RTAB[k]).length); }
-function cncRRows(){ let L=OB_REQUESTS.filter(CNC_RTAB[CNC.rtab]||CNC_RTAB.All);
+function cncRCount(k){ return cncReqAll().filter(CNC_RTAB[k]).length; }
+function cncRRows(){ let L=cncReqAll().filter(CNC_RTAB[CNC.rtab]||CNC_RTAB.All);
   if(CNC.rchips.has("ns")) L=L.filter(r=>r.link==="Not shared");
   if(CNC.rchips.has("hw")) L=L.filter(r=>cncCr(r.c).warn>=2);
   if(CNC.rchips.has("mine")) L=L.filter(r=>cncCamp((cncOf(r.concept)||{}).camp).key==="winter-glow");
@@ -9089,7 +9142,7 @@ function cncReqRow(r,o={}){ const c=cncCr(r.c), k=cncOf(r.concept)||{en:"—",ca
    <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw,ans:r.id})}</td>
    ${o.noconcept?"":`<td class="h2"><span class="cnc-ct">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></span></td>`}
    <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">${cncLE(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
-   <td class="cnc-acx">${qActs(cncCanDecide(r)?[qBtn("circle-check","Accept",`data-cnc-acc="${r.id}"`,{ok:1,cls:"rnd",aria:"Accept "+esc(c.name)}),qBtn("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,{d:1,cls:"rnd",aria:"Reject "+esc(c.name)})]:[],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
+   <td class="cnc-acx">${qActs(cncCanDecide(r)?[qBtn("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,{d:1,cls:"rnd",aria:"Reject "+esc(c.name)}),qBtn("circle-check","Accept",`data-cnc-acc="${r.id}"`,{ok:1,cls:"rnd",aria:"Accept "+esc(c.name)})]:[],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
 function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Apply link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
 function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDecide(r);
   const it=(ic,t,a,h,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${a}${o.off?" disabled":""}>${I(ic)}<span class="mi">${t}</span>${h?`<em class="mx">${h}</em>`:""}</button>`;
@@ -9112,7 +9165,7 @@ function vCncReq(){
   const tabs=["All","Waiting","Approved","Backup","Rejected"].map(k=>[k,k,cncRCount(k)]);
   const head=cncPhead("Concept requests","Creators who applied to a concept. Accept, reject or keep them as backup.",`<button type="button" class="btn pri" data-cnc-attach-any>${I("plus")}Attach Creator</button>`);
   const chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-rchip="${k}" aria-pressed="${CNC.rchips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
-  const tb=`<div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncRQ" value="${esc(CNC.rq)}" placeholder="Creator, concept or ID" aria-label="Search applications"></label>${chip("ns","Not shared yet",41)}${chip("hw","High warnings",7)}${chip("mine","My campaigns")}<span class="cnc-sp"></span><button type="button" class="btn sec cnc-tbb" data-toast="Filters: concept, campaign, tier and status">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw("table")}</div>`;
+  const tb=`<div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncRQ" value="${esc(CNC.rq)}" placeholder="Creator, concept or ID" aria-label="Search applications"></label>${chip("ns","Not shared yet",cncReqAll().filter(r=>r.link==="Not shared").length)}${chip("hw","High warnings",cncReqAll().filter(r=>cncCr(r.c).warn>=2).length)}${chip("mine","My campaigns")}<span class="cnc-sp"></span><button type="button" class="btn sec cnc-tbb" data-toast="Filters: concept, campaign, tier and status">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw("table")}</div>`;
   const qc=CNC.rqc&&cncOf(CNC.rqc);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-rtab","Application status")}${tb}${cncEmpty("clock","No applications yet","When creators apply to a published concept, they show up here for you to accept, reject or keep as backup. Share a concept’s apply link to get things moving.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/glow-serum">Copy Apply Link</button><button type="button" class="btn sec" data-cnc-attach-any>Attach Creator</button>`)}</section>${cncSheet()}`;
   const rows=pgSlice("requests",cncRRows(),JSON.stringify([CNC.rtab,CNC.rq,[...CNC.rchips],CNC.rqc])), allOn=rows.length&&rows.every(r=>CNC.rsel.has(r.id)), sel=[...CNC.rsel].map(cncReqOf).filter(Boolean), dec=sel.filter(cncCanDecide);
@@ -9120,8 +9173,8 @@ function vCncReq(){
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.rtab,"data-cnc-rtab","Application status")}${tb}
    ${qc?`<div class="cnc-bulk"><span>Showing applications for <b>${esc(qc.en)}</b></span><button type="button" class="btn sec sm" data-cnc-qc-clear>Show all</button></div>`:""}
    ${sel.length?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b><button type="button" class="btn pri sm" data-cnc-dlg="accept"${dec.length?"":" disabled"}>${I("circle-check")}Accept ${dec.length}</button><button type="button" class="btn sec sm" data-cnc-bulkbk${dec.length?"":" disabled"}>Keep as backup</button><button type="button" class="btn sec sm" data-cnc-rclear>Clear</button></div>`:""}
-   ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",CNC.rq||CNC.rchips.size||CNC.rqc?PGS.requests.len:cncRCount(CNC.rtab),rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
-  </section><p class="note">Sample data: ${OB_REQUESTS.length} sample applications stand in for page 1 of ${fmt(cncRCount("All"))}. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
+   ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",PGS.requests.len,rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
+  </section><p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
 }
 
 /* ---------- decisions (update OB_REQUESTS + OB_CONCEPTS) ---------- */
@@ -9138,15 +9191,17 @@ function cncBackup(ids){ const n=ids.map(cncReqOf).filter(r=>r&&r.st==="Applican
   if(n.length) yToast("ok",n.length===1?`${n[0]} kept as backup`:`${n.length} kept as backup`,"They’re offered a slot if one opens."); if(CNC.sheet) cncCloseSheet(true); else render(); }
 
 /* ---------- side sheets: 23.4 form answers · 24.4 video review ---------- */
+const cncHead=(c,btn)=>`<div class="dc">${crName(c,"","cncShT")}${crStats(c)}${btn}</div>`;
 function cncSheet(){ const s=CNC.sheet; if(!s) return "";
-  let h="",body="",foot="";
+  let h="",body="",foot="",cr=null;
   if(s.k==="ans"){ const r=cncReqOf(s.id); if(!r) return ""; const c=cncCr(r.c), d=cncCanDecide(r);
-    h=`<h2 id="cncShT" tabindex="-1">${esc(c.name)}’s answers</h2><a class="cnc-more" href="#profile-${c.id}">View profile${I("chevron-right")}</a>`;
-    body=r.ans.length?`<dl class="cnc-qa">${r.ans.map(([q,a])=>`<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>`:`<p class="cnc-mut">${esc(c.name)} applied with one tap — this concept has no questions.</p>`;
+    cr=c; h=cncHead(c,`<a class="btn out vpf" href="#profile-${c.id}">Open Full Profile</a>`);
+    body=r.ans.length?`<h3 class="shc-t">Form answers</h3><dl class="cnc-qa st">${r.ans.map(([q,a])=>`<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>`:`<p class="cnc-mut">${esc(c.name)} applied with one tap — this concept has no questions.</p>`;
     foot=d?`<button type="button" class="btn sec" data-cnc-dlg="reject" data-id="${r.id}">Reject</button><button type="button" class="btn sec" data-cnc-backup="${r.id}"${r.st==="Backup"?" disabled":""}>Backup</button><button type="button" class="btn pri" data-cnc-acc="${r.id}">${I("plus")}Accept</button>`:`<span class="cnc-mut">Decided · ${esc(r.st)}</span>`; }
   if(s.k==="camp"){ const cp=cmpById(s.c), a=cp&&cmpApps(cp).find(x=>x.id===s.a); if(!a) return ""; const ro=cp.status==="Completed"||cp.status==="Canceled", d=!ro&&(a.st==="Applied"||a.st==="Backup"), at=k=>`data-cmp="ami" data-a="${k}" data-k="${a.id}" data-id="${cp.id}"`;
-    h=`<h2 id="cncShT" tabindex="-1">${esc(a.name)}’s answers</h2>`;
-    body=`<dl class="cnc-qa">${OB_REQUESTS[0].ans.map(([q,v])=>`<div><dt>${esc(q)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="note">Sample answers.</p>`;
+    const c=crAll().find(x=>x.name===a.name)||{id:"camp-"+a.id,name:a.name,face:a.face||null,tier:a.tier||1,status:"Active",concepts:7,approval:86,earn:5200,ugc:["serum","latte","perfume","acai"],warn:0}; if(!RATE[c.id]){ RATE[c.id]=4.5; DEL[c.id]=2.4; } cr=c;
+    h=cncHead(c,cOf(c.id)?`<a class="btn out vpf" href="#profile-${c.id}">Open Full Profile</a>`:"");
+    body=`<h3 class="shc-t">Form answers</h3><dl class="cnc-qa st">${OB_REQUESTS[0].ans.map(([q,v])=>`<div><dt>${esc(q)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="note">Sample answers.</p>`;
     foot=d?`<button type="button" class="btn sec" ${at("reject")}>Reject</button><button type="button" class="btn sec" ${at("backup")}${a.st==="Backup"?" disabled":""}>Backup</button><button type="button" class="btn pri" ${at("accept")}>${I("plus")}Accept</button>`:`<span class="cnc-mut">Decided · ${esc(a.st)}</span>`; }
   if(s.k==="vid"){ const k=cncOf(s.cid), t=k&&k.team.find(x=>x.c===s.c); if(!t) return ""; const c=cncCr(t.c), wait=t.video==="In review";
     h=`<h2 id="cncShT" tabindex="-1">${esc(c.name)} — video</h2><button type="button" class="cnc-more" data-toast="Timeline of ${esc(c.name)}’s video">Timeline${I("chevron-right")}</button>`;
@@ -9154,7 +9209,7 @@ function cncSheet(){ const s=CNC.sheet; if(!s) return "";
      <dl class="cnc-kv sm"><div><dt>Video status</dt><dd class="${wait?"cnc-am":t.video==="Accepted"?"cnc-gr":t.video==="Changes requested"?"cnc-rd":""}">${wait?"Waiting for your review":esc(t.video)}</dd></div><div><dt>Money to take</dt><dd>${cncLE(cncPrice(c))} · payout locked</dd></div><div><dt>Bonus / deduction</dt><dd>Bonus · posted on day 1 of 2</dd></div><div><dt>Publish date</dt><dd>${t.video==="Accepted"?"21 Dec":"—"}</dd></div><div><dt>Closing cycle</dt><dd>—</dd></div></dl>
      <label class="cnc-fl" for="cncNote"><span>Note To The Creator (Needed To Request Changes)</span><input id="cncNote" class="cnc-in" value="${esc(t.note!=null?t.note:"Please show the label for 2 seconds at the start.")}"></label>`;
     foot=`<button type="button" class="btn sec" data-toast="Downloading ${esc(c.name)}’s video">Download</button><button type="button" class="btn sec" data-cnc-vchg${wait?"":" disabled"}>Request Changes</button><button type="button" class="btn pri" data-cnc-vacc${wait?"":" disabled"}>${I("plus")}Accept Video</button>`; }
-  return `<div class="cnc-scrim" data-cnc-shclose></div><aside class="cnc-sheet" role="dialog" aria-modal="true" aria-labelledby="cncShT"><header class="cnc-shh">${h}<button type="button" class="cnc-x" data-cnc-shclose aria-label="Close">${I("x")}</button></header><div class="cnc-shb">${body}</div><footer class="cnc-shf">${foot}</footer></aside>`; }
+  return `<div class="cnc-scrim" data-cnc-shclose></div><aside class="cnc-sheet" role="dialog" aria-modal="true" aria-labelledby="cncShT">${cr?`<div class="dscroll">${crCover(cr,"data-cnc-shclose","Close")}${h}<div class="cnc-shb">${body}</div></div>`:`<header class="cnc-shh">${h}<button type="button" class="cnc-x" data-cnc-shclose aria-label="Close">${I("x")}</button></header><div class="cnc-shb">${body}</div>`}<footer class="cnc-shf">${foot}</footer></aside>`; }
 function cncOpenSheet(s,from){ CNC.sheet=s; CNC.shRet=from||document.activeElement; render(); cncAfter(()=>$("#cncShT")?.focus()); }
 function cncCloseSheet(keepFocus){ const s=CNC.sheet; if(!s) return; CNC.sheet=null; const h=location.hash.slice(1);
   if(h.endsWith("-answers")) cncSettle(h.replace(/-answers$/,"")); else if(h.endsWith("-video")) cncSettle(h.replace(/-video$/,""));
@@ -9204,12 +9259,12 @@ function cncDlg(kind,id){ CNC.pop=null; const base=location.hash.slice(1).replac
 function cncAttachList(k,q){ const s=cncLow(q).replace(/^@/,""), on=new Set(k.team.map(t=>t.c));
   const L=C.filter(c=>c.name&&!on.has(c.id)&&c.status!=="Suspended"&&(!s||cncLow(c.name+" "+((typeof SOC!=="undefined"&&SOC[c.id]&&(SOC[c.id].ig||SOC[c.id].tt))||"")).includes(s)));
   if(!L.length) return `<p class="cnc-mut">No creators match “${esc(q)}”.</p>`;
-  return L.slice(0,5).map(c=>{ const hd=(typeof SOC!=="undefined"&&SOC[c.id]&&(SOC[c.id].ig||SOC[c.id].tt))||c.id, busy=OB_CONCEPTS.filter(x=>x.status==="Published"&&x.team.some(t=>t.c===c.id&&t.st==="Running")).length, ok=k.tiers.includes(c.tier);
+  return L.slice(0,5).map(c=>{ const hd=(typeof SOC!=="undefined"&&SOC[c.id]&&(SOC[c.id].ig||SOC[c.id].tt))||c.id, busy=cncAll().filter(x=>x.status==="Published"&&x.team.some(t=>t.c===c.id&&t.st==="Running")).length, ok=k.tiers.includes(c.tier);
     return `<label class="cnc-mrow"><input type="radio" name="cncAtt" value="${c.id}" class="cnc-rad"${CNC.attSel===c.id?" checked":""}><span class="cnc-mn">${esc(c.name)} · Tier ${c.tier}</span><span class="cnc-mh">@${esc(hd)} · ${esc(c.niche)} · ${busy?cncPl(busy,"active concept"):"available"}${ok?"":` · <em class="cnc-am">tier not on this concept</em>`}</span></label>`; }).join(""); }
 
 /* ======================= 22.11 · Concept page ======================= */
 const CNC_SUFFIX=["reroll","attach","cancel","applyform","creators","brief","payout","applications","activity","tracking","tracking-video","tracking-setdate"];
-function cncSplit(rest){ const ids=OB_CONCEPTS.map(c=>c.id).sort((a,b)=>b.length-a.length);
+function cncSplit(rest){ const ids=cncAll().map(c=>c.id).sort((a,b)=>b.length-a.length);
   for(const id of ids){ if(rest===id) return {id,sx:""}; if(rest.startsWith(id+"-")){ const sx=rest.slice(id.length+1); if(CNC_SUFFIX.includes(sx)) return {id,sx}; } } return null; }
 function cncAttn(k){ const a=[], nb=k.team.filter(t=>t.brief==="Not sent").length, nd=k.team.filter(t=>t.late&&!t.date).length, w=cncWaiting(k);
   if(nb) a.push(`${nb} creator${nb>1?"s":""} hasn’t got the brief`); if(nd) a.push(`${nd} creator needs a delivery date`); if(w) a.push(cncPl(w,"application")+" waiting"); return a; }
@@ -9239,7 +9294,7 @@ function vCncPage(){
   if(sx.startsWith("tracking")) return vCncTrack(k,h,sx);
   cncOnce(h,()=>{ CNC.pop=null; CNC.sheet=null; if(["reroll","attach","cancel"].includes(sx)) cncAfter(()=>cncDlg(sx,k.id)); });
   const tab=["creators","brief","payout","applyform","applications","activity"].includes(sx)?sx:"overview";
-  const reqs=OB_REQUESTS.filter(r=>r.concept===k.id);
+  const reqs=cncReqAll().filter(r=>r.concept===k.id);
   const T=[["overview","Overview"],["creators","Creators",k.team.length],["brief","Brief"],["payout","Payout"],["applyform","Apply form",k.qs.length],["applications","Applications",reqs.length+k.wBase],["activity","Activity"]];
   const tabs=`<nav class="cnc-tabs cnc-pgt" aria-label="Concept sections">${T.map(([id,t,n])=>`<a href="#concept-${k.id}${id==="overview"?"":"-"+id}"${tab===id?' aria-current="page"':""}>${t}${n!=null?`<span class="cnc-n">${n}</span>`:""}</a>`).join("")}</nav>`;
   const V=k.vid||{done:Math.round(k.att*.5),total:k.slots,ns:k.att-Math.round(k.att*.5),rev:0,brand:0,ok:0}, B=k.budget||{spent:k.att*1500,total:k.slots*2500,ded:0}, cp=cncCamp(k.camp);
@@ -9490,7 +9545,7 @@ document.addEventListener("click",e=>{
   if(d.cncRclear!==undefined){ CNC.rsel.clear(); render(); return; }
   if(d.cncBulk){ if(d.cncBulk==="clear"){ CNC.sel.clear(); render(); return; } const L=[...CNC.sel].map(cncOf).filter(k=>k&&k.status==="Draft"); L.forEach(k=>{ k.status="Published"; k.active=true; }); CNC.sel.clear(); yToast(L.length?"ok":"warn",L.length?`${cncPl(L.length,"draft")} published`:"No drafts selected",L.length?"Creators in the picked tiers can apply now.":"Only Draft concepts can be published."); render(); return; }
   if(d.cncCopy){ CNC.pop=null; render(); const ok=()=>toast("Apply link copied"); try{ navigator.clipboard.writeText(d.cncCopy).then(ok,ok); }catch(err){ ok(); } return; }
-  if(d.cncDel){ const k=cncOf(d.cncDel); CNC.pop=null; if(k&&k.status==="Draft"){ OB_CONCEPTS.splice(OB_CONCEPTS.indexOf(k),1); yToast("ok",`“${k.en}” deleted`,"Drafts can be deleted because nobody has applied yet."); } render(); return; }
+  if(d.cncDel){ const k=cncOf(d.cncDel); CNC.pop=null; if(k&&k.status==="Draft"){ const ar=CNC_MORE.includes(k)?CNC_MORE:OB_CONCEPTS; ar.splice(ar.indexOf(k),1); yToast("ok",`“${k.en}” deleted`,"Drafts can be deleted because nobody has applied yet."); } render(); return; }
   if(d.cncPub){ const k=cncOf(d.cncPub); CNC.pop=null; if(k){ k.status="Published"; k.active=true; yToast("ok",`“${k.en}” published`,"Creators in the picked tiers can apply now."); } render(); return; }
   if(d.cncStage){ CNC.stage=d.cncStage; render(); return; }
   if(d.cncAddq){ const k=cncOf(d.cncAddq); k.qs.push({stage:CNC.stage,type:"Text",req:false,en:"Anything you want to tell the brand?",ar:"في حاجة حابة تقوليها للبراند؟"}); yToast("ok","Question added",`Asked ${CNC.stage==="before"?"before filming":"after posting"} in English and Arabic.`); render(); return; }
@@ -9504,12 +9559,12 @@ document.addEventListener("click",e=>{
   if(d.cncAppt){ const k=cncOf(d.cncAppt); k.trk.slots.push(["Mall of Arabia","23 Dec","12:00 – 14:00","2 of 2 free"]); yToast("ok","Appointment added","Mall of Arabia · 23 Dec · 12:00 – 14:00"); render(); return; }
   if(d.cncDo){ const a=d.cncDo, id=d.id;
     if(a==="reroll"){ const k=cncOf(id), base=k.id+"-copy"; let nid=base,i=2; while(cncOf(nid)) nid=base+"-"+(i++); const cp=JSON.parse(JSON.stringify(k)); Object.assign(cp,{id:nid,no:Math.max(...OB_CONCEPTS.map(c=>c.no))+1,en:k.en+" (copy)",ar:k.ar+" (نسخة)",status:"Draft",active:false,att:0,team:[],appsBase:0,wBase:0,trk:{kind:"none"},act:[["Gamal Admin",`re-rolled “${k.en}”`,"just now"]]}); delete cp.vid; delete cp.budget; OB_CONCEPTS.unshift(cp); M.close(); yToast("ok","Draft copy created",`“${cp.en}” · #${cp.no}`,"Open",()=>location.hash="concept-"+nid); render(); return; }
-    if(a==="cancel"){ const k=cncOf(id); k.status="Canceled"; k.active=false; OB_REQUESTS.filter(r=>r.concept===id&&cncCanDecide(r)).forEach(r=>{ r.st="Admin rejected"; r.link="—"; }); M.close(); yToast("ok",`“${k.en}” canceled`,"Applications closed and creators were notified."); render(); return; }
+    if(a==="cancel"){ const k=cncOf(id); k.status="Canceled"; k.active=false; cncReqAll().filter(r=>r.concept===id&&cncCanDecide(r)).forEach(r=>{ r.st="Admin rejected"; r.link="—"; }); M.close(); yToast("ok",`“${k.en}” canceled`,"Applications closed and creators were notified."); render(); return; }
     if(a==="attach"){ const k=cncOf(id), cid=CNC.attSel, c=cid&&cncCr(cid); if(!c) return; k.att++; k.team.push({c:cid,how:"Added by AM",st:"Running",brief:"Not sent",briefAt:"",file:"page.pdf · shared file",step:"Waiting",video:"Not submitted",late:!!(k.trk&&k.trk.kind==="product"),date:""});
-      const r=OB_REQUESTS.find(x=>x.concept===id&&x.c===cid&&cncCanDecide(x)); if(r) r.st="Admin approved"; M.close(); yToast("ok",`${c.name} attached`,`Added by AM to “${k.en}” · ${cncLE(cncPrice(c))} locked.`); render(); return; }
+      const r=cncReqAll().find(x=>x.concept===id&&x.c===cid&&cncCanDecide(x)); if(r) r.st="Admin approved"; M.close(); yToast("ok",`${c.name} attached`,`Added by AM to “${k.en}” · ${cncLE(cncPrice(c))} locked.`); render(); return; }
     if(a==="reject"){ const r=cncReqOf(id), cm=$("#cncRC",M); if(!cm.value.trim()){ cm.setAttribute("aria-invalid","true"); $("#cncRCe",M).hidden=false; cm.focus(); return; }
       r.st="Admin rejected"; r.link="—"; r.reason=$("#cncRR",M).value; r.comment=cm.value; const c=cncCr(r.c); CNC.rsel.delete(id); M.close();
-      const nx=OB_REQUESTS.find(x=>x.st==="Applicant"); if(CNC.sheet) CNC.sheet=null; yToast("ok",`${c.name} rejected`,nx?`Next up: ${cncCr(nx.c).name}`:"No more applications waiting.");
+      const nx=cncReqAll().find(x=>x.st==="Applicant"); if(CNC.sheet) CNC.sheet=null; yToast("ok",`${c.name} rejected`,nx?`Next up: ${cncCr(nx.c).name}`:"No more applications waiting.");
       if(nx&&location.hash.slice(1).startsWith("concept-requests")) cncOpenSheet({k:"ans",id:nx.id}); else render(); return; }
     if(a==="accept"){ M.close(); cncAccept([...CNC.rsel]); return; }
     if(a==="deactivate"||a==="activate"){ const k=cncOf(id); k.active=a==="activate"; M.close(); cncToastOk(`“${k.en}” ${a==="activate"?"activated":"deactivated"}`); render(); cncAfter(()=>$(`[data-cnc-act="${id}"]`)?.focus()); return; }
@@ -9546,8 +9601,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{ const t=e.target;
   if(t.dataset.cncSel){ t.checked?CNC.sel.add(t.dataset.cncSel):CNC.sel.delete(t.dataset.cncSel); render(); return; }
   if(t.dataset.cncRsel){ t.checked?CNC.rsel.add(t.dataset.cncRsel):CNC.rsel.delete(t.dataset.cncRsel); render(); return; }
-  if(t.dataset.cncSelall==="c"){ cncRows().forEach(c=>t.checked?CNC.sel.add(c.id):CNC.sel.delete(c.id)); render(); return; }
-  if(t.dataset.cncSelall==="r"){ cncRRows().forEach(r=>t.checked?CNC.rsel.add(r.id):CNC.rsel.delete(r.id)); render(); return; }
+  if(t.dataset.cncSelall==="c"){ pgRows("concepts",cncRows()).forEach(c=>t.checked?CNC.sel.add(c.id):CNC.sel.delete(c.id)); render(); return; }
+  if(t.dataset.cncSelall==="r"){ pgRows("requests",cncRRows()).forEach(r=>t.checked?CNC.rsel.add(r.id):CNC.rsel.delete(r.id)); render(); return; }
   if(t.name==="cncAtt"){ CNC.attSel=t.value; const b=$("#cncAttBtn",M); if(b) b.disabled=false; return; }
   const w=CNC.w; if(!w) return;
   if(t.dataset.cncPsel){ const v=t.dataset.cncPsel; t.checked?w.psel.add(v):w.psel.delete(v); render(true); return; }
@@ -9585,6 +9640,139 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Tab"&&CNC.pop&&e.target.closest&&e.target.closest("#cncPop")){ CNC.pop=null; render(); }
   if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&e.target.closest&&e.target.closest(".cnc-tabs[role=tablist],.cnc-seg")){ const L=[...e.target.closest("[role=tablist]").querySelectorAll("[role=tab]")], i=L.indexOf(e.target); if(i<0) return; e.preventDefault(); const n=L[(i+(e.key==="ArrowRight"?1:-1)+L.length)%L.length]; n.click(); cncAfter(()=>{ const sel=n.getAttribute("data-cnc-tab")?`[data-cnc-tab="${n.dataset.cncTab}"]`:n.dataset.cncRtab?`[data-cnc-rtab="${n.dataset.cncRtab}"]`:n.dataset.cncStage?`[data-cnc-stage="${n.dataset.cncStage}"]`:`[data-cnc-wstage="${n.dataset.cncWstage}"]`; $(sel)?.focus(); }); }
 });
+
+/* ---- modules/42-more-samples.js ---- */
+/* =====================================================================
+   Sample rows behind page 1 of Campaigns, Concepts and Concept requests.
+   Everything here is made up. The totals come from CMP_BASE, CNC_TOT and CNC_RTOT,
+   so tabs, search, filters and page numbers count real rows. The rows are linked:
+   request -> creator + concept -> campaign -> brand. (More creators: CX in app.html.)
+   ===================================================================== */
+(function(){
+  const MON="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), NOW=Date.UTC(2026,11,20), DAY=864e5;
+  const dt=n=>new Date(NOW-Math.round(n)*DAY), lab=n=>{ const d=dt(n); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}${d.getUTCFullYear()<2026?", "+d.getUTCFullYear():""}`; }, num=n=>{ const d=dt(n); return d.getUTCFullYear()*1e4+(d.getUTCMonth()+1)*100+d.getUTCDate(); };
+  const left=(tot,arr,f)=>tot-arr.filter(f).length, rep=(n,v)=>Array(Math.max(0,n)).fill(v), slug=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-");
+  /* spread b evenly through a, so statuses are mixed like in a real list */
+  const mix=(a,b)=>{ const o=a.slice(), st=(a.length+1)/(b.length+1); b.forEach((x,i)=>o.splice(Math.round(st*(i+1))+i,0,x)); return o; };
+
+  const BR=[["raw-african","رو أفريكان","Vitamin C glow serum","Bathroom, morning light","Skincare fan",["Skincare","Beauty"],["serum","lipstick"]],["breadfast","بريدفاست","Fresh breakfast box","Kitchen, daytime","Home cook",["Food","Family"],["pasta","latte"]],["juhayna","جهينة","Yogurt cups","Home, daytime","Everyday snacker",["Food","Health"],["acai","latte"]],["oppo","أوبو","Reno12","On the go","Phone photographer",["Tech","Photography"],["phone","laptop"]],["rabbit","رابيت","Snack bundle","Home, evening","Busy student",["Groceries","Delivery"],["burger","acai"]],["homzmart","هومزمارت","Cushion set","Living room","Home stylist",["Home","Decor"],["candle","plant"]],["cottonil","قطونيل","Cotton basics pack","Bedroom","Parent",["Fashion","Kids"],["jeans","sneakers"]],["noon","نون","Home and tech picks","Home, daytime","Online shopper",["Shopping","Fashion"],["handbag","perfume"]]];
+  const SE=[["Eid","العيد"],["Weekend","نهاية الأسبوع"],["Mother’s Day","عيد الأم"],["Road trip","رحلات الطريق"],["Match day","يوم الماتش"],["Rainy day","الأيام الممطرة"],["Payday","يوم المرتب"],["New year","السنة الجديدة"],["Exam season","موسم الامتحانات"],["Family night","سهرة العيلة"],["Early morning","الصباح الباكر"],["Beach season","موسم البحر"],["Spring","الربيع"],["Autumn","الخريف"],["White Friday","الجمعة البيضاء"],["Back home","الرجوع للبيت"],["Long flight","السفر الطويل"],["Moving day","يوم النقل"],["Picnic","النزهة"],["Desert camp","التخييم"]];
+  const NO=[["essentials","أساسيات"],["favourites","مفضلات"],["moments","لحظات"],["stories","حكايات"],["picks","اختيارات"],["treats","هدايا"],["finds","اكتشافات"],["refresh","تجديد"],["ideas","أفكار"],["memories","ذكريات"],["surprises","مفاجآت"],["checklist","قائمة"],["secrets","أسرار"],["tips","نصائح"],["mood","أجواء"],["challenge","تحدي"]];
+  const AMS=["Mariam Fouad","Omar Nabil","Salma Adel","Youssef Ali","Nada Samy"], FACE={"Mariam Fouad":"mariam","Salma Adel":"salma"};
+
+  /* ---- campaigns ---- */
+  const cs=k=>left(CMP_BASE[k],OB_CAMPAIGNS,c=>c.status===k);
+  const cst=[...mix(rep(cs("Published"),"Published"),rep(cs("Draft"),"Draft")),...mix(rep(cs("Completed"),"Completed"),rep(cs("Canceled"),"Canceled"))], cno=Math.min(...OB_CAMPAIGNS.map(c=>c.num)), live=cs("Published")+cs("Draft");
+  cst.forEach((status,i)=>{
+    const [bid,bar,prod,,,ints,med]=BR[(i*3+(i>>3))%8], se=SE[i%20], no=NO[(i+(i/20|0))%16], t=`${se[0]} ${no[0]}`, am=AMS[(i*2+(i%3))%5], ago=i<live?54+i*.6:90+(i-live)*1.5, day=status==="Draft"?0:status==="Published"?Math.round(ago)-5:14+i%13, budget=12000+i*7%9*4000;
+    CMP_MORE.push({id:slug(t),num:cno-1-i,brandId:bid,type:i%4===3?"Activation":"UGC",status,created:lab(ago),ts:num(ago),am,amFace:FACE[am],
+      en:{t,d:`Show how ${prod} fits into your ${se[0].toLowerCase().replace("eid","Eid").replace("white friday","White Friday").replace("mother’s day","Mother’s Day")} plans, in your own style.`,r:"Film in daylight and show the product clearly."},ar:{t:`${no[1]} ${se[1]}`,d:`شاركونا ${no[1]} ${se[1]} مع ${bar} بطريقتكم.`,r:"صوّروا في ضوء النهار وأظهروا المنتج بوضوح."},
+      concepts:0,waiting:0,del:0,total:0,review:0,day,noUpd:status==="Published"?i%7:0,lateN:0,budget,spent:0,deduct:0,interests:ints,post:{on:i%3>0,pl:i%3>1?["Instagram","TikTok"]:["Instagram"],code:i%2===0,ins:true},media:status==="Draft"?[]:med,more:0,dd:[0,0,0,0],slots:[0,0],appsWaiting:0,accRate:0,appTxt:"No applications yet",_b:i,
+      ...(status==="Completed"?{doneDays:day,ended:lab(ago-day),reason:"All videos delivered"}:status==="Canceled"?{ended:lab(ago-day),reason:["Brand moved the dates","Budget moved to another campaign","Product out of stock"][i%3],by:am}:{})});
+  });
+
+  /* ---- concepts: each one sits in a campaign that fits its status ---- */
+  const ks=f=>OB_CONCEPTS.filter(f).length, P=CNC_TOT.Published-ks(c=>c.status==="Published"), act=CNC_TOT.Active-ks(c=>c.active), dr=CNC_TOT.Draft-ks(c=>c.status==="Draft"), rest=CNC_TOT.All-OB_CONCEPTS.length-P-dr, canc=Math.round(rest*.3);
+  const kst=[...mix([...rep(act,"A"),...rep(34,"P")],rep(dr,"Draft")),...mix(rep(P-act-34,"P"),mix(rep(rest-canc,"Completed"),rep(canc,"Canceled")))], pool={}, kno=Math.min(...OB_CONCEPTS.map(c=>c.no));
+  const by=s=>pool[s]||(pool[s]={i:0,a:CMP_MORE.filter(c=>c.status===s)}), take=s=>{ const p=by(s); return p.a[p.i++%p.a.length]; };
+  const KIND={Product:[["unboxing","فتح العلبة","Open the box on camera and show your first reaction.","افتحوا العلبة قدام الكاميرا وورّونا أول رد فعل."],["first try","أول تجربة","Try it for the first time and say what you really think.","جرّبوه لأول مرة وقولوا رأيكم بصراحة."],["daily routine","الروتين اليومي","Show how you use it on a normal day.","ورّونا بتستخدموه إزاي في يوم عادي."]],Service:[["promo code","كود الخصم","Use your promo code and show each step.","استخدموا كود الخصم وورّونا كل خطوة."]],"Branch visit":[["store visit","زيارة الفرع","Visit the branch and film the experience.","زوروا الفرع وصوّروا التجربة."]]};
+  kst.forEach((s,i)=>{
+    const status=s==="A"||s==="P"?"Published":s, c=take(s==="A"?"Published":s==="Draft"?(i%3===2?"Published":"Draft"):s==="P"?(i<act+34+dr?"Published":"Completed"):s), b=BR.find(x=>x[0]===c.brandId), type=["Product","Product","Service","Product","Branch visit"][i%5], kd=KIND[type][i%KIND[type].length], n=i%5===4?4:5+i*5%8, tiers=[[1,2],[1,2,3],[1],[2,3],[1,2]][(i*3)%5];
+    let id=slug(`${c.en.t} ${kd[0]}`); if(cncOf(id)) id+="-"+i;
+    CNC_MORE.push({id,no:kno-1-i,en:`${c.en.t} ${kd[0]}`,ar:`${c.ar.t} – ${kd[1]}`,den:kd[2],dar:kd[3],camp:c.id,type,status,active:s==="A",tiers,att:status==="Draft"?0:status==="Canceled"?Math.round(n/3):n,slots:n,min:15+i%3*5,max:30+i%3*15,
+      qs:i%3===0?[]:[{stage:"before",type:"Text",req:true,en:"Have you used this brand before?",ar:"استخدمتي البراند ده قبل كده؟"}],appsBase:status==="Draft"?0:n+1+i%4,wBase:0,
+      products:type==="Service"?`${b[2]} (promo code)`:type==="Product"?`${b[2]} (gifted)`:`Free ${b[2].toLowerCase()} at the branch`.replace("reno12","Reno12").replace("vitamin c","Vitamin C"),place:type==="Branch visit"?"Branch, daytime":b[3],role:b[4],channels:["Instagram Reels","TikTok","Instagram Reels, TikTok"][i%3],interests:b[5].join(", "),reminder:"Show the product label.",team:[],act:[],_s:s});
+  });
+
+  /* ---- requests: open slots and waiting applications sit on 5 active concepts ---- */
+  const rl=(k,st)=>left(CNC_RTOT[k],OB_REQUESTS,r=>r.st===st), W=rl("Waiting","Applicant"), B=rl("Backup","Backup"), A0=rl("Approved","Admin approved"), R0=rl("Rejected","Admin rejected"), X=CNC_RTOT.All-OB_REQUESTS.length-W-B-A0-R0;
+  const actv=CNC_MORE.filter(k=>k._s==="A"), open=actv.filter((k,i)=>i%2===0).slice(0,5), used=[], cur={}, out=[];
+  open.forEach((k,i)=>{ k.slots=12+i*2; k.att=k.slots-3-i%3; });
+  let ap=A0; for(const k of [...actv,...CNC_MORE.filter(k=>k._s==="P")]){ if(!ap) break; if(k.att>ap){ k.att=ap; if(!open.includes(k)) k.slots=ap; } ap-=k.att; k.appsBase=0; used.push(k); }
+  const took={}, next=(t,k)=>{ for(let i=cur[t]||0;i<CX.length;i++) if(CX[i].tier===t&&CX[i].warn<2&&!(took[k.id]||(took[k.id]=new Set())).has(CX[i].id)){ cur[t]=i+1; return CX[i]; } cur[t]=0; return next(t,k); }, YN=["Yes, for about a year","Yes, once or twice","No, first time","Yes, I buy it every month"];
+  const hot=[]; let q=0;
+  const add=(k,st)=>{ const i=q++, wait=st==="Applicant"||st==="Backup", c=wait&&hot.length<5&&i%9===0?CX.find(x=>x.warn>1&&!hot.includes(x)&&k.tiers.includes(x.tier))||next(k.tiers[i%k.tiers.length],k):next(k.tiers[i%k.tiers.length],k); if(c.warn>1) hot.push(c); (took[k.id]||(took[k.id]=new Set())).add(c.id);
+    const p=((i*137)%500)/500, ago=wait?9+p*12:11+p*60, r={c:c.id,concept:k.id,st,link:st==="Admin approved"?"Shared":wait?"Shared":"—",ago:ago<14?"1 week ago":ago<60?Math.floor(ago/7)+" weeks ago":"2 months ago",at:lab(ago),t:ago,ans:k.qs.map(x=>[x.en,YN[i%4]])}; out.push(r);
+    if(st==="Admin approved"){ const done=!k.active, on=lab(ago-1), t={c:c.id,how:"Accepted "+on,st:done?"Done":"Running",brief:"Sent",briefAt:on,file:"brief.pdf · shared file"};
+      k.team.push(k.type==="Service"?{...t,code:c.name.split(" ")[0].toUpperCase()+"15",codeAt:on,used:i%6}:k.type==="Branch visit"?{...t,branch:"Main branch",at:lab(ago-4)+" · 12:00",attend:"Yes",arrival:"Arrived 11:55"}:{...t,step:"Received",video:done?"Accepted":"In review",paid:done}); } };
+  used.forEach(k=>{ for(let i=0;i<k.att;i++) add(k,"Admin approved"); });
+  for(let i=0;i<W;i++) add(open[i%open.length],"Applicant");
+  for(let i=0;i<B;i++) add(open[(i*2)%open.length],"Backup");
+  for(let i=0;i<R0;i++) add(used[i%used.length],"Admin rejected");
+  for(let i=0;i<X;i++) add(used[(i*3)%used.length],"Cancelled by creator");
+  out.sort((a,b)=>a.t-b.t); let ns=41-OB_REQUESTS.filter(r=>r.link==="Not shared").length;
+  out.forEach((r,i)=>{ r.id="r"+(OB_REQUESTS.length+1+i); delete r.t; if(ns>0&&(r.st==="Applicant"||r.st==="Backup")){ r.link="Not shared"; ns--; } REQ_MORE.push(r); });
+
+  /* ---- numbers that follow from the rows above ---- */
+  CNC_MORE.forEach((k,i)=>{ const done=k.status==="Draft"?0:k.active?Math.round(k.att*.5):k.att, rev=k.active?Math.min(2,k.att-done):0;
+    k.vid={done,total:k.slots,ns:k.att-done-rev,rev,brand:0,ok:k.active?0:done}; k.budget={spent:k.att*1500,total:k.slots*2500,ded:0};
+    k.trk=k.type==="Service"?{kind:"service",timer:"",days:7}:k.type==="Branch visit"?{kind:"branch",slots:k.team.length?[["Main branch",k.team[0].at.split(" · ")[0],"12:00 – 14:00","Full"]]:[]}:{kind:"product",window:"Shared window",expected:"Shared window",item:k.products,problems:0};
+    if(k.team.length) k.act=[[cOf(k.team[0].c).name,k.active?"uploaded a new video":"finished the concept",k.active?"3 days ago":"1 month ago"]];
+    const c=cmpById(k.camp); c.concepts++; c.total+=k.slots; c.del+=done; c.review+=rev; c.spent+=k.budget.spent; c.slots[0]+=k.att; c.slots[1]+=k.slots; const w=REQ_MORE.filter(r=>r.concept===k.id&&r.st==="Applicant").length; c.appsWaiting+=w; c.waiting+=w; delete k._s; });
+  CMP_MORE.forEach(c=>{ delete c._b; if(c.budget<c.spent) c.budget=Math.ceil(c.spent/4000)*4000; if(c.slots[0]){ const rj=1+c.num%4; c.accRate=Math.round(c.slots[0]/(c.slots[0]+rj)*100); c.appTxt=`${c.slots[0]+rj+c.appsWaiting} applied · ${c.slots[0]} accepted · ${rj} rejected · 0 on backup`; const h=Math.round(c.del/2); c.dd=[c.del-h,h,0,0]; } });
+})();
+
+/* ---- modules/44-summary-sheet.js ---- */
+/* =====================================================================
+   One rule for every list: a click on a row opens a summary on the right.
+   Items with their own page (creators, campaigns, concepts, brands) also have the
+   eye icon and a "View All Details" button; the rest are complete in the sheet.
+   Same parts as the creator sheet in app.html. Rows opt in with data-sum="kind:id".
+   ===================================================================== */
+const sumRow=(k,id)=>`data-sum="${k}:${esc(id)}"`, sumLink=(k,id)=>`${sumRow(k,id)} aria-haspopup="dialog"`;
+const sumKv=l=>`<div class="dkv">${l.filter(x=>x&&x[1]!==""&&x[1]!=null).map(([a,b,raw])=>`<div><span>${a}</span><b>${raw?b:esc(b)}</b></div>`).join("")}</div>`;
+const sumCard=(t,b)=>`<div class="dcard"><h3>${t}</h3>${b}</div>`, sumNo=v=>v||"Not added";
+const sumPl=(n,w)=>`${n} ${w}${n===1?"":w==="branch"?"es":"s"}`;
+const SUM={
+  camp:id=>{ const c=cmpById(id); if(!c) return null; const b=cmpBr(c), cs=cmpConcepts(c), late=c.status==="Published"&&(c.lateN?`${sumPl(c.lateN,"creator")} late`:c.noUpd>=10?`No update for ${c.noUpd} days`:"");
+    return {t:c.en.t,page:"campaign-"+c.id,media:c.media,logo:cmpLogo(b),meta:`<span>#${c.num}</span>${typeTag(c.type)}${cmpPill(c.status)}`,warn:late,
+      st:[[cs.length||c.concepts,"Concepts"],[`${c.del}/${c.total}`,"Videos"],[c.waiting||0,"Waiting"],[(c.budget?Math.round(c.spent/c.budget*100):0)+"%","Budget used"]],
+      body:sumCard("Campaign info",sumKv([["Brand",b.name],["Account manager",c.am],["Timing",c.status==="Draft"?"Not published yet":c.status==="Completed"?`Done in ${c.doneDays||c.day} days`:c.status==="Canceled"?`Canceled on ${c.ended||"Dec 2"}`:`Day ${c.day}`],["Budget",c.budget?`${fmt(c.spent)} of ${cmpLE(c.budget)}`:"Not added"],["Interests",(c.interests||[]).join(", ")],["Created",c.created]]))
+        +sumCard("Concepts",cs.length?sumKv(cs.slice(0,4).map(k=>[`<span class="sum-n">${esc(k.name)}<small>${esc(k.type)}${k.slots?` · ${k.att} of ${sumPl(k.slots,"creator")}`:""}</small></span>`,cmpPill(k.status),1])):`<p class="sum-p">No concepts yet. Add one so the campaign can go live.</p>`)}; },
+  conc:id=>{ const k=cncOf(id); if(!k) return null; const cp=cncCamp(k.camp), c=cmpById(cp.id);
+    return {t:k.en,page:"concept-"+k.id,media:c?c.media:[],logo:cncLogo(cp.brand),meta:`<span>#${k.no}</span>${typeTag(k.type)}${cncSt(k.status)}`,
+      st:[[`${k.att}/${k.slots}`,"Creators"],[cncApps(k),"Applications"],[cncWaiting(k),"Waiting"],[k.qs.length,"Questions"]],
+      body:sumCard("Concept info",sumKv([["Campaign",cp.name],["Brand",cncBrand(cp.brand).name],["Applications",k.status==="Published"?(k.active?"Open":"Turned off"):"Closed"],["Tiers",cncTiers(k.tiers)],["Video length",k.min&&k.max?`${k.min} to ${k.max} seconds`:""],["Channels",k.channels],["Product",k.products],["Place",k.place]]))
+        +(k.den?sumCard("What creators do",`<p class="sum-p">${esc(k.den)}</p>`):"")}; },
+  brand:id=>{ const b=br2B(id); if(!b) return null; const cs=br2Cmp(b), at=br2Attn(b);
+    return {t:b.name,page:"brand-"+b.id,media:[...new Set(OB_CAMPAIGNS.filter(c=>c.brandId===b.id&&!c.deleted).flatMap(c=>c.media))].slice(0,4),logo:br2Logo(b),meta:`<span>#${b.num}</span>${br2Pill(br2St(b))}`,warn:at[0],
+      st:[[cs.length,"Campaigns"],[cs.filter(c=>br2Live(c.status)).length,"Live"],[b.branches.length,"Branches"],[b.products.length,"Products"]],
+      body:sumCard("Brand info",sumKv([["Website",sumNo(b.web)],["Interests",b.interests.join(", ")],["Primary contact",b.contact||"Not linked"],["Phone",b.contact?(BR2_USERS[b.contact]||[""])[0]:""],["Arabic name",b.ar?`<span lang="ar" dir="rtl">${esc(b.ar)}</span>`:"Not added",1],["Added",b.added]]))
+        +sumCard("Campaigns",cs.length?sumKv(cs.slice(0,4).map(c=>[`<span class="sum-n">${esc(c.name)}<small>${esc(c.type)} · ${esc(c.videos)} videos</small></span>`,cmpPill(c.status),1])):`<p class="sum-p">No campaigns yet.</p>`)}; },
+  branch:id=>{ const [r,b]=br2FindR(id); if(!r) return null;
+    return {t:r.name,sub:`${b.name} branch`,edit:["branch-edit-"+r.id,"Edit Branch"],q:[["Status",br2Pill(r.status),1],["Brand",b.name],["Arabic name",r.ar?`<span lang="ar" dir="rtl">${esc(r.ar)}</span>`:"Not added",1],["Area",sumNo(r.area)],["Description",sumNo(r.desc)],["Location",r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:"Link missing",1],["Used in",r.used?sumPl(r.used,"concept"):"Not used yet"],["Next visit",r.next||"None planned"]]}; },
+  product:id=>{ const [p,b]=br2FindP(id); if(!p) return null;
+    return {t:p.name,sub:`${b.name} product`,edit:["product-edit-"+p.id,"Edit Product"],q:[["Status",br2Pill(p.status),1],["Image",p.img?br2Thumb(p):"Not added",1],["Brand",b.name],["Arabic name",p.ar?`<span lang="ar" dir="rtl">${esc(p.ar)}</span>`:"Not added",1],["Type",p.type],["Gift",p.type==="Digital"?"":p.gift?"Yes":"No"],["Description",sumNo(p.desc)],["Used in",p.used?sumPl(p.used,"concept"):"Not used yet"]]}; }
+};
+function sumSheet(){ const s=ui.sum, o=s.h===location.hash&&SUM[s.k](s.id); /* belongs to the page it was opened on */ 
+  if(!o){ ui.sum=null; return sumDrawer(); }
+  const x=`data-sum-close aria-label="Close"`;
+  if(!o.page) return `<div class="cnc-scrim" data-sum-close></div><aside class="cnc-sheet sum" role="dialog" aria-modal="true" aria-labelledby="sumT"><header class="cnc-shh"><div class="adm-sht"><h2 id="sumT" tabindex="-1">${esc(o.t)}</h2><p>${esc(o.sub)}</p></div><button type="button" class="cnc-x" ${x}>${I("x")}</button></header>
+    <div class="cnc-shb"><dl class="cnc-qa">${o.q.filter(r=>r[1]).map(([a,b,raw])=>`<div${!raw&&String(b).length>46?' class="st"':""}><dt>${a}</dt><dd>${raw?b:esc(b)}</dd></div>`).join("")}</dl></div><footer class="cnc-shf"><a class="btn pri" href="#${o.edit[0]}">${I("edit-2")}${o.edit[1]}</a></footer></aside>`;
+  const m=(o.media||[]).slice(0,4);
+  return `<div class="scrim" data-sum-close></div><aside class="drawer sum" role="dialog" aria-modal="true" aria-labelledby="sumT"><div class="dscroll">
+    <div class="dcov n${m.length}">${m.length?m.map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}<button type="button" class="dx" ${x}>${I("x")}</button><span class="dav">${o.logo}</span></div>
+    <div class="dc"><div class="dhd"><div class="dnm"><h2 id="sumT" tabindex="-1"><span>${esc(o.t)}</span></h2><div class="dmeta">${o.meta}</div></div></div>
+      ${o.warn?`<div class="drec">${I("warning-2")}<span><b>${esc(o.warn)}</b></span></div>`:""}
+      <div class="dst">${o.st.map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>
+      <a class="btn out vpf" href="#${o.page}">View All Details</a>${o.body}</div></div></aside>`; }
+const sumDrawer=drawer; drawer=function(){ return ui.sum?sumSheet():sumDrawer(); };
+
+function sumOpen(v){ const i=v.indexOf(":"); ui.sum={k:v.slice(0,i),id:v.slice(i+1),v,h:location.hash}; render(); $("#sumT")?.focus({preventScroll:true}); }
+function sumClose(){ const v=ui.sum&&ui.sum.v; if(!v) return; ui.sum=null; render(); $(`:is(a,button)[data-sum="${CSS.escape(v)}"]`)?.focus({preventScroll:true}); }
+let sumPop=false;
+document.addEventListener("click",()=>{ sumPop=!!(CMP.pop||CNC.pop||BR2.pop); },true);
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-sum-close]")){ sumClose(); return; }
+  const t=e.target.closest("[data-sum]"); if(!t||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  const own=t.matches("a,button"), hit=e.target.closest("a,button,input,label,select,.cb,.cmp-cbc,.cmp-ac,.cnc-acx,.br2ac,.br2pop");
+  if(!own&&hit&&t.contains(hit)) return; /* buttons and checkboxes in the row keep their own job */
+  e.preventDefault(); if(!own&&sumPop){ render(); return; } /* this click only closes the open menu */
+  sumOpen(t.dataset.sum); });
+document.addEventListener("keydown",e=>{ if(!ui.sum||M.open) return;
+  if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); sumClose(); return; }
+  if(e.key!=="Tab") return; const f=[...document.querySelectorAll("aside.sum :is(a[href],button)")]; if(!f.length) return;
+  const i=f.indexOf(document.activeElement); if(e.shiftKey?i<=0:i===f.length-1||i<0){ e.preventDefault(); f[e.shiftKey?f.length-1:0].focus(); } },true);
 
 /* ---- modules/45-list-tools.js ---- */
 /* =====================================================================
@@ -9700,7 +9888,7 @@ const admDiffTxt=a=>{ const n=admDiff(a); return admFull(a.roles)?"All permissio
 /* ---------- 29 · logs: fixed latest rows (same events as the dashboard) + generated history ---------- */
 const ADM_NOW=Date.UTC(2026,11,14,14,0);
 const ADM_WHO={gamal:["Gamal Admin","Super admin","Admins","197.48.6.21","Chrome · Windows"],karim:["Karim Samy","Admin","Admins","41.236.18.4","Chrome · macOS"],mariam:["Mariam Fouad","Account Manager","Admins","102.44.17.3","Chrome · macOS"],omar:["Omar Nabil","Account Manager","Admins","41.236.55.10","Edge · Windows"],salma:["Salma Adel","Account Manager","Admins","156.193.70.12","Safari · macOS"],
-  test:["test tst","App user","Creators","41.33.120.8","Safari · iOS"],mohamed:["Mohamed Elsherbiny","Creator","Creators","156.204.9.77","OGBees app · iOS"],aya:["Aya Mahmoud","Creator","Creators","105.33.8.61","OGBees app · Android"],hana:["Hana Mostafa","Brand user","Brand users","197.35.2.40","Chrome · Windows"],omars:["Omar Saleh","Brand user","Brand users","41.130.9.14","Safari · macOS"]};
+  test:["Laila Mounir","App user","Creators","41.33.120.8","Safari · iOS"],mohamed:["Tarek Zidan","Creator","Creators","156.204.9.77","OGBees app · iOS"],aya:["Aya Mahmoud","Creator","Creators","105.33.8.61","OGBees app · Android"],hana:["Hana Mostafa","Brand user","Brand users","197.35.2.40","Chrome · Windows"],omars:["Omar Saleh","Brand user","Brand users","41.130.9.14","Safari · macOS"]};
 function admLogRow(n,w,ev,s1,s2,ts,ch){ const x=ADM_WHO[w]; return {n,w,who:x[0],kind:x[1],grp:x[2],ip:x[3],br:x[4],ev,s1,s2,ts,ch:ch||[],ln:admLn(ev,s1,s2),sid:1000+[...s1].reduce((a,c)=>(a*31+c.charCodeAt(0))%900,7)}; }
 const ADM_LN=["Finance","Campaigns","Brands","Creators","Users","Access"];
 function admLn(ev,a,b){ return ev==="Logged in"?"Access":b==="Budget"?"Finance":/^(Campaign|Concept)/.test(a)?"Campaigns":/^(Brand|Branch|Product)/.test(a)?"Brands":/^Creator/.test(a)?"Creators":"Users"; }
@@ -9817,7 +10005,7 @@ const admSeen=a=>a.seen==null?"Never":admAgo(ADM_NOW-a.seen*ADM_H), admQuiet=a=>
 function admAList(){ const s="adma", all=OB_ADMINS, t=BR2.tab[s], full=all.filter(a=>admFull(a.roles)).length;
   let r=all.filter(a=>(t==="All"||a.roles.includes(t))&&(BR2.flt[s]==="Any"||a.roles.includes(BR2.flt[s]))&&(!BR2.chip[s]||ADM_CH[BR2.chip[s]](a))&&lxWhen(s,Date.parse(a.created+" UTC"))&&admFind(s,`${a.name} ${a.email} #${a.num} ${a.num}`));
   const cols=[{k:"id",l:"ID",w:64,s:a=>a.num,f:a=>a.num},{k:"n",l:"Admin",w:230,fix:1,s:a=>a.name,f:a=>admWho(a.name,a.me?"You":admDiffTxt(a),"#admin-"+a.id)},{k:"e",l:"Email",w:200,s:a=>a.email,f:a=>esc(a.email)},{k:"r",l:"Roles",w:210,s:a=>a.roles.join(", "),f:admRoleTags},{k:"ut",l:"User type",w:100,f:()=>typeTag("Admin")},{k:"la",l:"Last active",w:130,s:a=>a.seen==null?null:-a.seen,f:a=>admQuiet(a)?`<span class="br2o">${admSeen(a)}</span>`:admSeen(a)},{k:"c",l:"Created",w:120,s:a=>Date.parse(a.created+" UTC"),f:a=>`<span class="adm-nw">${a.created}</span>`},
-    {k:"act",l:"",f:(a,i,n)=>lxActs("adma",a.id,[["eye","View","go:admin-"+a.id],["edit-2","Edit",`go:admin-${a.id}-edit`]],[["View","go:admin-"+a.id],["Edit",`go:admin-${a.id}-edit`],...(a.me?[]:[[`Log in as ${esc(a.name.split(" ")[0])}`,`go:admin-${a.id}-loginas`]]),["Delete",`go:admin-${a.id}-delete`,"br2danger",a.me?"Your own account":""]],i,n)}];
+    {k:"act",l:"",f:(a,i,n)=>lxActs("adma",a.id,[["edit-2","Edit",`go:admin-${a.id}-edit`]],[["View","go:admin-"+a.id],["Edit",`go:admin-${a.id}-edit`],...(a.me?[]:[[`Log in as ${esc(a.name.split(" ")[0])}`,`go:admin-${a.id}-loginas`]]),["Delete",`go:admin-${a.id}-delete`,"br2danger",a.me?"Your own account":""]],i,n)}];
   return admList({s,rows:r,cols,act:"lx-w",head:br2Head("Admins","Everyone who can sign in to this portal, and what each person is allowed to do.",`<a class="btn pri br2nb" href="#admin-new">${I("plus")}New Admin</a>`),
     kp:[["people","b","Admins",all.length,`${all.filter(a=>a.seen!=null&&a.seen<=24).length} active in the last 24 hours`],["shield-tick","n","Full access",full,"Can see and change everything"],["key","n","Changed permissions",all.filter(admDiff).length,"Different from their role"],["clock",all.some(admQuiet)?"r":"g","Not active for 30 days",all.filter(admQuiet).length,"Check if they still need access"]],
     bulk:{id:a=>a.id,name:a=>a.name,one:"admin",acts:[["export","download","Export","s"],["delete","br2-trash","Delete","d"]]},
@@ -9860,13 +10048,12 @@ function admSave(mode){ const f=BR2.form, v=f.v, e={}; f.tried=true;
   yToast("ok",`${d.name} is added`,`They can sign in now as ${d.roles.join(" and ")}.`); }
 
 /* ---------- 29.1 activity logs · 29.2 user activities ---------- */
-const admEye=(h,l)=>({k:"act",l:"",f:x=>lxActs("",x.n||x.id,[["eye",l||"View details","go:"+h(x),"keep"]])});
 function admLList(k){ const s="adm"+k, L=k==="l", src=L?ADM_LOGS:ADM_UACT, t=BR2.tab[s], hp=L?"#activity-":"#user-activity-", ln=lxF(s,"log");
   const all=src.filter(x=>(BR2.flt[s]==="Any"||x.grp===BR2.flt[s])&&(ln==="Any"||x.ln===ln)&&lxWhen(s,x.ts)); /* tab counts follow the filters */
   const rows=all.filter(x=>(t==="All"||x.ev===t)&&(!BR2.chip[s]||admToday(x))&&admFind(s,`${x.who} ${x.s1} ${x.s2} ${x.ip} ${x.ln} #${x.sid}`));
-  const cols=[{k:"w",l:"Who",w:210,fix:1,s:x=>x.who,f:x=>admWho(x.who,x.kind,hp+x.n)},{k:"e",l:"Event",w:115,s:x=>x.ev,f:x=>admPill(x.ev,ADM_EV[x.ev])},{k:"s",l:"Subject",w:220,s:x=>x.s1,f:x=>`<span class="br2v">${esc(x.s1)}</span><small>${x.ev==="Logged in"?esc(x.s2):`#${x.sid} · ${esc(x.s2)}`}</small>`},...(L?[{k:"ln",l:"Log name",w:115,s:x=>x.ln,f:x=>typeTag(x.ln)}]:[]),{k:"d",l:"Description",w:230,f:x=>`<span class="set-cl">${esc(admDesc(x))}</span>`},{k:"ip",l:"IP address",w:125,f:x=>`<span class="adm-nw">${x.ip}</span>`},...(L?[{k:"b",l:"Browser",w:150,f:x=>esc(x.br)}]:[]),{k:"t",l:"When",w:125,s:x=>x.ts,f:x=>`<time data-tip="${admDate(x.ts,true)}">${admAgo(x.ts)}</time>`},admEye(x=>hp.slice(1)+x.n)];
+  const cols=[{k:"w",l:"Who",w:210,fix:1,s:x=>x.who,f:x=>admWho(x.who,x.kind,hp+x.n)},{k:"e",l:"Event",w:115,s:x=>x.ev,f:x=>admPill(x.ev,ADM_EV[x.ev])},{k:"s",l:"Subject",w:220,s:x=>x.s1,f:x=>`<span class="br2v">${esc(x.s1)}</span><small>${x.ev==="Logged in"?esc(x.s2):`#${x.sid} · ${esc(x.s2)}`}</small>`},...(L?[{k:"ln",l:"Log name",w:115,s:x=>x.ln,f:x=>typeTag(x.ln)}]:[]),{k:"d",l:"Description",w:230,f:x=>`<span class="set-cl">${esc(admDesc(x))}</span>`},{k:"ip",l:"IP address",w:125,f:x=>`<span class="adm-nw">${x.ip}</span>`},...(L?[{k:"b",l:"Browser",w:150,f:x=>esc(x.br)}]:[]),{k:"t",l:"When",w:125,s:x=>x.ts,f:x=>`<time data-tip="${admDate(x.ts,true)}">${admAgo(x.ts)}</time>`}];
   const day=src.filter(admToday), wk=src.filter(x=>ADM_NOW-x.ts<=7*ADM_DAY), top=[...wk.reduce((m,x)=>m.set(x.who,(m.get(x.who)||0)+1),new Map())].sort((a,b)=>b[1]-a[1])[0]||["—",0], dl=wk.filter(x=>x.ev==="Deleted").length;
-  return admList({s,rows,cols,act:"lx-w1",head:L?br2Head("Activity logs","Every change made in the portal and the apps: who did it, when, and from which device.",`<button type="button" class="btn pri br2nb" data-adm-export>${I("download")}Export Activity Logs</button>`):br2Head("User activities","Everything people did, newest first. Filter by user type or event, or search for a person or subject to follow their timeline.",""),
+  return admList({s,rows,cols,head:L?br2Head("Activity logs","Every change made in the portal and the apps: who did it, when, and from which device.",`<button type="button" class="btn pri br2nb" data-adm-export>${I("download")}Export Activity Logs</button>`):br2Head("User activities","Everything people did, newest first. Filter by user type or event, or search for a person or subject to follow their timeline.",""),
     kp:[["activity","b","Today",day.length,`${lxN(new Set(day.map(x=>x.who)).size,"person","people")} active`],["calendar","n","Last 7 days",fmt(wk.length),"All events"],["br2-trash",dl?"r":"g","Deleted in 7 days",dl,"Worth a second look"],["user-square","n","Most active in 7 days",top[0],lxN(top[1],"event"),1]],
     bulk:L?{id:x=>x.n,name:x=>`${x.who}, ${x.ev}, ${x.s1}`,one:"record",acts:[["export","download","Export","p"]]}:null,
     tabs:br2Tabs(s,[["All",all.length],...["Created","Updated","Deleted",...(L?["Logged in"]:[])].map(e=>[e,all.filter(x=>x.ev===e).length])],"Event"),ph:"Person, subject or IP",chips:[["Today",all.filter(admToday).length]],flt:"User type",fopts:["Admins","Brand users","Creators"],more:[...(L?[{id:"log",l:"Log name",opts:ADM_LN}]:[]),LX_WHEN],
@@ -9882,9 +10069,9 @@ function admDList(p){ const s="admd", all=admDAll(p), t=BR2.tab[s], c=x=>all.fil
   const head=br2Head("Account deletion requests","Accounts people asked to delete. Each one is removed for good 30 days after the request.",""), tabs=br2Tabs(s,[["All",all.length],["Pending",c("Pending")],["Processed",c("Processed")]],"Status");
   if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("user"),"","No deletion requests","When someone asks to delete their account in the app, the request shows up here with their reasons.","")}</section>`;
   const grace=x=>x.perm>ADM_NOW, left=x=>Math.ceil((x.perm-ADM_NOW)/ADM_DAY), rows=all.filter(x=>lxWhen(s,x.ts)&&(t==="All"||x.st===t)&&(BR2.flt[s]==="Any"||x.why.includes(BR2.flt[s]))&&(!BR2.chip[s]||grace(x))&&admFind(s,`${x.name} ${x.phone} ${x.num}`));
-  const cols=[{k:"id",l:"ID",w:60,s:x=>x.num,f:x=>x.num},{k:"n",l:"User",w:175,fix:1,s:x=>x.name,f:x=>admWho(x.name,"User #"+(1200+x.num),"#deletion-"+x.id)},{k:"ph",l:"Phone",w:172,f:x=>`<span class="adm-nw">${x.phone}</span>`},{k:"r",l:"Deletion reasons",w:170,s:x=>x.why.length,f:x=>`<ul class="lx-ul">${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul><small>${admWhy(x)}</small>`},{k:"s",l:"Status",w:128,s:x=>x.st,f:x=>admPill(x.st,ADM_DS[x.st])},{k:"pd",l:"Permanent delete",w:155,s:x=>x.perm,f:x=>`<span class="adm-nw">${admDate(x.perm)}</span><small>${grace(x)?lxN(left(x),"day")+" left":"Done"}</small>`},{k:"pr",l:"Processed",w:120,s:x=>x.proc||null,f:x=>x.proc?admDT(x.proc):"—"},{k:"a",l:"Created",w:120,s:x=>x.ts,f:x=>admDT(x.ts)},admEye(x=>"deletion-"+x.id)];
+  const cols=[{k:"id",l:"ID",w:60,s:x=>x.num,f:x=>x.num},{k:"n",l:"User",w:175,fix:1,s:x=>x.name,f:x=>admWho(x.name,"User #"+(1200+x.num),"#deletion-"+x.id)},{k:"ph",l:"Phone",w:172,f:x=>`<span class="adm-nw">${x.phone}</span>`},{k:"r",l:"Deletion reasons",w:170,s:x=>x.why.length,f:x=>`<ul class="lx-ul">${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul><small>${admWhy(x)}</small>`},{k:"s",l:"Status",w:128,s:x=>x.st,f:x=>admPill(x.st,ADM_DS[x.st])},{k:"pd",l:"Permanent delete",w:155,s:x=>x.perm,f:x=>`<span class="adm-nw">${admDate(x.perm)}</span><small>${grace(x)?lxN(left(x),"day")+" left":"Done"}</small>`},{k:"pr",l:"Processed",w:120,s:x=>x.proc||null,f:x=>x.proc?admDT(x.proc):"—"},{k:"a",l:"Created",w:120,s:x=>x.ts,f:x=>admDT(x.ts)}];
   const rs=Object.entries(all.flatMap(x=>x.why).reduce((m,w)=>(m[w]=(m[w]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0];
-  return admList({s,rows,cols,act:"lx-w1",head,tabs,kp:[["clock",c("Pending")?"r":"g","Waiting to be processed",c("Pending"),c("Pending")?"Should take a few minutes":"Nothing is stuck"],["calendar","b","In the 30 days",all.filter(grace).length,"Not removed yet"],["circle-check","n","Removed for good",all.filter(x=>!grace(x)).length,"The 30 days have passed"],["message-question","n","Top reason",rs[0]==="Other"?"Other / Custom":rs[0],`${rs[1]} of ${all.length} requests`,1]],
+  return admList({s,rows,cols,head,tabs,kp:[["clock",c("Pending")?"r":"g","Waiting to be processed",c("Pending"),c("Pending")?"Should take a few minutes":"Nothing is stuck"],["calendar","b","In the 30 days",all.filter(grace).length,"Not removed yet"],["circle-check","n","Removed for good",all.filter(x=>!grace(x)).length,"The 30 days have passed"],["message-question","n","Top reason",rs[0]==="Other"?"Other / Custom":rs[0],`${rs[1]} of ${all.length} requests`,1]],
     bulk:{id:x=>x.id,name:x=>x.name,one:"request",acts:[["export","download","Export","p"]]},
     ph:"Name, phone or ID",chips:[["In the 30 days",all.filter(grace).length]],flt:"Reason",fopts:["Other",ADM_BEES],more:[{...LX_WHEN,l:"Requested"}],none:admEmptyQ(s,"request matches","Try the person’s name, phone number or ID."),row:x=>`data-br2-row="#deletion-${x.id}"`,card:x=>admCard("#deletion-"+x.id,admAv(x.name),x.name,x.why.join(", "),"Deletes "+admDate(x.perm),admPill(x.st,ADM_DS[x.st])),note:"these requests are made up. The total matches the dashboard."}); }
 LX_BULK.admd=(a,ids)=>{ const l=OB_DELREQ.filter(x=>ids.includes(x.id)); lxCsv("deletion-requests",["ID","Name","Phone","Reasons","Reasons count","Status","Permanent delete","Processed","Created"],l.map(x=>[x.num,x.name,x.phone,x.why.join("; "),x.why.length,x.st,admDate(x.perm),x.proc?admDate(x.proc,true):"",admDate(x.ts,true)]),"request"); };
@@ -9906,10 +10093,10 @@ function admSheet(p){ let t="",sub="",link="",q=[],foot=""; if(p.x) ({t,sub="",l
     foot=""; }
   if(p.k==="d"){ const x=OB_DELREQ.find(y=>y.id===p.id), left=Math.ceil((x.perm-ADM_NOW)/ADM_DAY); t=x.name; sub=`Request #${x.num} · User #${1200+x.num}`; q=[["Status",x.st],["Phone",x.phone],[`Deletion reasons (${x.why.length})`,x.why.join(", ")],["Created",admDate(x.ts,true)],["Processed",x.proc?admDate(x.proc,true):"Not yet"],["Permanent delete",admDate(x.perm)+(left>0?` · ${left} day${left>1?"s":""} left`:" · done")]];
     foot=""; }
-  if(p.k==="c"){ const x=OB_LISTREQ.find(y=>y.id===p.id), b=admLB(x); t=`${x.name} · ${b.name}`; if(br2Resolves("campaign-"+x.id)) link=`<a class="cnc-more" href="#campaign-${x.id}">View campaign${I("chevron-right")}</a>`;
+  if(p.k==="c"){ const x=OB_LISTREQ.find(y=>y.id===p.id), b=admLB(x); t=`${x.name} · ${b.name}`; if(br2Resolves("campaign-"+x.id)) link=`<a class="btn out vpf" href="#campaign-${x.id}">View Campaign</a>`;
     q=[["Status",x.st],["Creators needed",`${x.need} creators · ${x.got} picked`],["Tier",x.tier],["Interests",x.int],["Location",x.loc],...(x.note?[["Note",x.note]]:[]),["Requested by",x.by],["Due",admDue(x)]];
     foot=admOpen(x)?`<a class="btn sec" href="#creator-list-${x.id}-cancel">Cancel Request</a>${x.st==="New"?`<button type="button" class="btn pri" data-adm-act="start-${x.id}">Start</button>`:`<a class="btn sec" href="#creators">Find Creators</a><a class="btn pri" href="#creator-list-${x.id}-sent">${I("circle-check")}Mark As Sent</a>`}`:""; }
-  return `<div class="cnc-scrim" data-adm-close></div><aside class="cnc-sheet adm-sh" role="dialog" aria-modal="true" aria-labelledby="admShT"><header class="cnc-shh"><div class="adm-sht"><h2 id="admShT" tabindex="-1">${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div>${link}<button type="button" class="cnc-x" data-adm-close aria-label="Close">${I("x")}</button></header><div class="cnc-shb"><dl class="cnc-qa">${q.map(([a,b,raw])=>`<div><dt>${esc(a)}</dt><dd>${raw?b:esc(b)}</dd></div>`).join("")}</dl></div>${foot?`<footer class="cnc-shf">${foot}</footer>`:""}</aside>`; }
+  return `<div class="cnc-scrim" data-adm-close></div><aside class="cnc-sheet adm-sh" role="dialog" aria-modal="true" aria-labelledby="admShT"><header class="cnc-shh"><div class="adm-sht"><h2 id="admShT" tabindex="-1">${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div><button type="button" class="cnc-x" data-adm-close aria-label="Close">${I("x")}</button></header><div class="cnc-shb">${link}<dl class="cnc-qa">${q.map(([a,b,raw])=>`<div${raw&&/<(ul|ol|p|div)/.test(b)||!raw&&String(b).length>46?' class="st"':""}><dt>${esc(a)}</dt><dd>${raw?b:esc(b)}</dd></div>`).join("")}</dl></div>${foot?`<footer class="cnc-shf">${foot}</footer>`:""}</aside>`; }
 
 /* ---------- dialogs: 28.5 · 28.6 · 30.4 · 31.3 ---------- */
 function admDlg(p){ const no=t=>`<button type="button" class="btn sec" data-mclose>${t}</button>`, go=(c,t,ic)=>`<button type="button" class="btn ${c}" data-adm-do="${p.dlg}">${ic?I(ic):""}${t}</button>`; let h="";
@@ -10057,7 +10244,7 @@ function setList(p){ const d=SET[p.r], s=d.s, all=p.empty?[]:(d.order?d.order(d.
   const cols=[{k:"id",l:"ID",w:60,s:x=>+x.id,f:x=>x.id},{k:"n",l:d.nameL||"Name",w:d.wide?300:d.cols&&d.cols.length>1?195:290,fix:1,s:x=>x.name,f:x=>`<div class="br2who">${d.nm?d.nm(x):""}${pic(x)}<div><a class="br2nm" href="#${h(x)}">${esc(x.name)}</a>${lxFlag(setWarn(d,x))}<small>${x.ar?`<span lang="ar" dir="rtl">${esc(x.ar)}</span>`:"No Arabic yet"}</small></div></div>`},...(d.cols||[]).map(([k,l,w,f,so])=>({k,l,w,f,s:so})),
     ...(d.useN?[{k:"us",l:d.useL||"Used by",w:d.cols?135:170,s:setSum,f:x=>setUseCell(d,x)}]:[]),{k:"on",l:"Status",w:d.cols?145:150,s:x=>x.on?0:1,f:x=>lxTg(s,x.id,x.on,x.name)},...(d.noDate?[]:[{k:"c",l:"Created",w:115,s:x=>x.ts,f:x=>`<span class="adm-nw" data-tip="${admDate(x.ts,true)}">${admDate(x.ts)}</span>`}]),{k:"u",l:"Last updated",w:130,s:x=>x.up,f:setUp},
     {k:"act",l:"",f:(x,i,n)=>{ const why=d.block&&d.block(x), sib=d.order?setSib(d,x):null, k=sib?sib.indexOf(x):0;
-      return lxActs(s,x.id,[["eye","View","go:"+h(x)],["edit-2","Edit",`go:${h(x)}-edit`]],[["View","go:"+h(x)],["Edit",`go:${h(x)}-edit`],[x.on?"Turn off":"Turn on",`adm:${x.on?"off":"on"}-${x.id}`],...(sib?[["Move up","adm:up-"+x.id,"",k?"":"It’s already first."],["Move down","adm:down-"+x.id,"",k<sib.length-1?"":"It’s already last."]]:[]),["Delete",`go:${h(x)}-delete`,"br2danger",why]],i,n); }}];
+      return lxActs(s,x.id,[["edit-2","Edit",`go:${h(x)}-edit`]],[["View","go:"+h(x)],["Edit",`go:${h(x)}-edit`],[x.on?"Turn off":"Turn on",`adm:${x.on?"off":"on"}-${x.id}`],...(sib?[["Move up","adm:up-"+x.id,"",k?"":"It’s already first."],["Move down","adm:down-"+x.id,"",k<sib.length-1?"":"It’s already last."]]:[]),["Delete",`go:${h(x)}-delete`,"br2danger",why]],i,n); }}];
   return admList({s,rows,cols,act:"lx-w",head,tabs,kp:setKpis(d),ph:d.r==="faqs"?"Question or answer":"Name or ID",chips:chips.map(([l,f])=>[l,all.filter(f).length]),flt:"Status",fopts:d.tabs?["Active","Inactive"]:[],more:[{...LX_WHEN,l:"Last updated"}],
     bulk:{id:x=>x.id,name:x=>x.name,one:setLow(d),many:setPl(d),acts:[["on","circle-check","Turn on","p"],["off","circle-pause","Turn off","s"],["export","download","Export","s"],["delete","br2-trash","Delete","d"]]},
     none:admEmptyQ(s,(d.r==="faqs"?"FAQ":setLow(d))+" matches","Check the spelling, or search in the other language."),row:x=>`data-br2-row="#${h(x)}"`,card:x=>admCard("#"+h(x),d.pic?setImg(d.pic(x),"lg"):setImg(I(d.ic),"lg"),x.name,x.ar||"No Arabic yet",d.useN?(setSum(x)?setUseTxt(d,x)[0]:"Not used"):"#"+x.id,setStat(x)),note:`${all.length} sample ${all.length===1?setLow(d):setPl(d)}. Some names come from the tickets, the rest and all the ${d.useN?"usage numbers":"update dates"} are made up.`}); }
@@ -10139,7 +10326,7 @@ const SET_ROLES={
   list:p=>{ const s="set-roles", all=Object.keys(ADM_ROLES).map(n=>({n,...SET_ROLE[n],c:setHas(n).length,pc:ADM_ROLES[n].length})), t=BR2.tab[s], T=admKeys().length;
     const rows=all.filter(x=>(t==="All"||(t==="In use")===(x.c>0))&&lxWhen(s,x.ts)&&admFind(s,`${x.n} ${x.desc||""}`)), big=[...all].sort((a,b)=>b.c-a.c)[0], full=all.filter(x=>x.pc===T).length;
     const cols=[{k:"n",l:"Role",w:200,fix:1,s:x=>x.n,f:x=>`<div class="br2who">${setImg(I("key"))}<div><a class="br2nm" href="#role-${x.id}">${esc(x.n)}</a><small>${x.n==="Admin"?"Built in":"Custom"}</small></div></div>`},{k:"ds",l:"Description",w:250,f:x=>x.desc?`<span class="set-cl">${esc(x.desc)}</span>`:"—"},{k:"p",l:"Permissions",w:140,s:x=>x.pc,f:x=>`${x.pc===T?"All permissions":`${x.pc} of ${T}`}${lxShare(x.pc,T)}`},{k:"c",l:"Admins",w:170,s:x=>x.c,f:x=>x.c?`<span class="br2v">${lxN(x.c,"admin")}</span><small>${esc(setHas(x.n).slice(0,2).map(a=>a.name).join(", "))}${x.c>2?` +${x.c-2}`:""}</small>`:`<span class="set-no">None</span>`},{k:"d",l:"Created",w:115,s:x=>x.ts,f:x=>`<span class="adm-nw">${admDate(x.ts)}</span>`},
-      {k:"act",l:"",f:(x,i,n)=>{ const A=x.n==="Admin", why=A?SET_LOCK:setInUse(x.n); return lxActs("setrole",x.id,[["eye","View","go:role-"+x.id],["edit-2","Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK]],[["View","go:role-"+x.id],["Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK],["Duplicate","adm:dup-"+x.id],["Delete",`go:role-${x.id}-delete`,"br2danger",why]],i,n); }}];
+      {k:"act",l:"",f:(x,i,n)=>{ const A=x.n==="Admin", why=A?SET_LOCK:setInUse(x.n); return lxActs("setrole",x.id,[["edit-2","Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK]],[["View","go:role-"+x.id],["Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK],["Duplicate","adm:dup-"+x.id],["Delete",`go:role-${x.id}-delete`,"br2danger",why]],i,n); }}];
     return admList({s,rows,cols,act:"lx-w",kp:[["key","b","Roles",all.length,`${all.length-1} custom, 1 built in`],["people","n","Used most",big.n,lxN(big.c,"admin"),1],["shield-tick","n","Full access",full,`${lxN(setHas("Admin").length,"admin")} can change everything`],["box","n","Not used",all.filter(x=>!x.c).length,"Safe to delete"]],
       bulk:{id:x=>x.id,name:x=>x.n,one:"role",acts:[["export","download","Export","s"],["delete","br2-trash","Delete","d"]]},more:[{...LX_WHEN,l:"Created"}],head:br2Head("Roles","Ready-made permission sets. Pick one or more when you add an admin and the permissions fill in.",`<a class="btn pri br2nb" href="#role-new">${I("plus")}New Role</a>`),tabs:br2Tabs(s,[["All",all.length],["In use",all.filter(x=>x.c).length],["Not used",all.filter(x=>!x.c).length]],"Use"),ph:"Role name",chips:[],flt:"",fopts:[],none:admEmptyQ(s,"role matches","Try part of the role name."),row:x=>`data-br2-row="#role-${x.id}"`,card:x=>admCard("#role-"+x.id,setImg(I("key"),"lg"),x.n,x.pc===T?"All permissions":`${x.pc} of ${T} permissions`,x.c?lxN(x.c,"admin"):"No admins",""),note:`${all.length} sample roles. Role names other than Admin are made up.`}); },
   act:(a,id)=>{ SET_ROLES.copy=setRole(id); location.hash="role-new"; },
@@ -10170,15 +10357,15 @@ LX_BULK["set-roles"]=(a,ids)=>{ const l=ids.map(setRole).filter(Boolean), ok=l.f
   lxAsk("r","br2-trash",`Delete ${lxN(ok.length,"role")}?`,`No admin has ${ok.length===1?"it":"them"}, so nobody loses access.${skip?` ${skip} still in use or built in will stay.`:""}`,br2DCard(setImg(I("key")),esc(ok.join(", ")),"Not used by anyone"),`Delete ${lxN(ok.length,"role")}`,()=>{ ok.forEach(n=>{ delete ADM_ROLES[n]; delete SET_ROLE[n]; }); lxSel("set-roles").clear(); render(true); yToast("ok",`${lxN(ok.length,"role")} deleted`,"Removed from the Role list."); }); };
 
 /* ---------- User sessions (OGBEES-60): read only, 14 active like the dashboard ---------- */
-const SET_SES=[["Mohamed Elsherbiny","Creator","iOS",.3],["Mariam Fouad","Admin","iOS",.8],["Aya Mahmoud","Creator","Android",1.5],["Omar Nabil","Admin","Android",2.4],["Rana Tarek","Creator","iOS",3.1],["Salwa Anwar","Creator","Android",5],["Gamal Admin","Admin","iOS",6.2],["Omar Khalil","Creator","Android",9],["Yara Youssef","Creator","iOS",14],["Laila Hassan","Admin","iOS",20],["Nour Hassan","Creator","Android",27],["Hany Mostafa","Creator","iOS",51],["Karim Samy","Admin","Android",74],["Mariam Adel","Creator","iOS",98]].map(([n,ty,dv,h],i)=>({id:String(212-i*3),n,ty,dv,dev:((0x9e3779b1*(i+3))>>>0).toString(16).padStart(8,"0").toUpperCase()+"-"+((0x85ebca6b*(i+5))>>>16).toString(16).padStart(4,"0").toUpperCase(),tk:1+i%3,ph:`+20 100 000 0${String(311+i*13)}`,cr:ADM_NOW-(h+30+i*41)*ADM_H,ts:ADM_NOW-h*ADM_H,exp:ADM_NOW-h*ADM_H+30*ADM_DAY}));
+const SET_SES=[["Tarek Zidan","Creator","iOS",.3],["Mariam Fouad","Admin","iOS",.8],["Aya Mahmoud","Creator","Android",1.5],["Omar Nabil","Admin","Android",2.4],["Rana Tarek","Creator","iOS",3.1],["Salwa Anwar","Creator","Android",5],["Gamal Admin","Admin","iOS",6.2],["Omar Khalil","Creator","Android",9],["Yara Youssef","Creator","iOS",14],["Laila Hassan","Admin","iOS",20],["Nour Hassan","Creator","Android",27],["Hany Mostafa","Creator","iOS",51],["Karim Samy","Admin","Android",74],["Mariam Adel","Creator","iOS",98]].map(([n,ty,dv,h],i)=>({id:String(212-i*3),n,ty,dv,dev:((0x9e3779b1*(i+3))>>>0).toString(16).padStart(8,"0").toUpperCase()+"-"+((0x85ebca6b*(i+5))>>>16).toString(16).padStart(4,"0").toUpperCase(),tk:1+i%3,ph:`+20 100 000 0${String(311+i*13)}`,cr:ADM_NOW-(h+30+i*41)*ADM_H,ts:ADM_NOW-h*ADM_H,exp:ADM_NOW-h*ADM_H+30*ADM_DAY}));
 const SET_SESS={
   list:p=>{ const s="set-sessions", t=BR2.tab[s], all=p.empty?[]:SET_SES, rows=all.filter(x=>(t==="All"||x.ty+"s"===t)&&(BR2.flt[s]==="Any"||x.dv===BR2.flt[s])&&(!BR2.chip[s]||ADM_NOW-x.ts<24*ADM_H)&&lxWhen(s,x.cr)&&admFind(s,`${x.n} ${x.dev} ${x.ph} #${x.id}`));
     const head=br2Head("User sessions","Everyone signed in right now, on which device, and when they last used it.",""), tabs=br2Tabs(s,[["All",all.length],...["Admin","Creator"].map(y=>[y+"s",all.filter(x=>x.ty===y).length])],"User type");
     if(!all.length) return head+`<section class="br2card">${tabs}${br2Empty(I("monitor"),"","No active sessions","When someone signs in, their session shows up here.","")}</section>`;
     const soon=x=>x.exp-ADM_NOW<27*ADM_DAY, c=y=>all.filter(x=>x.dv===y).length;
-    const cols=[{k:"id",l:"ID",w:60,s:x=>+x.id,f:x=>x.id},{k:"n",l:"User",w:205,fix:1,s:x=>x.n,f:x=>admWho(x.n,x.ph,"#user-session-"+x.id)},{k:"ty",l:"User type",w:100,s:x=>x.ty,f:x=>typeTag(x.ty)},{k:"dv",l:"Device type and ID",w:160,s:x=>x.dv,f:x=>`${x.dv}<small class="adm-nw">${x.dev}</small>`},{k:"st",l:"Status",w:95,f:()=>br2Pill("Active")},{k:"tk",l:"Tokens",w:80,s:x=>x.tk,f:x=>x.tk},{k:"ts",l:"Last used",w:120,s:x=>x.ts,f:x=>`<time data-tip="${admDate(x.ts,true)}">${admAgo(x.ts)}</time>`},{k:"ex",l:"Refresh expires",w:145,s:x=>x.exp,f:x=>`<span class="adm-nw">${admDate(x.exp)}</span><small>${lxN(Math.ceil((x.exp-ADM_NOW)/ADM_DAY),"day")} left</small>`},{k:"cr",l:"Created",w:115,s:x=>x.cr,f:x=>admDT(x.cr)},admEye(x=>"user-session-"+x.id)];
+    const cols=[{k:"id",l:"ID",w:60,s:x=>+x.id,f:x=>x.id},{k:"n",l:"User",w:205,fix:1,s:x=>x.n,f:x=>admWho(x.n,x.ph,"#user-session-"+x.id)},{k:"ty",l:"User type",w:100,s:x=>x.ty,f:x=>typeTag(x.ty)},{k:"dv",l:"Device type and ID",w:160,s:x=>x.dv,f:x=>`${x.dv}<small class="adm-nw">${x.dev}</small>`},{k:"st",l:"Status",w:95,f:()=>br2Pill("Active")},{k:"tk",l:"Tokens",w:80,s:x=>x.tk,f:x=>x.tk},{k:"ts",l:"Last used",w:120,s:x=>x.ts,f:x=>`<time data-tip="${admDate(x.ts,true)}">${admAgo(x.ts)}</time>`},{k:"ex",l:"Refresh expires",w:145,s:x=>x.exp,f:x=>`<span class="adm-nw">${admDate(x.exp)}</span><small>${lxN(Math.ceil((x.exp-ADM_NOW)/ADM_DAY),"day")} left</small>`},{k:"cr",l:"Created",w:115,s:x=>x.cr,f:x=>admDT(x.cr)}];
     const kp=[["monitor","g","Signed in now",all.length,`${all.filter(x=>x.ty==="Admin").length} admins, ${all.filter(x=>x.ty==="Creator").length} creators`],["clock","b","Used in 24 hours",all.filter(x=>ADM_NOW-x.ts<24*ADM_H).length,"Active recently"],["user-square","n","iOS and Android",`${c("iOS")} and ${c("Android")}`,"Sessions by device"],["calendar","n","Expires within 27 days",all.filter(soon).length,"Not used for a few days"]];
-    return admList({s,rows,cols,act:"lx-w1",kp,bulk:{id:x=>x.id,name:x=>x.n,one:"session",acts:[["export","download","Export","p"]]},more:[{...LX_WHEN,l:"Signed in"}],head,tabs,ph:"Name, phone or device ID",chips:[["Used in the last 24 hours",all.filter(x=>ADM_NOW-x.ts<24*ADM_H).length]],flt:"Device type",fopts:["iOS","Android"],none:admEmptyQ(s,"session matches","Try the person’s name or the device ID."),row:x=>`data-br2-row="#user-session-${x.id}"`,card:x=>admCard("#user-session-"+x.id,admAv(x.n),x.n,`${x.ty} · ${x.dv}`,admAgo(x.ts),br2Pill("Active")),note:`${all.length} sample sessions. People and device IDs aren’t real.`}); },
+    return admList({s,rows,cols,kp,bulk:{id:x=>x.id,name:x=>x.n,one:"session",acts:[["export","download","Export","p"]]},more:[{...LX_WHEN,l:"Signed in"}],head,tabs,ph:"Name, phone or device ID",chips:[["Used in the last 24 hours",all.filter(x=>ADM_NOW-x.ts<24*ADM_H).length]],flt:"Device type",fopts:["iOS","Android"],none:admEmptyQ(s,"session matches","Try the person’s name or the device ID."),row:x=>`data-br2-row="#user-session-${x.id}"`,card:x=>admCard("#user-session-"+x.id,admAv(x.n),x.n,`${x.ty} · ${x.dv}`,admAgo(x.ts),br2Pill("Active")),note:`${all.length} sample sessions. People and device IDs aren’t real.`}); },
   sheet:p=>{ const x=SET_SES.find(y=>y.id===p.id); return {t:x.n,sub:`Session #${x.id}`,q:[["Status",br2Pill("Active"),1],["Phone",x.ph],["User type",x.ty],["Device type",x.dv],["Device ID",x.dev],["Tokens",x.tk],["Last used",admDate(x.ts,true)],["Refresh expires",admDate(x.exp,true)],["Signed in",admDate(x.cr,true)],...(SET_SES.filter(y=>y.n===x.n).length>1?[["Other sessions",SET_SES.filter(y=>y.n===x.n&&y!==x).map(y=>`${y.dv} · #${y.id}`).join(", ")]]:[])],foot:""}; }};
 
 LX_BULK["set-sessions"]=(a,ids)=>{ const l=SET_SES.filter(x=>ids.includes(x.id)); lxCsv("user-sessions",["ID","User","Phone","User type","Device type","Device ID","Status","Tokens","Last used","Refresh expires","Created"],l.map(x=>[x.id,x.n,x.ph,x.ty,x.dv,x.dev,"Active",x.tk,admDate(x.ts,true),admDate(x.exp,true),admDate(x.cr,true)]),"session"); };
@@ -10277,7 +10464,7 @@ function caDelete(list,N,after){ const one=N===1, c=list[0], word=one?"DELETE":"
    <div class="caf cainp"><label class="cal st" for="caD">Type ${word} to confirm</label><input id="caD" autocomplete="off" spellcheck="false" placeholder="${word}" aria-describedby="caDh"><span class="cahint" id="caDh" hidden></span></div></div>
   <footer class="caft"><button type="button" class="sb s" data-ca="close">Cancel</button><button type="submit" class="sb d" id="caGo" disabled>${I("trash")}${one?"Delete creator":`Delete ${fmt(N)} creators`}</button></footer></form>`,"#caD");
   $("#caD").oninput=e=>{ $("#caGo").disabled=e.target.value.trim().toUpperCase()!==word; };
-  $("#caf").onsubmit=e=>{ e.preventDefault(); if($("#caGo").disabled) return; list.forEach(x=>{ const i=C.indexOf(x); if(i>=0) C.splice(i,1); ui.sel.delete(x.id); });
+  $("#caf").onsubmit=e=>{ e.preventDefault(); if($("#caGo").disabled) return; list.forEach(x=>{ const ar=crArr(x), i=ar.indexOf(x); if(i>=0) ar.splice(i,1); ui.sel.delete(x.id); });
     if(after) after(); caDone(one?`${c.name||"Creator"} deleted`:`${fmt(N)} creators deleted`,list); };
 }
 function caPass(list,N){ const one=N===1, c=list[0], fn=one?(c.name||"The creator").split(" ")[0]:"";

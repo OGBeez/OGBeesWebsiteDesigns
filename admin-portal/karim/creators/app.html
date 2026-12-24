@@ -2806,13 +2806,14 @@ const A=n=>`assets/${n}.jpg`;
 /* ---- one pagination for every list: how many, rows per page, page numbers ----
    pgSlice(key,rows,sig) gives the rows of the open page; pager(key,total,shown) draws the bar. sig: when it changes (tab, filter, search) the list goes back to page 1. */
 const PGS={};
-function pgSlice(k,rows,sig=""){ const s=PGS[k]||(PGS[k]={page:0,per:10,sig}); if(s.sig!==sig){ s.sig=sig; s.page=0; } s.len=rows.length; if(s.page*s.per>=rows.length) s.page=Math.max(0,Math.ceil(rows.length/s.per)-1); return rows.slice(s.page*s.per,(s.page+1)*s.per); }
+function pgSlice(k,rows,sig=""){ const s=PGS[k]||(PGS[k]={page:0,per:10,sig}); if(s.sig!==sig){ s.sig=sig; s.page=0; } s.len=rows.length; if(s.page*s.per>=rows.length) s.page=Math.max(0,Math.ceil(rows.length/s.per)-1); return pgRows(k,rows); }
+const pgRows=(k,rows)=>{ const s=PGS[k]; return s?rows.slice(s.page*s.per,(s.page+1)*s.per):rows.slice(0,10); };
 function pager(k,total,shown,st){ const {page,per}=st||PGS[k], n=Math.max(1,Math.ceil(total/per)), from=total?page*per+1:0, b=(to,l,x="")=>`<button type="button" data-pgr="${k}|${to}" ${x}>${l}</button>`;
   const L=[...new Set([0,page-1,page,page+1,...(page<2?[1,2]:[]),...(page>n-3?[n-3,n-2]:[]),n-1])].filter(i=>i>=0&&i<n).sort((x,y)=>x-y); let last=-1;
   const nums=L.map(i=>{ const gap=i-last>2?'<span class="pgr-g" aria-hidden="true">…</span>':i-last===2?b(i-1,i,`aria-label="Page ${i}"`):""; last=i; return gap+b(i,i+1,`aria-label="Page ${i+1}"${i===page?' class="on" aria-current="page"':""}`); }).join("");
   return `<div class="pgr"><span class="pgr-i">Showing ${fmt(from)}–${fmt(page*per+shown)} of ${fmt(total)}</span><label class="pgr-p"><span>Rows per page</span><span class="br2selw sm"><select data-pgrper="${k}" aria-label="Rows per page">${[10,20,50].map(v=>`<option${v===per?" selected":""}>${v}</option>`).join("")}</select>${I("chevron-down")}</span></label><nav class="pgr-b" aria-label="Pages">${b(page-1,I("chevron-right"),`class="prev" aria-label="Previous page"${page?"":" disabled"}`)}${nums}${b(page+1,I("chevron-right"),`aria-label="Next page"${page<n-1?"":" disabled"}`)}</nav></div>`; }
 document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-pgr]"); if(!t) return; const [k,v]=t.dataset.pgr.split("|"), n=+v, s=PGS[k];
-  if(s){ if(n*s.per>=s.len){ toast("Sample data ends here. The real list loads the next page."); return; } s.page=n; } else BR2.page[k]=n;
+  if(s){ if(n*s.per>=s.len) return; s.page=n; } else BR2.page[k]=n;
   render(); $('.pgr [aria-current="page"]')?.focus({preventScroll:true}); const top=$("#view table,#view .cgrid,#view .br2grid"), y=top?top.getBoundingClientRect().top:99; if(y<90) scrollBy(0,y-100); });
 document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.pgrper; if(!k) return; const s=PGS[k]; if(s){ s.per=+e.target.value; s.page=0; } else { BR2.per[k]=+e.target.value; BR2.page[k]=0; } render(); });
 const fmt=n=>Number(n).toLocaleString("en-US");
@@ -2824,16 +2825,16 @@ document.addEventListener("click",e=>{const h=e.target.closest(".ngh"); if(!h) r
 /* ---------- Sample data (marked as sample) ---------- */
 const tiers=[{min:0,max:10,price:1000,count:214},{min:11,max:20,price:2000,count:96},{min:21,max:30,price:3000,count:41}];
 const rules={bF:1,bT:2,bonus:500,nF:3,nT:4,dF:5,dT:6,ded:500,wExp:7,wN:3};
-var XC=[];
+var XC=[], CX=[], CMP_MORE=[], CNC_MORE=[], REQ_MORE=[]; /* CX and the *_MORE lists are made-up rows behind page 1, so every page of a list opens */
 const C=[
- {id:"mariam",warn:0,sus:0,name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 295 5637",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
- {id:"yara",warn:1,sus:0,name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 104 456 7293",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
+ {id:"mariam",warn:0,sus:0,name:"Mariam Adel",v:1,niche:"Beauty",city:"Cairo, Egypt",pf:"IG",tier:3,status:"Active",concepts:23,apps:31,approval:92,late:0,due:0,earn:31200,joined:"Nov 3, 2026",phone:"+20 100 000 0710",payout:"Bank transfer · verified",ugc:["serum","lipstick","perfume","acai"],face:"mariam",gender:"Female",tags:["Beauty","Skincare"]},
+ {id:"yara",warn:1,sus:0,name:"Yara Youssef",v:1,niche:"Food",city:"Giza, Egypt",pf:"TT",tier:2,status:"Active",concepts:14,apps:22,approval:88,late:0,due:1,earn:18400,joined:"Oct 21, 2026",phone:"+20 100 000 0736",payout:"Instapay · verified",ugc:["latte","burger","pasta","acai"],face:"yara",gender:"Female",tags:["Food","Cafés"]},
  {id:"nour",warn:1,sus:0,name:"Nour Hassan",niche:"Fashion",city:"Dubai, UAE",pf:"IG",tier:2,status:"In review",concepts:9,apps:14,approval:90,late:1,due:0,earn:9600,joined:"Aug 30, 2026",phone:"+971 50 118 3302",payout:"Bank transfer · verified",ugc:["jeans","handbag","suitcase","perfume"],face:"nour",gender:"Female",tags:["Fashion","Travel"]},
  {id:"salma",warn:2,sus:1,name:"Salma Fathy",niche:"Lifestyle",city:"Riyadh, KSA",pf:"TT",tier:1,status:"Active",concepts:7,apps:12,approval:81,late:2,due:0,earn:7900,joined:"Oct 2, 2026",phone:"+966 55 210 4471",payout:"Not added",ugc:["plant","candle","acai","yoga"],face:"salma",gender:"Female",tags:["Lifestyle"]},
- {id:"mona",warn:0,sus:0,name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 114 627 2790",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
- {id:"lina",warn:3,sus:2,name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 155 033 3731",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
+ {id:"mona",warn:0,sus:0,name:"Mona Khaled",niche:"Tech",city:"Alexandria, Egypt",pf:"IG",tier:1,status:"Active",concepts:4,apps:9,approval:75,late:0,due:1,earn:4200,joined:"Sep 18, 2026",phone:"+20 100 000 0749",payout:"Vodafone Cash · pending",ugc:["laptop","phone","sneakers","gamepad"],face:"mona",gender:"Female",tags:["Tech","Unboxing"]},
+ {id:"lina",warn:3,sus:2,name:"Lina Samir",niche:"Pets",city:"Cairo, Egypt",pf:"TT",tier:1,status:"Suspended",concepts:2,apps:6,approval:50,late:3,due:0,earn:1100,joined:"Aug 12, 2026",phone:"+20 100 000 0762",payout:"Instapay · verified",ugc:["cat","dog","sunset","running"],face:"lina",gender:"Female",tags:["Pets"]},
  {id:"hany",warn:0,sus:0,name:"Hany Mostafa",niche:"Home",city:"Mansoura, Egypt",pf:"IG",tier:1,status:"In review",concepts:1,apps:2,approval:100,late:0,due:0,earn:650,joined:"Nov 22, 2026",phone:"+20 100 771 2290",payout:"Not added",ugc:["gamepad","yoga","running","plant"],face:"hany",gender:"Male",tags:["Home","Gaming"]},
- {id:"c348",warn:0,sus:0,name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 101 942 6886",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
+ {id:"c348",warn:0,sus:0,name:"",niche:"",city:"",pf:"",tier:1,status:"Incomplete",concepts:0,apps:0,approval:null,late:0,due:0,earn:0,joined:"Nov 15, 2026",phone:"+20 100 000 0723",payout:"Not added",ugc:[],face:null,gender:"",tags:[]}];
 /* Sample data: status requests (Figma 08 · Status requests) */
 const R=[
  {id:46,c:"salma",type:"Suspension",reason:"Missed 3 delivery deadlines in a row",by:"Ops Team · Karim S.",at:"Nov 24, 2026",time:"09:30",hrs:18,left:"in 18h",due:"Nov 28, 09:30",meta:"2 active warnings · 3 late in 30 days",ev:{t:"Repeated late deliveries",i:["3 late deliveries in the last 30 days","2 active warnings (expire Nov 29, Dec 02)","Avg. delivery 5.4 days (target ≤ 4)"]},msg:"Hi Salma, your last 3 videos were late. Your account will be paused while we review.",note:"Talked to her Nov 20, no reply. Glowy asked to replace her on Holiday kit.",status:"Pending"},
@@ -2853,7 +2854,7 @@ const GLYPH={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
   tt:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
 function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" data-tip="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
 const ui={dsec:{},pid:null,ptab:"overview",vf:"All",hf:"All",vlimit:12,from:"creators",orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"list",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",ft:[],fs:[],fi:[],fd:null,mdraft:null,sort:"desc",fx:{social:"Any",eng:"Any",del:"Any"},sd:null,selAll:false,lastSel:null,pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"All",rout:"All",rsort:"Deadline first",rhsort:"Newest decided",rseg:"review",rrev:null,rpast:null,rdec:"approve",rcm:"",rerr:0,raise:null,tDirty:false,bDirty:false,pT:1,pD:2};
-const cOf=id=>C.find(c=>c.id===id)||XC.find(c=>c.id===id);
+const cOf=id=>C.find(c=>c.id===id)||XC.find(c=>c.id===id)||CX.find(c=>c.id===id), crAll=()=>C.concat(CX), crArr=c=>CX.includes(c)?CX:C;
 const ME="Gamal Admin";
 const rc=r=>cOf(r.c)||{id:null,name:r.nm||"",face:r.face||null,niche:"",tier:1,status:"Active",warn:r.warn||0,phone:r.phone||"",joined:""};
 const verb=r=>r.type==="Suspension"?"Suspend":"Activate";
@@ -2881,7 +2882,7 @@ function fsheet(){
   <div class="fb2">${multi("ft","Tier","All tiers")}${multi("fs","Status","All statuses")}
   <div class="two"><label class="sdf"><span class="sdl">Joined from</span><input type="date" data-sdd="from" value="${isoD(d.from)}"></label><label class="sdf"><span class="sdl">Until</span><input type="date" data-sdd="to" value="${isoD(d.to)}"></label></div>
   ${multi("fi","Interests","All interests")}${one("social","Social class",SOC3,"All")}${one("eng","English level",ENG3,"All")}${one("del","Account deletion request",["No request","Requested"],"All")}${one("country","Country",["Egypt","UAE","KSA"],"All countries")}</div>
-  <footer><button class="btn sec" data-fsheet="close">Cancel</button><button class="btn pri" data-fsheet="apply"${n?"":" disabled"}>${n?`Show ${n} creator${n===1?"":"s"}`:"No creators match"}</button></footer></aside>`;
+  <footer><button class="btn sec" data-fsheet="close">Cancel</button><button class="btn pri" data-fsheet="apply"${n?"":" disabled"}>${n?`Show ${fmt(n)} creator${n===1?"":"s"}`:"No creators match"}</button></footer></aside>`;
 }
 
 document.addEventListener("change",e=>{ const t=e.target; if(!ui.sd||!ui.fsheet) return; if(t.dataset.sdx){ const k=t.dataset.sdx; if(k==="country") ui.sd.country=t.value; else ui.sd.fx[k]=t.value; render(); } else if(t.dataset.sdd){ const v=t.value?Date.parse(t.value+"T00:00:00Z"):null; ui.sd[t.dataset.sdd]=v; render(); } });
@@ -2947,12 +2948,11 @@ function dd(key,label,options,right,anyText,fixed){ const v=ui[key],on=!fixed&&v
 
 /* ---------- Creators ---------- */
 const isTop=c=>c.approval>=88&&!c.late&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="In review"||c.status==="Incomplete";
-const ALL_TOTAL=1220;
-function tabCount(k){ return k==="All"?ALL_TOTAL:k==="In review"?C.filter(isReview).length:k==="Top performers"?C.filter(isTop).length:k==="Inactive"?C.filter(isInactive).length:C.filter(c=>c.status==="Suspended").length; }
+function tabCount(k){ const a=crAll(); return k==="All"?a.length:a.filter(k==="In review"?isReview:k==="Top performers"?isTop:k==="Inactive"?isInactive:c=>c.status==="Suspended").length; }
 const SOC3=["A \u2014 Upper","B \u2014 Upper middle","C \u2014 Middle"], ENG3=["Fluent","Good","Basic"];
-function xf(c){ const i=C.indexOf(c); return {social:SOC3[i%3],eng:ENG3[(i+1)%3],del:i===5||i===11?"Requested":"No request"}; }
+function xf(c){ const i=c.xi??C.indexOf(c); return {social:SOC3[i%3],eng:ENG3[(i+1)%3],del:c.xi==null&&(i===5||i===11)?"Requested":"No request"}; }
 function creatorRows(){
-  let r=C.slice();
+  let r=crAll();
   if(ui.tab==="In review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
   if(ui.fs.length) r=r.filter(c=>ui.fs.some(v=>MD.fs.test(v,c)));
   if(ui.att==="late") r=r.filter(c=>c.late>0); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="In review"||c.status==="Incomplete");
@@ -2989,14 +2989,14 @@ function ccard(c){
 function vCreators(){
   const tabs=[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
   const all=creatorRows(), rows=pgSlice("creators",all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
-  const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=ui.selAll?ALL_TOTAL:n;
-  const sumTxt=ui.selAll?`All ${fmt(ALL_TOTAL)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
-  const lnk=ui.selAll?`<button class="lk" data-bulk="clear">Clear selection</button>`:`<button class="lk" data-bulk="all">Select all ${fmt(ALL_TOTAL)}${pageAll&&n>1?" matching":""}</button>`;
-  const cntN=ui.selAll?ALL_TOTAL:n;
+  const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=n;
+  const sumTxt=ui.selAll?`All ${fmt(n)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
+  const lnk=ui.selAll?`<button class="lk" data-bulk="clear">Clear selection</button>`:`<button class="lk" data-bulk="all">Select all ${fmt(all.length)}${pageAll&&n>1?" matching":""}</button>`;
+  const cntN=n;
   const bulk=`<section class="fbar fb3" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${cntN>999?fmt(cntN):cntN}</span><span class="st" role="status" aria-live="polite">${sumTxt}</span>${lnk}</div><span class="dv" aria-hidden="true"></span><div class="acts"><button class="ba p" data-bulk="tier">${I("crown")}<span>Change tier</span></button><button class="ba s" data-bulk="password" aria-label="Send password instructions" data-tip="Send password instructions">${I("key-round")}<span>Password</span></button><button class="ba s" data-bulk="suspend">${I("ban")}<span>Suspend</span></button><span class="dv" aria-hidden="true"></span><button class="ba d" data-bulk="delete">${I("trash")}<span>Delete</span></button></div><button class="cl" data-bulk="clear" aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`;
   const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or add a creator.</p><div class="ebtn"><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`;
   const grid=`<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}${n?bulk:""}`;
-  const pgBar=rows.length?pager("creators",fActive()?all.length:tabCount(ui.tab),rows.length):"";
+  const pgBar=rows.length?pager("creators",all.length,rows.length):"";
   const list=`<section class="tcard"><div class="tw"><table class="ctab">
     <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
@@ -3022,7 +3022,7 @@ function vCreators(){
   ${filters}
   <div class="chw">${fActive()?chipsRow(all.length):""}</div>
   ${ui.cview==="grid"?grid+pgBar:list}
-  <p class="note">Sample data for design review: 24 sample creators stand in for the full list of 1,220.</p>
+  <p class="note">Sample data for design review: all ${fmt(crAll().length)} creators are made up.</p>
   <div class="fsroot">${ui.fsheet?fsheet():""}</div>`;
 }
 function rowMenu(c,inl){
@@ -3051,6 +3051,13 @@ function rowMenu(c,inl){
   </div>`; }
 
 /* ---------- Drawer ---------- */
+/* top of the creator side sheet, shared with the answers sheet: cover + photo, name row, 4 numbers */
+function crCover(c,x,xl){ return `<div class="dcov n${vids(c,4).length}">${vids(c,4).length?vids(c,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
+      <button type="button" class="dx" ${x} aria-label="${xl}">${I("x")}</button>
+      <span class="dav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span></div>`; }
+function crName(c,btns="",hid=""){ const nm=esc(c.name||"Unnamed creator"), rt=RATE[c.id]; return `<div class="dhd"><div class="dnm"><h2${hid?` id="${hid}" tabindex="-1"`:""}><span>${nm}</span>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h2>
+          <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>${btns}</div>`; }
+function crStats(c){ const dl=DEL[c.id]; return `<div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>`; }
 function drawer(){
   const c=cOf(ui.open); if(!c) return "";
   const nt=nextTier(c), rt=RATE[c.id], dl=DEL[c.id], ds=ui.dsec, nm=esc(c.name||"Unnamed creator");
@@ -3071,16 +3078,12 @@ function drawer(){
   return `<div class="scrim" data-close></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="${nm}">
    <div class="dscroll">
-    <div class="dcov n${vids(c,4).length}">${vids(c,4).length?vids(c,4).map(u=>`<img src="${A("ugc-"+u)}" alt="">`).join(""):`<div class="dcov-empty">${I("square-play")}No content yet</div>`}
-      <button class="dx" data-close aria-label="Close profile">${I("x")}</button>
-      <span class="dav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span></div>
+    ${crCover(c,"data-close","Close profile")}
     <div class="dc">
-      <div class="dhd"><div class="dnm"><h2><span>${nm}</span>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${SOC[c.id]?`<span class="nsoc lg">${socLinks(c)}</span>`:""}</h2>
-          <div class="dmeta"><span class="rt">${I("star")}${rt?`${rt.toFixed(1)} (${c.concepts} reviews)`:"No reviews"}</span>${tierB(c.tier)}<span class="stp ${stCls(c.status)}">${c.status}</span></div></div>
-        <div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" data-tip="Message">${I("whatsapp")}</button>
-          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" data-tip="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div></div>
+      ${crName(c,`<div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" data-tip="Message">${I("whatsapp")}</button>
+          <div class="rmw"><button class="sq" data-dmore aria-label="More actions" aria-expanded="${ui.pop==="dmore"}" data-tip="More">${I("ellipsis")}</button>${ui.pop==="dmore"?rowMenu(c,1):""}</div></div>`)}
       ${dActiveRestr(c)?`<div class="drec red">${I("ban")}<span><b>Restricted until Dec 12</b> \u00b7 ${c.warn} active warning${c.warn===1?"":"s"}</span><button class="lnk2" data-dtab="Warnings">View history</button></div>`:c.warn?`<div class="drec">${I("warning-2")}<span><b>${c.warn} warning${c.warn===1?"":"s"}</b> on record</span><button class="lnk2" data-dtab="Warnings">View history</button></div>`:""}
-      <div class="dst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${dl&&c.concepts?dl.toFixed(1)+"d":"—"}</b><small>Delivery</small></div><div><b>${c.earn?(c.earn>=1000?(c.earn/1000).toFixed(1).replace(/\.0$/,"")+"K":c.earn):"0"}</b><small>EGP earned</small></div></div>
+      ${crStats(c)}
       ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
       ${chips.length||SOC[c.id]?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}${Object.keys(SOC[c.id]||{}).map(k=>`<a class="schip" href="${SOCU[k](SOC[c.id][k])}" target="_blank" rel="noopener noreferrer" data-ext data-tip="Open on ${SOCN[k]}"><span class="pfb ${k}">${GLYPH[k]}</span>@${SOC[c.id][k]}${I("chevron-right")}</a>`).join("")}</div>`:""}
       <button class="btn out vpf" data-profile="${c.id}">Open Full Profile</button>
@@ -3112,6 +3115,7 @@ function spark(pts,cls,fmtv){
       <path d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/><path class="ln" d="${d}"/></svg>
     ${P.map((q,i)=>`<span class="td${i===n-1?" end":""}" style="left:${q.x}%;top:${q.y/H*100}%" data-tip="Week of ${WEEKS[i+8-n]||""} · ${f(pts[i])}"></span>`).join("")}</div>`;
 }
+const CR_TOTAL=1220; /* Figma total */
 const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, DEL={mariam:1.8,yara:2.1,nour:2.3,salma:2.9,mona:3.1,lina:4.2,hany:1.5};
 /* more sample creators: 8 hand-written above + 16 generated here. Only 8 face photos exist, so these show initials. */
 (function(){
@@ -3145,6 +3149,15 @@ const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, 
     if(rating!=null){ RATE[id]=rating; DEL[id]=del; }
     SOC[id]=soc;
   });
+  /* the rest of the 1,220: made-up active creators, so the pages after the samples above open too. They add nothing to the other tabs or the dashboard alerts. */
+  const F="Aya,Amr,Mai,Hossam,Nada,Tarek,Reham,Sherif,Malak,Adham,Shahd,Bassem,Nesma,Wael,Rowan,Hazem,Sandy,Ramy,Ghada,Fady,Heba,Seif,Doaa,Marwan,Lamia,Nader,Ingy,Yehia,Amira,Khalil,Radwa,Hatem,Judy,Anas,Basma,Zeyad,Menna,Sami,Nihal,Eyad,Passant,Ashraf,Mirna,Taha".split(","), L="Sabry,Helmy,Zaki,Ragab,Shawky,Lotfy,Badawy,Hamed,Kamel,Naguib,Selim,Fawzy,Osman,Wagdy,Rizk,Barakat,Saleh,Mahrous,Tawfik,Ezzat,Galal,Hafez,Ramzy,Shaker,Darwish,Attia,Eid,Metwally,Soliman,Abbas".split(","), N=Object.keys(U), CT=["Cairo, Egypt","Giza, Egypt","Alexandria, Egypt","Cairo, Egypt","Mansoura, Egypt","Dubai, UAE","Cairo, Egypt","Riyadh, KSA","Tanta, Egypt","Jeddah, KSA","Giza, Egypt"], MO="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), D0=Date.UTC(2026,7,7);
+  for(let i=0;C.length+CX.length<CR_TOTAL;i++){
+    const f=i%44, name=F[f]+" "+L[((i/44|0)+f*7)%30], id="s"+(i+1), niche=N[(i*5+(i/7|0))%7], city=CT[(i*3+(i/11|0))%11], tier=i%25===7?3:i%9<2?2:1, concepts=tier===3?21+i%5:tier===2?11+i*3%9:2+i*7%9, d=new Date(D0-Math.floor(i*.35)*864e5), h=name.toLowerCase().replace(" ","."), pf=i%2?"TT":"IG";
+    CX.push({id,xi:i,warn:i%97===20?2:i%23===5?1:0,sus:0,name,v:i%4===0?1:0,niche,city,pf,tier,status:"Active",concepts,apps:concepts+2+i%5,approval:62+i*11%26,late:0,due:0,earn:Math.min(10500,concepts*(tier===3?430:tier===2?560:700)+i*37%300),joined:`${MO[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`,
+      phone:(city.endsWith("UAE")?"+971 50 ":city.endsWith("KSA")?"+966 55 ":["+20 100 ","+20 101 ","+20 111 ","+20 122 ","+20 114 "][i%5])+(100+i*53%890)+" "+(1000+i*733%8999),
+      payout:i%2?"Instapay · verified":"Bank transfer · verified",ugc:U[niche].slice(0,3),face:null,gender:f%2?"Male":"Female",tags:TG[niche]});
+    RATE[id]=+(4+i*7%10/10).toFixed(1); DEL[id]=+(1.6+i*3%20/10).toFixed(1); SOC[id]=pf==="IG"?{ig:h}:{tt:h};
+  }
 })();
 
 function vOverview(){
@@ -3251,8 +3264,8 @@ function revDrawer(){
     <div class="srms"><h3>Messages</h3><div class="srm1"><span class="h">${I("whatsapp")}To creator (WhatsApp, sent if approved)</span><p>${esc(r.msg)}</p></div><div class="srm1"><span class="h">${I("lock")}Internal note</span><p>${esc(r.note)}</p></div></div>
     ${r.mine?`<div class="srdc"><b>Waiting for another admin</b><p>You raised this request, so another admin has to decide it. You can still cancel it.</p></div>`
     :`<div class="srdc"><b id="srdL">Your decision</b><div class="srop" role="radiogroup" aria-labelledby="srdL">
-      <button role="radio" aria-checked="${dec==="approve"}" data-sr="dec" data-v="approve"><i>${I("check")}</i><span><b>Approve</b><small>${sp?`Suspend ${esc(first)} now`:`Activate ${esc(first)} now`}</small></span></button>
-      <button role="radio" aria-checked="${dec==="reject"}" data-sr="dec" data-v="reject"><i>${I("check")}</i><span><b>Reject</b><small>${esc(first)} stays ${sp?"active":"inactive"}</small></span></button></div>
+      <button role="radio" aria-checked="${dec==="reject"}" data-sr="dec" data-v="reject"><i>${I("check")}</i><span><b>Reject</b><small>${esc(first)} stays ${sp?"active":"inactive"}</small></span></button>
+      <button role="radio" aria-checked="${dec==="approve"}" data-sr="dec" data-v="approve"><i>${I("check")}</i><span><b>Approve</b><small>${sp?`Suspend ${esc(first)} now`:`Activate ${esc(first)} now`}</small></span></button></div>
       <textarea id="rcm" class="srta${ui.rerr?" bad":""}" placeholder="Add a comment for the requester (required to reject)…" aria-label="Comment for the requester"${ui.rerr?' aria-invalid="true" aria-describedby="rcmE"':""}>${esc(ui.rcm)}</textarea>${ui.rerr?`<small class="srer" id="rcmE" role="alert">Add a comment so ${esc(r.by.split(" · ").pop())} knows why.</small>`:""}</div>`}
   </div>
   <footer class="srf"><span class="srk">${i+1} of ${qu.length} · ↑ ↓ to move</span><span class="ssp"></span>${r.mine
@@ -3286,7 +3299,7 @@ const RSN={Suspension:["Repeated late deliveries","Off-brief content","Unrespons
 const PKS=[["All","All statuses"],["Active","Active"],["Pending","Incomplete"],["Suspended","Suspended"]];
 function pickRes(f){
   const q=f.pq.trim().toLowerCase(), qd=q.replace(/\D/g,"");
-  return C.filter(c=>c.name&&(f.pst==="All"||(f.pst==="Pending"?["In review","Incomplete"].includes(c.status):c.status===f.pst))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd)))).slice(0,6);
+  return crAll().filter(c=>c.name&&(f.pst==="All"||(f.pst==="Pending"?["In review","Incomplete"].includes(c.status):c.status===f.pst))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd)))).slice(0,6);
 }
 function raiseDlg(){
   const f=ui.raise, sp=f.type==="Suspension", c=f.cid?cOf(f.cid):null, res=f.pk?pickRes(f):[];
@@ -3556,8 +3569,8 @@ function cwDrawer(c){ const W=cwOf(c,px(c)); if(!W.length) return ""; const pi=M
       return `<li class="${s}"${s==="n"?' aria-current="step"':""}><span class="rl"><span class="dt">${s==="d"?I("check"):s==="n"?"<i></i>":I("lock")}</span><span class="ln"></span></span><span class="ct"><b>${t}</b><small>${s==="d"?esc(k.d[i]||"Done"):s==="n"?esc(k.now):TURN[w]}</small>${s==="n"?`<span class="turn t-${w}">${TURN[w]}</span>`:""}</span></li>`; }).join("")}</ol></section>`;
   const list=ui.cw.k==null;
   return `<div class="srsc" data-cw="close"></div><aside class="srd cwd" role="dialog" aria-modal="true" aria-labelledby="cwT">
-  <header class="srh"><div class="srht cwht"><h2 id="cwT" tabindex="-1">Current work · ${W.length} ${W.length>1?"projects":"project"}</h2>${W.length>1?`<div class="cwsw" role="tablist" aria-label="Projects">${W.map((x,i)=>`<button role="tab" data-cw="tab" data-p="${i}" aria-selected="${i===pi}">${esc(x.proj)} · ${esc(x.brand)}</button>`).join("")}</div>`:""}</div><button class="sb s ycwop" data-toast="Project page opens here: #${p.code}">Open Project</button><button class="srx" data-cw="close" aria-label="Close">${I("x")}</button></header>
-  <div class="srbd cwbd">${list?`
+  <header class="srh"><div class="srht cwht"><h2 id="cwT" tabindex="-1">Current work · ${W.length} ${W.length>1?"projects":"project"}</h2>${W.length>1?`<div class="cwsw" role="tablist" aria-label="Projects">${W.map((x,i)=>`<button role="tab" data-cw="tab" data-p="${i}" aria-selected="${i===pi}">${esc(x.proj)} · ${esc(x.brand)}</button>`).join("")}</div>`:""}</div><button class="srx" data-cw="close" aria-label="Close">${I("x")}</button></header>
+  <div class="srbd cwbd">${list?`<button type="button" class="btn out vpf" data-toast="Project page opens here: #${p.code}">Open Project</button>
     <div class="cwbr"><img src="${A("ugc-"+p.logo)}" alt=""><div><b>${esc(p.proj)}</b><span>${esc(p.brand)} · ${esc(p.cat)} · Project #${p.code}</span></div>${sbg(p.st,p.sk,1)}</div>
     <div class="cwkf"><div><span>Concept</span><b>${p.act+1} of ${p.cons.length}</b></div><div><span>Due</span><b class="am">${p.due}</b></div><div><span>Fee</span><b>${p.fee}</b></div></div>
     <div class="cwdw"><b>Delivery window · day ${p.day} of 6</b><div class="cwdays" role="img" aria-label="Days 1 to 2 bonus, 3 to 4 full price, 5 to 6 deduction. Today is day ${p.day}.">${[1,2,3,4,5,6].map(d=>`<i class="${zone(d)}${d===p.day?" now":""}"></i>`).join("")}</div><p>${p.win}</p></div>
@@ -3751,7 +3764,7 @@ function render(keep){
   $$(".ri[data-r]").forEach(n=>n.dataset.r===(r==="profile"?"creators":MODNAV[r]||r)?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending"&&!x.mine).length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
   const dsc=$(".dscroll"), keepTop=dsc&&render.lastOpen===open?dsc.scrollTop:0; render.lastOpen=open; if(!open) ui.dsec={};
-  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open||ui.rrev||ui.rpast||ui.raise||ui.cw||ui.dlv||ui.sd2?"hidden":"";
+  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open||ui.rrev||ui.rpast||ui.raise||ui.cw||ui.dlv||ui.sd2||ui.sum?"hidden":"";
   const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
   const rp=$("#rowPop"); if(rp){
@@ -3781,7 +3794,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-ext]")){ e.stopPropagation(); return; }
   if(e.target.matches(".ck")) { e.stopPropagation(); return; }
   const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
-    const N=ui.selAll?ALL_TOTAL:list.length, NT=fmt(N);
+    const N=list.length, NT=fmt(N);
     if(k==="clear"){ui.sel.clear();ui.selAll=false;render();} else if(k==="all"){ creatorRows().forEach(c=>ui.sel.add(c.id)); ui.selAll=true; render(); }
     else if(k==="password") caPass(list,N);
     else if(k==="delete") caDelete(list,N); else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") caSuspend(list,N); return; }
@@ -3957,7 +3970,7 @@ function hl(t,q){ if(!q) return esc(t); const i=t.toLowerCase().indexOf(q.toLowe
 function gRender(){
   const q=$("#gq").value.trim(), pop=$("#gsPop"); if(!q){ pop.hidden=true; $("#gq").setAttribute("aria-expanded","false"); return; }
   const ql=q.toLowerCase(), qd=q.replace(/\D/g,"");
-  const cs=C.filter(c=>(c.name||"unnamed creator").toLowerCase().includes(ql)||c.id.includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))||(c.niche||"").toLowerCase().includes(ql)||(c.city||"").toLowerCase().includes(ql)).slice(0,6);
+  const cs=crAll().filter(c=>(c.name||"unnamed creator").toLowerCase().includes(ql)||c.id.includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))||(c.niche||"").toLowerCase().includes(ql)||(c.city||"").toLowerCase().includes(ql)).slice(0,6);
   const rs=R.filter(r=>String(r.id).includes(qd||"~")||(rc(r).name||"").toLowerCase().includes(ql)||r.reason.toLowerCase().includes(ql)||r.type.toLowerCase().includes(ql)).slice(0,4);
   gItems=[...cs.map(c=>({href:"#creator-"+c.id})),...rs.map(r=>({href:"#status-requests"}))]; gIdx=Math.min(gIdx,Math.max(0,gItems.length-1));
   let k=-1;
@@ -4320,8 +4333,8 @@ function cfForce(){ const c=cOf(CF.id), nm=c.name||"this creator", P=projectsOf(
     <label class="xf"><span class="xl st">Type The Creator’s Full Name<i class="yreq">*</i></span><span class="xin yin"><input id="yfdn" autocomplete="off" placeholder="${esc(nm)}"></span></label>
     <div class="ycb2"><button type="button" class="sb s" data-cfo="keep">Cancel</button><button type="submit" class="sb d" id="yfdgo" disabled>${I("trash")}Force delete</button></div></form></div>`; icons(); $("#yfdn").focus();
   $("#yfdn").addEventListener("input",e=>{ $("#yfdgo").disabled=e.target.value.trim().toLowerCase()!==nm.toLowerCase(); });
-  $("#yfdf").addEventListener("submit",e=>{ e.preventDefault(); if($("#yfdgo").disabled) return; const i=C.indexOf(c); C.splice(i,1); CF=null; M.close(); if(/^#(profile|creator)-/.test(location.hash)) location.hash="creators"; else render();
-    yToast("ok","Creator deleted",`${nm} was removed.`,"Undo",()=>{ C.splice(i,0,c); render(); yToast("ok","Creator restored",`${nm} is back.`); },10); }); }
+  $("#yfdf").addEventListener("submit",e=>{ e.preventDefault(); if($("#yfdgo").disabled) return; const ar=crArr(c), i=ar.indexOf(c); ar.splice(i,1); CF=null; M.close(); if(/^#(profile|creator)-/.test(location.hash)) location.hash="creators"; else render();
+    yToast("ok","Creator deleted",`${nm} was removed.`,"Undo",()=>{ ar.splice(i,0,c); render(); yToast("ok","Creator restored",`${nm} is back.`); },10); }); }
 M.addEventListener("close",()=>{ if(M.classList.contains("ycdlg")){ CF=null; M.oncancel=null; } });
 M.addEventListener("input",e=>{ if(!CF) return; const k=e.target.dataset.cf; if(!k) return; let v=e.target.value; if(k==="proj"){ const d=v.replace(/\D/g,""); if(d!==v){ v=d; e.target.value=d; } } if(k==="phone"){ v=v.replace(/\D/g,"").slice(0,CF.code==="+20"?10:9); const f=cfFmt(v,CF.code); if(f!==e.target.value) e.target.value=f; } CF[k]=v; if(CF.err[k]&&CF.tried){ const e2=cfCheck(); if(!e2[k]){ delete CF.err[k]; cfPaint(); } } });
 M.addEventListener("change",e=>{ if(!CF) return; if(e.target.id==="cf-code"){ CF.code=e.target.value; cfPaint(); return; } if(e.target.id==="cf-eng"){ CF.eng=e.target.value; if(CF.err.eng){ delete CF.err.eng; cfPaint(); } }
@@ -4406,7 +4419,7 @@ document.addEventListener("click",e=>{ const s=e.target.closest("[data-ystate]")
 const GOTO=[["Overview","Dashboard","#overview","house"],["Creators","Creators","#creators","users"],["Status requests","Creators","#status-requests","clipboard-check"],["Tier settings","Settings","#tier-settings","crown"],["Bonus & deductions","Settings","#bonus-deductions","dollar-circle"],["Notifications","Account","#notifications","bell"],["Account settings","Account","#account-settings","settings"]];
 let KX={q:"",i:0,items:[]};
 function cmdkPaint(){ const q=KX.q.trim(), ql=q.toLowerCase(), qd=q.replace(/\D/g,""), box=$("#ycmdk .ykl");
-  const cs=q?C.filter(c=>(c.name||"").toLowerCase().includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))).slice(0,5):[];
+  const cs=q?crAll().filter(c=>(c.name||"").toLowerCase().includes(ql)||(qd.length>=3&&c.phone.replace(/\D/g,"").includes(qd))).slice(0,5):[];
   const rs=q?R.filter(r=>(rc(r).name||"").toLowerCase().includes(ql)||String(r.id)===qd).slice(0,3):[];
   const gm=GOTO.filter(g=>!q||g[0].toLowerCase().includes(ql)||g[1].toLowerCase().includes(ql)), gs=(q&&!gm.length?GOTO.filter(g=>/Tier settings|Overview|Dashboard/.test(g[0])):gm).slice(0,q?3:7);
   const stl=c=>c.status;
@@ -4771,7 +4784,7 @@ function caDelete(list,N,after){ const one=N===1, c=list[0], word=one?"DELETE":"
    <div class="caf cainp"><label class="cal st" for="caD">Type ${word} to confirm</label><input id="caD" autocomplete="off" spellcheck="false" placeholder="${word}" aria-describedby="caDh"><span class="cahint" id="caDh" hidden></span></div></div>
   <footer class="caft"><button type="button" class="sb s" data-ca="close">Cancel</button><button type="submit" class="sb d" id="caGo" disabled>${I("trash")}${one?"Delete creator":`Delete ${fmt(N)} creators`}</button></footer></form>`,"#caD");
   $("#caD").oninput=e=>{ $("#caGo").disabled=e.target.value.trim().toUpperCase()!==word; };
-  $("#caf").onsubmit=e=>{ e.preventDefault(); if($("#caGo").disabled) return; list.forEach(x=>{ const i=C.indexOf(x); if(i>=0) C.splice(i,1); ui.sel.delete(x.id); });
+  $("#caf").onsubmit=e=>{ e.preventDefault(); if($("#caGo").disabled) return; list.forEach(x=>{ const ar=crArr(x), i=ar.indexOf(x); if(i>=0) ar.splice(i,1); ui.sel.delete(x.id); });
     if(after) after(); caDone(one?`${c.name||"Creator"} deleted`:`${fmt(N)} creators deleted`,list); };
 }
 function caPass(list,N){ const one=N===1, c=list[0], fn=one?(c.name||"The creator").split(" ")[0]:"";
