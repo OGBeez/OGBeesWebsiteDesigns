@@ -1100,7 +1100,7 @@ body:has(.fbar) .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .mpop .mclr:hover{background:var(--hover)}
 .mpop .mft .btn.pri{height:32px;padding:6px 14px;border-radius:24px;font-size:14px;font-weight:500;width:auto;display:inline-flex;align-items:center;color:var(--pri-fg);background:var(--pri-bg);box-shadow:0 1px 2px rgba(16,24,40,.05)}
 .mpop .msr{margin:8px 8px 4px}
-@media (max-width:1024px){.side,.side.mini{width:260px}.gsi{width:auto}}
+@media (max-width:1024px){.side:not(.mini){width:260px}.gsi{width:auto}}
 
 /* ---- v61 Figma parity: page header (223:518) + creator card (223:564) ---- */
 .ph .greet{font-size:24px;line-height:36px;font-weight:600;letter-spacing:-.4px}
@@ -2798,6 +2798,12 @@ body[data-role=campaigns] .ngp[data-ng=app],body[data-role=campaigns] .ngp[data-
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const I=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /* Row actions: the one component every table uses (icons + ⋯). qBtn(icon, tooltip, attributes, {d:danger, ok:positive, why:reason it is off, aria, cls}) */
+/* one label for every "type" (UGC, Product, Physical…) and one pill for every creator status */
+const typeTag=t=>`<span class="tytag">${esc(t)}</span>`;
+const crPill=s=>`<span class="ylpill sm ${s==="Active"?"g":s==="In review"?"a":s==="Suspended"?"r":"n"}"><i></i>${s}</span>`;
+/* approval and delivery time: plain text when fine, coloured only when it needs a look */
+const okVal=(t,ok,mid)=>ok?t:`<span class="chip ${mid?"amber":"red"}">${t}</span>`;
+const apVal=v=>v==null?"—":okVal(v+"%",v>=85,v>=70);
 const qBtn=(ic,tip,attrs,o={})=>`<button type="button" class="dots${o.d?" d":""}${o.ok?" ok":""}${o.cls?" "+o.cls:""}" ${o.why?'aria-disabled="true"':attrs} data-tip="${o.why||tip}" aria-label="${o.aria||tip}">${I(ic)}</button>`;
 const qActs=(btns,more="")=>`<div class="rqa">${btns.join("")}${more}</div>`;
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest('.rqa [aria-disabled="true"]')){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
@@ -2985,15 +2991,17 @@ function vCreators(){
   const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or add a creator.</p><div class="ebtn"><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`;
   const grid=`<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}${n?bulk:""}`;
   const list=`<section class="tcard"><div class="tw"><table class="ctab">
-    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
+    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
       <td class="cb"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></td>
       <td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
       <td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>
-      <td class="c">${c.approval==null?"—":c.approval+"%"}</td>
+      <td class="c">${apVal(c.approval)}</td>
       <td class="c">${c.late?`<span class="chip red">${c.late} late</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
       <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
-      <td><span class="stat ${stCls(c.status)}">${c.status}</span></td>
+      <td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
+      <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>
+      <td>${crPill(c.status)}</td>
       <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm}),qBtn("trash","Delete creator",`data-act="delete" data-id="${c.id}"`,{d:1,aria:"Delete "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
@@ -3157,13 +3165,13 @@ function vOverview(){
     <section class="pc">
       <div class="panel-h"><h2>Creator performance</h2>
         <div class="seg" role="tablist" aria-label="Filter creators">${[["All active",0,""],["Top performing",top.length,""],["Underperforming",under.length,"r"]].map(([t,n,c])=>`<button role="tab" data-oseg="${t}" aria-selected="${seg===t}">${t}${n?`<span class="n ${c}">${n}</span>`:""}</button>`).join("")}</div></div>
-      <div class="ptw"><table class="ptab"><thead><tr><th>Creator</th><th class="c">Concepts</th><th class="c">Approval</th><th class="c h-del">Avg. delivery</th><th class="h-rate">Rating</th><th class="c h-war">Warnings</th><th>Earnings</th></tr></thead>
+      <div class="ptw"><table class="ptab"><thead><tr><th>Creator</th><th class="c">Concepts</th><th class="c">Approval</th><th class="c h-del">Avg. delivery</th><th class="h-rate">Rating</th><th class="c h-war">Warnings</th><th class="c">Earnings</th></tr></thead>
       <tbody>${rows.map(c=>{const dl=DEL[c.id]||2;return `<tr data-open="${c.id}"><td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><b>${esc(c.name)}</b><small>${esc(c.niche)} · ${esc(c.city)}</small></div></div></td><td class="c">${c.concepts}</td>
-        <td class="c"><span class="chip ${c.approval>=85?"green":c.approval>=70?"amber":"red"}">${c.approval}%</span></td>
-        <td class="c h-del"><span class="chip ${dl<2.2?"green":dl<3.5?"amber":"red"}">${dl.toFixed(1)} days</span></td>
+        <td class="c">${apVal(c.approval)}</td>
+        <td class="c h-del">${okVal(dl.toFixed(1)+" days",dl<2.2,dl<3.5)}</td>
         <td class="h-rate"><span class="rate">${I("star")}${(RATE[c.id]||4.5).toFixed(1)}</span></td>
-        <td class="c h-war">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">—</span>`}</td>
-        <td class="e">${(c.earn/1000).toFixed(1).replace(/\.0$/,"")}K</td></tr>`}).join("")||`<tr><td colspan="7"><div class="empty">No creators in this view</div></td></tr>`}</tbody></table></div>
+        <td class="c h-war">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
+        <td class="c">${egp(c.earn)}</td></tr>`}).join("")||`<tr><td colspan="7"><div class="empty">No creators in this view</div></td></tr>`}</tbody></table></div>
       <div style="padding:4px 16px 16px"><a class="allq" href="#creators">View all creators ${I("chevron-right")}</a></div>
     </section>
     <div class="side2">
@@ -3614,7 +3622,7 @@ function vProfile(){
   const info=[["Creator ID","#"+(c.no||X.no)],["Location",esc(c.city||"Not set")],["Phone",c.phone],["Gender",c.gender||"\u2014"],["Age",c.age||(c.name?X.age:"\u2014")],["Social class",c.soc||(c.name?X.soc:"\u2014")],["English level",c.eng||(c.name?X.eng:"\u2014")],["Interests",esc(c.niche||"\u2014")],["Joined",c.joined],["Last active",c.status==="Incomplete"?`<span class="t3">${c.id==="ahmedt"?"Never signed in":"Never"}</span>`:"12 minutes ago"],["Payout method",c.payout==="Not added"?`<span class="t3">Not added</span>`:esc(c.payout)]];
   const sd=setupDone(c);
   const rec=c.warn||c.sus;
-  return `<nav class="crumb" aria-label="Breadcrumb"><button data-back>${I("chevron-right")}${from}</button><span>/</span><b>${nm}</b></nav>
+  return `<nav class="crumb" aria-label="Breadcrumb"><button data-back>${from}</button>${I("chevron-right")}<b>${nm}</b></nav>
   <section class="pc pfh">
     <div class="pfrow">
       <div class="pfav"><div class="big${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</div>${pre?"":tierB(c.tier)}</div>

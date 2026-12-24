@@ -1,0 +1,115 @@
+/* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
+   Page title 28/36 · item title 24/32 · section title 18/26 · text 14/20 · small text 12/18
+   Buttons, filters, search and view switch 40 · small buttons, chips and pills tabs 34 · form fields 48
+   Table heading 44 · table row 72 · status label 22 · count 20 · checkbox 20 · switch 36x20 */
+:root{--sz-ctl:40px;--sz-sm:34px;--sz-field:48px;--sz-th:44px;--sz-row:72px;--sz-ic:18px}
+
+/* page headers */
+#view h1{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}
+#view .s9h,#view .br2h,#view .cnc-ph,#view .ph,#view .sph,#view .xph{align-items:center;gap:16px;min-height:60px}
+#view .s9h p,#view .br2h p,#view .cnc-ph p,#view .xph p,#view h1.greet small,#view .sph h1 small{margin:4px 0 0;font-size:14px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--t2)}
+#view h1.greet small,#view .sph h1 small{display:block}
+/* item pages: creator, campaign, concept, brand */
+#view .pfid h1,#view .cmp-ht h1,#view .cnc-hdt h1,#view .br2pn h1,#view .y404 h1{font-size:24px;line-height:32px;font-weight:600}
+#view .panel-h h2,#view .br2card h2,#view .cmp-ph h2,#view .cnc-card h2,#view .cmp-box h2,#view .adm-sht h2{font-weight:600}
+
+/* buttons */
+#view .btn:not(.sm):not(.mpop *):not(.dpop2 *),#view .sb:not(.sm),dialog .btn:not(.sm){height:var(--sz-ctl);padding:0 18px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600}
+#view .btn.sm,#view .sb.sm,#view .sph .sb.sm{height:var(--sz-sm);padding:0 14px;gap:6px;border-radius:999px;font-size:13px;line-height:20px;font-weight:600}
+#view .btn>.ic,#view .sb>.ic{width:var(--sz-ic);height:var(--sz-ic);flex:none}
+#view .btn.sm>.ic,#view .sb.sm>.ic{width:16px;height:16px}
+#view .pfact .sq,#view .cmp-rb,#view .cnc-more-b,#view .br2pha .br2dots{width:var(--sz-ctl);height:var(--sz-ctl)}
+
+/* list toolbars: filters, columns, search, quick filters, view switch */
+#view .cmp-tools,#view .cnc-tb,#view .br2tb{min-height:72px;padding:16px;gap:8px}
+#view .btn.fb,#view .btn.cmp-tb,#view .btn.cnc-tbb,#view .br2tbtn,#view .fl2 .dd>button,#view .ph .dd>button,#view .stb .dd>button{height:var(--sz-ctl);padding:0 16px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;color:var(--t2)}
+#view .btn.fb .ic,#view .cmp-tb .ic,#view .cnc-tbb .ic,#view .br2tbtn .ic{width:var(--sz-ic);height:var(--sz-ic)}
+#view .cmp-search,#view .cnc-srch,#view .br2srch,#view .search.sm,#view .ssr{height:var(--sz-ctl);padding:0 14px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:400}
+#view .cmp-search input,#view .cnc-srch input,#view .br2srch input,#view .search.sm input,#view .ssr input{font-size:14px;line-height:20px;font-weight:400}
+#view .cmp-search .ic,#view .cnc-srch .ic,#view .br2srch .ic,#view .search.sm .ic,#view .ssr .ic{width:var(--sz-ic);height:var(--sz-ic);flex:none}
+#view .cmp-qf,#view .cnc-chip,#view .br2tb .br2chip{height:var(--sz-sm);padding:0 12px;gap:6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;color:var(--t2)}
+#view .vt2,#view .cmp-vs,#view .cnc-vsw{height:var(--sz-ctl);padding:3px;gap:0;border-radius:999px;flex:none}
+#view .vt2 button,#view .cmp-vs button,#view .cnc-vsw button{width:42px;height:32px;border-radius:999px;padding:0}
+#view .vt2 .ic,#view .cmp-vs .ic,#view .cnc-vsw .ic{width:var(--sz-ic);height:var(--sz-ic)}
+
+/* tabs: underlined on lists and item pages, pills on top of a page */
+#view .cmp-tabs,#view .cnc-tabs,#view .br2tabs,#view .cmp-ptabs,#view .br2ptabs{gap:24px}
+#view :is(.cmp-tabs,.cnc-tabs,.br2tabs)>button,#view :is(.cmp-ptabs,.br2ptabs)>a,#view .ptabs>button{height:48px;font-size:14px;line-height:20px;font-weight:500}
+#view :is(.cmp-tabs,.cnc-tabs,.br2tabs,.cmp-ptabs,.br2ptabs,.ptabs)>:is([aria-selected=true],[aria-current=page],.on){font-weight:600}
+#view .cmp-n,#view .cnc-n,#view .br2n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border:0;border-radius:999px;background:var(--hover);font-size:12px;line-height:18px;font-weight:600;color:var(--t2)}
+#view .seg>button,#view .sseg>button,#view .xpill>button{height:var(--sz-sm);padding:0 12px;font-size:13px;line-height:20px;font-weight:600}
+
+/* cards and tables */
+#view .cmp-box,#view .cnc-card,#view .br2card,#view .tcard{border-radius:20px}
+#view .cmp-tab th,#view .cnc-t th,#view .br2t th,#view .ctab th{height:var(--sz-th);padding-top:0;padding-bottom:0;font-size:12px;line-height:18px;font-weight:600;color:var(--t3)}
+#view .cmp-tab th button{font-size:12px;line-height:18px;font-weight:600;color:inherit}
+#view .cmp-tab td,#view .cnc-t td,#view .br2t td,#view .ctab td{height:var(--sz-row);padding-top:10px;padding-bottom:10px;font-size:14px;line-height:20px}
+#view .cmp-tab td .cmp-nm,#view .cnc-ct b,#view .br2nm,#view .br2b,#view .ctab .nm b,#view .cnc-t td .cnc-nm,#view .db2-cmp b{font-size:14px;line-height:20px;font-weight:600}
+#view .cmp-tab td small,#view .cnc-t td small,#view .br2t td small,#view .ctab td .nm small{font-size:12px;line-height:18px}
+#view .cmp-tab td .cmp-logo,#view .cnc-t td .cnc-logo,#view .br2t td .br2logo:not(.sm),#view .cnc-t td .av{width:36px;height:36px}
+#view .cmp-who,#view .cnc-ct,#view .br2who,#view .ctab .who{gap:12px}
+#view td .ck,#view th .ck{width:20px;height:20px;border-radius:6px}
+#view .cmp-pill,#view .ylpill.sm{height:22px;padding:0 8px;gap:5px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600}
+#view .cnc-asw{width:36px;height:20px}#view .cnc-asw::after{width:16px;height:16px}
+
+/* pager */
+#view .cmp-pg,#view .cnc-pg,#view .br2pg{min-height:72px;padding:16px 16px 16px 24px;font-size:14px;line-height:20px;color:var(--t3)}
+#view .cmp-pg select,#view .br2pg select,#view .cnc-rpp .cnc-sel{height:var(--sz-sm);border-radius:10px;font-size:14px;font-weight:500}
+
+/* form fields */
+#view .cmp-in.lg,#view input.cnc-in,#view .br2f>input{height:var(--sz-field);padding:0 16px;border-radius:999px;font-size:16px;line-height:20px;font-weight:400}
+
+@media (max-width:560px){#view h1{font-size:24px;line-height:32px}#view .pfid h1,#view .cmp-ht h1,#view .cnc-hdt h1,#view .br2pn h1,#view .y404 h1{font-size:20px;line-height:28px}}
+
+/* Creators table with Suspensions and Earnings */
+#view .ctab th:nth-child(3){width:118px}#view .ctab th:nth-child(4){width:76px}#view .ctab th:nth-child(5){width:106px}#view .ctab th:nth-child(6){width:78px}#view .ctab th:nth-child(7){width:96px}#view .ctab th:nth-child(8){width:92px}#view .ctab th:nth-child(9){width:94px}#view .ctab th:nth-child(10){width:174px}
+#view .ctab th:not(:first-child):not(:nth-child(2)),#view .ctab td:not(:first-child):not(:nth-child(2)){padding-left:8px;padding-right:8px}#view .ctab th:last-child,#view .ctab td:last-child{padding-right:16px}
+#view .ctab th.c,#view .ctab td.c{text-align:center}
+@media (max-width:1366px){#view .ctab{min-width:980px}#view .ctab th:nth-child(n+4),#view .ctab td:nth-child(n+4){display:table-cell}#view .tcard .tw{overflow-x:auto}}
+@media (min-width:761px) and (max-width:1320px){#view .ctab th:last-child,#view .ctab td:last-child{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}#view .ctab td:last-child{background:var(--surface)}#view .ctab tr:hover td:last-child{background:var(--hover)}#view .ctab tr.sel td:last-child{background:var(--brand-soft)}}
+
+/* one row of filters on laptops and wider: the search box gives way first */
+#view .cmp-search,#view .cnc-srch,#view .br2srch{flex:0 1 230px;width:auto;min-width:150px}
+@media (min-width:1400px){#view .cmp-tools,#view .cnc-tb,#view .br2tb{flex-wrap:nowrap}#view :is(.cmp-tools,.cnc-tb,.br2tb)>:not(label){flex-shrink:0}}
+@media (max-width:1520px){#view .cmp-vd{max-width:84px}}
+@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:174px}}
+#view .ctab .prog .b{width:34px}
+#view .cmp-tr{margin-left:auto}
+#view .cmp-tabs button,#view .cmp-ptabs>a{box-sizing:border-box}
+#view :is(.cmp-tabs,.cnc-tabs,.br2tabs)>button[aria-selected=true]{color:var(--t1);border-bottom-color:var(--brand-text)}
+#view :is(.cmp-vs,.cnc-vsw,.vt2) button[aria-checked=true] .ic{color:var(--brand-text)}
+#view .ptab th{height:var(--sz-th);font-weight:600}#view .ptab td{height:var(--sz-row)}
+#view .s9h>div,#view .xph>div{gap:0}#view .s9h p{max-width:760px}
+
+/* ==== Same thing, same look, on every page ==== */
+/* type, role and log-name labels: always this grey label */
+.tytag,.cnc-tag,.cmp-chip,.br2tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--head);font-size:12px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--t-strong);white-space:nowrap;vertical-align:middle}
+/* in a table only the row's own name is bold; every other value is regular */
+#view :is(.cmp-tab,.cnc-t,.br2t,.ctab,.ptab,.db2-tbl) td{color:var(--t1)}
+#view .br2v{display:block;font-size:14px;line-height:20px;font-weight:400;color:var(--t1)}
+#view :is(.cmp-tab,.cnc-t,.br2t,.db2-tbl) td :is(.cmp-vd b,.cnc-att b,.cnc-num,.db2-pr b,.cnc-bar+b),#view .cmp-tab td .cmp-vd b,#view .cnc-t td .cnc-num{font-size:14px;line-height:20px;font-weight:400;color:var(--t1)}
+#view :is(.cmp-tab,.cnc-t,.br2t,.ctab,.ptab,.db2-tbl) td small{font-size:12px;line-height:18px;font-weight:400}
+#view .cnc-t td small:not(.cnc-wait):not(.w){color:var(--t3)}
+#view .ptab td{font-size:14px;line-height:20px}#view .ptab .rate{font-size:14px;font-weight:400}#view .ptab .nm b{font-size:14px;line-height:20px;font-weight:600}
+#view .ptab th.c,#view .ptab td.c{text-align:center}
+#view .db2-tbl th{height:var(--sz-th);padding-top:0;padding-bottom:0;color:var(--t3)}
+/* card titles, the line under them, and number cards */
+#view :is(.panel-h,.s9hd,.s9eh,.s9tch,.cwbh,.cnc-card,.cmp-box,.br2card,.adm-sht) h2,#view .xsec h2,#view .xcd h2{font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.1px}
+#view .xsec h2,#view section>div>h2,#view section>div>div>h2{font-size:18px;line-height:26px;font-weight:600}
+#view h2+p:not(.cmp-war):not(.cnc-war){font-size:12px;line-height:18px}
+#view .cmp-wsum h2,#view .cnc-wsum h2{font-weight:600}
+#view .skt>b,#view .pfk .pfs b,#view .pfs b{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px}#view .skt>b.lx-kt{font-size:20px!important}
+/* breadcrumbs */
+#view :is(.crumb,.cmp-crumb,.cnc-crumb,.br2crumb){display:flex;align-items:center;gap:8px;min-height:20px;margin:0;font-size:14px;line-height:20px;color:var(--t2)}
+#view :is(.crumb,.cmp-crumb,.cnc-crumb,.br2crumb) .ic{width:16px;height:16px;color:var(--t3);transform:none}
+#view .crumb button{padding:0;font-size:14px;line-height:20px;font-weight:400;color:var(--t2);border-radius:4px}#view .crumb button:hover{background:none;text-decoration:underline}
+#view :is(.crumb,.cmp-crumb,.cnc-crumb,.br2crumb) b{font-weight:600;color:var(--t1)}
+/* dashboard numbers */
+#view .kpi .kn b,#view .kpi b.kn,#view .db2-tv{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}
+#view .cnc-card b.cnc-am{font-weight:600}
+#view .s9t{max-width:none}
+#view .ptab th,#view .ptab td{padding-left:6px;padding-right:6px}#view .ptab th:first-child{padding-left:12px}
+#view .ptab th:nth-child(1){width:31%}#view .ptab th:nth-child(2),#view .ptab th:nth-child(3){width:11%}#view .ptab th:nth-child(4){width:13%}#view .ptab th:nth-child(5){width:9%}#view .ptab th:nth-child(6){width:10%}#view .ptab th:nth-child(7){width:15%}
+@media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:6px;padding-right:6px}#view .cmp-tab .cmp-am{gap:6px}#view .cmp-tab .cmp-vd{max-width:76px}}
+#view .xph:not(.row){align-items:flex-start;gap:0}
+@media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:5px;padding-right:5px}#view .cmp-tab th:first-child,#view .cmp-tab td:first-child{padding-left:16px}#view .cmp-tab th:last-child,#view .cmp-tab td:last-child{padding-right:12px}#view .cmp-tab .cmp-who{gap:10px}#view .cmp-tab .cmp-vd{max-width:72px}}
