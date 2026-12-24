@@ -4832,13 +4832,13 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 .lx-bar{z-index:25}
 @media (max-width:1400px){.br2card .br2t th,.br2card .br2t td{padding-left:8px;padding-right:8px}.br2card .br2t th:last-child,.br2card .br2t td:last-child{padding-right:16px}.br2card .br2t th:first-child,.br2card .br2t td:first-child{padding-left:20px}}
 /* wide tables scroll sideways instead of squeezing */
-@media (max-width:1320px){.lx-wide{overflow-x:auto}.lx-wide .br2t{min-width:1080px}}
+@media (max-width:1320px){.lx-wide{overflow-x:auto}.lx-wide .br2t{min-width:1040px}}
 /* the action column stays in reach while a wide table scrolls */
 @media (min-width:761px) and (max-width:1320px){.lx-wide th.br2ac,.lx-wide td.br2ac{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.lx-wide td.br2ac{background:var(--surface)}.lx-wide td.br2ac:has([aria-expanded=true]){z-index:6}}
 @media (max-width:640px){.lx-k .skp{padding:12px}.lx-k .ski{display:none}.lx-on{padding:0 16px 12px}}
 /* room for the row actions in the campaign and concept tables */
 @media (max-width:1520px){.cmp-tab th,.cmp-tab td,.cmp-tab.sm th,.cmp-tab.sm td{padding-left:8px;padding-right:8px}.cmp-vd{max-width:104px;min-width:0}.cnc-tc th,.cnc-tc td{padding-left:8px;padding-right:8px}.cnc-tc .h0{display:none}}
-@media (max-width:1400px){.cmp-h1{display:none}}
+@media (max-width:1380px){.cmp-h1{display:none}}
 @media (max-width:1320px){.cmp-h2{display:none}}
 @media (min-width:761px) and (max-width:1000px){.br2tw{overflow-x:auto}.br2t{min-width:820px}}
 @media (min-width:761px) and (max-width:1320px){.cmp-tab .cmp-ac,.cnc-t th.cnc-acx,.cnc-t td.cnc-acx{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.cmp-tab td.cmp-ac,.cnc-t tbody td.cnc-acx{background:var(--surface)}.cmp-tab tbody tr:hover td.cmp-ac,.cnc-t tbody tr:hover td.cnc-acx{background:var(--hover)}.cmp-tab tbody tr.sel td.cmp-ac,.cnc-t tbody tr.sel td.cnc-acx{background:var(--brand-soft)}}
@@ -4964,7 +4964,7 @@ body:has(#setform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 #view .cmp-who,#view .cnc-ct,#view .br2who,#view .ctab .who{gap:12px}
 #view td .ck,#view th .ck{width:20px;height:20px;border-radius:6px}
 #view .cmp-pill,#view .ylpill.sm{height:22px;padding:0 8px;gap:5px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600}
-#view .cnc-asw{width:36px;height:20px}#view .cnc-asw::after{width:16px;height:16px}
+#view .cnc-asw{width:36px;height:20px}#view .cnc-asw::after{width:16px;height:16px}#view .cnc-asw[aria-checked=true]::after{left:18px}
 
 /* pager */
 #view .cmp-pg,#view .cnc-pg,#view .br2pg{min-height:72px;padding:16px 16px 16px 24px;font-size:14px;line-height:20px;color:var(--t3)}
@@ -4976,17 +4976,17 @@ body:has(#setform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (max-width:560px){#view h1{font-size:24px;line-height:32px}#view .pfid h1,#view .cmp-ht h1,#view .cnc-hdt h1,#view .br2pn h1,#view .y404 h1{font-size:20px;line-height:28px}}
 
 /* Creators table with Suspensions and Earnings */
-#view .ctab th:nth-child(3){width:118px}#view .ctab th:nth-child(4){width:76px}#view .ctab th:nth-child(5){width:106px}#view .ctab th:nth-child(6){width:78px}#view .ctab th:nth-child(7){width:96px}#view .ctab th:nth-child(8){width:92px}#view .ctab th:nth-child(9){width:94px}#view .ctab th:nth-child(10){width:174px}
+#view .ctab th:nth-child(3){width:118px}#view .ctab th:nth-child(4){width:76px}#view .ctab th:nth-child(5){width:106px}#view .ctab th:nth-child(6){width:78px}#view .ctab th:nth-child(7){width:96px}#view .ctab th:nth-child(8){width:92px}#view .ctab th:nth-child(9){width:94px}#view .ctab th:nth-child(10){width:138px}
 #view .ctab th:not(:first-child):not(:nth-child(2)),#view .ctab td:not(:first-child):not(:nth-child(2)){padding-left:8px;padding-right:8px}#view .ctab th:last-child,#view .ctab td:last-child{padding-right:16px}
 #view .ctab th.c,#view .ctab td.c{text-align:center}
-@media (max-width:1366px){#view .ctab{min-width:980px}#view .ctab th:nth-child(n+4),#view .ctab td:nth-child(n+4){display:table-cell}#view .tcard .tw{overflow-x:auto}}
+@media (max-width:1366px){#view .ctab{min-width:950px}#view .ctab th:nth-child(n+4),#view .ctab td:nth-child(n+4){display:table-cell}#view .tcard .tw{overflow-x:auto}}
 @media (min-width:761px) and (max-width:1320px){#view .ctab th:last-child,#view .ctab td:last-child{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}#view .ctab td:last-child{background:var(--surface)}#view .ctab tr:hover td:last-child{background:var(--hover)}#view .ctab tr.sel td:last-child{background:var(--brand-soft)}}
 
 /* one row of filters on laptops and wider: the search box gives way first */
 #view .cmp-search,#view .cnc-srch,#view .br2srch{flex:0 1 230px;width:auto;min-width:150px}
 @media (min-width:1400px){#view .cmp-tools,#view .cnc-tb,#view .br2tb{flex-wrap:nowrap}#view :is(.cmp-tools,.cnc-tb,.br2tb)>:not(label){flex-shrink:0}}
 @media (max-width:1520px){#view .cmp-vd{max-width:84px}}
-@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:174px}}
+@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:142px}}
 #view .ctab .prog .b{width:34px}
 #view .cmp-tr{margin-left:auto}
 #view .cmp-tabs button,#view .cmp-ptabs>a{box-sizing:border-box}
@@ -5027,6 +5027,13 @@ body:has(#setform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:6px;padding-right:6px}#view .cmp-tab .cmp-am{gap:6px}#view .cmp-tab .cmp-vd{max-width:76px}}
 #view .xph:not(.row){align-items:flex-start;gap:0}
 @media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:5px;padding-right:5px}#view .cmp-tab th:first-child,#view .cmp-tab td:first-child{padding-left:16px}#view .cmp-tab th:last-child,#view .cmp-tab td:last-child{padding-right:12px}#view .cmp-tab .cmp-who{gap:10px}#view .cmp-tab .cmp-vd{max-width:72px}}
+/* row actions: View, Edit and the menu. Delete lives at the bottom of the menu. */
+@media (min-width:1401px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:152px}}
+#view .br2menu{min-width:200px}#view .br2menu .br2danger:last-child{position:relative;margin-top:9px}#view .br2menu .br2danger:last-child::before{content:"";position:absolute;left:0;right:0;top:-5px;height:1px;background:var(--line)}
+#view .cmp-tab th{border-top:0}#view .cmp-am{vertical-align:middle}
+#view :is(.cmp-tabs,.br2tabs)>button{margin-bottom:-1px}
+@media (min-width:1321px) and (max-width:1365px){#view .cnc-tc th,#view .cnc-tc td{padding-left:6px;padding-right:6px}#view .cnc-tc .cnc-att{max-width:104px}}
+@media (min-width:1460px) and (max-width:1520px){#view .cnc-tc .h0{display:table-cell}}
 
 </style>
 
@@ -5264,7 +5271,7 @@ function vCreators(){
       <td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>
       <td>${crPill(c.status)}</td>
-      <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm}),qBtn("trash","Delete creator",`data-act="delete" data-id="${c.id}"`,{d:1,aria:"Delete "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
+      <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
@@ -5305,6 +5312,7 @@ function rowMenu(c,inl){
   ${sus?it("circle-play","Reactivate creator",`data-act="activate" ${id}`,c.sus?`${c.sus} suspension${c.sus>1?"s":""} so far`:""):
     inc?it("circle-check","Activate creator",`data-act="activate" ${id}`,"Profile incomplete",{off:1}):
     (rev?it("circle-check","Activate creator",`data-act="activate" ${id}`):"")+it("circle-pause","Suspend creator",`data-act="suspend" ${id}`,c.sus?`${c.sus} before`:"",{d:1})}
+  ${it("trash","Delete creator",`data-act="delete" ${id}`,"Can’t be undone",{d:1})}
   </div>`; }
 
 /* ---------- Drawer ---------- */
@@ -7157,7 +7165,7 @@ function br2BList(p){
   const cols=[{k:"brand",l:"Brand",w:226,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}">${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
     {k:"int",l:"Interests",w:138,f:b=>esc(b.interests.join(", "))},{k:"br",l:"Branches",w:72,f:b=>b.branches.length},{k:"pr",l:"Products",w:72,f:b=>b.products.length},
     {k:"cmp",l:"Campaigns",w:84,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:142,f:b=>b.contact?`<span class="br2v">${esc(b.contact)}</span><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",f:b=>br2Pill(br2St(b))},
-    {k:"act",l:"",f:(b,i,n)=>{ const c=br2Cmp(b).length; return lxActs("bl",b.id,[["eye","View brand","go:brand-"+b.id],["edit-2","Edit brand",`go:brand-${b.id}-edit`],["trash","Delete brand","bdel:"+b.id,"d",c?`Has ${c} campaign${c>1?"s":""}, so it can’t be deleted`:""]],[["View","go:brand-"+b.id],["Edit",`go:brand-${b.id}-edit`],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id],[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id]],i,n); }}];
+    {k:"act",l:"",f:(b,i,n)=>{ const c=br2Cmp(b).length; return lxActs("bl",b.id,[["eye","View brand","go:brand-"+b.id],["edit-2","Edit brand",`go:brand-${b.id}-edit`]],[["View","go:brand-"+b.id],["Edit",`go:brand-${b.id}-edit`],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id],[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id],["Delete brand","bdel:"+b.id,"br2danger",c?`Has ${c} campaign${c>1?"s":""}`:""]],i,n); }}];
   const chips=[["Has live campaigns",OB_BRANDS.filter(b=>br2Cmp(b).some(x=>br2Live(x.status))).length],["No branches yet",OB_BRANDS.filter(b=>!b.branches.length).length],["Arabic missing",null]];
   const q=BR2.q.b.trim();
   const body=!rows.length?(q?br2Empty(I("br2-hex"),"amber",`No brands match “${esc(q)}”`,"Try part of the name, the brand ID, or the Arabic name. If it’s a new brand, add it.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Search</button><a class="btn pri" href="#brand-new">${I("plus")}New Brand</a>`):br2Empty(I("filter"),"","No brands match these filters","Try another tab, or remove a filter.",`<button type="button" class="btn sec" data-br2-clear="b">Clear Filters</button>`))
@@ -7177,7 +7185,7 @@ function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<b class=
   ...(withBrand?[{k:"brand",l:"Brand",w:170,f:r=>`<div class="br2who sm">${br2Logo(r._b,"sm")}<div><a class="br2nm br2v" href="#brand-${r._b.id}">${esc(r._b.name)}</a><small>#${r._b.num}</small></div></div>`}]:[]),
   {k:"loc",l:"Location",w:130,f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:`<span class="ylpill sm a"><i></i>Link missing</span>`},
   {k:"used",l:"Used in",w:110,f:r=>r.used?`${r.used} concept${r.used>1?"s":""}`:"—"},{k:"next",l:"Next visit",w:124,f:r=>r.next||"—"},{k:"st",l:"Status",f:r=>br2Pill(r.status)},
-  {k:"act",l:"",f:(r,i,n)=>lxActs("r",r.id,[["edit-2","Edit branch","redit:"+r.id],["trash","Delete branch","rdel:"+r.id,"d"]],[["Edit","redit:"+r.id],[r.status==="Active"?"Deactivate":"Activate","rtoggle:"+r.id],["Delete","rdel:"+r.id,"br2danger"]],i,n)}]; }
+  {k:"act",l:"",f:(r,i,n)=>lxActs("r",r.id,[["edit-2","Edit branch","redit:"+r.id]],[["Edit","redit:"+r.id],[r.status==="Active"?"Deactivate":"Activate","rtoggle:"+r.id],["Delete","rdel:"+r.id,"br2danger"]],i,n)}]; }
 function br2RList(p){
   const all=p.empty?[]:br2AllR();
   const tabs=br2Tabs("r",[["All",all.length],["Active",all.filter(x=>x.status==="Active").length],["Inactive",all.filter(x=>x.status==="Inactive").length]],"Branch status");
@@ -7203,7 +7211,7 @@ function br2Type(p){ return typeTag(p.type); }
 function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><b class="br2b">${esc(p.name)}</b><small>${esc(p.desc)}</small></div></div>`},
   ...(withBrand?[{k:"brand",l:"Brand",w:180,f:p=>`<div class="br2who sm">${br2Logo(p._b,"sm")}<div><a class="br2nm br2v" href="#brand-${p._b.id}">${esc(p._b.name)}</a><small>#${p._b.num}</small></div></div>`}]:[]),
   {k:"type",l:"Type",w:110,f:br2Type},{k:"gift",l:"Gift",w:70,f:p=>p.type==="Digital"?"—":p.gift?"Yes":"No"},{k:"used",l:"Used in",w:120,f:p=>p.used?`${p.used} concept${p.used>1?"s":""}`:"—"},{k:"st",l:"Status",f:p=>br2Pill(p.status)},
-  {k:"act",l:"",f:(p,i,n)=>lxActs("p",p.id,[["edit-2","Edit product","pedit:"+p.id],["trash","Delete product","pdel:"+p.id,"d",p.used?`Used in ${p.used} concept${p.used>1?"s":""}, so it can’t be deleted`:""]],[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],...(p.used?[]:[["Delete","pdel:"+p.id,"br2danger"]])],i,n)}]; }
+  {k:"act",l:"",f:(p,i,n)=>lxActs("p",p.id,[["edit-2","Edit product","pedit:"+p.id]],[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],["Delete","pdel:"+p.id,"br2danger",p.used?`Used in ${p.used} concept${p.used>1?"s":""}`:""]],i,n)}]; }
 function br2PList(p){
   const all=p.empty?[]:br2AllP(), act=all.filter(x=>x.status==="Active");
   const tabs=br2Tabs("p",[["All",all.length],["Physical",act.filter(x=>x.type==="Physical").length],["Digital",act.filter(x=>x.type==="Digital").length],["Inactive",all.filter(x=>x.status==="Inactive").length]],"Product type");
@@ -8179,7 +8187,7 @@ function cmpMenu(c,ctx){
   return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(c.en.t)}" data-for="${ctx}">
     <p class="cmp-mh">Open</p>${it("user","View campaign","view")}${it("cmp-cal","Concepts","concepts",String(cmpConcepts(c).length||c.concepts))}${it("clock","Applications","applications",c.appsWaiting?`${c.appsWaiting} waiting`:"")}${it("clock","Activity","activity")}
     <p class="cmp-mh">Manage</p>${it("pencil","Edit campaign","edit","",{off:ro})}${it("cmp-cal","Add a concept","addconcept","",{off:ro})}${it("clipboard-check","Copy campaign link","copy")}
-    <p class="cmp-mh">Status</p>${c.status==="Draft"?it("circle-check","Publish","publish",c.concepts?"":"Needs a concept"):it("circle-check","Mark as completed","complete",`${c.del}/${c.total} done`,{off:!live})}${it("close-circle","Cancel campaign","cancel","",{d:1,off:!live})}${it("close-circle","Delete campaign","delete",c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}</div>`;
+    <p class="cmp-mh">Status</p>${c.status==="Draft"?it("circle-check","Publish","publish",c.concepts?"":"Needs a concept"):it("circle-check","Mark as completed","complete",`${c.del}/${c.total} done`,{off:!live})}${it("close-circle","Cancel campaign","cancel","",{d:1,off:!live})}${it("trash","Delete campaign","delete",c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}</div>`;
 }
 function cmpBulk(rows){
   const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=CMP.selAll?cmpCount(CMP.tab):ids.length;
@@ -8204,7 +8212,7 @@ function cmpTable(rows){
       ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"?`<small>add one</small>`:""}</div></td>`:""}
       ${C.videos?`<td><div class="cmp-vd"><b>${c.del} of ${c.total}</b>${cmpBar(c.del,c.total,c.status==="Canceled"?"mut":"")}</div></td>`:""}
       ${C.timing?`<td><div class="cmp-two">${cmpTiming(c)}</div></td>`:""}
-      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""}),qBtn("trash","Delete campaign",`data-cmp="mi" data-a="delete" data-id="${c.id}"`,{d:1,why:c.status==="Draft"?"":"Only drafts can be deleted"})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
+      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
     </tbody></table></div>`;
 }
 function cmpCards(rows){
@@ -8702,7 +8710,7 @@ function cmpAfter(){
   const first=cmpAfter.lh!==h; cmpAfter.lh=h;
   if(first&&M.open&&CMP.dlgOwn&&CMP.dlgOwn!==h){ CMP.dlgBack=null; CMP.dlgOwn=null; M.close(); }
   $$("[data-ind]").forEach(x=>x.indeterminate=x.dataset.ind==="1");
-  const p=$("#cmp-pop"); if(p){ const a=document.getElementById(p.dataset.for); if(a){ const r=a.getBoundingClientRect(), w=p.offsetWidth, ht=p.offsetHeight; let top=r.bottom+6; if(top+ht>innerHeight-8&&r.top-ht-6>70) top=r.top-ht-6; p.style.top=Math.max(8,top)+"px"; p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px"; } }
+  const p=$("#cmp-pop"); if(p){ const a=document.getElementById(p.dataset.for); if(a){ const r=a.getBoundingClientRect(), w=p.offsetWidth, ht=p.offsetHeight; let top=r.bottom+6; if(top+ht>innerHeight-8) top=r.top-ht-6>70?r.top-ht-6:innerHeight-ht-8; p.style.top=Math.max(8,top)+"px"; p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px"; } }
   if(first&&CMP.sheet) $("#cmp-fT")?.focus();
   const q=cmpParse(); const sub=q&&q.sub;
   if(first&&q&&["complete","cancel","delete"].includes(sub)&&CMP.dlgHash!==h){ CMP.dlgHash=h; cmpDlg(sub,q.id,sub==="delete"?"campaigns":"campaign-"+q.id); CMP.dlgHash=h; }
@@ -9034,7 +9042,7 @@ function cncConceptMenu(c){
    <div class="mg" role="presentation">Manage</div>
    ${it("pencil","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`)}${it("circle-check","Attach a creator",`data-cnc-dlg="attach" data-id="${c.id}"`,open>0?cncPl(open,"slot")+" open":"Full",{off:!live||open<=0})}${it("cnc-refresh","Re-roll creators",`data-cnc-dlg="reroll" data-id="${c.id}"`,"Offer open slots again")}
    <div class="mg" role="presentation">Status</div>
-   ${it("close-circle","Cancel concept",`data-cnc-dlg="cancel" data-id="${c.id}"`,"",{d:1,off:!live})}${it("trash","Delete concept",`data-cnc-del="${c.id}"`,"Drafts only",{d:1,off:c.status!=="Draft"})}
+   ${it("close-circle","Cancel concept",`data-cnc-dlg="cancel" data-id="${c.id}"`,"",{d:1,off:!live})}${it("trash","Delete concept",`data-cnc-del="${c.id}"`,c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}
   </div>`; }
 function vCncList(){
   const h=location.hash.slice(1), empty=h==="concepts-empty";
@@ -9051,7 +9059,7 @@ function vCncList(){
   const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
   const allOn=rows.length&&rows.every(c=>CNC.sel.has(c.id));
   const table=`<div class="cnc-tw"><table class="cnc-t cnc-tc"><thead><tr><th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="c" aria-label="Select all concepts on this page"${allOn?" checked":""}></th><th>Concept · campaign</th><th class="h2">Type</th><th>Status</th><th class="h1">Tiers</th><th class="h2">Creators</th><th class="h0">Questions</th><th class="h3">Applications</th><th>Active</th><th class="cnc-acx">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>`<tr${CNC.sel.has(c.id)?' class="sel"':""}><td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-sel="${c.id}" aria-label="Select ${esc(c.en)}"${CNC.sel.has(c.id)?" checked":""}></td><td>${pc(c)}</td><td class="h2">${typeTag(c.type)}</td><td>${cncSt(c.status)}</td><td class="h1">${cncTiers(c.tiers)}</td><td class="h2">${cncBar(c)}</td><td class="h0">${c.qs.length}</td><td class="h3">${appsCell(c)}</td><td>${cncActSw(c)}</td><td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${c.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`),qBtn("trash","Delete concept",`data-cnc-del="${c.id}"`,{d:1,why:c.status==="Draft"?"":"Only drafts can be deleted"})],qBtn("ellipsis","More actions",`data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}"`,{aria:"Actions for "+esc(c.en)}))}</td></tr>`).join("")}</tbody></table></div>`;
+    ${rows.map(c=>`<tr${CNC.sel.has(c.id)?' class="sel"':""}><td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-sel="${c.id}" aria-label="Select ${esc(c.en)}"${CNC.sel.has(c.id)?" checked":""}></td><td>${pc(c)}</td><td class="h2">${typeTag(c.type)}</td><td>${cncSt(c.status)}</td><td class="h1">${cncTiers(c.tiers)}</td><td class="h2">${cncBar(c)}</td><td class="h0">${c.qs.length}</td><td class="h3">${appsCell(c)}</td><td>${cncActSw(c)}</td><td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${c.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`)],qBtn("ellipsis","More actions",`data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}"`,{aria:"Actions for "+esc(c.en)}))}</td></tr>`).join("")}</tbody></table></div>`;
   const grid=`<div class="cnc-grid">${rows.map(c=>`<article class="cnc-gc"><div class="cnc-gch">${pc(c)}<button type="button" class="dots" data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}" aria-label="Actions for ${esc(c.en)}">${I("ellipsis")}</button></div><div class="cnc-gcm">${cncActSw(c)}${cncSt(c.status)}${typeTag(c.type)}<span class="cnc-mut">${cncTiers(c.tiers)}</span></div>${cncBar(c)}<div class="cnc-gcf"><span>${cncPl(c.qs.length,"question")}</span><span>${cncApps(c)} applications${cncWaiting(c)?` · <em class="cnc-wait">${cncWaiting(c)} waiting</em>`:""}</span></div></article>`).join("")}</div>`;
   const pop=CNC.pop&&CNC.pop.startsWith("c:")?cncOf(CNC.pop.slice(2)):null;
   const n=CNC.sel.size;
@@ -9801,7 +9809,7 @@ const admSeen=a=>a.seen==null?"Never":admAgo(ADM_NOW-a.seen*ADM_H), admQuiet=a=>
 function admAList(){ const s="adma", all=OB_ADMINS, t=BR2.tab[s], full=all.filter(a=>admFull(a.roles)).length;
   let r=all.filter(a=>(t==="All"||a.roles.includes(t))&&(BR2.flt[s]==="Any"||a.roles.includes(BR2.flt[s]))&&(!BR2.chip[s]||ADM_CH[BR2.chip[s]](a))&&lxWhen(s,Date.parse(a.created+" UTC"))&&admFind(s,`${a.name} ${a.email} #${a.num} ${a.num}`));
   const cols=[{k:"id",l:"ID",w:64,s:a=>a.num,f:a=>a.num},{k:"n",l:"Admin",w:230,fix:1,s:a=>a.name,f:a=>admWho(a.name,a.me?"You":admDiffTxt(a),"#admin-"+a.id)},{k:"e",l:"Email",w:200,s:a=>a.email,f:a=>esc(a.email)},{k:"r",l:"Roles",w:210,s:a=>a.roles.join(", "),f:admRoleTags},{k:"ut",l:"User type",w:100,f:()=>typeTag("Admin")},{k:"la",l:"Last active",w:130,s:a=>a.seen==null?null:-a.seen,f:a=>admQuiet(a)?`<span class="br2o">${admSeen(a)}</span>`:admSeen(a)},{k:"c",l:"Created",w:120,s:a=>Date.parse(a.created+" UTC"),f:a=>`<span class="adm-nw">${a.created}</span>`},
-    {k:"act",l:"",f:(a,i,n)=>lxActs("adma",a.id,[["eye","View","go:admin-"+a.id],["edit-2","Edit",`go:admin-${a.id}-edit`],["trash","Delete",`go:admin-${a.id}-delete`,"d",a.me&&"You can’t delete your own account"]],[["View","go:admin-"+a.id],["Edit",`go:admin-${a.id}-edit`],...(a.me?[]:[[`Log in as ${esc(a.name.split(" ")[0])}`,`go:admin-${a.id}-loginas`],["Delete…",`go:admin-${a.id}-delete`,"br2danger"]])],i,n)}];
+    {k:"act",l:"",f:(a,i,n)=>lxActs("adma",a.id,[["eye","View","go:admin-"+a.id],["edit-2","Edit",`go:admin-${a.id}-edit`]],[["View","go:admin-"+a.id],["Edit",`go:admin-${a.id}-edit`],...(a.me?[]:[[`Log in as ${esc(a.name.split(" ")[0])}`,`go:admin-${a.id}-loginas`]]),["Delete…",`go:admin-${a.id}-delete`,"br2danger",a.me?"Your own account":""]],i,n)}];
   return admList({s,rows:r,cols,act:"lx-w",head:br2Head("Admins","Everyone who can sign in to this portal, and what each person is allowed to do.",`<a class="btn pri br2nb" href="#admin-new">${I("plus")}New Admin</a>`),
     kp:[["people","b","Admins",all.length,`${all.filter(a=>a.seen!=null&&a.seen<=24).length} active in the last 24 hours`],["shield-tick","n","Full access",full,"Can see and change everything"],["key","n","Changed permissions",all.filter(admDiff).length,"Different from their role"],["clock",all.some(admQuiet)?"r":"g","Not active for 30 days",all.filter(admQuiet).length,"Check if they still need access"]],
     bulk:{id:a=>a.id,name:a=>a.name,one:"admin",acts:[["export","download","Export","s"],["delete","br2-trash","Delete","d"]]},
@@ -10041,7 +10049,7 @@ function setList(p){ const d=SET[p.r], s=d.s, all=p.empty?[]:(d.order?d.order(d.
   const cols=[{k:"id",l:"ID",w:60,s:x=>+x.id,f:x=>x.id},{k:"n",l:d.nameL||"Name",w:d.wide?300:d.cols&&d.cols.length>1?195:290,fix:1,s:x=>x.name,f:x=>`<div class="br2who">${d.nm?d.nm(x):""}${pic(x)}<div><a class="br2nm" href="#${h(x)}">${esc(x.name)}</a>${lxFlag(setWarn(d,x))}<small>${x.ar?`<span lang="ar" dir="rtl">${esc(x.ar)}</span>`:"No Arabic yet"}</small></div></div>`},...(d.cols||[]).map(([k,l,w,f,so])=>({k,l,w,f,s:so})),
     ...(d.useN?[{k:"us",l:d.useL||"Used by",w:d.cols?135:170,s:setSum,f:x=>setUseCell(d,x)}]:[]),{k:"on",l:"Status",w:d.cols?145:150,s:x=>x.on?0:1,f:x=>lxTg(s,x.id,x.on,x.name)},...(d.noDate?[]:[{k:"c",l:"Created",w:115,s:x=>x.ts,f:x=>`<span class="adm-nw" data-tip="${admDate(x.ts,true)}">${admDate(x.ts)}</span>`}]),{k:"u",l:"Last updated",w:130,s:x=>x.up,f:setUp},
     {k:"act",l:"",f:(x,i,n)=>{ const why=d.block&&d.block(x), sib=d.order?setSib(d,x):null, k=sib?sib.indexOf(x):0;
-      return lxActs(s,x.id,[["eye","View","go:"+h(x)],["edit-2","Edit",`go:${h(x)}-edit`],["trash","Delete",`go:${h(x)}-delete`,"d",why]],[["View","go:"+h(x)],["Edit",`go:${h(x)}-edit`],[x.on?"Turn off":"Turn on",`adm:${x.on?"off":"on"}-${x.id}`],...(sib?[["Move up","adm:up-"+x.id,"",k?"":"It’s already first."],["Move down","adm:down-"+x.id,"",k<sib.length-1?"":"It’s already last."]]:[]),["Delete…",`go:${h(x)}-delete`,"br2danger",why]],i,n); }}];
+      return lxActs(s,x.id,[["eye","View","go:"+h(x)],["edit-2","Edit",`go:${h(x)}-edit`]],[["View","go:"+h(x)],["Edit",`go:${h(x)}-edit`],[x.on?"Turn off":"Turn on",`adm:${x.on?"off":"on"}-${x.id}`],...(sib?[["Move up","adm:up-"+x.id,"",k?"":"It’s already first."],["Move down","adm:down-"+x.id,"",k<sib.length-1?"":"It’s already last."]]:[]),["Delete…",`go:${h(x)}-delete`,"br2danger",why]],i,n); }}];
   return admList({s,rows,cols,act:"lx-w",head,tabs,kp:setKpis(d),ph:d.r==="faqs"?"Question or answer":"Name or ID",chips:chips.map(([l,f])=>[l,all.filter(f).length]),flt:"Status",fopts:d.tabs?["Active","Inactive"]:[],more:[{...LX_WHEN,l:"Last updated"}],
     bulk:{id:x=>x.id,name:x=>x.name,one:setLow(d),many:setPl(d),acts:[["on","circle-check","Turn on","p"],["off","circle-pause","Turn off","s"],["export","download","Export","s"],["delete","br2-trash","Delete","d"]]},
     none:admEmptyQ(s,(d.r==="faqs"?"FAQ":setLow(d))+" matches","Check the spelling, or search in the other language."),row:x=>`data-br2-row="#${h(x)}"`,card:x=>admCard("#"+h(x),d.pic?setImg(d.pic(x),"lg"):setImg(I(d.ic),"lg"),x.name,x.ar||"No Arabic yet",d.useN?(setSum(x)?setUseTxt(d,x)[0]:"Not used"):"#"+x.id,setStat(x)),note:`${all.length} sample ${all.length===1?setLow(d):setPl(d)}. Some names come from the tickets, the rest and all the ${d.useN?"usage numbers":"update dates"} are made up.`}); }
@@ -10123,7 +10131,7 @@ const SET_ROLES={
   list:p=>{ const s="set-roles", all=Object.keys(ADM_ROLES).map(n=>({n,...SET_ROLE[n],c:setHas(n).length,pc:ADM_ROLES[n].length})), t=BR2.tab[s], T=admKeys().length;
     const rows=all.filter(x=>(t==="All"||(t==="In use")===(x.c>0))&&lxWhen(s,x.ts)&&admFind(s,`${x.n} ${x.desc||""}`)), big=[...all].sort((a,b)=>b.c-a.c)[0], full=all.filter(x=>x.pc===T).length;
     const cols=[{k:"n",l:"Role",w:200,fix:1,s:x=>x.n,f:x=>`<div class="br2who">${setImg(I("key"))}<div><a class="br2nm" href="#role-${x.id}">${esc(x.n)}</a><small>${x.n==="Admin"?"Built in":"Custom"}</small></div></div>`},{k:"ds",l:"Description",w:250,f:x=>x.desc?`<span class="set-cl">${esc(x.desc)}</span>`:"—"},{k:"p",l:"Permissions",w:140,s:x=>x.pc,f:x=>`${x.pc===T?"All permissions":`${x.pc} of ${T}`}${lxShare(x.pc,T)}`},{k:"c",l:"Admins",w:170,s:x=>x.c,f:x=>x.c?`<span class="br2v">${lxN(x.c,"admin")}</span><small>${esc(setHas(x.n).slice(0,2).map(a=>a.name).join(", "))}${x.c>2?` +${x.c-2}`:""}</small>`:`<span class="set-no">None</span>`},{k:"d",l:"Created",w:115,s:x=>x.ts,f:x=>`<span class="adm-nw">${admDate(x.ts)}</span>`},
-      {k:"act",l:"",f:(x,i,n)=>{ const A=x.n==="Admin", why=A?SET_LOCK:setInUse(x.n); return lxActs("setrole",x.id,[["eye","View","go:role-"+x.id],["edit-2","Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK],["trash","Delete",`go:role-${x.id}-delete`,"d",why]],[["View","go:role-"+x.id],["Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK],["Duplicate","adm:dup-"+x.id],["Delete…",`go:role-${x.id}-delete`,"br2danger",why]],i,n); }}];
+      {k:"act",l:"",f:(x,i,n)=>{ const A=x.n==="Admin", why=A?SET_LOCK:setInUse(x.n); return lxActs("setrole",x.id,[["eye","View","go:role-"+x.id],["edit-2","Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK]],[["View","go:role-"+x.id],["Edit",`go:role-${x.id}-edit`,"",A&&SET_LOCK],["Duplicate","adm:dup-"+x.id],["Delete…",`go:role-${x.id}-delete`,"br2danger",why]],i,n); }}];
     return admList({s,rows,cols,act:"lx-w",kp:[["key","b","Roles",all.length,`${all.length-1} custom, 1 built in`],["people","n","Used most",big.n,lxN(big.c,"admin"),1],["shield-tick","n","Full access",full,`${lxN(setHas("Admin").length,"admin")} can change everything`],["box","n","Not used",all.filter(x=>!x.c).length,"Safe to delete"]],
       bulk:{id:x=>x.id,name:x=>x.n,one:"role",acts:[["export","download","Export","s"],["delete","br2-trash","Delete","d"]]},more:[{...LX_WHEN,l:"Created"}],head:br2Head("Roles","Ready-made permission sets. Pick one or more when you add an admin and the permissions fill in.",`<a class="btn pri br2nb" href="#role-new">${I("plus")}New Role</a>`),tabs:br2Tabs(s,[["All",all.length],["In use",all.filter(x=>x.c).length],["Not used",all.filter(x=>!x.c).length]],"Use"),ph:"Role name",chips:[],flt:"",fopts:[],none:admEmptyQ(s,"role matches","Try part of the role name."),row:x=>`data-br2-row="#role-${x.id}"`,card:x=>admCard("#role-"+x.id,setImg(I("key"),"lg"),x.n,x.pc===T?"All permissions":`${x.pc} of ${T} permissions`,x.c?lxN(x.c,"admin"):"No admins",""),note:`${all.length} sample roles. Role names other than Admin are made up.`}); },
   act:(a,id)=>{ SET_ROLES.copy=setRole(id); location.hash="role-new"; },

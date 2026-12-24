@@ -179,7 +179,7 @@ function cmpMenu(c,ctx){
   return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(c.en.t)}" data-for="${ctx}">
     <p class="cmp-mh">Open</p>${it("user","View campaign","view")}${it("cmp-cal","Concepts","concepts",String(cmpConcepts(c).length||c.concepts))}${it("clock","Applications","applications",c.appsWaiting?`${c.appsWaiting} waiting`:"")}${it("clock","Activity","activity")}
     <p class="cmp-mh">Manage</p>${it("pencil","Edit campaign","edit","",{off:ro})}${it("cmp-cal","Add a concept","addconcept","",{off:ro})}${it("clipboard-check","Copy campaign link","copy")}
-    <p class="cmp-mh">Status</p>${c.status==="Draft"?it("circle-check","Publish","publish",c.concepts?"":"Needs a concept"):it("circle-check","Mark as completed","complete",`${c.del}/${c.total} done`,{off:!live})}${it("close-circle","Cancel campaign","cancel","",{d:1,off:!live})}${it("close-circle","Delete campaign","delete",c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}</div>`;
+    <p class="cmp-mh">Status</p>${c.status==="Draft"?it("circle-check","Publish","publish",c.concepts?"":"Needs a concept"):it("circle-check","Mark as completed","complete",`${c.del}/${c.total} done`,{off:!live})}${it("close-circle","Cancel campaign","cancel","",{d:1,off:!live})}${it("trash","Delete campaign","delete",c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}</div>`;
 }
 function cmpBulk(rows){
   const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=CMP.selAll?cmpCount(CMP.tab):ids.length;
@@ -204,7 +204,7 @@ function cmpTable(rows){
       ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"?`<small>add one</small>`:""}</div></td>`:""}
       ${C.videos?`<td><div class="cmp-vd"><b>${c.del} of ${c.total}</b>${cmpBar(c.del,c.total,c.status==="Canceled"?"mut":"")}</div></td>`:""}
       ${C.timing?`<td><div class="cmp-two">${cmpTiming(c)}</div></td>`:""}
-      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""}),qBtn("trash","Delete campaign",`data-cmp="mi" data-a="delete" data-id="${c.id}"`,{d:1,why:c.status==="Draft"?"":"Only drafts can be deleted"})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
+      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
     </tbody></table></div>`;
 }
 function cmpCards(rows){
@@ -702,7 +702,7 @@ function cmpAfter(){
   const first=cmpAfter.lh!==h; cmpAfter.lh=h;
   if(first&&M.open&&CMP.dlgOwn&&CMP.dlgOwn!==h){ CMP.dlgBack=null; CMP.dlgOwn=null; M.close(); }
   $$("[data-ind]").forEach(x=>x.indeterminate=x.dataset.ind==="1");
-  const p=$("#cmp-pop"); if(p){ const a=document.getElementById(p.dataset.for); if(a){ const r=a.getBoundingClientRect(), w=p.offsetWidth, ht=p.offsetHeight; let top=r.bottom+6; if(top+ht>innerHeight-8&&r.top-ht-6>70) top=r.top-ht-6; p.style.top=Math.max(8,top)+"px"; p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px"; } }
+  const p=$("#cmp-pop"); if(p){ const a=document.getElementById(p.dataset.for); if(a){ const r=a.getBoundingClientRect(), w=p.offsetWidth, ht=p.offsetHeight; let top=r.bottom+6; if(top+ht>innerHeight-8) top=r.top-ht-6>70?r.top-ht-6:innerHeight-ht-8; p.style.top=Math.max(8,top)+"px"; p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px"; } }
   if(first&&CMP.sheet) $("#cmp-fT")?.focus();
   const q=cmpParse(); const sub=q&&q.sub;
   if(first&&q&&["complete","cancel","delete"].includes(sub)&&CMP.dlgHash!==h){ CMP.dlgHash=h; cmpDlg(sub,q.id,sub==="delete"?"campaigns":"campaign-"+q.id); CMP.dlgHash=h; }

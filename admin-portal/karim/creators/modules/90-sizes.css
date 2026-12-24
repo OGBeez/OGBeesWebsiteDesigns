@@ -50,7 +50,7 @@
 #view .cmp-who,#view .cnc-ct,#view .br2who,#view .ctab .who{gap:12px}
 #view td .ck,#view th .ck{width:20px;height:20px;border-radius:6px}
 #view .cmp-pill,#view .ylpill.sm{height:22px;padding:0 8px;gap:5px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600}
-#view .cnc-asw{width:36px;height:20px}#view .cnc-asw::after{width:16px;height:16px}
+#view .cnc-asw{width:36px;height:20px}#view .cnc-asw::after{width:16px;height:16px}#view .cnc-asw[aria-checked=true]::after{left:18px}
 
 /* pager */
 #view .cmp-pg,#view .cnc-pg,#view .br2pg{min-height:72px;padding:16px 16px 16px 24px;font-size:14px;line-height:20px;color:var(--t3)}
@@ -62,17 +62,17 @@
 @media (max-width:560px){#view h1{font-size:24px;line-height:32px}#view .pfid h1,#view .cmp-ht h1,#view .cnc-hdt h1,#view .br2pn h1,#view .y404 h1{font-size:20px;line-height:28px}}
 
 /* Creators table with Suspensions and Earnings */
-#view .ctab th:nth-child(3){width:118px}#view .ctab th:nth-child(4){width:76px}#view .ctab th:nth-child(5){width:106px}#view .ctab th:nth-child(6){width:78px}#view .ctab th:nth-child(7){width:96px}#view .ctab th:nth-child(8){width:92px}#view .ctab th:nth-child(9){width:94px}#view .ctab th:nth-child(10){width:174px}
+#view .ctab th:nth-child(3){width:118px}#view .ctab th:nth-child(4){width:76px}#view .ctab th:nth-child(5){width:106px}#view .ctab th:nth-child(6){width:78px}#view .ctab th:nth-child(7){width:96px}#view .ctab th:nth-child(8){width:92px}#view .ctab th:nth-child(9){width:94px}#view .ctab th:nth-child(10){width:138px}
 #view .ctab th:not(:first-child):not(:nth-child(2)),#view .ctab td:not(:first-child):not(:nth-child(2)){padding-left:8px;padding-right:8px}#view .ctab th:last-child,#view .ctab td:last-child{padding-right:16px}
 #view .ctab th.c,#view .ctab td.c{text-align:center}
-@media (max-width:1366px){#view .ctab{min-width:980px}#view .ctab th:nth-child(n+4),#view .ctab td:nth-child(n+4){display:table-cell}#view .tcard .tw{overflow-x:auto}}
+@media (max-width:1366px){#view .ctab{min-width:950px}#view .ctab th:nth-child(n+4),#view .ctab td:nth-child(n+4){display:table-cell}#view .tcard .tw{overflow-x:auto}}
 @media (min-width:761px) and (max-width:1320px){#view .ctab th:last-child,#view .ctab td:last-child{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}#view .ctab td:last-child{background:var(--surface)}#view .ctab tr:hover td:last-child{background:var(--hover)}#view .ctab tr.sel td:last-child{background:var(--brand-soft)}}
 
 /* one row of filters on laptops and wider: the search box gives way first */
 #view .cmp-search,#view .cnc-srch,#view .br2srch{flex:0 1 230px;width:auto;min-width:150px}
 @media (min-width:1400px){#view .cmp-tools,#view .cnc-tb,#view .br2tb{flex-wrap:nowrap}#view :is(.cmp-tools,.cnc-tb,.br2tb)>:not(label){flex-shrink:0}}
 @media (max-width:1520px){#view .cmp-vd{max-width:84px}}
-@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:174px}}
+@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:142px}}
 #view .ctab .prog .b{width:34px}
 #view .cmp-tr{margin-left:auto}
 #view .cmp-tabs button,#view .cmp-ptabs>a{box-sizing:border-box}
@@ -113,3 +113,10 @@
 @media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:6px;padding-right:6px}#view .cmp-tab .cmp-am{gap:6px}#view .cmp-tab .cmp-vd{max-width:76px}}
 #view .xph:not(.row){align-items:flex-start;gap:0}
 @media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:5px;padding-right:5px}#view .cmp-tab th:first-child,#view .cmp-tab td:first-child{padding-left:16px}#view .cmp-tab th:last-child,#view .cmp-tab td:last-child{padding-right:12px}#view .cmp-tab .cmp-who{gap:10px}#view .cmp-tab .cmp-vd{max-width:72px}}
+/* row actions: View, Edit and the menu. Delete lives at the bottom of the menu. */
+@media (min-width:1401px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:152px}}
+#view .br2menu{min-width:200px}#view .br2menu .br2danger:last-child{position:relative;margin-top:9px}#view .br2menu .br2danger:last-child::before{content:"";position:absolute;left:0;right:0;top:-5px;height:1px;background:var(--line)}
+#view .cmp-tab th{border-top:0}#view .cmp-am{vertical-align:middle}
+#view :is(.cmp-tabs,.br2tabs)>button{margin-bottom:-1px}
+@media (min-width:1321px) and (max-width:1365px){#view .cnc-tc th,#view .cnc-tc td{padding-left:6px;padding-right:6px}#view .cnc-tc .cnc-att{max-width:104px}}
+@media (min-width:1460px) and (max-width:1520px){#view .cnc-tc .h0{display:table-cell}}

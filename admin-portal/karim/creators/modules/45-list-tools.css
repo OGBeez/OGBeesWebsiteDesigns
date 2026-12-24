@@ -29,13 +29,13 @@
 .lx-bar{z-index:25}
 @media (max-width:1400px){.br2card .br2t th,.br2card .br2t td{padding-left:8px;padding-right:8px}.br2card .br2t th:last-child,.br2card .br2t td:last-child{padding-right:16px}.br2card .br2t th:first-child,.br2card .br2t td:first-child{padding-left:20px}}
 /* wide tables scroll sideways instead of squeezing */
-@media (max-width:1320px){.lx-wide{overflow-x:auto}.lx-wide .br2t{min-width:1080px}}
+@media (max-width:1320px){.lx-wide{overflow-x:auto}.lx-wide .br2t{min-width:1040px}}
 /* the action column stays in reach while a wide table scrolls */
 @media (min-width:761px) and (max-width:1320px){.lx-wide th.br2ac,.lx-wide td.br2ac{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.lx-wide td.br2ac{background:var(--surface)}.lx-wide td.br2ac:has([aria-expanded=true]){z-index:6}}
 @media (max-width:640px){.lx-k .skp{padding:12px}.lx-k .ski{display:none}.lx-on{padding:0 16px 12px}}
 /* room for the row actions in the campaign and concept tables */
 @media (max-width:1520px){.cmp-tab th,.cmp-tab td,.cmp-tab.sm th,.cmp-tab.sm td{padding-left:8px;padding-right:8px}.cmp-vd{max-width:104px;min-width:0}.cnc-tc th,.cnc-tc td{padding-left:8px;padding-right:8px}.cnc-tc .h0{display:none}}
-@media (max-width:1400px){.cmp-h1{display:none}}
+@media (max-width:1380px){.cmp-h1{display:none}}
 @media (max-width:1320px){.cmp-h2{display:none}}
 @media (min-width:761px) and (max-width:1000px){.br2tw{overflow-x:auto}.br2t{min-width:820px}}
 @media (min-width:761px) and (max-width:1320px){.cmp-tab .cmp-ac,.cnc-t th.cnc-acx,.cnc-t td.cnc-acx{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.cmp-tab td.cmp-ac,.cnc-t tbody td.cnc-acx{background:var(--surface)}.cmp-tab tbody tr:hover td.cmp-ac,.cnc-t tbody tr:hover td.cnc-acx{background:var(--hover)}.cmp-tab tbody tr.sel td.cmp-ac,.cnc-t tbody tr.sel td.cnc-acx{background:var(--brand-soft)}}

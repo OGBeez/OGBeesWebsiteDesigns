@@ -3002,7 +3002,7 @@ function vCreators(){
       <td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>
       <td>${crPill(c.status)}</td>
-      <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm}),qBtn("trash","Delete creator",`data-act="delete" data-id="${c.id}"`,{d:1,aria:"Delete "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
+      <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div></section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
@@ -3043,6 +3043,7 @@ function rowMenu(c,inl){
   ${sus?it("circle-play","Reactivate creator",`data-act="activate" ${id}`,c.sus?`${c.sus} suspension${c.sus>1?"s":""} so far`:""):
     inc?it("circle-check","Activate creator",`data-act="activate" ${id}`,"Profile incomplete",{off:1}):
     (rev?it("circle-check","Activate creator",`data-act="activate" ${id}`):"")+it("circle-pause","Suspend creator",`data-act="suspend" ${id}`,c.sus?`${c.sus} before`:"",{d:1})}
+  ${it("trash","Delete creator",`data-act="delete" ${id}`,"Can’t be undone",{d:1})}
   </div>`; }
 
 /* ---------- Drawer ---------- */
