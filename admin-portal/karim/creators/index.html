@@ -5039,6 +5039,13 @@ body:has(#setform) #toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 /* sort arrow: shown on the sorted column, and on hover or keyboard focus */
 #view .lx-so:not(.on) .ic,#view .cmp-tab th:not([aria-sort]) .cmp-sh .ic{opacity:0;transition:opacity .15s}
 #view .lx-so:is(:hover,:focus-visible) .ic,#view .cmp-tab th .cmp-sh:is(:hover,:focus-visible) .ic{opacity:1}
+/* accept and reject in rows: soft round buttons (Figma 23.1) */
+.rqa .dots.rnd{width:32px;height:32px;border-radius:50%;margin-right:6px}.rqa .dots.rnd.ok{background:var(--green-soft)}.rqa .dots.rnd.d{background:var(--red-soft)}
+.rqa .dots.rnd.ok:hover{box-shadow:inset 0 0 0 1px var(--green-text)}.rqa .dots.rnd.d:hover{box-shadow:inset 0 0 0 1px var(--red)}
+button.cnc-nm,button.cmp-nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start;cursor:pointer;color:var(--t1)}button.cmp-nm:hover{text-decoration:underline;text-underline-offset:3px}
+tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
+/* sheet titles take focus for screen readers, no box needed */
+#view #cncShT:is(:focus,:focus-visible),#view #admShT:is(:focus,:focus-visible){outline:none}
 
 </style>
 
@@ -7138,7 +7145,7 @@ function br2Toolbar(k,ph,chips,fltLabel,fltOpts,cols,more){ /* more: extra filte
 }
 function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row), act:"lx-w"} → checkboxes, sorting, widths that share the space */
   const vis=cols.filter(c=>!(BR2.hide[k]||[]).includes(c.k)), sel=x&&x.id&&lxSel(k), on=r=>sel&&sel.has(String(x.id(r))), tot=vis.reduce((a,c)=>a+(c.k==="act"?0:c.w||120),0);
-  const w=c=>c.k==="act"?"":x?`width:${((c.w||120)/tot*100).toFixed(2)}%`:c.w?`width:${c.w}px`:"", ac=c=>c.k==="act"?` class="br2ac${x?" "+(x.act||""):" lx-w"}"`:"";
+  const w=c=>c.k==="act"?"":`width:${((c.w||120)/tot*100).toFixed(2)}%`, ac=c=>c.k==="act"?` class="br2ac${x?" "+(x.act||""):" lx-w"}"`:"";
   const n=sel?rows.filter(on).length:0;
   return `<div class="br2tw${tot>(x?780:700)?" lx-wide":""}"><table class="br2t"><thead><tr>${sel?`<th scope="col" class="lx-c"><input type="checkbox" class="ck" data-lx-page="${k}" aria-label="Select all on this page"${n&&n===rows.length?" checked":""}${n&&n<rows.length?' data-mixed="1"':""}></th>`:""}${vis.map(c=>`<th scope="col" style="${w(c)}"${ac(c)}${x?lxAria(k,c):""}>${c.k==="act"?'Actions':x?lxTh(k,c):c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}${on(r)?' class="sel"':""}>${sel?`<td class="lx-c"><input type="checkbox" class="ck" data-lx-row="${k}|${esc(x.id(r))}" aria-label="Select ${esc(x.name(r))}"${on(r)?" checked":""}></td>`:""}${vis.map(c=>`<td${ac(c)}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
@@ -7169,7 +7176,7 @@ function br2BList(p){
   const rows=br2BRows(), page=br2Page_("b",rows);
   const cols=[{k:"brand",l:"Brand",w:226,f:b=>`<div class="br2who">${br2Logo(b)}<div><a class="br2nm" href="#brand-${b.id}">${esc(b.name)}</a><small>#${b.num} · ${b.web?esc(b.web):"No website"}</small></div></div>`},
     {k:"int",l:"Interests",w:138,f:b=>esc(b.interests.join(", "))},{k:"br",l:"Branches",w:72,f:b=>b.branches.length},{k:"pr",l:"Products",w:72,f:b=>b.products.length},
-    {k:"cmp",l:"Campaigns",w:84,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:142,f:b=>b.contact?`<span class="br2v">${esc(b.contact)}</span><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",f:b=>br2Pill(br2St(b))},
+    {k:"cmp",l:"Campaigns",w:84,f:b=>br2CmpTxt(b)},{k:"ct",l:"Primary contact",w:142,f:b=>b.contact?`<span class="br2v">${esc(b.contact)}</span><small>${esc((BR2_USERS[b.contact]||[""])[0])}</small>`:"Not linked"},{k:"st",l:"Status",w:152,f:b=>br2Pill(br2St(b))},
     {k:"act",l:"",f:(b,i,n)=>{ const c=br2Cmp(b).length; return lxActs("bl",b.id,[["eye","View brand","go:brand-"+b.id],["edit-2","Edit brand",`go:brand-${b.id}-edit`]],[["View","go:brand-"+b.id],["Edit",`go:brand-${b.id}-edit`],["Add branch","go:branch-new-"+b.id],["Add product","go:product-new-"+b.id],[b.active?"Deactivate brand":"Activate brand","btoggle:"+b.id],["Delete brand","bdel:"+b.id,"br2danger",c?`Has ${c} campaign${c>1?"s":""}`:""]],i,n); }}];
   const chips=[["Has live campaigns",OB_BRANDS.filter(b=>br2Cmp(b).some(x=>br2Live(x.status))).length],["No branches yet",OB_BRANDS.filter(b=>!b.branches.length).length],["Arabic missing",null]];
   const q=BR2.q.b.trim();
@@ -8377,7 +8384,7 @@ function vCmpPage(){
   let pm=CMP.pop==="page"?cmpPageMenu(c,st):"";
   if(CMP.pop&&CMP.pop.startsWith("cm:")){ const k=cmpConcepts(c).find(x=>x.id===CMP.pop.slice(3)); if(k) pm=cmpCMenu(c,k,ro); }
   if(CMP.pop&&CMP.pop.startsWith("am:")){ const a=cmpApps(c).find(x=>x.id===CMP.pop.slice(3)); if(a) pm=cmpAMenu(c,a,ro); }
-  return `<div class="cmp-page">${cmpHeader(c,st,sub)}${body}${p.as?`<p class="note">Status sample: “${esc(c.en.t)}” shown as ${st}. The real campaign is ${real.status}.</p>`:`<p class="note">Sample data.</p>`}</div>${pm}`;
+  return `<div class="cmp-page">${cmpHeader(c,st,sub)}${body}${p.as?`<p class="note">Status sample: “${esc(c.en.t)}” shown as ${st}. The real campaign is ${real.status}.</p>`:`<p class="note">Sample data.</p>`}</div>${pm}${sub==="applications"?cncSheet():""}`;
 }
 
 /* ---- 21.6 Edit campaign ---- */
@@ -8506,8 +8513,9 @@ function cmpAppsTab(c,ro){ const rows=cmpApps(c), N=cmpACounts(c), tot=Object.va
     <div class="cmp-ags">${grp}</div></section>
   <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Applications · ${list.length}</h2><p>${f?`Showing “${esc(f)}” only · <button type="button" class="cmp-lk u sm" data-cmp="appf" data-v="">Show all</button>`:`${cs.length} concept${cs.length===1?"":"s"} in this campaign`}</p></div>${cmpMore("#concept-requests","Open concept requests")}</div>
   <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Creator</th><th>Concept</th><th>Tier</th><th>Applied</th><th>Status</th><th class="cmp-ac">Actions</th></tr></thead><tbody>${list.map(a=>{ const k=cs[a.ci]||cs[0]||{name:"—"}, s=a.st==="Auto-rejected"?"Auto-rejected · slots full":a.st;
-    return `<tr><td><div class="cmp-who"><img class="cmp-av" src="${A("face-"+a.face)}" alt=""><div><b class="cmp-nm">${esc(a.name)}</b><small>${esc(a.h)}</small></div></div></td><td>${esc(k.name)}</td><td>Tier ${a.tier}</td><td>${a.ago}</td><td><span class="cmp-pill ${cmpATone[a.st]||"n"}"><i></i>${esc(s)}</span></td>
-      <td class="cmp-ac">${qActs([qBtn("eye","View form answers",`data-cmp="ami" data-a="answers" data-k="${a.id}" data-id="${c.id}"`)],qBtn("ellipsis","More actions",`id="cmp-am-${a.id}" data-cmp="amenu" data-k="${a.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="am:"+a.id}"`,{aria:"Actions for "+esc(a.name)}))}</td></tr>`; }).join("")||`<tr><td colspan="6" class="cmp-none">No applications with this status.</td></tr>`}</tbody></table></div><p class="note cmp-pad">Sample applicants.</p></section>`; }
+    return `<tr data-cmpans="${a.id}" data-id="${c.id}"><td><div class="cmp-who"><img class="cmp-av" src="${A("face-"+a.face)}" alt=""><div><button type="button" class="cmp-nm" data-cmp="ami" data-a="answers" data-k="${a.id}" data-id="${c.id}" aria-haspopup="dialog" aria-label="${esc(a.name)}, open form answers">${esc(a.name)}</button><small>${esc(a.h)}</small></div></div></td><td>${esc(k.name)}</td><td>Tier ${a.tier}</td><td>${a.ago}</td><td><span class="cmp-pill ${cmpATone[a.st]||"n"}"><i></i>${esc(s)}</span></td>
+      <td class="cmp-ac">${qActs([],qBtn("ellipsis","More actions",`id="cmp-am-${a.id}" data-cmp="amenu" data-k="${a.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="am:"+a.id}"`,{aria:"Actions for "+esc(a.name)}))}</td></tr>`; }).join("")||`<tr><td colspan="6" class="cmp-none">No applications with this status.</td></tr>`}</tbody></table></div><p class="note cmp-pad">Sample applicants.</p></section>`; }
+const cmpAnswers=(c,a)=>cncOpenSheet({k:"camp",c,a},`button.cmp-nm[data-k="${a}"]`); /* same right side sheet as Concept requests */
 function cmpAMenu(c,a,ro){ const cs=cmpConcepts(c), k=cs[a.ci]||cs[0]||{}, price=(k.p&&k.p[a.tier-1])||[1000,2000,3500][a.tier-1], can=!ro&&(a.st==="Applied"||a.st==="Backup");
   const it=(ic,l,act,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="ami" data-a="${act}" data-k="${a.id}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
   return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(a.name)}" data-for="cmp-am-${a.id}">
@@ -8742,7 +8750,7 @@ function cmpPublish(c){ const n=cmpConcepts(c).filter(k=>k.status==="Published")
 document.addEventListener("click",e=>{
   const h=cmpHash(); if(!(h==="campaigns"||h.startsWith("campaign"))) return;
   const rb=e.target.closest("[data-cmprtb]"); if(rb){ const el=document.getElementById(rb.dataset.for); if(el&&!rb.disabled) cmpRteCmd(rb.dataset.cmprtb,el); return; }
-  const t=e.target.closest("[data-cmp],[data-cmpd],[data-cmpopen],[data-cmpgo],[data-cmpcgo]");
+  const t=e.target.closest("[data-cmp],[data-cmpd],[data-cmpopen],[data-cmpgo],[data-cmpcgo],[data-cmpans]");
   if(CMP.pop&&!e.target.closest("#cmp-pop")&&!(t&&["rowmenu","pmenu","cols","cmenu","amenu"].includes(t.dataset.cmp))){ CMP.pop=null; if(!t){ render(); return; } }
   if(!t) return;
   const d=t.dataset, a=d.cmp;
@@ -8754,11 +8762,12 @@ document.addEventListener("click",e=>{
     else if(k==="cancel"){ const ids=d.ids.split(","); CMP.dlgBack=null; M.close(); ids.map(cmpById).forEach(c=>{ if(!c) return; Object.assign(c,{status:"Canceled",reason:CMP.reason.trim(),by:"Gamal Admin",ended:"Dec 20",endedLong:"20 Dec 2026"}); cmpLog(c,`canceled the campaign — “${CMP.reason.trim()}”`,"close-circle","r"); CMP.sel.delete(c.id); });
       if(ids.length===1&&cmpHash().startsWith("campaign-")) location.hash="campaign-"+ids[0]; render(); yToast("ok",ids.length===1?"Campaign canceled":`${ids.length} campaigns canceled`,"Creators were notified."); }
     else if(k==="bulkdelete"){ const ids=d.ids.split(","); M.close(); ids.map(cmpById).forEach(c=>{ if(c){ c.deleted=true; CMP.sel.delete(c.id); } }); render(); yToast("ok",`${ids.length} draft${ids.length===1?"":"s"} deleted`,"They can’t be restored."); }
-    else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
+    else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); CNC.sheet=null; if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
     else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns.`); }
     return; }
   if(d.cmpopen&&!a&&!e.target.closest("a,button,input,label")){ location.hash="campaign-"+d.cmpopen; return; }
   if(d.cmpgo&&!a&&!e.target.closest("a,button,input")){ location.hash=d.cmpgo.slice(1); return; }
+  if(d.cmpans){ if(!e.target.closest("a,button,input,.cmp-ac")) cmpAnswers(d.id,d.cmpans); return; }
   if(d.cmpcgo&&!a&&!e.target.closest("a,button,input")){ cmpCGo(d.cmpcgo,""); return; }
   if(!a) return;
   if(a==="tab"){ CMP.tab=d.v; CMP.forceEmptyTab=false; CMP.sel.clear(); CMP.selAll=false; render(); }
@@ -8807,10 +8816,10 @@ document.addEventListener("click",e=>{
     else if(act==="copy"){ render(); try{ navigator.clipboard.writeText(location.href.split("#")[0]+"#concept-"+d.k+"-applyform").then(()=>toast("Apply link copied"),()=>toast("Apply link: #concept-"+d.k+"-applyform")); }catch(err){ toast("Apply link: #concept-"+d.k+"-applyform"); } }
     else if(act==="pause"){ CMP.cPaused.has(d.k)?CMP.cPaused.delete(d.k):CMP.cPaused.add(d.k); render(); yToast("ok",CMP.cPaused.has(d.k)?"Applications paused":"Applications open again",`${k?k.name:"The concept"} ${CMP.cPaused.has(d.k)?"stops taking new applications. Creators already in keep working.":"takes new applications again."}`); $("#cmp-cm-"+d.k)?.focus(); } }
   else if(a==="ami"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k), act=d.a, cs=cmpConcepts(c); CMP.pop=null;
-    if(act==="accept"){ if(cmpACounts(c).Approved>=12){ render(); yToast("warn","All 12 slots are filled","Move someone to backup first, or add slots on the concept."); return; } r.st="Approved"; cmpLog(c,`accepted ${r.name}’s application`,"plus"); render(); yToast("ok",`${r.name} is in`,"Their tier price is locked for this concept."); }
-    else if(act==="backup"){ r.st="Backup"; render(); yToast("ok",`${r.name} moved to backup`,"They step in if someone drops."); }
+    if(act==="accept"){ if(cmpACounts(c).Approved>=12){ render(); yToast("warn","All 12 slots are filled","Move someone to backup first, or add slots on the concept."); return; } r.st="Approved"; CNC.sheet=null; cmpLog(c,`accepted ${r.name}’s application`,"plus"); render(); yToast("ok",`${r.name} is in`,"Their tier price is locked for this concept."); }
+    else if(act==="backup"){ r.st="Backup"; CNC.sheet=null; render(); yToast("ok",`${r.name} moved to backup`,"They step in if someone drops."); }
     else if(act==="reject"){ render(); cmpDlg("reject",c.id,null,r); }
-    else if(act==="answers") location.hash="concept-requests-answers";
+    else if(act==="answers") cmpAnswers(c.id,r.id);
     else if(act==="profile"){ render(); toast("Sample applicant — no creator profile in the sample data"); }
     else if(act==="concept"){ const k=cs[r.ci]||cs[0]; if(k) cmpCGo(k.id,""); }
     else if(act==="copy"){ render(); const k=cs[r.ci]||cs[0]; try{ navigator.clipboard.writeText(location.href.split("#")[0]+"#concept-"+(k?k.id:"")+"-applyform").then(()=>toast("Apply link copied"),()=>toast("Apply link copied")); }catch(err){ toast("Apply link copied"); } } }
@@ -9006,7 +9015,7 @@ const cncCr=id=>(typeof cOf==="function"&&cOf(id))||{id,name:id,tier:1,warn:0,fa
 const cncPrice=c=>(typeof tiers!=="undefined"&&tiers[(c.tier||1)-1]?tiers[(c.tier||1)-1].price:1000*(c.tier||1));
 const cncLE=n=>fmt(n)+" LE";
 const cncAv=(c,sz)=>c.face?`<img class="cnc-av${sz?" "+sz:""}" src="${A("face-"+c.face)}" alt="">`:`<span class="cnc-av ini${sz?" "+sz:""}" aria-hidden="true">${esc((c.name||"?").split(" ").map(x=>x[0]).join("").slice(0,2))}</span>`;
-const cncWho=(c,sub,o={})=>`<div class="cnc-who">${o.noav?"":cncAv(c)}<div><a class="cnc-nm" href="#profile-${esc(c.id)}">${esc(c.name)}</a><small${o.warn?' class="w"':""}>${sub}</small></div></div>`;
+const cncWho=(c,sub,o={})=>`<div class="cnc-who">${o.noav?"":cncAv(c)}<div>${o.ans?`<button type="button" class="cnc-nm" data-cnc-ans="${o.ans}" aria-haspopup="dialog" aria-label="${esc(c.name)}, open form answers">${esc(c.name)}</button>`:`<a class="cnc-nm" href="#profile-${esc(c.id)}">${esc(c.name)}</a>`}<small${o.warn?' class="w"':""}>${sub}</small></div></div>`;
 const cncPill=(t,k)=>`<span class="ylpill sm ${k}"><i></i>${esc(t)}</span>`;
 const CNC_ST={Published:"cnc-b",Draft:"n",Completed:"g",Canceled:"r",Running:"cnc-b",Done:"g",Sent:"g","Not sent":"n",Applicant:"n","Admin approved":"g",Backup:"a","Admin rejected":"r","Cancelled by creator":"n",Accepted:"g","In review":"a","Not submitted":"n","Changes requested":"r",Yes:"g","No answer":"a"};
 const cncSt=t=>cncPill(t,CNC_ST[t]||"n");
@@ -9088,11 +9097,11 @@ function cncRRows(){ let L=OB_REQUESTS.filter(CNC_RTAB[CNC.rtab]||CNC_RTAB.All);
   return L; }
 const cncCanDecide=r=>r.st==="Applicant"||r.st==="Backup";
 function cncReqRow(r,o={}){ const c=cncCr(r.c), k=cncOf(r.concept)||{en:"—",camp:""}, cp=cncCamp(k.camp), hw=c.warn>=2;
-  return `<tr${CNC.rsel.has(r.id)?' class="sel"':""}>${o.nosel?"":`<td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-rsel="${r.id}" aria-label="Select ${esc(c.name)}"${CNC.rsel.has(r.id)?" checked":""}></td>`}
-   <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw})}</td>
-   ${o.noconcept?"":`<td class="h2"><a class="cnc-ct" href="#concept-${k.id}">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></a></td>`}
+  return `<tr data-cnc-rowans="${r.id}"${CNC.rsel.has(r.id)?' class="sel"':""}>${o.nosel?"":`<td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-rsel="${r.id}" aria-label="Select ${esc(c.name)}"${CNC.rsel.has(r.id)?" checked":""}></td>`}
+   <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw,ans:r.id})}</td>
+   ${o.noconcept?"":`<td class="h2"><span class="cnc-ct">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></span></td>`}
    <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">${cncLE(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
-   <td class="cnc-acx">${(why=>qActs([qBtn("eye","View form answers",`data-cnc-ans="${r.id}"`),qBtn("circle-check","Accept",`data-cnc-acc="${r.id}"`,{ok:1,why,aria:"Accept "+esc(c.name)}),qBtn("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,{d:1,why,aria:"Reject "+esc(c.name)})],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`})))(cncCanDecide(r)?"":`Already decided: ${esc(r.st)}`)}</td></tr>`; }
+   <td class="cnc-acx">${qActs(cncCanDecide(r)?[qBtn("circle-check","Accept",`data-cnc-acc="${r.id}"`,{ok:1,cls:"rnd",aria:"Accept "+esc(c.name)}),qBtn("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,{d:1,cls:"rnd",aria:"Reject "+esc(c.name)})]:[],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
 function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Apply link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
 function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDecide(r);
   const it=(ic,t,a,h,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${a}${o.off?" disabled":""}>${I(ic)}<span class="mi">${t}</span>${h?`<em class="mx">${h}</em>`:""}</button>`;
@@ -9147,6 +9156,10 @@ function cncSheet(){ const s=CNC.sheet; if(!s) return "";
     h=`<h2 id="cncShT" tabindex="-1">${esc(c.name)}’s answers</h2><a class="cnc-more" href="#profile-${c.id}">View profile${I("chevron-right")}</a>`;
     body=r.ans.length?`<dl class="cnc-qa">${r.ans.map(([q,a])=>`<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>`:`<p class="cnc-mut">${esc(c.name)} applied with one tap — this concept has no questions.</p>`;
     foot=d?`<button type="button" class="btn sec" data-cnc-dlg="reject" data-id="${r.id}">Reject</button><button type="button" class="btn sec" data-cnc-backup="${r.id}"${r.st==="Backup"?" disabled":""}>Backup</button><button type="button" class="btn pri" data-cnc-acc="${r.id}">${I("plus")}Accept</button>`:`<span class="cnc-mut">Decided · ${esc(r.st)}</span>`; }
+  if(s.k==="camp"){ const cp=cmpById(s.c), a=cp&&cmpApps(cp).find(x=>x.id===s.a); if(!a) return ""; const ro=cp.status==="Completed"||cp.status==="Canceled", d=!ro&&(a.st==="Applied"||a.st==="Backup"), at=k=>`data-cmp="ami" data-a="${k}" data-k="${a.id}" data-id="${cp.id}"`;
+    h=`<h2 id="cncShT" tabindex="-1">${esc(a.name)}’s answers</h2>`;
+    body=`<dl class="cnc-qa">${OB_REQUESTS[0].ans.map(([q,v])=>`<div><dt>${esc(q)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="note">Sample answers.</p>`;
+    foot=d?`<button type="button" class="btn sec" ${at("reject")}>Reject</button><button type="button" class="btn sec" ${at("backup")}${a.st==="Backup"?" disabled":""}>Backup</button><button type="button" class="btn pri" ${at("accept")}>${I("plus")}Accept</button>`:`<span class="cnc-mut">Decided · ${esc(a.st)}</span>`; }
   if(s.k==="vid"){ const k=cncOf(s.cid), t=k&&k.team.find(x=>x.c===s.c); if(!t) return ""; const c=cncCr(t.c), wait=t.video==="In review";
     h=`<h2 id="cncShT" tabindex="-1">${esc(c.name)} — video</h2><button type="button" class="cnc-more" data-toast="Timeline of ${esc(c.name)}’s video">Timeline${I("chevron-right")}</button>`;
     body=`<figure class="cnc-vid"><img src="${A("ugc-"+((c.ugc&&c.ugc[0])||"serum"))}" alt="Video still: ${esc(c.name)} holding the product"><button type="button" class="cnc-play" aria-label="Play video" data-toast="Video preview plays here">${I("circle-play")}</button></figure>
@@ -9157,7 +9170,7 @@ function cncSheet(){ const s=CNC.sheet; if(!s) return "";
 function cncOpenSheet(s,from){ CNC.sheet=s; CNC.shRet=from||document.activeElement; render(); cncAfter(()=>$("#cncShT")?.focus()); }
 function cncCloseSheet(keepFocus){ const s=CNC.sheet; if(!s) return; CNC.sheet=null; const h=location.hash.slice(1);
   if(h.endsWith("-answers")) cncSettle(h.replace(/-answers$/,"")); else if(h.endsWith("-video")) cncSettle(h.replace(/-video$/,""));
-  render(); if(!keepFocus){ const r=CNC.shRet; if(r&&document.contains(r)) r.focus({preventScroll:true}); } }
+  render(); if(!keepFocus){ const r=typeof CNC.shRet==="string"?$(CNC.shRet):CNC.shRet; if(r&&document.contains(r)) r.focus({preventScroll:true}); } }
 
 /* ---------- dialogs (shared <dialog id=M>) ---------- */
 function cncDlgShell(o){ return `<form method="dialog" class="cnc-dlg" novalidate><button type="button" class="cnc-dx" data-mclose aria-label="Close">${I("x")}</button><span class="cnc-dic ${o.tone||""}">${o.icHtml||I(o.ic)}</span><h2 id="xdT" tabindex="-1">${o.title}</h2>${o.sub?`<p class="cnc-dsub">${o.sub}</p>`:""}${o.body||""}<div class="cnc-dbtn">${o.foot}</div></form>`; }
@@ -9252,7 +9265,7 @@ function vCncPage(){
   const appl=`<section class="cnc-card cnc-sec">${cncSecH("Applications",`${cncWaiting(k)} waiting`,`<a class="cnc-more" href="#concept-requests" data-cnc-qc="${k.id}">Open in Concept requests${I("chevron-right")}</a>`)}${reqs.length?`<div class="cnc-tw in"><table class="cnc-t cnc-tr">${cncReqHead({nosel:1,noconcept:1})}<tbody>${reqs.map(r=>cncReqRow(r,{nosel:1,noconcept:1})).join("")}</tbody></table></div>`:cncEmpty("clock","No applications on this page",k.wBase?`${cncPl(k.wBase,"application")} waiting in Concept requests.`:"Share the apply link to get applications.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/${k.id}">Copy Apply Link</button>`)}</section>`;
   const body={overview:`<div class="cnc-2">${vids}${budget}</div>${team}${brief}${sets}${act}`,creators:team,brief:brief+sets,payout:`<div class="cnc-2">${budget}${vids}</div>`,applyform:cncApplyForm(k),applications:appl,activity:act}[tab];
   const pop=CNC.pop==="p:"+k.id;
-  return `${cncPageHead(k,{attn:cncAttn(k),tabs})}${body}${pop?cncPageMenu(k):""}`;
+  return `${cncPageHead(k,{attn:cncAttn(k),tabs})}${body}${pop?cncPageMenu(k):""}${cncSheet()}`;
 }
 
 /* ======================= 24 · Concept tracking ======================= */
@@ -9458,9 +9471,11 @@ MODROUTES.push(h=>{
   return null; });
 
 /* ---------- events ---------- */
+addEventListener("hashchange",()=>{ if(CNC.sheet&&CNC.sheet.k==="camp") CNC.sheet=null; },true); /* campaign answers belong to the page they were opened on */
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-cnc-tab],[data-cnc-rtab],[data-cnc-chip],[data-cnc-rchip],[data-cnc-view],[data-cnc-menu],[data-cnc-go],[data-cnc-dlg],[data-cnc-do],[data-cnc-acc],[data-cnc-backup],[data-cnc-ans],[data-cnc-shclose],[data-cnc-copy],[data-cnc-del],[data-cnc-pub],[data-cnc-bulk],[data-cnc-bulkbk],[data-cnc-rclear],[data-cnc-rclearf],[data-cnc-clear],[data-cnc-qc],[data-cnc-qc-clear],[data-cnc-attach-any],[data-cnc-stage],[data-cnc-addq],[data-cnc-brief],[data-cnc-vid],[data-cnc-vacc],[data-cnc-vchg],[data-cnc-timer],[data-cnc-code],[data-cnc-appt],[data-cnc-wclose],[data-cnc-pick],[data-cnc-prod],[data-cnc-mode],[data-cnc-addprod],[data-cnc-wstage],[data-cnc-qreq],[data-cnc-qdel],[data-cnc-addwq],[data-cnc-again],[data-cnc-camp],[data-cnc-addsel],[data-cnc-wpop-close],[data-cnc-ms],[data-cnc-msrm],[data-cnc-msadd],[data-cnc-rt],[data-cnc-qt],[data-cnc-qtype],[data-cnc-oedit],[data-cnc-odone],[data-cnc-oadd],[data-cnc-odel],[data-cnc-act]");
   if(CNC.w&&CNC.w.pop&&!e.target.closest(".cnc-wpop")&&!(t&&(t.dataset.cncPick!==undefined||t.dataset.cncAddprod!==undefined||t.dataset.cncMs||t.dataset.cncQt))){ CNC.w.pop=null; CNC.w.q=""; if(!t){ render(true); return; } }
+  const ra=!t&&!CNC.pop&&e.target.closest("[data-cnc-rowans]"); if(ra&&!e.target.closest("a,button,input,label,.cb,.cnc-acx")){ cncOpenSheet({k:"ans",id:ra.dataset.cncRowans},`button.cnc-nm[data-cnc-ans="${ra.dataset.cncRowans}"]`); return; }
   if(!t){ if(CNC.pop&&(!e.target.closest("#cncPop")||e.target.closest("[role=menuitem]"))){ CNC.pop=null; render(); } return; }
   const d=t.dataset;
   if(d.cncMenu){ e.stopPropagation(); CNC.pop=CNC.pop===d.cncMenu?null:d.cncMenu; render(); if(CNC.pop) $("#cncPop button:not([disabled])")?.focus({preventScroll:true}); else t.focus(); return; }
@@ -9479,7 +9494,7 @@ document.addEventListener("click",e=>{
   if(d.cncAct){ const k=cncOf(d.cncAct); if(k&&k.status==="Published") cncDlg(k.active?"deactivate":"activate",k.id); return; }
   if(d.cncAttachAny!==undefined){ cncDlg("attach",""); return; }
   if(d.cncShclose!==undefined){ cncCloseSheet(); return; }
-  if(d.cncAns){ CNC.pop=null; cncOpenSheet({k:"ans",id:d.cncAns},$(`[data-cnc-menu="r:${d.cncAns}"]`)); return; }
+  if(d.cncAns){ CNC.pop=null; cncOpenSheet({k:"ans",id:d.cncAns},`button.cnc-nm[data-cnc-ans="${d.cncAns}"]`); return; }
   if(d.cncVid){ const [cid,c]=d.cncVid.split(":"); cncOpenSheet({k:"vid",cid,c},t); return; }
   if(d.cncAcc){ CNC.pop=null; cncAccept([d.cncAcc]); return; }
   if(d.cncBackup){ CNC.pop=null; cncBackup([d.cncBackup]); return; }

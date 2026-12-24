@@ -364,7 +364,7 @@ function vCmpPage(){
   let pm=CMP.pop==="page"?cmpPageMenu(c,st):"";
   if(CMP.pop&&CMP.pop.startsWith("cm:")){ const k=cmpConcepts(c).find(x=>x.id===CMP.pop.slice(3)); if(k) pm=cmpCMenu(c,k,ro); }
   if(CMP.pop&&CMP.pop.startsWith("am:")){ const a=cmpApps(c).find(x=>x.id===CMP.pop.slice(3)); if(a) pm=cmpAMenu(c,a,ro); }
-  return `<div class="cmp-page">${cmpHeader(c,st,sub)}${body}${p.as?`<p class="note">Status sample: “${esc(c.en.t)}” shown as ${st}. The real campaign is ${real.status}.</p>`:`<p class="note">Sample data.</p>`}</div>${pm}`;
+  return `<div class="cmp-page">${cmpHeader(c,st,sub)}${body}${p.as?`<p class="note">Status sample: “${esc(c.en.t)}” shown as ${st}. The real campaign is ${real.status}.</p>`:`<p class="note">Sample data.</p>`}</div>${pm}${sub==="applications"?cncSheet():""}`;
 }
 
 /* ---- 21.6 Edit campaign ---- */
@@ -493,8 +493,9 @@ function cmpAppsTab(c,ro){ const rows=cmpApps(c), N=cmpACounts(c), tot=Object.va
     <div class="cmp-ags">${grp}</div></section>
   <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Applications · ${list.length}</h2><p>${f?`Showing “${esc(f)}” only · <button type="button" class="cmp-lk u sm" data-cmp="appf" data-v="">Show all</button>`:`${cs.length} concept${cs.length===1?"":"s"} in this campaign`}</p></div>${cmpMore("#concept-requests","Open concept requests")}</div>
   <div class="cmp-tw"><table class="cmp-tab sm"><thead><tr><th>Creator</th><th>Concept</th><th>Tier</th><th>Applied</th><th>Status</th><th class="cmp-ac">Actions</th></tr></thead><tbody>${list.map(a=>{ const k=cs[a.ci]||cs[0]||{name:"—"}, s=a.st==="Auto-rejected"?"Auto-rejected · slots full":a.st;
-    return `<tr><td><div class="cmp-who"><img class="cmp-av" src="${A("face-"+a.face)}" alt=""><div><b class="cmp-nm">${esc(a.name)}</b><small>${esc(a.h)}</small></div></div></td><td>${esc(k.name)}</td><td>Tier ${a.tier}</td><td>${a.ago}</td><td><span class="cmp-pill ${cmpATone[a.st]||"n"}"><i></i>${esc(s)}</span></td>
-      <td class="cmp-ac">${qActs([qBtn("eye","View form answers",`data-cmp="ami" data-a="answers" data-k="${a.id}" data-id="${c.id}"`)],qBtn("ellipsis","More actions",`id="cmp-am-${a.id}" data-cmp="amenu" data-k="${a.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="am:"+a.id}"`,{aria:"Actions for "+esc(a.name)}))}</td></tr>`; }).join("")||`<tr><td colspan="6" class="cmp-none">No applications with this status.</td></tr>`}</tbody></table></div><p class="note cmp-pad">Sample applicants.</p></section>`; }
+    return `<tr data-cmpans="${a.id}" data-id="${c.id}"><td><div class="cmp-who"><img class="cmp-av" src="${A("face-"+a.face)}" alt=""><div><button type="button" class="cmp-nm" data-cmp="ami" data-a="answers" data-k="${a.id}" data-id="${c.id}" aria-haspopup="dialog" aria-label="${esc(a.name)}, open form answers">${esc(a.name)}</button><small>${esc(a.h)}</small></div></div></td><td>${esc(k.name)}</td><td>Tier ${a.tier}</td><td>${a.ago}</td><td><span class="cmp-pill ${cmpATone[a.st]||"n"}"><i></i>${esc(s)}</span></td>
+      <td class="cmp-ac">${qActs([],qBtn("ellipsis","More actions",`id="cmp-am-${a.id}" data-cmp="amenu" data-k="${a.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="am:"+a.id}"`,{aria:"Actions for "+esc(a.name)}))}</td></tr>`; }).join("")||`<tr><td colspan="6" class="cmp-none">No applications with this status.</td></tr>`}</tbody></table></div><p class="note cmp-pad">Sample applicants.</p></section>`; }
+const cmpAnswers=(c,a)=>cncOpenSheet({k:"camp",c,a},`button.cmp-nm[data-k="${a}"]`); /* same right side sheet as Concept requests */
 function cmpAMenu(c,a,ro){ const cs=cmpConcepts(c), k=cs[a.ci]||cs[0]||{}, price=(k.p&&k.p[a.tier-1])||[1000,2000,3500][a.tier-1], can=!ro&&(a.st==="Applied"||a.st==="Backup");
   const it=(ic,l,act,hint,o={})=>`<button type="button" role="menuitem" class="${o.d?"d":""}" data-cmp="ami" data-a="${act}" data-k="${a.id}" data-id="${c.id}"${o.off?" disabled":""}>${I(ic)}<span>${l}</span>${hint?`<em>${hint}</em>`:""}</button>`;
   return `<div class="cmp-pop cmp-menu" id="cmp-pop" role="menu" aria-label="Actions for ${esc(a.name)}" data-for="cmp-am-${a.id}">
@@ -729,7 +730,7 @@ function cmpPublish(c){ const n=cmpConcepts(c).filter(k=>k.status==="Published")
 document.addEventListener("click",e=>{
   const h=cmpHash(); if(!(h==="campaigns"||h.startsWith("campaign"))) return;
   const rb=e.target.closest("[data-cmprtb]"); if(rb){ const el=document.getElementById(rb.dataset.for); if(el&&!rb.disabled) cmpRteCmd(rb.dataset.cmprtb,el); return; }
-  const t=e.target.closest("[data-cmp],[data-cmpd],[data-cmpopen],[data-cmpgo],[data-cmpcgo]");
+  const t=e.target.closest("[data-cmp],[data-cmpd],[data-cmpopen],[data-cmpgo],[data-cmpcgo],[data-cmpans]");
   if(CMP.pop&&!e.target.closest("#cmp-pop")&&!(t&&["rowmenu","pmenu","cols","cmenu","amenu"].includes(t.dataset.cmp))){ CMP.pop=null; if(!t){ render(); return; } }
   if(!t) return;
   const d=t.dataset, a=d.cmp;
@@ -741,11 +742,12 @@ document.addEventListener("click",e=>{
     else if(k==="cancel"){ const ids=d.ids.split(","); CMP.dlgBack=null; M.close(); ids.map(cmpById).forEach(c=>{ if(!c) return; Object.assign(c,{status:"Canceled",reason:CMP.reason.trim(),by:"Gamal Admin",ended:"Dec 20",endedLong:"20 Dec 2026"}); cmpLog(c,`canceled the campaign — “${CMP.reason.trim()}”`,"close-circle","r"); CMP.sel.delete(c.id); });
       if(ids.length===1&&cmpHash().startsWith("campaign-")) location.hash="campaign-"+ids[0]; render(); yToast("ok",ids.length===1?"Campaign canceled":`${ids.length} campaigns canceled`,"Creators were notified."); }
     else if(k==="bulkdelete"){ const ids=d.ids.split(","); M.close(); ids.map(cmpById).forEach(c=>{ if(c){ c.deleted=true; CMP.sel.delete(c.id); } }); render(); yToast("ok",`${ids.length} draft${ids.length===1?"":"s"} deleted`,"They can’t be restored."); }
-    else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
+    else if(k==="reject"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k); M.close(); CNC.sheet=null; if(r){ r.st="Rejected"; cmpLog(c,`rejected ${r.name}’s application — “${CMP.reason.trim()}”`,"close-circle","r"); } render(); yToast("ok","Application rejected",`${r?r.name:"The creator"} sees your reason.`); }
     else if(k==="bulkam"){ const v=$("#cmp-amsel",M).value; M.close(); [...CMP.sel].map(cmpById).forEach(c=>{ if(c){ c.am=v; c.amFace=v==="Mariam Fouad"?"mariam":v==="Salma Adel"?"salma":null; } }); render(); yToast("ok","Account manager changed",`${v} now manages ${CMP.selAll?fmt(cmpCount(CMP.tab)):CMP.sel.size} campaigns.`); }
     return; }
   if(d.cmpopen&&!a&&!e.target.closest("a,button,input,label")){ location.hash="campaign-"+d.cmpopen; return; }
   if(d.cmpgo&&!a&&!e.target.closest("a,button,input")){ location.hash=d.cmpgo.slice(1); return; }
+  if(d.cmpans){ if(!e.target.closest("a,button,input,.cmp-ac")) cmpAnswers(d.id,d.cmpans); return; }
   if(d.cmpcgo&&!a&&!e.target.closest("a,button,input")){ cmpCGo(d.cmpcgo,""); return; }
   if(!a) return;
   if(a==="tab"){ CMP.tab=d.v; CMP.forceEmptyTab=false; CMP.sel.clear(); CMP.selAll=false; render(); }
@@ -794,10 +796,10 @@ document.addEventListener("click",e=>{
     else if(act==="copy"){ render(); try{ navigator.clipboard.writeText(location.href.split("#")[0]+"#concept-"+d.k+"-applyform").then(()=>toast("Apply link copied"),()=>toast("Apply link: #concept-"+d.k+"-applyform")); }catch(err){ toast("Apply link: #concept-"+d.k+"-applyform"); } }
     else if(act==="pause"){ CMP.cPaused.has(d.k)?CMP.cPaused.delete(d.k):CMP.cPaused.add(d.k); render(); yToast("ok",CMP.cPaused.has(d.k)?"Applications paused":"Applications open again",`${k?k.name:"The concept"} ${CMP.cPaused.has(d.k)?"stops taking new applications. Creators already in keep working.":"takes new applications again."}`); $("#cmp-cm-"+d.k)?.focus(); } }
   else if(a==="ami"){ const c=cmpById(d.id), r=cmpApps(c).find(x=>x.id===d.k), act=d.a, cs=cmpConcepts(c); CMP.pop=null;
-    if(act==="accept"){ if(cmpACounts(c).Approved>=12){ render(); yToast("warn","All 12 slots are filled","Move someone to backup first, or add slots on the concept."); return; } r.st="Approved"; cmpLog(c,`accepted ${r.name}’s application`,"plus"); render(); yToast("ok",`${r.name} is in`,"Their tier price is locked for this concept."); }
-    else if(act==="backup"){ r.st="Backup"; render(); yToast("ok",`${r.name} moved to backup`,"They step in if someone drops."); }
+    if(act==="accept"){ if(cmpACounts(c).Approved>=12){ render(); yToast("warn","All 12 slots are filled","Move someone to backup first, or add slots on the concept."); return; } r.st="Approved"; CNC.sheet=null; cmpLog(c,`accepted ${r.name}’s application`,"plus"); render(); yToast("ok",`${r.name} is in`,"Their tier price is locked for this concept."); }
+    else if(act==="backup"){ r.st="Backup"; CNC.sheet=null; render(); yToast("ok",`${r.name} moved to backup`,"They step in if someone drops."); }
     else if(act==="reject"){ render(); cmpDlg("reject",c.id,null,r); }
-    else if(act==="answers") location.hash="concept-requests-answers";
+    else if(act==="answers") cmpAnswers(c.id,r.id);
     else if(act==="profile"){ render(); toast("Sample applicant — no creator profile in the sample data"); }
     else if(act==="concept"){ const k=cs[r.ci]||cs[0]; if(k) cmpCGo(k.id,""); }
     else if(act==="copy"){ render(); const k=cs[r.ci]||cs[0]; try{ navigator.clipboard.writeText(location.href.split("#")[0]+"#concept-"+(k?k.id:"")+"-applyform").then(()=>toast("Apply link copied"),()=>toast("Apply link copied")); }catch(err){ toast("Apply link copied"); } } }

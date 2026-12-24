@@ -125,3 +125,10 @@
 /* sort arrow: shown on the sorted column, and on hover or keyboard focus */
 #view .lx-so:not(.on) .ic,#view .cmp-tab th:not([aria-sort]) .cmp-sh .ic{opacity:0;transition:opacity .15s}
 #view .lx-so:is(:hover,:focus-visible) .ic,#view .cmp-tab th .cmp-sh:is(:hover,:focus-visible) .ic{opacity:1}
+/* accept and reject in rows: soft round buttons (Figma 23.1) */
+.rqa .dots.rnd{width:32px;height:32px;border-radius:50%;margin-right:6px}.rqa .dots.rnd.ok{background:var(--green-soft)}.rqa .dots.rnd.d{background:var(--red-soft)}
+.rqa .dots.rnd.ok:hover{box-shadow:inset 0 0 0 1px var(--green-text)}.rqa .dots.rnd.d:hover{box-shadow:inset 0 0 0 1px var(--red)}
+button.cnc-nm,button.cmp-nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start;cursor:pointer;color:var(--t1)}button.cmp-nm:hover{text-decoration:underline;text-underline-offset:3px}
+tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
+/* sheet titles take focus for screen readers, no box needed */
+#view #cncShT:is(:focus,:focus-visible),#view #admShT:is(:focus,:focus-visible){outline:none}
