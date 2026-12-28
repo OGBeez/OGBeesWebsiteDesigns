@@ -3755,7 +3755,10 @@ button.cmp-sel{padding-right:16px}
 .cmp-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}
 .cmp-th i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--bar);border:1.5px solid var(--canvas)}
 .cmp-th i::after{content:"";position:absolute;left:9px;top:7px;border-left:8px solid var(--canvas);border-top:5px solid transparent;border-bottom:5px solid transparent}
-.cmp-more{position:relative;display:grid;place-items:center;border-radius:8px;background:var(--hero);color:var(--on-hero);font-size:18px;font-weight:700}
+.cmp-more{position:relative;min-width:0;height:112px;display:grid;place-items:center;border-radius:8px;color:var(--on-brand);font-size:18px;font-weight:700}
+.cmp-more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.cmp-more::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scrim)}
+.cmp-more b,.cmp-more em{z-index:1}.cmp-more b{position:relative}
 .cmp-more em{position:absolute;right:4px;bottom:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
 .cmp-more em.r{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
 .cmp-more em .ic{width:12px;height:12px}
@@ -8387,11 +8390,13 @@ function cmpTable(rows){
       <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
     </tbody></table></div>`;
 }
+// The picture under the “+N” tile: the next video in the campaign (sample).
+const CMP_NXT={serum:"perfume",acai:"latte",phone:"handbag",sneakers:"phone",candle:"plant"};
 function cmpCards(rows){
   const ids=rows.map(c=>c.id), nS=ids.filter(i=>CMP.sel.has(i)).length;
   return `<div class="cmp-chd"><label class="cmp-ckl"><input type="checkbox" class="ck" data-cmpsel="page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}">${nS?`${nS} of ${ids.length} on this page selected`:"Select all on this page"}</label><span class="cmp-srt">Sorted by: needs attention first</span></div>
   <div class="cmp-cards${CMP.sel.size?" selecting":""}">${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), pct=c.budget?Math.round(c.spent/c.budget*100):0;
-    const media=c.media.length?`<div class="cmp-md n${Math.min(c.media.length+(c.more?1:0),3)}">${c.media.map(m=>`<span class="cmp-th"><img src="${A("ugc-"+m)}" alt=""><i></i></span>`).join("")}${c.more?`<span class="cmp-more">+${c.more}${c.flag?`<em class="${c.flag==="Late"?"r":"a"}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span>`:""}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
+    const media=c.media.length?`<div class="cmp-md n${Math.min(c.media.length+(c.more?1:0),3)}">${c.media.map(m=>`<span class="cmp-th"><img src="${A("ugc-"+m)}" alt=""><i></i></span>`).join("")}${c.more?`<span class="cmp-more"><img src="${A("ugc-"+(CMP_NXT[c.media[0]]||c.media[0]))}" alt=""><b>+${c.more}</b>${c.flag?`<em class="${c.flag==="Late"?"r":"a"}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span>`:""}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
     return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>

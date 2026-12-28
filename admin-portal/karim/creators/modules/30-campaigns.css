@@ -149,7 +149,10 @@ button.cmp-sel{padding-right:16px}
 .cmp-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}
 .cmp-th i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--bar);border:1.5px solid var(--canvas)}
 .cmp-th i::after{content:"";position:absolute;left:9px;top:7px;border-left:8px solid var(--canvas);border-top:5px solid transparent;border-bottom:5px solid transparent}
-.cmp-more{position:relative;display:grid;place-items:center;border-radius:8px;background:var(--hero);color:var(--on-hero);font-size:18px;font-weight:700}
+.cmp-more{position:relative;min-width:0;height:112px;display:grid;place-items:center;border-radius:8px;color:var(--on-brand);font-size:18px;font-weight:700}
+.cmp-more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.cmp-more::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scrim)}
+.cmp-more b,.cmp-more em{z-index:1}.cmp-more b{position:relative}
 .cmp-more em{position:absolute;right:4px;bottom:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
 .cmp-more em.r{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
 .cmp-more em .ic{width:12px;height:12px}
