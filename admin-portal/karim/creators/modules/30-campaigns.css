@@ -139,7 +139,7 @@ button.cmp-sel{padding-right:16px}
 .cmp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:8px;display:flex;flex-direction:column;min-width:0}
 /* selected: same look as the creator card */
 .cmp-card.sel{background:var(--brand-soft);border-color:var(--brand-text);box-shadow:0 0 0 1px var(--brand-text)}
-.cmp-card:hover .cs,.cmp-card.sel .cs{opacity:1}
+.cmp-card:hover .cs,.cmp-card.sel .cs{opacity:1}.cmp-cm .cs{z-index:2}
 .cmp-cm{position:relative;height:112px;margin-bottom:34px}
 .cmp-md{position:relative;display:flex;gap:6px;height:112px}
 .cmp-th{position:relative;flex:1 1 0;min-width:0;height:112px;border-radius:8px}

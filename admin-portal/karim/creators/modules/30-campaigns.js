@@ -214,7 +214,7 @@ function cmpCards(rows){
     const pics=c.media.slice(0,Math.min(c.del,4)), rest=c.del>4?c.del-3:0;
     const media=pics.length?`<div class="cmp-md n${pics.length}">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===3?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===3?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
-    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><span class="cs" data-tip="${on?"Deselect":"Select"}"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></span>${cmpLogo(b,"lg")}</div>
+    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><span class="cs" data-tip="${on?"Deselect":"Select \u00b7 Shift-click to select a range"}"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></span>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
       <div class="cmp-cam">${cmpAm(c)}</div>
@@ -841,7 +841,8 @@ document.addEventListener("change",e=>{
   const t=e.target, d=t.dataset||{};
   if(d.cmpsel){ const h=cmpHash(); if(!h.startsWith("campaign")) return; const rows=pgRows("campaigns",cmpRows());
     if(d.cmpsel==="page"){ const all=rows.every(c=>CMP.sel.has(c.id)); rows.forEach(c=>all?CMP.sel.delete(c.id):CMP.sel.add(c.id)); }
-    else { CMP.sel.has(d.cmpsel)?CMP.sel.delete(d.cmpsel):CMP.sel.add(d.cmpsel); }
+    else { const id=d.cmpsel, on=!CMP.sel.has(id), ids=rows.map(c=>c.id), i=ids.indexOf(CMP.lastSel), j=ids.indexOf(id);
+      (selShift&&i>=0&&j>=0?ids.slice(Math.min(i,j),Math.max(i,j)+1):[id]).forEach(x=>on?CMP.sel.add(x):CMP.sel.delete(x)); CMP.lastSel=id; }
     if(!CMP.sel.size) CMP.selAll=false; render(); return; }
   const k=d.cmpin; if(!k) return;
   if(k==="fdel"){ CMP.fd.del=t.value; render(); }
