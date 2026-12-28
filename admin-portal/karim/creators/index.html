@@ -3746,25 +3746,22 @@ button.cmp-sel{padding-right:16px}
 .cmp-srt{color:var(--t3)}
 .cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:0 24px 8px}
 .cmp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:8px;display:flex;flex-direction:column;min-width:0}
-.cmp-card.sel{border:2px solid var(--brand);padding:7px}
+.cmp-card.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .cmp-cm{position:relative;height:112px;margin-bottom:34px}
-.cmp-md{display:grid;gap:6px;height:112px;border-radius:10px}
-.cmp-md.n1{grid-template-columns:1fr}.cmp-md.n2{grid-template-columns:1fr 1fr}.cmp-md.n3{grid-template-columns:1fr 1fr 1fr}
+.cmp-md{position:relative;display:flex;gap:6px;height:112px}
+.cmp-th{position:relative;flex:1 1 0;min-width:0;height:112px;border-radius:8px}
+.cmp-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.cmp-md.n4{gap:0}.cmp-md.n4 .cmp-th+.cmp-th{margin-left:-16px;border-radius:12px 8px 8px 12px;box-shadow:0 0 0 2px var(--surface)}
+.cmp-th.more::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scrim)}
+.cmp-th.more b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:var(--on-brand);font-size:18px;font-weight:700}
+.cmp-vfl{position:absolute;right:4px;bottom:6px;z-index:1;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.cmp-vfl.r{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+.cmp-vfl .ic{width:12px;height:12px}
 .cmp-md.none{overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--head);color:var(--t2);font-size:14px}
-.cmp-th{position:relative;min-width:0;height:112px;border-radius:8px;overflow:hidden}
-.cmp-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}
-.cmp-th i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--bar);border:1.5px solid var(--canvas)}
-.cmp-th i::after{content:"";position:absolute;left:9px;top:7px;border-left:8px solid var(--canvas);border-top:5px solid transparent;border-bottom:5px solid transparent}
-.cmp-more{position:relative;min-width:0;height:112px;display:grid;place-items:center;border-radius:8px;color:var(--on-brand);font-size:18px;font-weight:700}
-.cmp-more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.cmp-more::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scrim)}
-.cmp-more b,.cmp-more em{z-index:1}.cmp-more b{position:relative}
-.cmp-more em{position:absolute;right:4px;bottom:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
-.cmp-more em.r{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
-.cmp-more em .ic{width:12px;height:12px}
-.cmp-cst{position:absolute;left:6px;top:6px}
-.cmp-cck{position:absolute;right:8px;top:8px;width:22px;height:22px;opacity:0;border-radius:6px}
+.cmp-cst{position:absolute;z-index:1;left:6px;top:6px}
+.cmp-cck{position:absolute;z-index:1;right:8px;top:8px;width:22px;height:22px;opacity:0;border-radius:6px}
 .cmp-cck::after{transform:rotate(-45deg) translate(1px,-1px) scale(1.3)!important}
+#view .cmp-cck:checked{background:var(--accent);border-color:var(--accent)}#view .cmp-cck:checked::after{border-color:var(--on-accent)}
 .cmp-card:hover .cmp-cck,.cmp-cck:focus-visible,.cmp-cck:checked{opacity:1}
 .cmp-cm .cmp-logo.lg{position:absolute;left:6px;bottom:-30px}
 .cmp-cb{padding:4px 6px 6px;display:flex;flex-direction:column;gap:8px}
@@ -8215,29 +8212,29 @@ var OB_CAMPAIGNS=[
    en:{t:"Winter glow",d:"Show your winter skincare routine with Raw African’s serum — real skin, real light, no filters.",r:"Film in daylight, show the product label, no other brands."},
    ar:{t:"توهّج الشتاء",d:"شاركينا روتين العناية ببشرتك في الشتاء مع سيروم جلوي — بشرة حقيقية وإضاءة طبيعية بدون فلاتر.",r:""},
    concepts:2,waiting:1,del:12,total:20,review:6,day:34,noUpd:12,lateN:2,budget:40000,spent:18500,deduct:1000,interests:["Skincare","Beauty"],
-   post:{on:true,pl:["Instagram","TikTok"],code:true,ins:true},media:["serum","lipstick"],more:9,flag:"No update",dd:[3,3,2,0],slots:[8,10],appsWaiting:1,accRate:80,appTxt:"10 applied · 8 accepted · 1 rejected · 0 on backup",
+   post:{on:true,pl:["Instagram","TikTok"],code:true,ins:true},media:["serum","lipstick","perfume","yoga"],flag:"No update",dd:[3,3,2,0],slots:[8,10],appsWaiting:1,accRate:80,appTxt:"10 applied · 8 accepted · 1 rejected · 0 on backup",
    attention:["No update for 12 days","6 videos waiting for your review","2 creators late","Arabic title missing"],cities:"Cairo, Giza, Alexandria",tiers:"Tier 1, Tier 2, Tier 3"},
   {id:"ramadan-menu",num:355,brandId:"breadfast",type:"Activation",status:"Published",created:"Nov 17",ts:20261117,am:"Omar Nabil",
    en:{t:"Ramadan menu",d:"Visit a Breadfast pop-up, try the Ramadan menu and share your iftar.",r:"Show the menu board and tag the branch."},ar:{t:"منيو رمضان",d:"زوروا متجر بريدفاست وجرّبوا منيو رمضان وشاركونا الإفطار.",r:"اظهروا لوحة المنيو واذكروا الفرع."},
-   concepts:1,waiting:0,del:4,total:10,review:2,day:27,noUpd:11,lateN:0,budget:20000,spent:8000,deduct:0,interests:["Food","Ramadan"],post:{on:true,pl:["Instagram"],code:false,ins:true},media:["acai","phone"],more:1,flag:"No update",dd:[1,2,1,0],slots:[4,6],appsWaiting:0,accRate:67,appTxt:"6 applied · 4 accepted · 2 rejected · 0 on backup"},
+   concepts:1,waiting:0,del:4,total:10,review:2,day:27,noUpd:11,lateN:0,budget:20000,spent:8000,deduct:0,interests:["Food","Ramadan"],post:{on:true,pl:["Instagram"],code:false,ins:true},media:["acai","phone","pasta","burger"],flag:"No update",dd:[1,2,1,0],slots:[4,6],appsWaiting:0,accRate:67,appTxt:"6 applied · 4 accepted · 2 rejected · 0 on backup"},
   {id:"summer-cups",num:354,brandId:"juhayna",type:"UGC",status:"Published",created:"Dec 2",ts:20261202,am:"Salma Adel",amFace:"salma",mine:true,
    en:{t:"Summer cups",d:"Make a cool summer drink with Juhayna and film it your way.",r:"Show the pack, no other brands."},ar:{t:"أكواب الصيف",d:"حضّروا مشروب صيفي منعش مع جهينة وصوّروه بطريقتكم.",r:"اظهروا العبوة بدون علامات أخرى."},
-   concepts:3,waiting:2,del:18,total:24,review:3,day:12,noUpd:10,lateN:2,budget:48000,spent:36000,deduct:500,interests:["Food","Health"],post:{on:true,pl:["Instagram","TikTok"],code:true,ins:false},media:["phone","sneakers"],more:15,flag:"Late",dd:[6,8,2,0],slots:[12,12],appsWaiting:2,accRate:86,appTxt:"14 applied · 12 accepted · 2 rejected · 0 on backup"},
+   concepts:3,waiting:2,del:18,total:24,review:3,day:12,noUpd:10,lateN:2,budget:48000,spent:36000,deduct:500,interests:["Food","Health"],post:{on:true,pl:["Instagram","TikTok"],code:true,ins:false},media:["phone","sneakers","sunset","latte"],flag:"Late",dd:[6,8,2,0],slots:[12,12],appsWaiting:2,accRate:86,appTxt:"14 applied · 12 accepted · 2 rejected · 0 on backup"},
   {id:"reno12-launch",num:353,brandId:"oppo",type:"UGC",status:"Published",created:"Dec 11",ts:20261211,am:"Youssef Ali",mine:true,
    en:{t:"Reno12 launch",d:"Unbox the new Reno12 and show off its portrait mode.",r:"Film on the Reno12, show the box."},ar:{t:"إطلاق رينو12",d:"افتحوا علبة رينو12 الجديد واستعرضوا وضع البورتريه.",r:"صوّروا بموبايل رينو12 واظهروا العلبة."},
-   concepts:2,waiting:0,del:6,total:30,review:1,day:3,noUpd:0,lateN:0,budget:90000,spent:18000,deduct:0,interests:["Tech","Photography"],post:{on:true,pl:["Instagram","TikTok","YouTube"],code:false,ins:true},media:["sneakers","laptop"],more:3,dd:[4,2,0,0],slots:[10,15],appsWaiting:3,accRate:71,appTxt:"14 applied · 10 accepted · 4 rejected · 0 on backup"},
+   concepts:2,waiting:0,del:6,total:30,review:1,day:3,noUpd:0,lateN:0,budget:90000,spent:18000,deduct:0,interests:["Tech","Photography"],post:{on:true,pl:["Instagram","TikTok","YouTube"],code:false,ins:true},media:["sneakers","laptop","suitcase","phone"],dd:[4,2,0,0],slots:[10,15],appsWaiting:3,accRate:71,appTxt:"14 applied · 10 accepted · 4 rejected · 0 on backup"},
   {id:"20-minute-delivery",num:352,brandId:"rabbit",type:"UGC",status:"Draft",created:"Dec 12",ts:20261212,am:"Mariam Fouad",amFace:"mariam",
    en:{t:"20-minute delivery",d:"Order from Rabbit and film the doorbell moment — 20 minutes or less.",r:"Show the app timer."},ar:{t:"توصيل في ٢٠ دقيقة",d:"اطلبوا من رابيت وصوّروا لحظة وصول الطلب — في ٢٠ دقيقة أو أقل.",r:"اظهروا العدّاد في التطبيق."},
-   concepts:0,waiting:0,del:0,total:16,review:0,day:0,noUpd:0,lateN:0,budget:30000,spent:0,deduct:0,interests:["Groceries","Delivery"],post:{on:true,pl:["Instagram","TikTok"],code:true,ins:false},media:[],more:0,dd:[0,0,0,0],slots:[0,8],appsWaiting:0,accRate:0,appTxt:"No applications yet"},
+   concepts:0,waiting:0,del:0,total:16,review:0,day:0,noUpd:0,lateN:0,budget:30000,spent:0,deduct:0,interests:["Groceries","Delivery"],post:{on:true,pl:["Instagram","TikTok"],code:true,ins:false},media:[],dd:[0,0,0,0],slots:[0,8],appsWaiting:0,accRate:0,appTxt:"No applications yet"},
   {id:"home-makeover",num:351,brandId:"homzmart",type:"Activation",status:"Completed",created:"Oct 28",ts:20261028,am:"Omar Nabil",doneDays:19,ended:"Nov 16",
    en:{t:"Home makeover",d:"Pick a Homzmart piece and film the before and after.",r:"Show the room before and after."},ar:{t:"تجديد البيت",d:"اختاروا قطعة من هومزمارت وصوّروا قبل وبعد.",r:"اظهروا الغرفة قبل وبعد."},
-   concepts:1,waiting:0,del:12,total:12,review:0,day:19,noUpd:0,lateN:0,budget:24000,spent:24000,deduct:0,interests:["Home","Decor"],post:{on:false,pl:[],code:false,ins:false},media:["candle","perfume"],more:9,dd:[5,6,1,0],slots:[6,6],appsWaiting:0,accRate:75,appTxt:"8 applied · 6 accepted · 2 rejected · 0 on backup",reason:"All videos delivered"},
+   concepts:1,waiting:0,del:12,total:12,review:0,day:19,noUpd:0,lateN:0,budget:24000,spent:24000,deduct:0,interests:["Home","Decor"],post:{on:false,pl:[],code:false,ins:false},media:["candle","perfume","latte","plant"],dd:[5,6,1,0],slots:[6,6],appsWaiting:0,accRate:75,appTxt:"8 applied · 6 accepted · 2 rejected · 0 on backup",reason:"All videos delivered"},
   {id:"back-to-school",num:350,brandId:"cottonil",type:"UGC",status:"Published",created:"Nov 23",ts:20261123,am:"Salma Adel",amFace:"salma",
    en:{t:"Back to school",d:"Style a back-to-school look with Cottonil basics.",r:"Show the label, natural light."},ar:{t:"العودة للمدارس",d:"نسّقوا إطلالة العودة للمدارس مع أساسيات قطونيل.",r:"اظهروا الماركة وإضاءة طبيعية."},
-   concepts:2,waiting:0,del:9,total:18,review:2,day:21,noUpd:0,lateN:1,budget:36000,spent:18000,deduct:500,interests:["Fashion","Kids"],post:{on:true,pl:["Instagram"],code:true,ins:true},media:["laptop","sneakers"],more:0,dd:[3,5,1,0],slots:[9,9],appsWaiting:0,accRate:90,appTxt:"10 applied · 9 accepted · 1 rejected · 0 on backup"},
+   concepts:2,waiting:0,del:9,total:18,review:2,day:21,noUpd:0,lateN:1,budget:36000,spent:18000,deduct:500,interests:["Fashion","Kids"],post:{on:true,pl:["Instagram"],code:true,ins:true},media:["laptop","sneakers","jeans","handbag"],dd:[3,5,1,0],slots:[9,9],appsWaiting:0,accRate:90,appTxt:"10 applied · 9 accepted · 1 rejected · 0 on backup"},
   {id:"yellow-friday",num:349,brandId:"noon",type:"UGC",status:"Canceled",created:"Nov 18",ts:20261118,am:"Nada Samy",ended:"Dec 2",
    en:{t:"Yellow Friday",d:"Show your best Yellow Friday finds from Noon.",r:"Show the order screen."},ar:{t:"الجمعة الصفراء",d:"وروّنا أحلى مشترياتكم في الجمعة الصفراء من نون.",r:"اظهروا شاشة الطلب."},
-   concepts:1,waiting:0,del:2,total:8,review:0,day:14,noUpd:0,lateN:0,budget:16000,spent:4000,deduct:0,interests:["Shopping"],post:{on:true,pl:["TikTok"],code:true,ins:false},media:["acai"],more:0,dd:[1,1,0,0],slots:[4,8],appsWaiting:0,accRate:50,appTxt:"8 applied · 4 accepted · 4 rejected · 0 on backup",reason:"Brand moved the sale dates",by:"Mariam Fouad"}];
+   concepts:1,waiting:0,del:2,total:8,review:0,day:14,noUpd:0,lateN:0,budget:16000,spent:4000,deduct:0,interests:["Shopping"],post:{on:true,pl:["TikTok"],code:true,ins:false},media:["acai","handbag"],dd:[1,1,0,0],slots:[4,8],appsWaiting:0,accRate:50,appTxt:"8 applied · 4 accepted · 4 rejected · 0 on backup",reason:"Brand moved the sale dates",by:"Mariam Fouad"}];
 
 /* ---- sample concepts per campaign (fallback when the concepts module has none) ---- */
 const CMP_CONCEPTS_LOCAL={
@@ -8390,13 +8387,13 @@ function cmpTable(rows){
       <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
     </tbody></table></div>`;
 }
-// The picture under the “+N” tile: the next video in the campaign (sample).
-const CMP_NXT={serum:"perfume",acai:"latte",phone:"handbag",sneakers:"phone",candle:"plant"};
 function cmpCards(rows){
   const ids=rows.map(c=>c.id), nS=ids.filter(i=>CMP.sel.has(i)).length;
   return `<div class="cmp-chd"><label class="cmp-ckl"><input type="checkbox" class="ck" data-cmpsel="page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}">${nS?`${nS} of ${ids.length} on this page selected`:"Select all on this page"}</label><span class="cmp-srt">Sorted by: needs attention first</span></div>
   <div class="cmp-cards${CMP.sel.size?" selecting":""}">${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), pct=c.budget?Math.round(c.spent/c.budget*100):0;
-    const media=c.media.length?`<div class="cmp-md n${Math.min(c.media.length+(c.more?1:0),3)}">${c.media.map(m=>`<span class="cmp-th"><img src="${A("ugc-"+m)}" alt=""><i></i></span>`).join("")}${c.more?`<span class="cmp-more"><img src="${A("ugc-"+(CMP_NXT[c.media[0]]||c.media[0]))}" alt=""><b>+${c.more}</b>${c.flag?`<em class="${c.flag==="Late"?"r":"a"}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span>`:""}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
+    // Up to 3 videos sit side by side, 4 overlap, and past 4 the last one counts the rest (itself included).
+    const pics=c.media.slice(0,Math.min(c.del,4)), rest=c.del>4?c.del-3:0;
+    const media=pics.length?`<div class="cmp-md n${pics.length}">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===3?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===3?`<b>+${rest}</b>`:""}</span>`).join("")}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
     return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
@@ -8840,7 +8837,7 @@ function cmpCreate(){
   const W=CMPW, num=Math.max(371,...OB_CAMPAIGNS.filter(c=>c.num>=371).map(c=>c.num+1));
   let id=W.en.t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"campaign"; if(cmpById(id)||cmpAll().some(c=>c.id===id)) id+="-"+num;
   const c={id,num,brandId:W.brand,type:W.type,status:"Draft",created:"Dec 20",ts:20261220,am:"Gamal Admin",mine:true,en:{t:W.en.t,d:W.en.d,dh:cmpClean(W.en.dh??esc(W.en.d)),r:""},ar:{t:W.ar.t,d:W.ar.d,dh:cmpClean(W.ar.dh??esc(W.ar.d)),r:""},concepts:0,waiting:0,del:0,total:W.videos,review:0,day:0,noUpd:0,lateN:0,budget:cmpNum(W.budget),spent:0,deduct:0,interests:[...W.interests],
-    post:{on:W.post==="yes",pl:W.post==="yes"?[...W.pl]:[],code:W.post==="yes"&&W.code,ins:W.post==="yes"&&W.ins},media:[],more:0,dd:[0,0,0,0],slots:[0,W.videos],appsWaiting:0,accRate:0,appTxt:"No applications yet"};
+    post:{on:W.post==="yes",pl:W.post==="yes"?[...W.pl]:[],code:W.post==="yes"&&W.code,ins:W.post==="yes"&&W.ins},media:[],dd:[0,0,0,0],slots:[0,W.videos],appsWaiting:0,accRate:0,appTxt:"No applications yet"};
   OB_CAMPAIGNS.unshift(c); CMP_ACT[id]=[{d:"Today · Dec 20",items:[{ic:"pencil",who:"Gamal Admin",txt:"created the campaign as a draft",t:"Just now",cat:"edits"}]}];
   W.created=c; W.dirty=false; location.hash="campaign-new-done";
 }
@@ -9774,7 +9771,7 @@ document.addEventListener("keydown",e=>{
   /* spread b evenly through a, so statuses are mixed like in a real list */
   const mix=(a,b)=>{ const o=a.slice(), st=(a.length+1)/(b.length+1); b.forEach((x,i)=>o.splice(Math.round(st*(i+1))+i,0,x)); return o; };
 
-  const BR=[["raw-african","رو أفريكان","Vitamin C glow serum","Bathroom, morning light","Skincare fan",["Skincare","Beauty"],["serum","lipstick"]],["breadfast","بريدفاست","Fresh breakfast box","Kitchen, daytime","Home cook",["Food","Family"],["pasta","latte"]],["juhayna","جهينة","Yogurt cups","Home, daytime","Everyday snacker",["Food","Health"],["acai","latte"]],["oppo","أوبو","Reno12","On the go","Phone photographer",["Tech","Photography"],["phone","laptop"]],["rabbit","رابيت","Snack bundle","Home, evening","Busy student",["Groceries","Delivery"],["burger","acai"]],["homzmart","هومزمارت","Cushion set","Living room","Home stylist",["Home","Decor"],["candle","plant"]],["cottonil","قطونيل","Cotton basics pack","Bedroom","Parent",["Fashion","Kids"],["jeans","sneakers"]],["noon","نون","Home and tech picks","Home, daytime","Online shopper",["Shopping","Fashion"],["handbag","perfume"]]];
+  const BR=[["raw-african","رو أفريكان","Vitamin C glow serum","Bathroom, morning light","Skincare fan",["Skincare","Beauty"],["serum","lipstick","perfume","yoga"]],["breadfast","بريدفاست","Fresh breakfast box","Kitchen, daytime","Home cook",["Food","Family"],["pasta","latte","acai","burger"]],["juhayna","جهينة","Yogurt cups","Home, daytime","Everyday snacker",["Food","Health"],["acai","latte","pasta","sunset"]],["oppo","أوبو","Reno12","On the go","Phone photographer",["Tech","Photography"],["phone","laptop","suitcase","sunset"]],["rabbit","رابيت","Snack bundle","Home, evening","Busy student",["Groceries","Delivery"],["burger","acai","latte","pasta"]],["homzmart","هومزمارت","Cushion set","Living room","Home stylist",["Home","Decor"],["candle","plant","latte","perfume"]],["cottonil","قطونيل","Cotton basics pack","Bedroom","Parent",["Fashion","Kids"],["jeans","sneakers","handbag","yoga"]],["noon","نون","Home and tech picks","Home, daytime","Online shopper",["Shopping","Fashion"],["handbag","perfume","phone","sneakers"]]];
   const SE=[["Eid","العيد"],["Weekend","نهاية الأسبوع"],["Mother’s Day","عيد الأم"],["Road trip","رحلات الطريق"],["Match day","يوم الماتش"],["Rainy day","الأيام الممطرة"],["Payday","يوم المرتب"],["New year","السنة الجديدة"],["Exam season","موسم الامتحانات"],["Family night","سهرة العيلة"],["Early morning","الصباح الباكر"],["Beach season","موسم البحر"],["Spring","الربيع"],["Autumn","الخريف"],["White Friday","الجمعة البيضاء"],["Back home","الرجوع للبيت"],["Long flight","السفر الطويل"],["Moving day","يوم النقل"],["Picnic","النزهة"],["Desert camp","التخييم"]];
   const NO=[["essentials","أساسيات"],["favourites","مفضلات"],["moments","لحظات"],["stories","حكايات"],["picks","اختيارات"],["treats","هدايا"],["finds","اكتشافات"],["refresh","تجديد"],["ideas","أفكار"],["memories","ذكريات"],["surprises","مفاجآت"],["checklist","قائمة"],["secrets","أسرار"],["tips","نصائح"],["mood","أجواء"],["challenge","تحدي"]];
   const AMS=["Mariam Fouad","Omar Nabil","Salma Adel","Youssef Ali","Nada Samy"], FACE={"Mariam Fouad":"mariam","Salma Adel":"salma"};
@@ -9786,7 +9783,7 @@ document.addEventListener("keydown",e=>{
     const [bid,bar,prod,,,ints,med]=BR[(i*3+(i>>3))%8], se=SE[i%20], no=NO[(i+(i/20|0))%16], t=`${se[0]} ${no[0]}`, am=AMS[(i*2+(i%3))%5], ago=i<live?54+i*.6:90+(i-live)*1.5, day=status==="Draft"?0:status==="Published"?Math.round(ago)-5:14+i%13, budget=12000+i*7%9*4000;
     CMP_MORE.push({id:slug(t),num:cno-1-i,brandId:bid,type:i%4===3?"Activation":"UGC",status,created:lab(ago),ts:num(ago),am,amFace:FACE[am],
       en:{t,d:`Show how ${prod} fits into your ${se[0].toLowerCase().replace("eid","Eid").replace("white friday","White Friday").replace("mother’s day","Mother’s Day")} plans, in your own style.`,r:"Film in daylight and show the product clearly."},ar:{t:`${no[1]} ${se[1]}`,d:`شاركونا ${no[1]} ${se[1]} مع ${bar} بطريقتكم.`,r:"صوّروا في ضوء النهار وأظهروا المنتج بوضوح."},
-      concepts:0,waiting:0,del:0,total:0,review:0,day,noUpd:status==="Published"?i%7:0,lateN:0,budget,spent:0,deduct:0,interests:ints,post:{on:i%3>0,pl:i%3>1?["Instagram","TikTok"]:["Instagram"],code:i%2===0,ins:true},media:status==="Draft"?[]:med,more:0,dd:[0,0,0,0],slots:[0,0],appsWaiting:0,accRate:0,appTxt:"No applications yet",_b:i,
+      concepts:0,waiting:0,del:0,total:0,review:0,day,noUpd:status==="Published"?i%7:0,lateN:0,budget,spent:0,deduct:0,interests:ints,post:{on:i%3>0,pl:i%3>1?["Instagram","TikTok"]:["Instagram"],code:i%2===0,ins:true},media:status==="Draft"?[]:med,dd:[0,0,0,0],slots:[0,0],appsWaiting:0,accRate:0,appTxt:"No applications yet",_b:i,
       ...(status==="Completed"?{doneDays:day,ended:lab(ago-day),reason:"All videos delivered"}:status==="Canceled"?{ended:lab(ago-day),reason:["Brand moved the dates","Budget moved to another campaign","Product out of stock"][i%3],by:am}:{})});
   });
 
