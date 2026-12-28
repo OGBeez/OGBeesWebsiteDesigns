@@ -49,7 +49,7 @@ let sumPop=false;
 document.addEventListener("click",()=>{ sumPop=!!(CMP.pop||CNC.pop||BR2.pop); },true);
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-sum-close]")){ sumClose(); return; }
-  const t=e.target.closest("[data-sum]"); if(!t||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  const t=e.target.closest("[data-sum]"); if(!t||e.target.closest(".cs")||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
   const own=t.matches("a,button"), hit=e.target.closest("a,button,input,label,select,.cb,.cmp-cbc,.cmp-ac,.cnc-acx,.br2ac,.br2pop");
   if(!own&&hit&&t.contains(hit)) return; /* buttons and checkboxes in the row keep their own job */
   e.preventDefault(); if(!own&&sumPop){ render(); return; } /* this click only closes the open menu */

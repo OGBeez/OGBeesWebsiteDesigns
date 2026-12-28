@@ -13,7 +13,7 @@ var THEME=(()=>{ const K="ogb-karim-theme", R=document.documentElement, mq=match
 :root{--logo-1:#004A43;--logo-2:#004A43;--au-hero:#004A43;--on-hero:#FFFFFF;--toast-bg:#00665C;--on-toast:#FFFFFF;
   --canvas:#F2F4F7;--surface:#FFFFFF;--head:#F9FAFB;--hover:#F9FAFB;--line:#EAECF0;--line-2:#D0D5DD;--line-on-head:var(--line);
   --t1:#101828;--t2:#475467;--t3:#667085;--t4:#98A2B3;--t-strong:#344054;
-  --brand:#004A43;--brand-hover:#03302B;--brand-soft:#EBF1F0;--brand-text:#004A43;--accent:#D6FF61;--accent-soft:color-mix(in srgb,var(--accent) 14%,var(--surface));--accent-line:color-mix(in srgb,var(--accent) 65%,var(--brand));--on-accent:#030F17;--on-brand:#FFFFFF;
+  --brand:#004A43;--brand-hover:#03302B;--brand-soft:#EBF1F0;--brand-text:#004A43;--accent:#D6FF61;--on-accent:#030F17;--on-brand:#FFFFFF;
   --red:#B42318;--red-soft:#FEF3F2;--red-btn:#D92D20;--on-red:#FFFFFF;--red-solid:#F04438;--amber:#B54708;--amber-soft:#FFFAEB;--amber-dot:#F79009;--green:#17B26A;--green-text:#067647;--green-soft:#ECFDF3;--blue-soft:#EFF8FF;--blue:#175CD3;
   --badge:#F04438;--bar:#101828;--bar-rest:#EAECF0;
   --pv-l-bg:#F2F4F7;--pv-l-side:#FFFFFF;--pv-l-line:#EAECF0;--pv-l-bar:#004A43;--pv-d-bg:#0C111D;--pv-d-side:#1F242F;--pv-d-bar:#D6FF61;--pri-bg:#004A43;--pri-fg:#D6FF61;--pri-hover:#03302B;--hero:#004A43;--green-line:#ABEFC6;--amber-line:#FEDF89;--red-line:#FECDCA;--star:#F79009;
@@ -25,14 +25,14 @@ var THEME=(()=>{ const K="ogb-karim-theme", R=document.documentElement, mq=match
   --t1:#F5F5F6;--t2:#CECFD2;--t3:#94969C;--t4:#85888E;--t-strong:#CECFD2;
   --logo-1:#FFFFFF;--logo-2:#D6FF61;--brand:#008680;--brand-hover:#00998A;--brand-soft:#03201D;--brand-text:#00CCB8;--on-brand:#FFFFFF;
   --red:#F97066;--red-soft:#55160C;--red-btn:#D92D20;--on-red:#FFFFFF;--red-solid:#F04438;--amber:#FDB022;--amber-soft:#4E1D09;--amber-dot:#FDB022;--green:#17B26A;--green-text:#47CD89;--green-soft:#053321;--blue-soft:#102A56;--blue:#84CAFF;
-  --pri-bg:#D6FF61;--pri-fg:#030F17;--pri-hover:#C3EE4A;--accent-soft:color-mix(in srgb,var(--accent) 7%,var(--surface));--accent-line:var(--accent);--hero:#03302B;--green-line:#085D3A;--amber-line:#93370D;--red-line:#912018;--star:#FDB022;
+  --pri-bg:#D6FF61;--pri-fg:#030F17;--pri-hover:#C3EE4A;--hero:#03302B;--green-line:#085D3A;--amber-line:#93370D;--red-line:#912018;--star:#FDB022;
   --bar:#F5F5F6;--bar-rest:#333741;--sh:0 1px 2px rgba(0,0,0,.3);--sh-bar:0 -4px 24px -6px rgba(0,0,0,.5);--sh-pop:0 2px 6px rgba(0,0,0,.5),0 12px 24px -2px rgba(0,0,0,.6),0 32px 64px -12px rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);color-scheme:dark}}
 :root[data-theme="dark"]{
   --canvas:#0C111D;--surface:#161B26;--head:#1F242F;--hover:#1F242F;--line:#1F242F;--line-2:#333741;--line-on-head:var(--line-2);
   --t1:#F5F5F6;--t2:#CECFD2;--t3:#94969C;--t4:#85888E;--t-strong:#CECFD2;
   --logo-1:#FFFFFF;--logo-2:#D6FF61;--brand:#008680;--brand-hover:#00998A;--brand-soft:#03201D;--brand-text:#00CCB8;--on-brand:#FFFFFF;
   --red:#F97066;--red-soft:#55160C;--red-btn:#D92D20;--on-red:#FFFFFF;--red-solid:#F04438;--amber:#FDB022;--amber-soft:#4E1D09;--amber-dot:#FDB022;--green:#17B26A;--green-text:#47CD89;--green-soft:#053321;--blue-soft:#102A56;--blue:#84CAFF;
-  --pri-bg:#D6FF61;--pri-fg:#030F17;--pri-hover:#C3EE4A;--accent-soft:color-mix(in srgb,var(--accent) 7%,var(--surface));--accent-line:var(--accent);--hero:#03302B;--green-line:#085D3A;--amber-line:#93370D;--red-line:#912018;--star:#FDB022;
+  --pri-bg:#D6FF61;--pri-fg:#030F17;--pri-hover:#C3EE4A;--hero:#03302B;--green-line:#085D3A;--amber-line:#93370D;--red-line:#912018;--star:#FDB022;
   --bar:#F5F5F6;--bar-rest:#333741;--sh:0 1px 2px rgba(0,0,0,.3);--sh-bar:0 -4px 24px -6px rgba(0,0,0,.5);--sh-pop:0 2px 6px rgba(0,0,0,.5),0 12px 24px -2px rgba(0,0,0,.6),0 32px 64px -12px rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -3743,12 +3743,14 @@ button.cmp-sel{padding-right:16px}
 .cmp-srt{color:var(--t3)}
 .cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:0 24px 8px}
 .cmp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:8px;display:flex;flex-direction:column;min-width:0}
-.cmp-card.sel{background:var(--accent-soft);border-color:var(--accent-line);box-shadow:0 0 0 2px var(--accent-line)}
+/* selected: same look as the creator card */
+.cmp-card.sel{background:var(--brand-soft);border-color:var(--brand-text);box-shadow:0 0 0 1px var(--brand-text)}
+.cmp-card:hover .cs,.cmp-card.sel .cs{opacity:1}
 .cmp-cm{position:relative;height:112px;margin-bottom:34px}
 .cmp-md{position:relative;display:flex;gap:6px;height:112px}
 .cmp-th{position:relative;flex:1 1 0;min-width:0;height:112px;border-radius:8px}
 .cmp-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.cmp-md.n4{gap:0}.cmp-md.n4 .cmp-th+.cmp-th{margin-left:-16px;border-radius:12px 8px 8px 12px;box-shadow:0 0 0 2px var(--surface)}.cmp-card.sel .cmp-md.n4 .cmp-th+.cmp-th{box-shadow:0 0 0 2px var(--accent-soft)}
+.cmp-md.n4{gap:0}.cmp-md.n4 .cmp-th+.cmp-th{margin-left:-16px;border-radius:12px 8px 8px 12px;box-shadow:0 0 0 2px var(--surface)}.cmp-card.sel .cmp-md.n4 .cmp-th+.cmp-th{box-shadow:0 0 0 2px var(--brand-soft)}
 .cmp-th.more::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scrim)}
 .cmp-th.more b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:var(--on-brand);font-size:18px;font-weight:700}
 .cmp-vfl{white-space:nowrap;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
@@ -3756,10 +3758,6 @@ button.cmp-sel{padding-right:16px}
 .cmp-vfl .ic{width:12px;height:12px}
 .cmp-md.none{overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--head);color:var(--t2);font-size:14px}
 .cmp-cst{position:absolute;z-index:1;left:6px;top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.cmp-cck{position:absolute;z-index:1;right:8px;top:8px;width:22px;height:22px;opacity:0;border-radius:6px}
-.cmp-cck::after{transform:rotate(-45deg) translate(1px,-1px) scale(1.3)!important}
-#view .cmp-cck:checked{background:var(--accent);border-color:var(--accent)}#view .cmp-cck:checked::after{border-color:var(--on-accent)}
-.cmp-card:hover .cmp-cck,.cmp-cck:focus-visible,.cmp-cck:checked{opacity:1}
 .cmp-cm .cmp-logo.lg{position:absolute;left:6px;bottom:-30px}
 .cmp-cb{padding:4px 6px 6px;display:flex;flex-direction:column;gap:8px}
 .cmp-ct{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -8392,7 +8390,7 @@ function cmpCards(rows){
     const pics=c.media.slice(0,Math.min(c.del,4)), rest=c.del>4?c.del-3:0;
     const media=pics.length?`<div class="cmp-md n${pics.length}">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===3?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===3?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
-    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
+    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><span class="cs" data-tip="${on?"Deselect":"Select"}"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></span>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
       <div class="cmp-cam">${cmpAm(c)}</div>
@@ -9878,7 +9876,7 @@ let sumPop=false;
 document.addEventListener("click",()=>{ sumPop=!!(CMP.pop||CNC.pop||BR2.pop); },true);
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-sum-close]")){ sumClose(); return; }
-  const t=e.target.closest("[data-sum]"); if(!t||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  const t=e.target.closest("[data-sum]"); if(!t||e.target.closest(".cs")||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
   const own=t.matches("a,button"), hit=e.target.closest("a,button,input,label,select,.cb,.cmp-cbc,.cmp-ac,.cnc-acx,.br2ac,.br2pop");
   if(!own&&hit&&t.contains(hit)) return; /* buttons and checkboxes in the row keep their own job */
   e.preventDefault(); if(!own&&sumPop){ render(); return; } /* this click only closes the open menu */
