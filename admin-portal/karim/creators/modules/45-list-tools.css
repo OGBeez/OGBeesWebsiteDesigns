@@ -35,3 +35,4 @@
 @media (max-width:1320px){.cmp-h2{display:none}}
 @media (min-width:761px) and (max-width:1000px){.br2tw{overflow-x:auto}.br2t{min-width:820px}}
 @media (min-width:761px) and (max-width:1320px){.cmp-tab .cmp-ac,.cnc-t th.cnc-acx,.cnc-t td.cnc-acx{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.cmp-tab td.cmp-ac,.cnc-t tbody td.cnc-acx{background:var(--surface)}.cmp-tab tbody tr:hover td.cmp-ac,.cnc-t tbody tr:hover td.cnc-acx{background:var(--hover)}.cmp-tab tbody tr.sel td.cmp-ac,.cnc-t tbody tr.sel td.cnc-acx{background:var(--brand-soft)}}
+.fbar.fb3 .ba:disabled{opacity:.45;cursor:not-allowed}.fbar.fb3 .ba:disabled:hover{background:transparent}.fbar.fb3 .ba.p:disabled:hover{background:var(--pri-bg)}

@@ -170,6 +170,7 @@ function vCncList(){
   const tabs=["All","Draft","Published","Active"].map(k=>[k,k,empty?0:cncCount(k)]);
   const head=cncPhead("Concepts","What creators make for each campaign — and who applied.",`<a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-tab","Concept status")}${cncEmpty("grid","No concepts yet","Concepts live inside a campaign. Open a campaign and add a concept, or start one here and pick its campaign on the first step.",`<a class="btn sec" href="#campaigns">Go To Campaigns</a><a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`)}</section>`;
+  selKeep(CNC.sel,cncRows());
   const rows=pgSlice("concepts",cncRows(),JSON.stringify([CNC.tab,CNC.q,[...CNC.chips]])), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
   const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}" ${sumLink("conc",c.id)}>${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
   const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
@@ -183,9 +184,8 @@ function vCncList(){
    <div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncQ" value="${esc(CNC.q)}" placeholder="Concept, campaign or ID" aria-label="Search concepts"></label>
    ${chip("needs","Needs creators",cncAll().filter(cncNeeds).length)}${chip("apps","Has applications to review",cncAll().filter(c=>cncWaiting(c)>0).length)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
    <button type="button" class="btn sec cnc-tbb" data-toast="Filters: type, tiers, campaign and brand">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw(CNC.view)}</div>
-   ${n?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${n} selected</b><button type="button" class="btn sec sm" data-cnc-bulk="publish">Publish drafts</button><button type="button" class="btn sec sm" data-cnc-bulk="clear">Clear</button></div>`:""}
    ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",PGS.concepts.len,rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
-  </section><p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
+  </section>${n?selBar(n,"concept","",[["p","circle-check","Publish drafts",'data-cnc-bulk="publish"',[...CNC.sel].some(x=>(cncOf(x)||{}).status==="Draft"),"Publish drafts"]],'data-cnc-bulk="clear"'):""}<p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
 }
 
 /* ======================= 23 · Concept requests ======================= */
@@ -229,13 +229,13 @@ function vCncReq(){
   const tb=`<div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncRQ" value="${esc(CNC.rq)}" placeholder="Creator, concept or ID" aria-label="Search applications"></label>${chip("ns","Not shared yet",cncReqAll().filter(r=>r.link==="Not shared").length)}${chip("hw","High warnings",cncReqAll().filter(r=>cncCr(r.c).warn>=2).length)}${chip("mine","My campaigns")}<span class="cnc-sp"></span><button type="button" class="btn sec cnc-tbb" data-toast="Filters: concept, campaign, tier and status">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw("table")}</div>`;
   const qc=CNC.rqc&&cncOf(CNC.rqc);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-rtab","Application status")}${tb}${cncEmpty("clock","No applications yet","When creators apply to a published concept, they show up here for you to accept, reject or keep as backup. Share a concept’s apply link to get things moving.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/glow-serum">Copy Apply Link</button><button type="button" class="btn sec" data-cnc-attach-any>Attach Creator</button>`)}</section>${cncSheet()}`;
+  selKeep(CNC.rsel,cncRRows());
   const rows=pgSlice("requests",cncRRows(),JSON.stringify([CNC.rtab,CNC.rq,[...CNC.rchips],CNC.rqc])), allOn=rows.length&&rows.every(r=>CNC.rsel.has(r.id)), sel=[...CNC.rsel].map(cncReqOf).filter(Boolean), dec=sel.filter(cncCanDecide);
   const pop=CNC.pop&&CNC.pop.startsWith("r:")?cncReqOf(CNC.pop.slice(2)):null;
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.rtab,"data-cnc-rtab","Application status")}${tb}
    ${qc?`<div class="cnc-bulk"><span>Showing applications for <b>${esc(qc.en)}</b></span><button type="button" class="btn sec sm" data-cnc-qc-clear>Show all</button></div>`:""}
-   ${sel.length?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b><button type="button" class="btn pri sm" data-cnc-dlg="accept"${dec.length?"":" disabled"}>${I("circle-check")}Accept ${dec.length}</button><button type="button" class="btn sec sm" data-cnc-bulkbk${dec.length?"":" disabled"}>Keep as backup</button><button type="button" class="btn sec sm" data-cnc-rclear>Clear</button></div>`:""}
    ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",PGS.requests.len,rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
-  </section><p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
+  </section>${sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup",'data-cnc-bulkbk',dec.length,"Keep as backup"]],"data-cnc-rclear"):""}<p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
 }
 
 /* ---------- decisions (update OB_REQUESTS + OB_CONCEPTS) ---------- */

@@ -184,10 +184,9 @@ function cmpBulk(rows){
   const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=ids.length;
   const cancelL=dr&&pub?`Cancel ${pub} published`:`Cancel ${pub} campaign${pub===1?"":"s"}`;
   const delL=dr?`Delete ${dr} draft${dr===1?"":"s"}`:"Delete (drafts only)";
-  return `<div class="cmp-bulk" role="region" aria-label="Bulk actions"><span class="cmp-bn" role="status" aria-live="polite"><b>${fmt(n)} selected</b></span>
-    ${CMP.selAll?"":`<button type="button" class="cmp-lk u" data-cmp="bulk-all">Select all ${fmt(cmpRows().length)}</button>`}<button type="button" class="cmp-lk" data-cmp="bulk-clear">Clear</button>
-    <span class="cmp-bsp"></span><button type="button" class="btn sec" data-cmp="bulk-am">Change Account Manager</button><button type="button" class="btn sec" data-cmp="bulk-export">Export List</button>
-    <button type="button" class="btn ylred" data-cmp="bulk-cancel"${pub?"":" disabled"}>${pub?cancelL:"Cancel (published only)"}</button><button type="button" class="btn ylred" data-cmp="bulk-delete"${dr?"":" disabled"}>${delL}</button></div>`;
+  return selBar(n,"campaign",n>=cmpRows().length?"":`<button type="button" class="lk" data-cmp="bulk-all">Select all ${fmt(cmpRows().length)}</button>`,[
+    ["p","user","Account manager",'data-cmp="bulk-am"',1,"Change account manager"],["s","download","Export",'data-cmp="bulk-export"',1,"Export list"],0,
+    ["d","close-circle","Cancel",'data-cmp="bulk-cancel"',pub,pub?cancelL:"Only published campaigns can be canceled"],["d","trash","Delete",'data-cmp="bulk-delete"',dr,dr?delL:"Only drafts can be deleted"]],'data-cmp="bulk-clear"');
 }
 function cmpTable(rows){
   const C=CMP.cols, ids=rows.map(c=>c.id), nS=ids.filter(i=>CMP.sel.has(i)).length;
@@ -245,6 +244,7 @@ function vCmpList(){
   cmpSyncConcepts();
   const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
+  if(selKeep(CMP.sel,cmpRows())) CMP.selAll=false;
   const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"];
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
   const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
@@ -267,7 +267,7 @@ function vCmpList(){
   const foot=rows.length?pager("campaigns",rowsAll.length,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
-  return `${head}<section class="cmp-box">${tabsH}${CMP.sel.size&&rows.length?cmpBulk(rows):tools}${body}${foot}</section>
+  return `${head}<section class="cmp-box">${tabsH}${tools}${body}${foot}</section>${CMP.sel.size&&rows.length?cmpBulk(rows):""}
   <p class="note">Sample data: all ${fmt(cmpCount("All"))} campaigns are made up.</p>
   ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
 }

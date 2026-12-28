@@ -3711,9 +3711,6 @@ a.cmp-nm:hover{text-decoration:underline}
 .cmp-sel.lg{height:48px;min-width:180px}
 button.cmp-sel{padding-right:16px}
 .cmp-sel:focus-visible{outline:2px solid var(--brand-text)}
-.cmp-bulk{display:flex;align-items:center;gap:8px;padding:12px 24px;background:var(--brand-soft);border-bottom:1px solid var(--line);flex-wrap:wrap;min-height:70px}
-.cmp-bn b{font-size:14px;color:var(--t1)}
-.cmp-bulk .btn.ylred:disabled{opacity:.5}
 .cmp-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 24px 64px}
 .cmp-empty.sm{padding:32px 24px 48px}
 .cmp-empty h2{margin:16px 0 0;font-size:24px;line-height:32px;font-weight:700;color:var(--t1)}
@@ -4110,7 +4107,6 @@ dialog.m.cmp-ldlg .ylcf{padding-top:16px;border-top:1px solid var(--line)}
   .cmp-qfs{overflow-x:auto;flex-wrap:nowrap;width:100%;scrollbar-width:none}
   .cmp-qf{flex:none}
   .cmp-tr{width:100%;flex-wrap:wrap}
-  .cmp-bulk{padding:12px 16px}
   .cmp-cards{grid-template-columns:1fr;padding:0 12px 8px}
   .cmp-chd{padding:0 12px 12px}
   .cmp-hd{padding:16px 16px 0}
@@ -4812,6 +4808,7 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 @media (max-width:1320px){.cmp-h2{display:none}}
 @media (min-width:761px) and (max-width:1000px){.br2tw{overflow-x:auto}.br2t{min-width:820px}}
 @media (min-width:761px) and (max-width:1320px){.cmp-tab .cmp-ac,.cnc-t th.cnc-acx,.cnc-t td.cnc-acx{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--line)}.cmp-tab td.cmp-ac,.cnc-t tbody td.cnc-acx{background:var(--surface)}.cmp-tab tbody tr:hover td.cmp-ac,.cnc-t tbody tr:hover td.cnc-acx{background:var(--hover)}.cmp-tab tbody tr.sel td.cmp-ac,.cnc-t tbody tr.sel td.cnc-acx{background:var(--brand-soft)}}
+.fbar.fb3 .ba:disabled{opacity:.45;cursor:not-allowed}.fbar.fb3 .ba:disabled:hover{background:transparent}.fbar.fb3 .ba.p:disabled:hover{background:var(--pri-bg)}
 
 /* ---- modules/46-form-sheets.css ---- */
 /* ==== Filter and form side sheets (fs) — tokens only; the sheet itself comes from 90-sizes.css ==== */
@@ -8365,10 +8362,9 @@ function cmpBulk(rows){
   const ids=[...CMP.sel].map(cmpById).filter(Boolean), pub=ids.filter(c=>c.status==="Published").length, dr=ids.filter(c=>c.status==="Draft").length, n=ids.length;
   const cancelL=dr&&pub?`Cancel ${pub} published`:`Cancel ${pub} campaign${pub===1?"":"s"}`;
   const delL=dr?`Delete ${dr} draft${dr===1?"":"s"}`:"Delete (drafts only)";
-  return `<div class="cmp-bulk" role="region" aria-label="Bulk actions"><span class="cmp-bn" role="status" aria-live="polite"><b>${fmt(n)} selected</b></span>
-    ${CMP.selAll?"":`<button type="button" class="cmp-lk u" data-cmp="bulk-all">Select all ${fmt(cmpRows().length)}</button>`}<button type="button" class="cmp-lk" data-cmp="bulk-clear">Clear</button>
-    <span class="cmp-bsp"></span><button type="button" class="btn sec" data-cmp="bulk-am">Change Account Manager</button><button type="button" class="btn sec" data-cmp="bulk-export">Export List</button>
-    <button type="button" class="btn ylred" data-cmp="bulk-cancel"${pub?"":" disabled"}>${pub?cancelL:"Cancel (published only)"}</button><button type="button" class="btn ylred" data-cmp="bulk-delete"${dr?"":" disabled"}>${delL}</button></div>`;
+  return selBar(n,"campaign",n>=cmpRows().length?"":`<button type="button" class="lk" data-cmp="bulk-all">Select all ${fmt(cmpRows().length)}</button>`,[
+    ["p","user","Account manager",'data-cmp="bulk-am"',1,"Change account manager"],["s","download","Export",'data-cmp="bulk-export"',1,"Export list"],0,
+    ["d","close-circle","Cancel",'data-cmp="bulk-cancel"',pub,pub?cancelL:"Only published campaigns can be canceled"],["d","trash","Delete",'data-cmp="bulk-delete"',dr,dr?delL:"Only drafts can be deleted"]],'data-cmp="bulk-clear"');
 }
 function cmpTable(rows){
   const C=CMP.cols, ids=rows.map(c=>c.id), nS=ids.filter(i=>CMP.sel.has(i)).length;
@@ -8426,6 +8422,7 @@ function vCmpList(){
   cmpSyncConcepts();
   const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
+  if(selKeep(CMP.sel,cmpRows())) CMP.selAll=false;
   const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"];
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
   const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
@@ -8448,7 +8445,7 @@ function vCmpList(){
   const foot=rows.length?pager("campaigns",rowsAll.length,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
-  return `${head}<section class="cmp-box">${tabsH}${CMP.sel.size&&rows.length?cmpBulk(rows):tools}${body}${foot}</section>
+  return `${head}<section class="cmp-box">${tabsH}${tools}${body}${foot}</section>${CMP.sel.size&&rows.length?cmpBulk(rows):""}
   <p class="note">Sample data: all ${fmt(cmpCount("All"))} campaigns are made up.</p>
   ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
 }
@@ -9225,6 +9222,7 @@ function vCncList(){
   const tabs=["All","Draft","Published","Active"].map(k=>[k,k,empty?0:cncCount(k)]);
   const head=cncPhead("Concepts","What creators make for each campaign — and who applied.",`<a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-tab","Concept status")}${cncEmpty("grid","No concepts yet","Concepts live inside a campaign. Open a campaign and add a concept, or start one here and pick its campaign on the first step.",`<a class="btn sec" href="#campaigns">Go To Campaigns</a><a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`)}</section>`;
+  selKeep(CNC.sel,cncRows());
   const rows=pgSlice("concepts",cncRows(),JSON.stringify([CNC.tab,CNC.q,[...CNC.chips]])), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
   const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}" ${sumLink("conc",c.id)}>${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
   const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
@@ -9238,9 +9236,8 @@ function vCncList(){
    <div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncQ" value="${esc(CNC.q)}" placeholder="Concept, campaign or ID" aria-label="Search concepts"></label>
    ${chip("needs","Needs creators",cncAll().filter(cncNeeds).length)}${chip("apps","Has applications to review",cncAll().filter(c=>cncWaiting(c)>0).length)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
    <button type="button" class="btn sec cnc-tbb" data-toast="Filters: type, tiers, campaign and brand">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw(CNC.view)}</div>
-   ${n?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${n} selected</b><button type="button" class="btn sec sm" data-cnc-bulk="publish">Publish drafts</button><button type="button" class="btn sec sm" data-cnc-bulk="clear">Clear</button></div>`:""}
    ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",PGS.concepts.len,rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
-  </section><p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
+  </section>${n?selBar(n,"concept","",[["p","circle-check","Publish drafts",'data-cnc-bulk="publish"',[...CNC.sel].some(x=>(cncOf(x)||{}).status==="Draft"),"Publish drafts"]],'data-cnc-bulk="clear"'):""}<p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
 }
 
 /* ======================= 23 · Concept requests ======================= */
@@ -9284,13 +9281,13 @@ function vCncReq(){
   const tb=`<div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncRQ" value="${esc(CNC.rq)}" placeholder="Creator, concept or ID" aria-label="Search applications"></label>${chip("ns","Not shared yet",cncReqAll().filter(r=>r.link==="Not shared").length)}${chip("hw","High warnings",cncReqAll().filter(r=>cncCr(r.c).warn>=2).length)}${chip("mine","My campaigns")}<span class="cnc-sp"></span><button type="button" class="btn sec cnc-tbb" data-toast="Filters: concept, campaign, tier and status">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw("table")}</div>`;
   const qc=CNC.rqc&&cncOf(CNC.rqc);
   if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-rtab","Application status")}${tb}${cncEmpty("clock","No applications yet","When creators apply to a published concept, they show up here for you to accept, reject or keep as backup. Share a concept’s apply link to get things moving.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/glow-serum">Copy Apply Link</button><button type="button" class="btn sec" data-cnc-attach-any>Attach Creator</button>`)}</section>${cncSheet()}`;
+  selKeep(CNC.rsel,cncRRows());
   const rows=pgSlice("requests",cncRRows(),JSON.stringify([CNC.rtab,CNC.rq,[...CNC.rchips],CNC.rqc])), allOn=rows.length&&rows.every(r=>CNC.rsel.has(r.id)), sel=[...CNC.rsel].map(cncReqOf).filter(Boolean), dec=sel.filter(cncCanDecide);
   const pop=CNC.pop&&CNC.pop.startsWith("r:")?cncReqOf(CNC.pop.slice(2)):null;
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.rtab,"data-cnc-rtab","Application status")}${tb}
    ${qc?`<div class="cnc-bulk"><span>Showing applications for <b>${esc(qc.en)}</b></span><button type="button" class="btn sec sm" data-cnc-qc-clear>Show all</button></div>`:""}
-   ${sel.length?`<div class="cnc-bulk" role="region" aria-label="Bulk actions"><b>${sel.length} selected</b><button type="button" class="btn pri sm" data-cnc-dlg="accept"${dec.length?"":" disabled"}>${I("circle-check")}Accept ${dec.length}</button><button type="button" class="btn sec sm" data-cnc-bulkbk${dec.length?"":" disabled"}>Keep as backup</button><button type="button" class="btn sec sm" data-cnc-rclear>Clear</button></div>`:""}
    ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",PGS.requests.len,rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
-  </section><p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
+  </section>${sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup",'data-cnc-bulkbk',dec.length,"Keep as backup"]],"data-cnc-rclear"):""}<p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
 }
 
 /* ---------- decisions (update OB_REQUESTS + OB_CONCEPTS) ---------- */
@@ -9931,6 +9928,10 @@ const lxWhen=(k,ts)=>{ const v=lxF(k,"when"); return v==="Any"||(/\.\./.test(v)?
 /* ---------- bulk bar: b={id(row), one, many, acts:[[key,icon,label,"p|s|d"]]} ---------- */
 function lxBar(k,b,rows,page){ const s=lxSel(k), n=s.size; if(!n) return "";
   return `<section class="fbar fb3 lx-bar" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${fmt(n)}</span><span class="st" role="status" aria-live="polite">${n===rows.length&&n>1?`All ${lxN(n,b.one,b.many)} selected`:`${lxN(n,b.one,b.many)} selected`}</span>${n<rows.length?`<button type="button" class="lk" data-lx-all="${k}">Select all ${fmt(rows.length)}</button>`:""}</div><span class="dv" aria-hidden="true"></span><div class="acts">${b.acts.filter(x=>x[0]==="export"||admAllow(x[2])).map(([a,ic,l,c])=>`<button type="button" class="ba ${c}" data-lx-bulk="${k}|${a}" aria-label="${l}">${I(ic)}<span>${l}</span></button>`).join("")}</div><button type="button" class="cl" data-lx-none="${k}" aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`; }
+/* same floating bar for pages with their own selection. acts: [style, icon, label, attributes, enabled, full name] or 0 for a divider */
+function selBar(n,one,link,acts,clear){ return `<section class="fbar fb3" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${fmt(n)}</span><span class="st" role="status" aria-live="polite">${fmt(n)} ${one}${n===1?"":"s"} selected</span>${link}</div><span class="dv" aria-hidden="true"></span><div class="acts">${acts.map(x=>x?`<button type="button" class="ba ${x[0]}" ${x[3]}${x[4]?"":" disabled"} aria-label="${x[5]}" data-tip="${x[5]}">${I(x[1])}<span>${x[2]}</span></button>`:`<span class="dv" aria-hidden="true"></span>`).join("")}</div><button type="button" class="cl" ${clear} aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`; }
+/* rows that a filter or search hides leave the selection, so an action never touches something off the list */
+function selKeep(sel,rows){ if(!sel.size) return false; const on=new Set(rows.map(r=>r.id)), was=sel.size; [...sel].forEach(i=>{ if(!on.has(i)) sel.delete(i); }); return sel.size<was; }
 const LX_LAST={}; /* what is on screen, so "select all" knows the rows */
 
 /* ---------- export and confirm ---------- */
