@@ -210,9 +210,9 @@ function cmpCards(rows){
   const ids=rows.map(c=>c.id), nS=ids.filter(i=>CMP.sel.has(i)).length;
   return `<div class="cmp-chd"><label class="cmp-ckl"><input type="checkbox" class="ck" data-cmpsel="page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}">${nS?`${nS} of ${ids.length} on this page selected`:"Select all on this page"}</label><span class="cmp-srt">Sorted by: needs attention first</span></div>
   <div class="cmp-cards${CMP.sel.size?" selecting":""}">${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), pct=c.budget?Math.round(c.spent/c.budget*100):0;
-    // Up to 3 videos sit side by side, 4 overlap, and past 4 the last one counts the rest (itself included).
-    const pics=c.media.slice(0,Math.min(c.del,4)), rest=c.del>4?c.del-3:0;
-    const media=pics.length?`<div class="cmp-md n${pics.length}">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===3?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===3?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
+    // Three pictures like the creator card; past 3 videos the last one counts the rest (itself included).
+    const pics=c.media.slice(0,Math.min(c.del,3)), rest=c.del>3?c.del-2:0;
+    const media=pics.length?`<div class="cmp-md">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===2?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===2?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
     return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><span class="cs" data-tip="${on?"Deselect":"Select \u00b7 Shift-click to select a range"}"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></span>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>

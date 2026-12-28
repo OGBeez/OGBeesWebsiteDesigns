@@ -3742,21 +3742,21 @@ button.cmp-sel{padding-right:16px}
 .cmp-ckl{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
 .cmp-srt{color:var(--t3)}
 .cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:0 24px 8px}
-.cmp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:8px;display:flex;flex-direction:column;min-width:0}
+.cmp-card{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:8px;display:flex;flex-direction:column;min-width:0}
 /* selected: same look as the creator card */
 .cmp-card.sel{background:var(--brand-soft);border-color:var(--brand-text);box-shadow:0 0 0 1px var(--brand-text)}
 .cmp-card:hover .cs,.cmp-card.sel .cs{opacity:1}.cmp-cm .cs{z-index:2}
 .cmp-cm{position:relative;height:112px;margin-bottom:34px}
-.cmp-md{position:relative;display:flex;gap:6px;height:112px}
-.cmp-th{position:relative;flex:1 1 0;min-width:0;height:112px;border-radius:8px}
-.cmp-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.cmp-md.n4{gap:0}.cmp-md.n4 .cmp-th+.cmp-th{margin-left:-16px;border-radius:12px 8px 8px 12px;box-shadow:0 0 0 2px var(--surface)}.cmp-card.sel .cmp-md.n4 .cmp-th+.cmp-th{box-shadow:0 0 0 2px var(--brand-soft)}
-.cmp-th.more::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--scrim)}
+/* pictures: same three tiles as the creator card */
+.cmp-md{position:relative;display:flex;gap:4px;height:112px}
+.cmp-th{position:relative;flex:1 1 0;min-width:0;height:112px;border-radius:12px;overflow:hidden;background:var(--head)}
+.cmp-th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.cmp-card:hover .cmp-th img{transform:scale(1.04)}
+.cmp-th.more::after{content:"";position:absolute;inset:0;background:var(--scrim)}
 .cmp-th.more b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:var(--on-brand);font-size:18px;font-weight:700}
 .cmp-vfl{white-space:nowrap;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
 .cmp-vfl.r{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
 .cmp-vfl .ic{width:12px;height:12px}
-.cmp-md.none{overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--head);color:var(--t2);font-size:14px}
+.cmp-md.none{overflow:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--head);color:var(--t2);font-size:14px}
 .cmp-cst{position:absolute;z-index:1;left:6px;top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .cmp-cm .cmp-logo.lg{position:absolute;left:6px;bottom:-30px}
 .cmp-cb{padding:4px 6px 6px;display:flex;flex-direction:column;gap:8px}
@@ -8384,9 +8384,9 @@ function cmpCards(rows){
   const ids=rows.map(c=>c.id), nS=ids.filter(i=>CMP.sel.has(i)).length;
   return `<div class="cmp-chd"><label class="cmp-ckl"><input type="checkbox" class="ck" data-cmpsel="page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}">${nS?`${nS} of ${ids.length} on this page selected`:"Select all on this page"}</label><span class="cmp-srt">Sorted by: needs attention first</span></div>
   <div class="cmp-cards${CMP.sel.size?" selecting":""}">${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), pct=c.budget?Math.round(c.spent/c.budget*100):0;
-    // Up to 3 videos sit side by side, 4 overlap, and past 4 the last one counts the rest (itself included).
-    const pics=c.media.slice(0,Math.min(c.del,4)), rest=c.del>4?c.del-3:0;
-    const media=pics.length?`<div class="cmp-md n${pics.length}">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===3?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===3?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
+    // Three pictures like the creator card; past 3 videos the last one counts the rest (itself included).
+    const pics=c.media.slice(0,Math.min(c.del,3)), rest=c.del>3?c.del-2:0;
+    const media=pics.length?`<div class="cmp-md">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===2?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===2?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
     return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><span class="cs" data-tip="${on?"Deselect":"Select \u00b7 Shift-click to select a range"}"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></span>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
