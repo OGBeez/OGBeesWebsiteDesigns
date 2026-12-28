@@ -165,6 +165,7 @@ function cmpRows(){
   return r.slice().sort((a,b)=>(val(b)-val(a))*dir);
 }
 function cmpFiltersOn(){ const f=CMP.f; return f.st.length+f.ty.length+(f.br.length?1:0)+(f.am!=="Any"?1:0)+((f.from||f.to)?1:0)+(f.del!=="without"?1:0); }
+const flagTip=c=>c.flag==="Late"?`${c.lateN} creator${c.lateN===1?" is":"s are"} late`:`No update for ${c.noUpd} days`;
 function cmpTiming(c){
   if(c.status==="Draft") return `<span>Not published yet</span>`;
   if(c.status==="Completed") return `<span>Done in ${c.doneDays||c.day} days</span>`;
@@ -213,7 +214,7 @@ function cmpCards(rows){
     const pics=c.media.slice(0,Math.min(c.del,4)), rest=c.del>4?c.del-3:0;
     const media=pics.length?`<div class="cmp-md n${pics.length}">${pics.map((m,i)=>`<span class="cmp-th${rest&&i===3?" more":""}"><img src="${A("ugc-"+m)}" alt="">${rest&&i===3?`<b>+${rest}</b>`:""}</span>`).join("")}</div>`:`<div class="cmp-md none">${I("cmp-cal")}No videos yet</div>`;
     const tm=c.status==="Draft"?`${I("clock")}<b>Not live</b>`:c.status==="Completed"?`${I("clock")}<b>Done</b>&nbsp;· ${c.doneDays} days`:c.status==="Canceled"?`${I("clock")}<b>Canceled</b>&nbsp;· ${esc(c.ended)}`:`${I("clock")}<b>Day ${c.day}</b>`;
-    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
+    return `<article class="cmp-card${on?" sel":""}" ${sumRow("camp",c.id)} aria-label="${esc(c.en.t)}"><div class="cmp-cm">${media}<span class="cmp-cst">${cmpPill(c.status)}${c.flag?`<em class="cmp-vfl${c.flag==="Late"?" r":""}" role="img" aria-label="${flagTip(c)}" data-tip="${flagTip(c)}">${c.flag==="Late"?"Late":I("info-circle")+"No update"}</em>`:""}</span><input type="checkbox" class="ck cmp-cck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}>${cmpLogo(b,"lg")}</div>
       <div class="cmp-cb"><div class="cmp-ct"><a href="#campaign-${c.id}" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a>${typeTag(c.type)}</div>
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
       <div class="cmp-cam">${cmpAm(c)}</div>
