@@ -219,7 +219,7 @@ function cmpCards(rows){
       <div class="cmp-cs"><span>${esc(b.name)} · #${c.num}</span><span class="cmp-tm">${tm}</span></div>
       <div class="cmp-cam">${cmpAm(c)}</div>
       <div class="cmp-kp"><span><b>${c.del}/${c.total}</b>Videos</span><span><b>${c.concepts}</b>Concepts</span><span><b>${pct}%</b>Budget used</span></div>
-      <div class="cmp-ca"><a class="btn pri" href="#campaign-${c.id}">${I("eye")}View</a><button type="button" class="cmp-rb" data-cmp="mi" data-a="addconcept" data-id="${c.id}" aria-label="Add a concept to ${esc(c.en.t)}">${I("plus")}</button><button type="button" class="cmp-rb" id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}" aria-label="Actions for ${esc(c.en.t)}">${I("ellipsis")}</button></div></div></article>`; }).join("")}</div>`;
+      <div class="cact"><a class="btn pri sm vp" href="#campaign-${c.id}">${I("eye")}View</a><button type="button" class="ib2" data-cmp="mi" data-a="addconcept" data-id="${c.id}" data-tip="Add a concept" aria-label="Add a concept to ${esc(c.en.t)}">${I("plus")}</button><button type="button" class="ib2" id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}" data-tip="More actions" aria-label="Actions for ${esc(c.en.t)}">${I("ellipsis")}</button></div></div></article>`; }).join("")}</div>`;
 }
 function cmpSheet(){
   const d=CMP.fd; if(!d) return "";
