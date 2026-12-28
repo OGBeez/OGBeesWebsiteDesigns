@@ -1,0 +1,32 @@
+/* ==== Filter and form side sheets (fs) — tokens only; the sheet itself comes from 90-sizes.css ==== */
+body:has(.lx-fsh),body:has(.cnc-sheet.fs){overflow:hidden}
+.lx-fg{display:flex;flex-direction:column;gap:10px}.lx-fg>b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
+.lx-fc{display:flex;flex-wrap:wrap;gap:8px}
+.lx-fsh .br2chip[aria-pressed=true]{background:var(--pri-bg);border-color:var(--pri-bg);color:var(--pri-fg)}
+.fsheet .lx-fg label{font-weight:500}
+.cnc-sheet.fs>form{display:flex;flex-direction:column;flex:1;min-height:0}
+.cnc-sheet.fs.wide{width:min(640px,calc(100vw - 32px))}
+.fs-h{flex:1;min-width:0;padding-top:10px}
+.fs-ic{position:relative;display:grid;place-items:center;width:56px;height:56px;margin-bottom:12px;border-radius:50%;border:1px solid var(--line-2);background:var(--head);color:var(--t1);box-shadow:var(--sh)}
+.fs-ic .ic{width:24px;height:24px}
+.fs-ic i{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--t2)}.fs-ic i .ic{width:14px;height:14px}
+#view .fs-h h2{padding:0;outline:0;overflow-wrap:anywhere}.fs-h p{margin:4px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
+.cnc-sheet.fs .br2g2{gap:16px 12px;align-items:start}
+.cnc-sheet.fs .br2fl,.cnc-sheet.fs .br2f>label:not(.br2tg):not(.br2up){font-weight:600}
+.cnc-sheet.fs div.set-w.two{gap:16px 12px}.cnc-sheet.fs .set-w.br2f{max-width:none}
+.br2f.ar>label,.br2f.ar>.br2fl{text-align:right}
+.fs-ct{align-self:flex-start;font-size:12px;line-height:18px;color:var(--t3)}.br2f.ar .fs-ct{align-self:flex-end}
+.fs-note{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
+.fs-note.box{padding:12px 14px;border-radius:12px;background:var(--head);color:var(--t2)}
+.fs-note.a{padding:12px 14px;border-radius:12px;background:var(--amber-soft);color:var(--amber)}
+.br2tg.fs-tg{display:flex;align-items:flex-start;max-width:none!important;padding:12px 16px;border:1px solid var(--line-2);border-radius:20px;font-size:14px;line-height:20px}
+.br2tg.fs-tg input{left:16px;top:12px}.br2tg.fs-tg b{display:block;font-weight:600;color:var(--t1)}.br2tg.fs-tg small{display:block;font-size:12px;line-height:18px;color:var(--t3)}
+.fs-ro{display:flex;align-items:center;gap:10px;margin:0;padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}.fs-ro .ic{width:18px;height:18px;color:var(--t2)}
+.br2dx{position:absolute;top:14px;right:14px;width:36px;height:36px;color:var(--t1)}.br2dx .ic{width:18px;height:18px}
+.br2dic.n{background:var(--head);color:var(--t1)}
+.br2d .br2f{width:100%;margin-top:14px;text-align:start}
+#view .br2menu>button{justify-content:flex-start;align-items:flex-start;gap:10px}.br2menu>button .ic{flex:none;margin-top:2px;color:var(--t2)}.br2menu>.br2danger .ic{color:var(--red)}
+.br2menu>button:disabled{flex-direction:row!important}.br2menu>button:disabled .ic{color:var(--t4)}
+.br2menu small{margin-top:2px;max-width:210px}
+@media (min-width:1000px){body:has(.adm-sh.wide) #toast{right:676px}}
+@media (max-width:560px){.cnc-sheet.fs.wide{width:calc(100vw - 16px)}.fs-ic{width:48px;height:48px}}

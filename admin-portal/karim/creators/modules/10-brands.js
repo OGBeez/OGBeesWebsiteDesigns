@@ -118,7 +118,7 @@ function br2View(){
     BR2.pop=null; BR2.lastHash=h; }
   if(!p.dlg) BR2.base=h;
   BR2.cur=p; setTimeout(br2After,0);
-  return p.v==="blist"?br2BList(p):p.v==="rlist"?br2RList(p):p.v==="plist"?br2PList(p):p.v==="bpage"?br2Page(p):br2Form(p);
+  BR2.tot=0; return lxFsN(p.v==="blist"?br2BList(p):p.v==="rlist"?br2RList(p):p.v==="plist"?br2PList(p):p.v==="bpage"?br2Page(p):br2Form(p),BR2.tot);
 }
 routes["brands"]=br2View; routes["brand-branches"]=br2View; routes["brand-products"]=br2View;
 
@@ -133,9 +133,9 @@ function br2Head(title,desc,btn){ return `<div class="br2h"><div><h1>${title}</h
 function br2Tabs(k,list,label){ return `<div class="br2tabs" role="tablist" aria-label="${label}">${list.map(([t,n])=>`<button type="button" role="tab" aria-selected="${BR2.tab[k]===t}" data-br2-tab="${k}|${t}">${t}<span class="br2n">${fmt(n)}</span></button>`).join("")}</div>`; }
 function br2Toolbar(k,ph,chips,fltLabel,fltOpts,cols,more){ /* more: extra filter groups, see 45-list-tools.js */
   const ch=chips.map(([t,n])=>`<button type="button" class="br2chip" aria-pressed="${BR2.chip[k]===t}" data-br2-chip="${k}|${t}">${t}${n!=null?`<span>${n}</span>`:""}</button>`).join("");
-  const fo=BR2.pop==="flt-"+k, co=BR2.pop==="col-"+k, fon=(BR2.flt[k]!=="Any"?1:0)+lxFon(k,more);
+  const fo=BR2.fsh===k, co=BR2.pop==="col-"+k, fon=(BR2.flt[k]!=="Any"?1:0)+lxFon(k,more);
   return `<div class="br2tb"><label class="br2srch">${I("search")}<span class="br2sr">Search</span><input id="br2q-${k}" data-br2-q="${k}" value="${esc(BR2.q[k])}" placeholder="${ph}" autocomplete="off"></label>${ch}
-    <span class="br2tbr">${fltOpts.length||more?.length?`<span class="br2pw"><button type="button" class="br2tbtn${fon?" on":""}" data-br2-pop="flt-${k}" aria-expanded="${fo}" aria-haspopup="true">${I("setting-4")}Filters${fon?" · "+fon:""}</button>${fo?`<div class="br2pop" role="group" aria-label="${fltLabel||"Filters"}">${fltOpts.length?`<b>${fltLabel}</b>${["Any",...fltOpts].map(o=>`<button type="button" role="menuitemradio" aria-checked="${BR2.flt[k]===o}" data-br2-flt="${k}|${esc(o)}">${o==="Any"?"All":esc(o)}${BR2.flt[k]===o?I("check"):""}</button>`).join("")}`:""}${lxGroups(k,more)}</div>`:""}</span>`:""}
+    <span class="br2tbr">${fltOpts.length||more?.length?`<span class="br2pw"><button type="button" class="br2tbtn${fon?" on":""}" data-lx-fs="${k}" aria-expanded="${fo}" aria-haspopup="dialog">${I("setting-4")}Filters${fon?" · "+fon:""}</button>${fo?lxFSheet(k,fltLabel,fltOpts,more):""}</span>`:""}
     <span class="br2pw"><button type="button" class="br2tbtn" data-br2-pop="col-${k}" aria-expanded="${co}" aria-haspopup="true">${I("element-3")}Columns</button>${co?`<div class="br2pop" role="group" aria-label="Columns"><b>Show columns</b>${(cols.some(c=>c.fix)?cols.filter(c=>!c.fix):cols.slice(1)).map(c=>`<label><input type="checkbox" data-br2-col="${k}|${c.k}" ${BR2.hide[k].includes(c.k)?"":"checked"}>${c.l}</label>`).join("")}</div>`:""}</span>
     <div class="vt2 br2vt" role="radiogroup" aria-label="Layout" data-v="${BR2.view[k]==="grid"?"grid":"list"}"><button type="button" role="radio" data-br2-view="${k}|grid" aria-checked="${BR2.view[k]==="grid"}" aria-label="Cards">${I("grid")}</button><button type="button" role="radio" data-br2-view="${k}|list" aria-checked="${BR2.view[k]!=="grid"}" aria-label="Table">${I("list")}</button></div></span></div>`;
 }
@@ -145,11 +145,11 @@ function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row
   const n=sel?rows.filter(on).length:0;
   return `<div class="br2tw${tot>(x?780:700)?" lx-wide":""}"><table class="br2t"><thead><tr>${sel?`<th scope="col" class="lx-c"><input type="checkbox" class="ck" data-lx-page="${k}" aria-label="Select all on this page"${n&&n===rows.length?" checked":""}${n&&n<rows.length?' data-mixed="1"':""}></th>`:""}${vis.map(c=>`<th scope="col" style="${w(c)}"${ac(c)}${x?lxAria(k,c):""}>${c.k==="act"?'Actions':x?lxTh(k,c):c.l}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${rowAttr?rowAttr(r):""}${on(r)?' class="sel"':""}>${sel?`<td class="lx-c"><input type="checkbox" class="ck" data-lx-row="${k}|${esc(x.id(r))}" aria-label="Select ${esc(x.name(r))}"${on(r)?" checked":""}></td>`:""}${vis.map(c=>`<td${ac(c)}>${c.f(r,i,rows.length)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
-const br2Pager=(k,total,shown)=>pager(k,total,shown,{page:BR2.page[k],per:BR2.per[k]}); /* shared pagination in app.html */
+const br2Pager=(k,total,shown)=>(BR2.tot=total,0)||pager(k,total,shown,{page:BR2.page[k],per:BR2.per[k]}); /* shared pagination in app.html */
 function br2Empty(icon,tone,title,body,btns){ return `<div class="br2empty"><span class="br2eic ${tone||""}">${icon}</span><h2>${title}</h2><p>${body}</p><div class="br2eb">${btns}</div></div>`; }
 function br2Page_(k,rows){ const per=BR2.per[k]; let pg=BR2.page[k]; if(pg*per>=rows.length) pg=BR2.page[k]=Math.max(0,Math.ceil(rows.length/per)-1); return rows.slice(pg*per,pg*per+per); }
 function br2Menu(kind,id,items,up){ const open=BR2.pop===`m-${kind}-${id}`;
-  return `<span class="br2pw"><button type="button" class="dots br2dots" data-br2-pop="m-${kind}-${id}" data-tip="More actions" aria-haspopup="menu" aria-expanded="${open}" aria-label="More actions">${I("ellipsis")}</button>${open?`<div class="br2pop br2menu${up?" up":""}" role="menu">${items.map(([l,a,cls,why])=>`<button type="button" role="menuitem" class="${cls||""}" ${why?`disabled`:`data-br2-act="${a}"`}>${l}${why?`<small>${why}</small>`:""}</button>`).join("")}</div>`:""}</span>`; }
+  return `<span class="br2pw"><button type="button" class="dots br2dots" data-br2-pop="m-${kind}-${id}" data-tip="More actions" aria-haspopup="menu" aria-expanded="${open}" aria-label="More actions">${I("ellipsis")}</button>${open?`<div class="br2pop br2menu${up?" up":""}" role="menu">${items.map(([l,a,cls,why,note])=>`<button type="button" role="menuitem" class="${cls||""}" ${why?`disabled`:`data-br2-act="${a}"`}>${I(lxMi(l))}<span>${l}${why||note?`<small>${why||note}</small>`:""}</span></button>`).join("")}</div>`:""}</span>`; }
 const br2Note=t=>`<p class="br2note">Sample data: ${t}</p>`;
 
 /* ---------- 25.1–25.3 Brands list ---------- */
@@ -363,7 +363,7 @@ function br2Save(mode){
 }
 
 /* ---------- dialogs (25.5, 25.8, 26.4, 26.5, 27.4) ---------- */
-function br2DlgHtml(icon,tone,title,body,card,btns){ return `<div class="br2d"><span class="br2dic ${tone}">${icon}</span><h2 id="xdT" tabindex="-1">${title}</h2><p>${body}</p>${card}<div class="br2db">${btns}</div></div>`; }
+function br2DlgHtml(icon,tone,title,body,card,btns){ return `<div class="br2d"><button type="button" class="cnc-x br2dx" data-mclose aria-label="Close">${I("x")}</button><span class="br2dic ${tone}">${icon}</span><h2 id="xdT" tabindex="-1">${title}</h2><p>${body}</p>${card}<div class="br2db">${btns}</div></div>`; }
 function br2DCard(logo,t,s){ return `<div class="br2dc">${logo}<div><b>${t}</b><small>${s}</small></div></div>`; }
 function br2Dlg(p){
   let html="";
@@ -427,7 +427,7 @@ document.addEventListener("click",e=>{
     if(a==="btoggle"){ br2Open("bdeact",id); return; } if(a==="bdel"){ br2Open("bdel",id); return; }
   }
 });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&BR2.pop&&!M.open){ const p=BR2.pop; BR2.pop=null; render(); $(`[data-br2-pop="${p}"]`)?.focus(); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&BR2.pop&&!M.open){ e.preventDefault(); const p=BR2.pop; BR2.pop=null; render(); $(`[data-br2-pop="${p}"]`)?.focus(); }
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("tr[data-br2-row]")){ e.preventDefault(); location.hash=e.target.dataset.br2Row.slice(1); } });
 document.addEventListener("input",e=>{ const t=e.target;
   if(t.dataset&&t.dataset.br2Q!==undefined){ const k=t.dataset.br2Q; BR2.q[k]=t.value; BR2.page[k]=0; render(true); return; }

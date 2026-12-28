@@ -3760,7 +3760,7 @@ function authContact(sent){
   M.querySelector("[data-csend]").onclick=()=>{ AU.email=M.querySelector("#ac-email").value; M.close(); authContact(true); };
   M.querySelectorAll("[data-mclose]").forEach(b=>b.onclick=()=>M.close());
 }
-function render(keep){
+function render(keep){ if(fsHold()) return;
   if(authRender()) return;
   if(ui.mdraft&&ui.pop!==ui.mdraft.key) ui.mdraft=null;
   if(typeof hideTip==="function") hideTip();
@@ -3794,7 +3794,7 @@ function render(keep){
 }
 let lastList=routes[location.hash.slice(1)]&&!["profile","notfound","feedback"].includes(location.hash.slice(1))?location.hash.slice(1):(/^#profile-/.test(location.hash)?"creators":"overview");
 addEventListener("scroll",()=>{ if(ui.pop&&ui.pop.startsWith("row-")){ ui.pop=null; render(); } },{passive:true});
-addEventListener("hashchange",()=>{ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open&&r!=="profile") lastList=r; render(); if(!open) scrollTo(0,0); });
+addEventListener("hashchange",e=>{ if(fsGuard(e)) return; /* unsaved form, see 46-form-sheets.js; must stay the first hashchange listener */ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open&&r!=="profile") lastList=r; render(); if(!open) scrollTo(0,0); });
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{

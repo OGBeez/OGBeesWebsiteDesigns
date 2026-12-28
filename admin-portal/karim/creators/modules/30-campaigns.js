@@ -407,7 +407,7 @@ function cmpRteTarget(key){ for(const f of CMP_RTE_X){ const t=f(key); if(t) ret
 function cmpRteSync(el){ const o=cmpRteTarget(el.dataset.cmprte); if(!o) return; const was=!!o.d.trim();
   let txt=el.textContent.replace(/\u00a0/g," "); if(txt.length>3000&&!o.free){ toast("Descriptions can be up to 3,000 characters"); }
   o.d=o.free?txt:txt.slice(0,3000); o.dh=cmpClean(el.innerHTML); if(el.dataset.cmprte.startsWith("w")) CMPW.dirty=true;
-  const c=document.getElementById(el.id+"-c"); if(c) c.textContent=`${o.d.length}/3000`;
+  const c=document.getElementById(el.id+"-c"); if(c) c.textContent=`${o.d.length}/${o.max||3000}`;
   if(was!==!!o.d.trim()) render(true); else CMP.rteDirty=true; }
 function cmpRteCmd(cmd,el){ el.focus();
   if(cmd==="link"){ const u=prompt("Link address (https://…)","https://"); if(u&&/^https?:\/\/\S+$/i.test(u.trim())) document.execCommand("createLink",false,u.trim()); else if(u) toast("Use a full link that starts with https://"); }
