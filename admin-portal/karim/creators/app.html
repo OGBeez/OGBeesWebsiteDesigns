@@ -1,4 +1,10 @@
 <title>OGBees Creators Admin</title>
+<script>/* Theme: light unless the person picks Dark or Auto. The observer keeps that choice when the page around the portal sets its own data-theme. */
+var THEME=(()=>{ const K="ogb-karim-theme", R=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)"); let m="light";
+  try{ const s=localStorage.getItem(K); if(s==="dark"||s==="auto") m=s; }catch(e){}
+  const now=()=>m==="auto"?(mq.matches?"dark":"light"):m, apply=()=>{ if(R.dataset.theme!==now()) R.dataset.theme=now(); };
+  apply(); new MutationObserver(apply).observe(R,{attributes:true,attributeFilter:["data-theme"]}); mq.addEventListener("change",apply);
+  return {now,mode:()=>m,set(v){ m=v; try{localStorage.setItem(K,v)}catch(e){} apply(); }}; })();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script src="https://unpkg.com/morphdom@2.7.4/dist/morphdom-umd.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -4050,7 +4056,7 @@ function xPopClose(focus){ const p=$("#xpop"); if(!p) return; const k=xPop; p.re
 function xPopPlace(p,b,mode){ const r=b.getBoundingClientRect(), w=p.offsetWidth, h=p.offsetHeight, vw=innerWidth, vh=innerHeight;
   if(mode==="up"){ p.style.left=Math.max(8,Math.min(r.left-12,vw-w-8))+"px"; p.style.top=Math.max(8,r.top-h-8)+"px"; }
   else { p.style.left=Math.max(8,Math.min(r.right-w,vw-w-8))+"px"; p.style.top=Math.min(r.bottom+8,vh-h-8>8?vh-h-8:8)+"px"; } }
-const themeMode=()=>document.documentElement.dataset.theme||"auto";
+const themeMode=()=>THEME.mode();
 function acctMenu(){ const tm=themeMode();
   return `<div class="xamh">${xAv(40)}<div><b>${esc(meName())}</b><small>${esc(XME.email)}</small></div><span class="xrole">${XME.role}</span></div>
   <div class="xams"><a class="xami" href="#account-settings" data-xgo>${I("settings")}<span>Account settings</span>${I("chevron-right")}</a><button class="xami" data-xhelp>${I("message-question")}<span>Help center</span></button></div>
@@ -4058,7 +4064,7 @@ function acctMenu(){ const tm=themeMode();
   <div class="xamr">${I("sun")}<span id="xappL">Appearance</span></div>
   <div class="xseg full" role="radiogroup" aria-labelledby="xappL">${[["auto","monitor","Auto"],["light","sun","Light"],["dark","moon","Dark"]].map(([k,ic,t])=>`<button role="radio" aria-checked="${tm===k}" data-xtheme="${k}">${I(ic)}${t}</button>`).join("")}</div></div>
   <div class="xams"><button class="xami red" data-xout>${I("logout")}<span>Log out</span><span class="xkb">⇧⌘Q</span></button></div>`; }
-function xTheme(k){ if(k==="auto"){ delete document.documentElement.dataset.theme; try{localStorage.removeItem("ogb-karim-theme")}catch(e){} paintTheme(); } else setTheme(k); }
+function xTheme(k){ setTheme(k); }
 function acctOpen(){ if(xPop==="acct"){ xPopClose(true); return; } xPopClose(); const b=$(".usr"), p=document.createElement("div"); p.id="xpop"; p.className="xpop xacct"; p.setAttribute("role","dialog"); p.setAttribute("aria-label","Account menu"); p.innerHTML=acctMenu(); document.body.appendChild(p); xPop="acct"; b.setAttribute("aria-expanded","true"); xPopPlace(p,b,"up"); p.querySelector("a,button").focus(); }
 
 /* ---- 11 · Account settings (Figma 11 · View, Edit profile, Change password) ---- */
@@ -4740,10 +4746,10 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-dvf],[dat
 document.addEventListener("click",e=>{ if(e.target.closest("[data-srall]")){ ui.rcaught=false; ui.rall=true; ui.rseg="history"; if(location.hash==="#status-requests-empty") history.replaceState(null,"","#status-requests"); render(); } });
 /*@MODULE_JS@*/
 /* ---------- Theme ---------- */
-const isDark=()=>{ const m=document.documentElement.dataset.theme; return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches; };
+const isDark=()=>THEME.now()==="dark";
 function paintTheme(){ const b=$("#themeBtn"); b.innerHTML=I(isDark()?"sun":"moon"); b.setAttribute("aria-label",isDark()?"Switch to light mode":"Switch to dark mode"); icons(); }
-function setTheme(m){ document.documentElement.dataset.theme=m; try{localStorage.setItem("ogb-karim-theme",m)}catch(e){} paintTheme(); }
-try{ const s=localStorage.getItem("ogb-karim-theme"); if(s) document.documentElement.dataset.theme=s; const cv=localStorage.getItem("ogb-karim-cview"); if(cv==="list"||cv==="grid") ui.cview=cv; navPref=localStorage.getItem("ogb-karim-nav")||null; }catch(e){}
+function setTheme(m){ THEME.set(m); paintTheme(); }
+try{ const cv=localStorage.getItem("ogb-karim-cview"); if(cv==="list"||cv==="grid") ui.cview=cv; navPref=localStorage.getItem("ogb-karim-nav")||null; }catch(e){}
 applyNav(); mqTab.addEventListener("change",()=>{ navPref=null; applyNav(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintTheme);
 if(!location.hash) history.replaceState(null,"","#overview");
