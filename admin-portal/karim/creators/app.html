@@ -1117,8 +1117,9 @@ body:has(.fbar) .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .cmeta .loc svg{color:var(--t3)}
 .cact{gap:4px;margin-top:6px}.cact .vp{margin-inline-end:8px}
 .cact .vp{height:34px;padding:6px 12px;gap:4px;font-size:14px;font-weight:500;border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.cact .ib2{width:34px;height:34px;border-radius:50%;border-color:var(--line-2);box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.cact .ib2 svg{width:18px;height:18px}
+.cact .ib2{padding:0;width:34px;height:34px;border-radius:50%;border-color:var(--line-2);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.cact .ib2 svg{width:18px;height:18px;stroke-width:2.1}
+.cact .ib2[aria-haspopup] svg{width:16px;height:16px;stroke-width:1.5}.cact .ib2[data-a=addconcept] svg{width:24px;height:24px;stroke-width:1.75} /* same visual weight */
 
 /* ---- v61 Figma parity: frame geometry (rail x16, main x296, toolbar left-packed) ---- */
 html,body{margin:0}
