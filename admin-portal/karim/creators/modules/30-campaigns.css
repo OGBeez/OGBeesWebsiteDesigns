@@ -137,7 +137,7 @@ button.cmp-sel{padding-right:16px}
 .cmp-srt{color:var(--t3)}
 .cmp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:0 24px 8px}
 .cmp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:8px;display:flex;flex-direction:column;min-width:0}
-.cmp-card.sel{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.cmp-card.sel{background:var(--accent-soft);border-color:var(--accent-line);box-shadow:0 0 0 2px var(--accent-line)}
 .cmp-cm{position:relative;height:112px;margin-bottom:34px}
 .cmp-md{position:relative;display:flex;gap:6px;height:112px}
 .cmp-th{position:relative;flex:1 1 0;min-width:0;height:112px;border-radius:8px}
