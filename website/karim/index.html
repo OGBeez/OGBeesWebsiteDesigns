@@ -7539,7 +7539,7 @@ html[dir="rtl"] .bk-stk .hs-st{--flip:1}
 "bk.ok.rs":"تم! نقلنا موعدك إلى {d}، وأرسلنا لك التفاصيل الجديدة.",
 "bk.d.type":"نوع الموعد","bk.d.when":"الموعد (بتوقيت القاهرة)","bk.d.host":"المضيف","bk.d.where":"المكان","bk.d.meet":"Google Meet — الرابط في بريدك","bk.d.as":"تحجز بصفتك","bk.d.fa":"إجاباتك","bk.d.fa.v":"مرفقة",
 "bk.man":"رابط إدارة الموعد الخاص بك (في رسالة التأكيد):","bk.man.v":"[رابط إدارة خاص]",
-"bk.gcal":"أضف إلى تقويم Google","bk.resch":"تغيير الموعد","bk.cancel":"إلغاء الموعد","bk.explore":"تعرّف على طريقة عملنا",
+"bk.gcal":"أضف إلى تقويم Google","bk.resch":"تغيير الموعد","bk.cancel":"إلغاء الموعد",
 "bk.cx.q":"هل تريد إلغاء موعدك يوم {d}؟ سيصبح الموعد متاحًا لغيرك.","bk.cx.r":"السبب (اختياري)","bk.cx.yes":"نعم، ألغِ الموعد","bk.cx.keep":"أبقِ الموعد",
 "bk.cx.done":"تم إلغاء موعدك. يمكنك حجز موعد جديد في أي وقت.","bk.dead":"هذا الموعد لم يعد قائمًا.","bk.again":"احجز موعدًا جديدًا",
 "bk.samp":"بيانات تجريبية: المواعيد المتاحة والمضيفون يُولَّدون في المتصفح حتى يتم ربط إعدادات التقويم. لا يُرسل أي شيء.","bk.m.t":"موعدك","bk.m.p":"{d} (بتوقيت القاهرة). ستجد رابط الاجتماع {w}.","bk.m.later":"تريد تغييره أو إلغاءه لاحقًا؟ استخدم الرابط الخاص في رسالة التأكيد على بريدك الإلكتروني.",
@@ -7745,7 +7745,7 @@ html[dir="rtl"] .bk-sw[aria-checked="true"] i{transform:translateX(-20px)}
     "bk.d.type":"Meeting type","bk.d.when":"When (Cairo time)","bk.d.host":"Host","bk.d.where":"Where","bk.d.meet":"Google Meet — link in your email","bk.d.as":"Booking as","bk.d.fa":"Your answers","bk.d.fa.v":"Attached",
     "bk.brand":"A brand","bk.agency":"An agency",
     "bk.man":"Your private Manage link (in the confirmation email):","bk.man.v":"[private Manage link]",
-    "bk.gcal":"Add to Google Calendar","bk.resch":"Reschedule","bk.cancel":"Cancel meeting","bk.explore":"Explore how we work",
+    "bk.gcal":"Add to Google Calendar","bk.resch":"Reschedule","bk.cancel":"Cancel meeting",
     "bk.cx.q":"Cancel your meeting on {d}? The time will be given to someone else.","bk.cx.r":"Reason (optional)","bk.cx.yes":"Yes, cancel","bk.cx.keep":"Keep my meeting",
     "bk.cx.done":"Your meeting is cancelled. You can book a new time whenever you like.","bk.dead":"This meeting is no longer active.","bk.again":"Book a new time",
     "bk.m.t":"Your meeting","bk.m.p":"{d} (Cairo). The meeting link is {w}.","bk.m.later":"Need to change or cancel it later? Use the private link in your confirmation email.",
@@ -8015,7 +8015,7 @@ const VN = {starter:["3 videos","3 فيديوهات"], growth:["6 videos","6 ف�
     if(!b && st.manage) return screen(CAL, "bk.inv.t", "bk.inv.p", "", newBtn());
     if(b.kind==="meet" && st.cancelled) return screen(CAL, "bk.cd.t", "bk.cd.p", facts(b), newBtn());
     if(b.kind==="meet" && st.manage && (b.off || started(b))) return screen(CAL, "bk.end.t", "bk.end.p", facts(b), newBtn());
-    if(b.kind==="meet"){ const dt = fDT(b.day, b.min), work = (L() ? "#ar-" : "#") + "work";
+    if(b.kind==="meet"){ const dt = fDT(b.day, b.min);
       const w = t("bk.ok.em"), moved = st.msg==="rs", k = moved ? "bk.mv" : st.manage ? "bk.m" : "bk.ok";
       s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t(k+".t",{n:b.first}))}</h2>
       <p class="bk-lead">${esc(t(k+".p",{d:dt, w}))}</p>
@@ -8025,7 +8025,7 @@ const VN = {starter:["3 videos","3 فيديوهات"], growth:["6 videos","6 ف�
     s3.innerHTML = `<div class="bk-ok-ic">${CK}</div><h2 class="bk-big">${esc(t("bk.ok2.t",{n:b.first}))}</h2>
       <p class="bk-lead">${esc(t("bk.ok2.p",{p:b.phone, e:b.email}))}</p>
       <div class="bk-dl"><div><span>${esc(t("bk.d.camp"))}</span><strong>${esc(campName(b.camp))}</strong></div>${b.addons.length ? `<div><span>${esc(t("bk.d.add"))}</span><strong>${esc(b.addons.map(x=>addTxt(x,"t")).join(L() ? "، " : ", "))}</strong></div>` : ""}<div><span>${esc(t("bk.d.call"))}</span><strong>${esc(t("bk.d.call.v"))}</strong></div><div><span>${esc(t("bk.d.as"))}</span><strong>${esc(t("bk."+b.client))}</strong></div>${b.attached ? `<div><span>${esc(t("bk.d.fa"))}</span><strong>${esc(t("bk.d.fa.v"))}</strong></div>` : ""}</div>
-      <div class="bk-acts"><button type="button" class="bt bt-md bt-sec" data-act="again">${esc(t("bk.again2"))}</button><a class="bk-link" href="${(L() ? "#ar-" : "#") + "work"}">${esc(t("bk.explore"))}</a></div>`;
+      <div class="bk-acts"><button type="button" class="bt bt-md bt-sec" data-act="again">${esc(t("bk.again2"))}</button></div>`;
   }
   const sb = V.querySelector("#bk-start"); if(sb) sb.addEventListener("click", e=>{ e.preventDefault(); if(window.ogbScrollTo) ogbScrollTo("bk-panel"); });
   const top = ()=> window.scrollTo({top:0, behavior:"smooth"});
