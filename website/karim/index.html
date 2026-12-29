@@ -10474,12 +10474,20 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
 .qz-conf i{position:absolute;top:-30px;font-style:normal;font-size:var(--s,var(--fs-p1));animation:qz-fall var(--t,2.4s) cubic-bezier(.2,.6,.4,1) var(--d,0s) forwards}
 @keyframes qz-fall{to{transform:translate(var(--x),110vh) rotate(var(--r));opacity:0}}
 @media (max-width:1100px){.qz-ans{grid-template-columns:repeat(2,minmax(0,1fr))}.qz-kbd{display:none}}
+/* five Bee types: five answers in one row, the fifth takes the full row on tablet and phone */
+#qz-ans .qz-a:nth-child(5){--tb:#f6ffa8;--tr:-.8deg}
+@media (min-width:1101px){#qz-ans{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:1100px){#qz-ans .qz-a:nth-child(5){grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding-inline-end:64px;--tr:0deg}}
+@media (max-width:360px){#qz-ans .qz-a{padding:14px}#qz-ans .qz-l{top:12px;inset-inline-end:10px;width:28px;height:28px}#qz-ans .qz-em{font-size:var(--fs-h9)}}
+#qz-card.qz-lime.qz-done{background:color-mix(in srgb,#e9ff00 22%,#fff)}
+#qz-card.qz-lime .qz-rtag{background:#e9ff00;color:#004a43}
+#qz-card.qz-lime .qz-rc .qz-tags span{background:color-mix(in srgb,#e9ff00 45%,#fff)}
 @media (max-width:960px){.qz-res2{grid-template-columns:1fr}.qz-story{order:-1}}
 @media (max-width:640px){.qz-hex{width:38px;height:43px;font-size:var(--fs-p4)}.qz-a{min-height:130px;padding:16px}.qz-rgrid{grid-template-columns:1fr}.qz-dlw .hd-menu.hd-mega{width:min(92vw,360px)}.qz-sh{width:min(92vw,330px)}}
 @media (prefers-reduced-motion:reduce){.qz-hex.now,.qz-hex.now::after,.qz-rname span,.qz-match,.qz-story canvas{animation:none}.qz-conf{display:none}}
 </style>
 <script>window.__arx = Object.assign(window.__arx || {}, {
-"qz.kbd":"نصيحة: اضغط A أو B أو C أو D","qz.match":"✓ تطابق!","qz.shareb":"شارك","qz.sh.h":"شارك نوع نحلتك","qz.sh.native":"شارك البطاقة…","qz.sh.copy":"انسخ الرابط"
+"qz.kbd":"نصيحة: اضغط A أو B أو C أو D أو E","qz.match":"✓ تطابق!","qz.shareb":"شارك","qz.sh.h":"شارك نوع نحلتك","qz.sh.native":"شارك البطاقة…","qz.sh.copy":"انسخ الرابط"
 });</script>
 <script>window.__arx = Object.assign(window.__arx || {}, {
 "qz.lab":"اختبار النحلة","qz.h":"<b>أي نوع نحلة</b> <i>أنت؟</i>",
@@ -10518,7 +10526,7 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
     <div class="qz-top">
       <button type="button" class="qz-btn qz-back" id="qz-back"><span class="qz-ar" aria-hidden="true">←</span><span data-t="qz.back">Back</span></button>
       <div class="qz-prog"><div class="qz-hexs" id="qz-hexs" role="progressbar" aria-valuemin="0" aria-valuemax="5"></div><span class="qz-pl" id="qz-pl" aria-live="polite"></span></div>
-      <span class="qz-kbd" data-t="qz.kbd">Tip: press A, B, C or D</span>
+      <span class="qz-kbd" data-t="qz.kbd">Tip: press A, B, C, D or E</span>
     </div>
     <div class="qz-qwrap" id="qz-qwrap"><h2 class="qz-q" id="qz-q" tabindex="-1"></h2>
     <div class="qz-ans" id="qz-ans"></div></div>
@@ -10585,39 +10593,46 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
      d:{en:"Your feed feels like a good day. You fit products into real life so naturally that people want your routine.", ar:"حسابك يشبه يومًا جميلًا. تُدخل المنتجات في حياتك الحقيقية بشكل طبيعي يجعل الناس يريدون روتينك."},
      ind:{en:["Fashion & beauty","Home & decor","Cafés & restaurants"], ar:["الأزياء والجمال","المنزل والديكور","المقاهي والمطاعم"]},
      vibe:{en:"Calm, aesthetic, real", ar:"هادئ، جمالي، حقيقي"},
-     camp:{en:["Day in my life","Get ready with me","Store visits"], ar:["يوم في حياتي","استعد معي","زيارات المتاجر"]}}
+     camp:{en:["Day in my life","Get ready with me","Store visits"], ar:["يوم في حياتي","استعد معي","زيارات المتاجر"]}},
+    /* name, tag, ind and vibe: approved copy (OG Website. Arabic sheet). d and camp: draft */
+    {name:"The Funny Bee", c:"#e9ff00", k:"#0f1a19", a:"#6220d9",
+     tag:{en:"Laughs that sell", ar:"محتوى يلفت ويبيع"},
+     d:{en:"You find the joke in everyday life and tell it fast. People laugh, tag their friends and remember the brand.", ar:"تلتقط الجانب المضحك من الحياة اليومية وترويه بسرعة. يضحك الناس، ويشيرون إلى أصدقائهم، ويتذكرون العلامة."},
+     ind:{en:["Food delivery","Telecom","Snacks & drinks"], ar:["دليفري أكل","اتصالات","سناكس ومشروبات"]},
+     vibe:{en:"Witty, quick, relatable", ar:"ذكي وسريع وقريب من الناس"},
+     camp:{en:["Comedy sketches","Relatable moments","Funny ads"], ar:["اسكتشات كوميدية","مواقف يومية","إعلانات مضحكة"]}}
   ];
   /* each answer: [type index, EN, AR] */
   const QS = [
     {en:"Your camera roll is mostly…", ar:"معظم ما في ألبوم صورك…", a:[
-      [0,"Little moments I turn into stories","لحظات صغيرة أحوّلها إلى قصص"],[1,"Trend drafts and bloopers","مسودات ترندات ولقطات مضحكة"],
-      [2,"Products I'm testing, with notes","منتجات أجرّبها مع ملاحظاتي"],[3,"Outfits, coffee and good light","إطلالات وقهوة وإضاءة جميلة"]]},
+      [0,"Little moments I turn into stories","لحظات صغيرة أحوّلها إلى قصص"],[1,"Trend drafts and dance takes","مسودات ترندات ومقاطع رقص"],
+      [2,"Products I'm testing, with notes","منتجات أجرّبها مع ملاحظاتي"],[3,"Outfits, coffee and good light","إطلالات وقهوة وإضاءة جميلة"],[4,"Memes and bloopers","ميمز ولقطات مضحكة"]]},
     {en:"A brand sends you a new product. What do you do first?", ar:"أرسلت لك علامة تجارية منتجًا جديدًا. ماذا تفعل أولًا؟", a:[
-      [1,"Film the unboxing, full energy","أصوّر فتح المنتج بكل حماس"],[2,"Use it for a week before I say a word","أستخدمه أسبوعًا قبل أن أقول رأيي"],
+      [1,"Film the unboxing, full energy","أصوّر فتح المنتج بكل حماس"],[4,"Find the joke in it","أبحث عن الجانب المضحك فيه"],[2,"Use it for a week before I say a word","أستخدمه أسبوعًا قبل أن أقول رأيي"],
       [3,"Style it into my day","أُدخله في يومي بشكل جميل"],[0,"Think about who it's for and write a story","أفكر لمن صُنع وأكتب قصة"]]},
     {en:"Your favourite kind of video to make?", ar:"ما نوع الفيديو المفضل لديك؟", a:[
       [2,"A how-to that actually helps","شرح يفيد فعلًا"],[0,"A mini film with a twist","فيلم قصير بنهاية غير متوقعة"],
-      [3,"Get ready with me","استعد معي"],[1,"A remix of this week's sound","ريمكس لصوت الأسبوع"]]},
+      [3,"Get ready with me","استعد معي"],[4,"A sketch where I play everyone","اسكتش أؤدي فيه كل الأدوار"],[1,"A remix of this week's sound","ريمكس لصوت الأسبوع"]]},
     {en:"Your followers come to you for…", ar:"يتابعك الناس من أجل…", a:[
-      [3,"A calm, pretty, real day","يوم هادئ وجميل وحقيقي"],[2,"An honest opinion","رأي صادق"],
-      [1,"A laugh and some energy","ضحكة وطاقة"],[0,"A feeling","إحساس يلمسهم"]]},
+      [4,"A good laugh","ضحكة من القلب"],[3,"A calm, pretty, real day","يوم هادئ وجميل وحقيقي"],[2,"An honest opinion","رأي صادق"],
+      [1,"Energy and new trends","طاقة وترندات جديدة"],[0,"A feeling","إحساس يلمسهم"]]},
     {en:"Pick your editing style.", ar:"اختر أسلوب المونتاج.", a:[
-      [1,"Fast cuts, captions, sound effects","قطعات سريعة ونصوص ومؤثرات صوتية"],[0,"Soft music and a voiceover","موسيقى هادئة وتعليق صوتي"],
+      [1,"Fast cuts, captions, sound effects","قطعات سريعة ونصوص ومؤثرات صوتية"],[0,"Soft music and a voiceover","موسيقى هادئة وتعليق صوتي"],[4,"Quick zooms and a punchline","زوم سريع ونهاية مضحكة"],
       [3,"Natural light and slow pans","إضاءة طبيعية وحركة كاميرا بطيئة"],[2,"Clean, text on screen, step by step","بسيط، نص على الشاشة، خطوة بخطوة"]]}
   ];
   const T = {
-    en:{prog:(n,t)=>`Question ${n} of ${t}`, letters:["A","B","C","D"], you:n=>`You're <bdi>${n}</bdi>`, l1:"You'll shine with", l2:"Your vibe", l3:"Campaigns to look for",
+    en:{prog:(n,t)=>`Question ${n} of ${t}`, letters:["A","B","C","D","E"], you:n=>`You're <bdi>${n}</bdi>`, l1:"You'll shine with", l2:"Your vibe", l3:"Campaigns to look for",
         im:"I'm", bt:"Bee type", find:"Find your Bee type", saved:"Story card saved to your downloads.", shared:"Shared.", file:"og-bees-story-card"},
-    ar:{prog:(n,t)=>`السؤال ${n} من ${t}`, letters:["أ","ب","ج","د"], you:n=>`أنت <bdi>${n}</bdi>`, l1:"ستتألق مع", l2:"أسلوبك", l3:"حملات تبحث عنها",
+    ar:{prog:(n,t)=>`السؤال ${n} من ${t}`, letters:["أ","ب","ج","د","هـ"], you:n=>`أنت <bdi>${n}</bdi>`, l1:"ستتألق مع", l2:"أسلوبك", l3:"حملات تبحث عنها",
         im:"أنا", bt:"نوع النحلة", find:"اكتشف نوع النحلة الخاص بك", saved:"تم حفظ بطاقة القصة في التنزيلات.", shared:"تمت المشاركة.", file:"og-bees-story-card"}
   };
   let lang = document.documentElement.lang === "ar" ? "ar" : "en";
-  const QEM = [["📖","🔥","🧪","☕"],["📦","🗓️","💅","✍️"],["🛠️","🎞️","💄","🎧"],["🌿","💬","🎉","💜"],["⚡","🎙️","🌅","📝"]];
-  const BEM = ["🎬","⚡","🔍","☕"];
+  const QEM = [["📖","🔥","🧪","☕","🤪"],["📦","🎭","🗓️","💅","✍️"],["🛠️","🎞️","💄","😂","🎧"],["😄","🌿","💬","🎉","💜"],["⚡","🎙️","🥁","🌅","📝"]];
+  const BEM = ["🎬","⚡","🔍","☕","😂"];
   let step = 0, answers = [], result = -1, busy = false;
 
   function pick(ans){
-    const counts = [0,0,0,0]; ans.forEach(t=>counts[t]++);
+    const counts = TYPES.map(()=>0); ans.forEach(t=>counts[t]++);
     const max = Math.max(...counts), tied = counts.map((c,i)=>c===max ? i : -1).filter(i=>i>=0);
     if(tied.length === 1) return tied[0];
     const last = ans[ans.length-1];
@@ -10628,7 +10643,7 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
 
   function renderIntro(){
     $("#qz-chips").innerHTML = TYPES.map(t=>`<span class="qz-chip" style="--c:${t.c};--k:${t.k}">${t.name}</span>`).join("");
-    const pos = [["-62%","-9deg"],["-22%","-3deg"],["22%","4deg"],["62%","10deg"]];
+    const pos = [["-72%","-10deg"],["-36%","-5deg"],["0%","0deg"],["36%","5deg"],["72%","10deg"]];
     $("#qz-fan").innerHTML = TYPES.map((t,i)=>`<div style="--c:${t.c};--k:${t.k};--x:${pos[i][0]};--r:${pos[i][1]};z-index:${i}"><small>${T[lang].bt}</small><b>${t.name}</b><small>${t.tag[lang]}</small></div>`).join("");
   }
   function renderQ(focus){
@@ -10642,10 +10657,10 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
     const w = $("#qz-qwrap"); w.classList.remove("out"); w.style.animation = "none"; w.offsetWidth; w.style.animation = "";
     if(focus) $("#qz-q").focus({preventScroll:true});
   }
-  function deep(c){ return c === "#00ff73" ? "#00a84c" : c === "#00bbf9" ? "#0089b8" : c; }
+  function deep(c){ return c === "#00ff73" ? "#00a84c" : c === "#00bbf9" ? "#0089b8" : c === "#e9ff00" ? "#004a43" : c; }
   function renderResult(focus){
     const t = TYPES[result], L = T[lang], rc = deep(t.c), card = $("#qz-card");
-    card.style.setProperty("--rc", rc);
+    card.style.setProperty("--rc", rc); card.classList.toggle("qz-lime", t.c === "#e9ff00");
     $("#qz-you").textContent = lang === "ar" ? "أنت" : "You're";
     const rh = $("#qz-rh"); rh.innerHTML = t.name.split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(" ");
     $("#qz-rtag").textContent = BEM[result] + "  " + t.tag[lang];
@@ -10711,8 +10726,8 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
     ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 6; ctx.setLineDash([16,14]); ctx.beginPath(); ctx.arc(bx, by, 142, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `136px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.fillText(BEM[result], bx, by + 10); ctx.textBaseline = "alphabetic";
     ctx.save(); ctx.translate(ar ? P + 230 : W - P - 230, 360); ctx.rotate(ar ? .08 : -.08); ctx.font = `900 44px ${ar ? '"Cairo",sans-serif' : disp}`;
-    const ms = ar ? "تطابق!" : "IT'S A MATCH!", mw = ctx.measureText(ms).width + 64; ctx.fillStyle = "#e9ff00"; rr(ctx, -mw/2, -46, mw, 92, 46); ctx.fill();
-    ctx.fillStyle = "#004a43"; ctx.textAlign = "center"; ctx.fillText(ms, 0, 16); ctx.restore();
+    const ms = ar ? "تطابق!" : "IT'S A MATCH!", mw = ctx.measureText(ms).width + 64; const lime = t.c === "#e9ff00"; ctx.fillStyle = lime ? "#6220d9" : "#e9ff00"; rr(ctx, -mw/2, -46, mw, 92, 46); ctx.fill();
+    ctx.fillStyle = lime ? "#ffffff" : "#004a43"; ctx.textAlign = "center"; ctx.fillText(ms, 0, 16); ctx.restore();
     /* I'm + name */
     NAT(); ctx.fillStyle = t.k; ctx.font = `${ar ? 800 : 300} ${ar ? 84 : 110}px ${ar ? '"Cairo",sans-serif' : disp}`; ctx.fillText(ar ? L.im : L.im.toUpperCase(), X, 600);
     LTR(); const words = t.name.toUpperCase().split(" "); let y = 606;
@@ -10773,8 +10788,8 @@ html[dir="rtl"] .qz-sh{left:auto;right:0}
     if(k === "copy"){ try{ await navigator.clipboard.writeText(shareText() + " " + SHARE_URL); $("#qz-stat").textContent = lang === "ar" ? "تم نسخ الرابط." : "Link copied."; }catch(err){ $("#qz-stat").textContent = SHARE_URL; } toggleSh(false); return; }
     if(k === "story"){ download(await cardBlob()); $("#qz-stat").textContent = lang === "ar" ? "تم حفظ البطاقة. أضفها إلى قصتك على Instagram أو TikTok أو Snapchat." : "Card saved. Add it to your story on Instagram, TikTok or Snapchat."; toggleSh(false); } });
   $("#qz-save").addEventListener("click", async ()=>{ download(await cardBlob()); });
-  /* answer keys A-D / 1-4 */
-  addEventListener("keydown", e=>{ if(root.hidden || typeof step !== "number" || e.metaKey || e.ctrlKey || e.altKey) return; const k = "abcd".indexOf(e.key.toLowerCase()), n = "1234".indexOf(e.key), i = k >= 0 ? k : n;
+  /* answer keys A-E / 1-5 */
+  addEventListener("keydown", e=>{ if(root.hidden || typeof step !== "number" || e.metaKey || e.ctrlKey || e.altKey) return; const k = "abcde".indexOf(e.key.toLowerCase()), n = "12345".indexOf(e.key), i = k >= 0 ? k : n;
     if(i >= 0){ const b = $("#qz-ans").querySelectorAll(".qz-a")[i]; b && b.click(); } });
   /* story card tilts with the pointer */
   const cvw = $("#qz-cvw"); if(matchMedia("(hover:hover) and (pointer:fine)").matches) { cvw.addEventListener("pointermove", e=>{ const r = cvw.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; const c = $("#qz-cv"); c.style.setProperty("--ry", (x*16).toFixed(1) + "deg"); c.style.setProperty("--rx", (-y*12).toFixed(1) + "deg"); });
