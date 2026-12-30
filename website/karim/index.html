@@ -5107,6 +5107,24 @@ html[lang="ar"] .d2-h{font-family:"Cairo",sans-serif;font-size:clamp(var(--fs-h6
 .cr-cc>video,.cr-cc>img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cr-c4{right:0;bottom:6%;width:58%;--r:-4deg;--d:-1s;z-index:4}
 @keyframes crFl{0%,100%{translate:0 0}50%{translate:0 -4px}}
+/* big screens: the headline stops before the cards, so its last word is never cut */
+@media (min-width:1441px){html:not([lang="ar"]) [data-view="creators"] .cr-gp .cr-h1{font-size:min(7vw,13svh,104px)!important}html[lang="ar"] [data-view="creators"] .cr-gp .cr-h1{font-size:min(5vw,9svh,72px)!important}}
+/* creator and brand-logo stickers around the video cards */
+.cr-ps{position:absolute;height:auto;z-index:6;pointer-events:none;user-select:none;width:var(--w);rotate:var(--r,0deg);filter:drop-shadow(0 10px 14px rgba(15,26,25,.22));animation:crPop .6s cubic-bezier(.34,1.56,.64,1) var(--pd,0s) backwards,crFl 7s ease-in-out var(--d,0s) infinite}
+.cr-ps.lg{z-index:7;filter:drop-shadow(0 6px 8px rgba(15,26,25,.2))}
+@keyframes crPop{from{opacity:0;scale:.4}}
+.cr-p1{inset-inline-start:22%;top:-13%;--w:30%;--r:-3deg;--pd:.2s}
+.cr-p2{inset-inline-start:39%;top:6%;--w:27%;--pd:.3s;--d:-3s}
+.cr-p3{inset-inline-start:-25%;top:22%;--w:36%;--r:-4deg;--pd:.35s;--d:-2s}
+.cr-p4{inset-inline-start:-23%;top:42%;--w:25%;--r:-5deg;--pd:.45s;--d:-5s}
+.cr-p5{inset-inline-end:-9%;top:30%;--w:33%;--r:5deg;--pd:.5s;--d:-4s}
+.cr-p6{inset-inline-end:-8%;top:49%;--w:29%;--pd:.6s;--d:-1s}
+.cr-p7{inset-inline-start:-17%;bottom:-1%;--w:38%;--r:3deg;--pd:.65s;--d:-6s}
+.cr-p8{inset-inline-start:16%;bottom:-5%;--w:20%;--r:-4deg;--pd:.75s;--d:-2.5s}
+.cr-p9{inset-inline-end:-9%;bottom:-4%;--w:36%;--r:2deg;--pd:.8s;--d:-3.5s}
+.cr-p10{inset-inline-end:20%;bottom:-3%;--w:25%;--r:4deg;--pd:.9s;--d:-1.5s}
+@media (max-width:980px){.cr-gp .cr-vcol.cr-clg{margin-top:64px}.cr-gp .cr-clg-in{width:min(78%,345px)}.cr-p3{inset-inline-start:-17%}.cr-p4{inset-inline-start:-16%}.cr-p7{inset-inline-start:-14%}}
+@media (prefers-reduced-motion:reduce){.cr-ps{animation:none}}
 @media (prefers-reduced-motion:reduce){.cr-cc{animation:none}}
 @media (max-width:980px){.cr-clg-in{width:min(100%,345px)}}
 /* For Creators: Alice Blue from "Built for creators" down; smaller Discover phone */
@@ -9487,7 +9505,7 @@ html[lang="ar"] .cr-sm{font-family:"Cairo",sans-serif;font-weight:800;font-size:
     </div>
     <p class="mono terms" data-t="cr.terms">1,500+ creators · Egypt &amp; MENA · Paid on time</p>
   </div>
-  <div class="cr-vcol cr-clg" aria-hidden="true"><div class="cr-clg-in"><div class="cr-cc cr-c1"><video src="media/homzmart-3.mp4" poster="media/homzmart-3.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><div class="cr-cc cr-c2"><video src="media/rabbit-1.mp4" poster="media/rabbit-1.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><div class="cr-cc cr-c3"><video src="media/oppo-1.mp4" poster="media/oppo-1.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><div class="cr-cc cr-c4"><video src="media/homzmart-2.mp4" poster="media/homzmart-2.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div></div><script>(function(){var w=document.querySelector(".cr-clg-in");if(!w)return;var cs=[].slice.call(w.querySelectorAll(".cr-cc"));cs.forEach(function(c){c.addEventListener("mouseenter",function(){cs.forEach(function(o){var v=o.querySelector("video");if(!v)return;if(o===c){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})});c.addEventListener("mouseleave",function(){cs.forEach(function(o){var v=o.querySelector("video");if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}})})})})();</script></div>
+  <div class="cr-vcol cr-clg" aria-hidden="true"><div class="cr-clg-in"><div class="cr-cc cr-c1"><video src="media/homzmart-3.mp4" poster="media/homzmart-3.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><div class="cr-cc cr-c2"><video src="media/rabbit-1.mp4" poster="media/rabbit-1.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><div class="cr-cc cr-c3"><video src="media/oppo-1.mp4" poster="media/oppo-1.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><div class="cr-cc cr-c4"><video src="media/homzmart-2.mp4" poster="media/homzmart-2.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div><img class="cr-ps cr-p1" src="media/hero-stk/c-nour.webp" alt="" draggable="false"><img class="cr-ps cr-p2 lg" src="media/hero-stk/l-rabbit.webp" alt="" draggable="false"><img class="cr-ps cr-p3" src="media/hero-stk/c-omar.webp" alt="" draggable="false"><img class="cr-ps cr-p4 lg" src="media/hero-stk/l-oppo.webp" alt="" draggable="false"><img class="cr-ps cr-p5" src="media/hero-stk/c-marie.webp" alt="" draggable="false"><img class="cr-ps cr-p6 lg" src="media/hero-stk/l-homzmart.webp" alt="" draggable="false"><img class="cr-ps cr-p7" src="media/hero-stk/c-creator.webp" alt="" draggable="false"><img class="cr-ps cr-p8 lg" src="media/hero-stk/l-decathlon.webp" alt="" draggable="false"><img class="cr-ps cr-p9" src="media/hero-stk/c-noura.webp" alt="" draggable="false"><img class="cr-ps cr-p10 lg" src="media/hero-stk/l-vezeeta.webp" alt="" draggable="false"></div><script>(function(){var w=document.querySelector(".cr-clg-in");if(!w)return;var cs=[].slice.call(w.querySelectorAll(".cr-cc"));cs.forEach(function(c){c.addEventListener("mouseenter",function(){cs.forEach(function(o){var v=o.querySelector("video");if(!v)return;if(o===c){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})});c.addEventListener("mouseleave",function(){cs.forEach(function(o){var v=o.querySelector("video");if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}})})})})();</script></div>
   <div class="pols phs crp" id="crPhs" aria-label="OG Bees app screens">
     <div class="phc l" data-d="14" aria-hidden="true"><img alt="" data-crp="0" draggable="false"></div>
     <div class="phc r" data-d="14" aria-hidden="true"><img alt="" data-crp="3" draggable="false"></div>
