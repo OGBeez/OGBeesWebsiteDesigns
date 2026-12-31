@@ -194,4 +194,7 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 .sum h2:is(:focus,:focus-visible){outline:0}.sum .dnm h2>span:first-child{white-space:normal}
 .sum .dav{background:var(--surface);padding:0}.sum .dav>span{width:100%;height:100%;border:0;border-radius:50%;display:grid;place-items:center;font-size:28px;overflow:hidden}.sum .dav img{width:100%;height:100%;object-fit:contain}
 .sum .dst b{white-space:nowrap}.sum .dkv>div>span{flex:none;max-width:62%}.sum .dkv>div>b{min-width:0;overflow-wrap:anywhere}
+.sum-go{gap:2px;margin:0 -10px -8px}.sum-go a{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 10px;border-radius:12px;font-size:13px;color:var(--t1);text-decoration:none}
+.sum-go .sum-n{flex:1;min-width:0;overflow-wrap:anywhere}.sum-go a>svg{flex:none;width:16px;height:16px;color:var(--t3)}
+.sum-go a:hover,.sum-go a:focus-visible{background:var(--hover)}.sum-go a:hover>svg{color:var(--t1)}
 .sum-n{color:var(--t1)}.sum-n small{display:block;color:var(--t3)}.sum-p{margin:0;font-size:13px;line-height:20px;color:var(--t2)}

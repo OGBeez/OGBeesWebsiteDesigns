@@ -8,12 +8,14 @@ const sumRow=(k,id)=>`data-sum="${k}:${esc(id)}"`, sumLink=(k,id)=>`${sumRow(k,i
 const sumKv=l=>`<div class="dkv">${l.filter(x=>x&&x[1]!==""&&x[1]!=null).map(([a,b,raw])=>`<div><span>${a}</span><b>${raw?b:esc(b)}</b></div>`).join("")}</div>`;
 const sumCard=(t,b)=>`<div class="dcard"><h3>${t}</h3>${b}</div>`, sumNo=v=>v||"Not added";
 const sumPl=(n,w)=>`${n} ${w}${n===1?"":w==="branch"?"es":"s"}`;
+/* list of items that have their own page: the whole row is the link */
+const sumGo=l=>`<div class="dkv sum-go">${l.map(([h,t,d,pill])=>`<a href="#${h}"><span class="sum-n">${esc(t)}<small>${esc(d)}</small></span>${pill}${I("chevron-right")}</a>`).join("")}</div>`;
 const SUM={
   camp:id=>{ const c=cmpById(id); if(!c) return null; const b=cmpBr(c), cs=cmpConcepts(c), late=c.status==="Published"&&(c.lateN?`${sumPl(c.lateN,"creator")} late`:c.noUpd>=10?`No update for ${c.noUpd} days`:"");
     return {t:c.en.t,page:"campaign-"+c.id,media:c.media,logo:cmpLogo(b),meta:`<span>#${c.num}</span>${typeTag(c.type)}${cmpPill(c.status)}`,warn:late,
       st:[[cs.length||c.concepts,"Concepts"],[`${c.del}/${c.total}`,"Videos"],[c.waiting||0,"Waiting"],[(c.budget?Math.round(c.spent/c.budget*100):0)+"%","Budget used"]],
       body:sumCard("Campaign info",sumKv([["Brand",b.name],["Account manager",c.am],["Timing",c.status==="Draft"?"Not published yet":c.status==="Completed"?`Done in ${c.doneDays||c.day} days`:c.status==="Canceled"?`Canceled on ${c.ended||"Dec 2"}`:`Day ${c.day}`],["Budget",c.budget?`${fmt(c.spent)} of ${cmpLE(c.budget)}`:"Not added"],["Interests",(c.interests||[]).join(", ")],["Created",c.created]]))
-        +sumCard("Concepts",cs.length?sumKv(cs.slice(0,4).map(k=>[`<span class="sum-n">${esc(k.name)}<small>${esc(k.type)}${k.slots?` · ${k.att} of ${sumPl(k.slots,"creator")}`:""}</small></span>`,cmpPill(k.status),1])):`<p class="sum-p">No concepts yet. Add one so the campaign can go live.</p>`)}; },
+        +sumCard("Concepts",cs.length?sumGo(cs.map(k=>["concept-"+k.id,k.name,k.type+(k.slots?` · ${k.att} of ${sumPl(k.slots,"creator")}`:""),cmpPill(k.status)])):`<p class="sum-p">No concepts yet. Add one so the campaign can go live.</p>`)}; },
   conc:id=>{ const k=cncOf(id); if(!k) return null; const cp=cncCamp(k.camp), c=cmpById(cp.id);
     return {t:k.en,page:"concept-"+k.id,media:c?c.media:[],logo:cncLogo(cp.brand),meta:`<span>#${k.no}</span>${typeTag(k.type)}${cncSt(k.status)}`,
       st:[[`${k.att}/${k.slots}`,"Creators"],[cncApps(k),"Applications"],[cncWaiting(k),"Waiting"],[k.qs.length,"Questions"]],
@@ -23,7 +25,7 @@ const SUM={
     return {t:b.name,page:"brand-"+b.id,media:[...new Set(OB_CAMPAIGNS.filter(c=>c.brandId===b.id&&!c.deleted).flatMap(c=>c.media))].slice(0,4),logo:br2Logo(b),meta:`<span>#${b.num}</span>${br2Pill(br2St(b))}`,warn:at[0],
       st:[[cs.length,"Campaigns"],[cs.filter(c=>br2Live(c.status)).length,"Live"],[b.branches.length,"Branches"],[b.products.length,"Products"]],
       body:sumCard("Brand info",sumKv([["Website",sumNo(b.web)],["Interests",b.interests.join(", ")],["Industry",sumNo(b.ind)],["Primary contact",b.client||"Not added"],["Phone",b.phone||""],["Arabic name",b.ar?`<span lang="ar" dir="rtl">${esc(b.ar)}</span>`:"Not added",1],["Added",b.added]]))
-        +sumCard("Campaigns",cs.length?sumKv(cs.slice(0,4).map(c=>[`<span class="sum-n">${esc(c.name)}<small>${esc(c.type)} · ${esc(c.videos)} videos</small></span>`,cmpPill(c.status),1])):`<p class="sum-p">No campaigns yet.</p>`)}; },
+        +sumCard("Campaigns",cs.length?sumGo(cs.slice(0,4).map(c=>["campaign-"+c.id,c.name,`${c.type} · ${c.videos} videos`,cmpPill(c.status)])):`<p class="sum-p">No campaigns yet.</p>`)}; },
   branch:id=>{ const [r,b]=br2FindR(id); if(!r) return null;
     return {t:r.name,sub:`${b.name} branch`,edit:["branch-edit-"+r.id,"Edit Branch"],q:[["Status",br2Pill(r.status),1],["Brand",b.name],["Arabic name",r.ar?`<span lang="ar" dir="rtl">${esc(r.ar)}</span>`:"Not added",1],["Area",sumNo(r.area)],["Description",sumNo(r.desc)],["Location",r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:"Link missing",1],["Used in",r.used?sumPl(r.used,"concept"):"Not used yet"],["Next visit",r.next||"None planned"]]}; },
   product:id=>{ const [p,b]=br2FindP(id); if(!p) return null;
