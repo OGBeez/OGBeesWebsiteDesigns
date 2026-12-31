@@ -25,7 +25,7 @@ const lxShare=(n,max)=>`<span class="prog lx-sh"><span class="b"><i style="width
 const lxFlag=w=>w.length?`<span class="lx-fl" role="img" tabindex="0" aria-label="Needs attention: ${esc(w.join(", "))}" data-tip="${esc(w.join(" · "))}">${I("warning-2")}</span>`:"";
 
 /* ---------- summary cards ---------- */
-const lxKpis=l=>`<div class="skps lx-k">${l.map(([ic,t,a,b,c,txt])=>`<div class="skp"><span class="ski ${t}">${I(ic)}</span><span class="skt"><span>${esc(a)}</span><b${txt?` class="lx-kt" title="${esc(b)}"`:""}>${esc(b)}</b><small title="${esc(c)}">${esc(c)}</small></span></div>`).join("")}</div>`;
+const lxKpis=l=>`<div class="skps lx-k">${l.map(([ic,t,a,b,c,txt])=>`<div class="skp">${ic?`<span class="ski ${t}">${I(ic)}</span>`:""}<span class="skt"><span>${esc(a)}</span><b${ic?txt?` class="lx-kt" title="${esc(b)}"`:"":` class="lx-kc ${t}" title="${esc(b)}"`}>${esc(b)}</b><small title="${esc(c)}">${esc(c)}</small></span></div>`).join("")}</div>`;
 
 /* ---------- filters ---------- */
 const lxF=(k,id)=>(BR2.fx[k]||{})[id]||"Any";

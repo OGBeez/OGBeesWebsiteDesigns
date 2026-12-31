@@ -17,7 +17,7 @@ const ADM_PERM=[
   ["Core",[["Dashboard",["View"]],["Admins",["View","Create","Edit","Delete","Log in as"]],["Roles",["View","Create","Edit","Delete"]],["Activity",["View"]],["User sessions",["View","Sign out","Sign out anyone"]],["Settings",["View","Edit"]]]],
   ["Brands & campaigns",["Brands","Brand branches","Brand collections","Campaigns","Concepts","Concept applications"].map(g=>[g,ADM_STD])],
   ["Catalog",["Categories","Products","Countries","Interests","Places and moods","Roles to play","Equipment","Tiers"].map(g=>[g,ADM_STD])],
-  ["Creators",[["Creators",["View","Create","Edit","Delete","Import","Accept","Reject","Suspend","Activate"]],["Creator tags",ADM_STD],["Status requests",["View","Create","Approve","Reject"]],["Account deletion requests",["View","Create","Edit","Delete"]]]],
+  ["Creators",[["Creators",["View","Create","Edit","Delete","Import","Accept","Reject","Suspend","Activate"]],["Creator tags",ADM_STD],["Status requests",["View","Create","Approve","Reject"]],["Performance records",["View","Edit"]],["Account deletion requests",["View","Create","Edit","Delete"]]]],
   ["Content",["FAQs","Static pages","Onboardings","Leave reasons","Governance tags"].map(g=>[g,ADM_STD])]];
 const admKeys=t=>ADM_PERM.filter(x=>!t||x[0]===t).flatMap(([a,gs])=>gs.flatMap(([g,it])=>it.map(i=>`${a}/${g}/${i}`)));
 const admPick=f=>admKeys().filter(k=>{ const [t,g,i]=k.split("/"); return f(t,g,i); });
