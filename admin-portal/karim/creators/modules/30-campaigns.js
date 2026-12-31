@@ -90,7 +90,7 @@ function cmpSyncConcepts(){ OB_CAMPAIGNS.forEach(c=>{ const n=cmpConcepts(c).len
 const cmpBr=c=>cmpBrand(c.brandId);
 const cmpTone={Published:"b",Draft:"n",Completed:"g",Canceled:"r",Applied:"b",Approved:"g",Backup:"a","Auto-rejected":"n",Rejected:"r"};
 const cmpPill=s=>`<span class="cmp-pill ${cmpTone[s]||"n"}"><i></i>${esc(s)}</span>`;
-const cmpAm=c=>`<span class="cmp-am">${c.amFace?`<img src="${A("face-"+c.amFace)}" alt="">`:`<span class="cmp-ini" aria-hidden="true">${c.am.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</span>`}<span>${esc(c.am)}</span></span>`;
+const cmpAm=c=>`<span class="cmp-am">${c.amFace?`<img src="${A("face-"+c.amFace)}" alt="">`:`<span class="cmp-ini avc i${nHue(c.am)}" aria-hidden="true">${c.am.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</span>`}<span>${esc(c.am)}</span></span>`;
 const cmpBar=(v,t,cls)=>`<span class="cmp-bar${cls?" "+cls:""}" role="img" aria-label="${v} of ${t}"><i style="width:${t?Math.min(100,v/t*100):0}%"></i></span>`;
 const cmpLE=n=>fmt(n)+" LE";
 

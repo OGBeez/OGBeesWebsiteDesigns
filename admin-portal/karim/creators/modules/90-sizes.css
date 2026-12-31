@@ -198,3 +198,8 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 .sum-go .sum-n{flex:1;min-width:0;overflow-wrap:anywhere}.sum-go a>svg{flex:none;width:16px;height:16px;color:var(--t3)}
 .sum-go a:hover,.sum-go a:focus-visible{background:var(--hover)}.sum-go a:hover>svg{color:var(--t1)}
 .sum-n{color:var(--t1)}.sum-n small{display:block;color:var(--t3)}.sum-p{margin:0;font-size:13px;line-height:20px;color:var(--t2)}
+
+/* people: no photo = coloured initials; account managers and admins = rounded rectangle, creators = circle */
+.avc.i0{background:var(--brand-soft);color:var(--brand-text)}.avc.i1{background:var(--amber-soft);color:var(--amber)}.avc.i2{background:var(--blue-soft);color:var(--blue)}.avc.i3{background:var(--green-soft);color:var(--green-text)}.avc.i4{background:var(--red-soft);color:var(--red)}
+.cnc-av.ini.avc{border:0}img.adm-av{object-fit:cover}.adm-av.tm{border-radius:10px}
+.cmp-am img,.cmp-am .cmp-ini{border-radius:8px}.cmp-cam .cmp-am img,.cmp-cam .cmp-am .cmp-ini{border-radius:6px}

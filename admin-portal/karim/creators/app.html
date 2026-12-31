@@ -2873,9 +2873,11 @@ const tCount=i=>crAll().filter(c=>c.tier===i+1).length;
 const tierB=t=>`<span class="tier t${t}" role="img" aria-label="Tier ${t}" data-tip="Tier ${t}${tiers[t-1]?` · ${tiers[t-1].min}–${tiers[t-1].max} concepts`:""}">${MEDAL(t)}</span>`;
 const stCls=s=>s==="Suspended"?"s-sus":s==="In review"?"s-rev":s==="Incomplete"?"s-inc":"";
 const vids=(c,max)=>c.ugc.slice(0,Math.min(max,c.concepts));
-const hue=c=>[...c.id].reduce((a,x)=>a+x.charCodeAt(0),0)%5;
+/* no photo: the colour comes from the name, so a person has the same colour on every page */
+const nHue=n=>[...String(n||"?")].reduce((a,x)=>(a*31+x.charCodeAt(0))%9973,7)%5, hue=c=>nHue(c.name||c.id);
+const TEAM_FACE={"Gamal Admin":"gamal","Mariam Fouad":"mariam","Salma Adel":"salma"}; /* account managers and admins with a photo */
 const ini=c=>c.name?c.name.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase():"?";
-const ic=c=>c.face||!c.name?"":" i"+hue(c);
+const ic=c=>c.face?"":" i"+hue(c);
 const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q${ic(c)}">${ini(c)}</span>`}</span>`;
 function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.min}:null; }
 const SDOPT={ft:["Tier 1","Tier 2","Tier 3"],fs:["Active","In review","Pending activation","Inactive","Suspended"],fi:["Beauty","Food","Fashion","Lifestyle","Tech","Fitness","Travel","Pets","Home"]};
@@ -4263,7 +4265,7 @@ function vOverviewRole(){ const r=ui.drole;
         <div class="ybvd" role="img" aria-label="Bonuses are higher than deductions every week, W44 to W49">${wk.map(([w,b,d])=>`<div class="ybw"><div class="ybs"><i class="b" style="height:${b}px" data-tip="Bonuses ${w}"></i><i class="d" style="height:${d}px" data-tip="Deductions ${w}"></i></div><span>${w}</span></div>`).join("")}</div></section></div>
       <div class="side2">
         <section class="pc"><div class="panel-h yph"><div><h2>Missing payout method</h2><small>Can’t be paid until they add one</small></div><span class="ycnt r">5</span></div>
-          <div class="ylst">${MP.map(([n,a,f,i])=>`<div class="yli">${f?`<img class="yav" src="${A("face-"+f)}" alt="">`:`<span class="yav yini">${i}</span>`}<b>${n}</b><span class="sp"></span><b>${a}</b></div>`).join("")}<button class="sb s sm yrem" data-toast="WhatsApp reminder sent to 5 creators">Remind On WhatsApp</button></div></section>
+          <div class="ylst">${MP.map(([n,a,f,i])=>`<div class="yli">${f?`<img class="yav" src="${A("face-"+f)}" alt="">`:`<span class="yav yini avc i${nHue(n)}">${i}</span>`}<b>${n}</b><span class="sp"></span><b>${a}</b></div>`).join("")}<button class="sb s sm yrem" data-toast="WhatsApp reminder sent to 5 creators">Remind On WhatsApp</button></div></section>
         <section class="pc"><div class="panel-h yph"><div><h2>On hold</h2><small>Linked to suspensions or disputes</small></div></div>
           <div class="ylst">${[["Salma Fathy","Suspension pending"],["Hany Mostafa","Brand dispute · Glowy"]].map(([n,w])=>`<div class="yli yhold">${I("clock")}<b>${n}</b><span class="sp"></span><small>${w}</small></div>`).join("")}</div></section>
       </div></div>
@@ -4762,7 +4764,7 @@ if(!location.hash) history.replaceState(null,"","#overview");
 render(); paintTheme();
 /* ---------- Creator actions (Figma 04 · Creator actions): request suspension, delete, send password instructions ---------- */
 const CA_DEF={};
-const caAv=(c,s)=>c.face?`<span class="caav" style="--s:${s}px"><img src="${A("face-"+c.face)}" alt=""></span>`:`<span class="caav" style="--s:${s}px">${ini(c)}</span>`;
+const caAv=(c,s)=>c.face?`<span class="caav" style="--s:${s}px"><img src="${A("face-"+c.face)}" alt=""></span>`:`<span class="caav avc${ic(c)}" style="--s:${s}px">${ini(c)}</span>`;
 function caList(list,N,phone){ const show=list.slice(0,3), more=N-show.length;
   return `<div class="cals">${show.map(c=>`<div class="car">${caAv(c,32)}<b>${esc(c.name||"Unnamed creator")}</b>${phone?`<span class="ph">${esc(c.phone)}</span>`:""}</div>`).join("")}${more>0?`<div class="car more"><span class="caav" style="--s:32px">+${more>99?99:more}</span><b>${fmt(more)} more creator${more===1?"":"s"}</b></div>`:""}</div>`; }
 const caOne=(c,meta)=>`<div class="caone">${caAv(c,36)}<div><b>${esc(c.name||"Unnamed creator")}</b><small>${meta}</small></div></div>`;

@@ -116,7 +116,7 @@ const cncReqOf=id=>cncReqAll().find(r=>r.id===id);
 const cncCr=id=>(typeof cOf==="function"&&cOf(id))||{id,name:id,tier:1,warn:0,face:null};
 const cncPrice=c=>(typeof tiers!=="undefined"&&tiers[(c.tier||1)-1]?tiers[(c.tier||1)-1].price:1000*(c.tier||1));
 const cncLE=n=>fmt(n)+" LE";
-const cncAv=(c,sz)=>c.face?`<img class="cnc-av${sz?" "+sz:""}" src="${A("face-"+c.face)}" alt="">`:`<span class="cnc-av ini${sz?" "+sz:""}" aria-hidden="true">${esc((c.name||"?").split(" ").map(x=>x[0]).join("").slice(0,2))}</span>`;
+const cncAv=(c,sz)=>c.face?`<img class="cnc-av${sz?" "+sz:""}" src="${A("face-"+c.face)}" alt="">`:`<span class="cnc-av ini avc i${nHue(c.name)}${sz?" "+sz:""}" aria-hidden="true">${esc((c.name||"?").split(" ").map(x=>x[0]).join("").slice(0,2))}</span>`;
 const cncWho=(c,sub,o={})=>`<div class="cnc-who">${o.noav?"":cncAv(c)}<div>${o.ans?`<button type="button" class="cnc-nm" data-cnc-ans="${o.ans}" aria-haspopup="dialog" aria-label="${esc(c.name)}, open form answers">${esc(c.name)}</button>`:`<a class="cnc-nm" href="#profile-${esc(c.id)}">${esc(c.name)}</a>`}<small${o.warn?' class="w"':""}>${sub}</small></div></div>`;
 const cncPill=(t,k)=>`<span class="ylpill sm ${k}"><i></i>${esc(t)}</span>`;
 const CNC_ST={Published:"cnc-b",Draft:"n",Completed:"g",Canceled:"r",Running:"cnc-b",Done:"g",Sent:"g","Not sent":"n",Applicant:"n","Admin approved":"g",Backup:"a","Admin rejected":"r","Cancelled by creator":"n",Accepted:"g","In review":"a","Not submitted":"n","Changes requested":"r",Yes:"g","No answer":"a"};
