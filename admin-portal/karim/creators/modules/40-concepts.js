@@ -184,6 +184,7 @@ function vCncReq(){
   cncOnce(h,()=>{ CNC.pop=null; CNC.sheet=null;
     if(h==="concept-requests-actions") { CNC.pop="r:r2"; cncAfter(()=>$("#cncPop button:not([disabled])")?.focus({preventScroll:true})); }
     if(h==="concept-requests-answers"){ CNC.sheet={k:"ans",id:"r1"}; cncAfter(()=>$("#cncShT")?.focus()); }
+    if(h==="concept-requests-waiting"){ CNC.rtab="Waiting"; CNC.rq=""; CNC.rqc=null; CNC.rchips.clear(); CNC.rsel.clear(); }
     if(h==="concept-requests-reject") cncAfter(()=>cncDlg("reject","r1"));
     if(h==="concept-requests-accept3"){ CNC.rsel=new Set(["r1","r2","r4"].filter(id=>cncCanDecide(cncReqOf(id)||{}))); CNC.rtab="All"; cncAfter(()=>cncDlg("accept")); } });
   cncAfter(cncPostRender);
@@ -532,7 +533,7 @@ function cncPostRender(){ cncOpenCampGroup();
 routes["cnc-req"]=vCncReq; routes["cnc-page"]=vCncPage; routes["cnc-new"]=vCncNew;
 MODNAV["cnc-page"]="campaigns"; MODNAV["cnc-new"]="campaigns"; MODNAV["cnc-req"]="concept-requests";
 MODROUTES.push(h=>{
-  if(/^concept-requests(-(actions|reject|answers|empty|accept3))?$/.test(h)) return {r:"cnc-req"};
+  if(/^concept-requests(-(actions|reject|answers|empty|accept3|waiting))?$/.test(h)) return {r:"cnc-req"};
   if(/^concept-new(-[1-6](-(pickcampaign|addproduct|mood|noquestions|type|options))?|-done)?$/.test(h)) return {r:"cnc-new"};
   const m=h.match(/^concept-(.+)$/); if(m&&cncSplit(m[1])) return {r:"cnc-page"};
   return null; });

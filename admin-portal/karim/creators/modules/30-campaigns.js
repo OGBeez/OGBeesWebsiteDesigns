@@ -35,10 +35,10 @@ var OB_CAMPAIGNS=[
    attention:["No update for 12 days","6 videos waiting for your review","2 creators late","Arabic title missing"],cities:"Cairo, Giza, Alexandria",tiers:"Tier 1, Tier 2, Tier 3"},
   {id:"ramadan-menu",num:355,brandId:"breadfast",type:"Activation",status:"Published",created:"Nov 17",ts:20261117,am:"Omar Nabil",
    en:{t:"Ramadan menu",d:"Visit a Breadfast pop-up, try the Ramadan menu and share your iftar.",r:"Show the menu board and tag the branch."},ar:{t:"منيو رمضان",d:"زوروا متجر بريدفاست وجرّبوا منيو رمضان وشاركونا الإفطار.",r:"اظهروا لوحة المنيو واذكروا الفرع."},
-   concepts:1,waiting:0,del:4,total:10,review:2,day:27,noUpd:11,lateN:0,budget:20000,spent:8000,deduct:0,interests:["Food","Ramadan"],post:{on:true,pl:["Instagram"],code:false,ins:true},media:["acai","phone","pasta","burger"],flag:"No update",dd:[1,2,1,0],slots:[4,6],appsWaiting:0,accRate:67,appTxt:"6 applied · 4 accepted · 2 rejected · 0 on backup"},
+   concepts:1,waiting:0,del:4,total:10,review:2,day:27,noUpd:11,lateN:1,budget:20000,spent:8000,deduct:0,interests:["Food","Ramadan"],post:{on:true,pl:["Instagram"],code:false,ins:true},media:["acai","phone","pasta","burger"],flag:"No update",dd:[1,2,1,0],slots:[4,6],appsWaiting:0,accRate:67,appTxt:"6 applied · 4 accepted · 2 rejected · 0 on backup"},
   {id:"summer-cups",num:354,brandId:"juhayna",type:"UGC",status:"Published",created:"Dec 2",ts:20261202,am:"Salma Adel",amFace:"salma",mine:true,
    en:{t:"Summer cups",d:"Make a cool summer drink with Juhayna and film it your way.",r:"Show the pack, no other brands."},ar:{t:"أكواب الصيف",d:"حضّروا مشروب صيفي منعش مع جهينة وصوّروه بطريقتكم.",r:"اظهروا العبوة بدون علامات أخرى."},
-   concepts:3,waiting:2,del:18,total:24,review:3,day:12,noUpd:10,lateN:2,budget:48000,spent:36000,deduct:500,interests:["Food","Health"],post:{on:true,pl:["Instagram","TikTok"],code:true,ins:false},media:["phone","sneakers","sunset","latte"],flag:"Late",dd:[6,8,2,0],slots:[12,12],appsWaiting:2,accRate:86,appTxt:"14 applied · 12 accepted · 2 rejected · 0 on backup"},
+   concepts:3,waiting:2,del:18,total:24,review:3,day:12,noUpd:2,lateN:2,budget:48000,spent:36000,deduct:500,interests:["Food","Health"],post:{on:true,pl:["Instagram","TikTok"],code:true,ins:false},media:["phone","sneakers","sunset","latte"],flag:"Late",dd:[6,8,2,0],slots:[12,12],appsWaiting:2,accRate:86,appTxt:"14 applied · 12 accepted · 2 rejected · 0 on backup"},
   {id:"reno12-launch",num:353,brandId:"oppo",type:"UGC",status:"Published",created:"Dec 11",ts:20261211,am:"Youssef Ali",mine:true,
    en:{t:"Reno12 launch",d:"Unbox the new Reno12 and show off its portrait mode.",r:"Film on the Reno12, show the box."},ar:{t:"إطلاق رينو12",d:"افتحوا علبة رينو12 الجديد واستعرضوا وضع البورتريه.",r:"صوّروا بموبايل رينو12 واظهروا العلبة."},
    concepts:2,waiting:0,del:6,total:30,review:1,day:3,noUpd:0,lateN:0,budget:90000,spent:18000,deduct:0,interests:["Tech","Photography"],post:{on:true,pl:["Instagram","TikTok","YouTube"],code:false,ins:true},media:["sneakers","laptop","suitcase","phone"],dd:[4,2,0,0],slots:[10,15],appsWaiting:3,accRate:71,appTxt:"14 applied · 10 accepted · 4 rejected · 0 on backup"},
@@ -50,7 +50,7 @@ var OB_CAMPAIGNS=[
    concepts:1,waiting:0,del:12,total:12,review:0,day:19,noUpd:0,lateN:0,budget:24000,spent:24000,deduct:0,interests:["Home","Decor"],post:{on:false,pl:[],code:false,ins:false},media:["candle","perfume","latte","plant"],dd:[5,6,1,0],slots:[6,6],appsWaiting:0,accRate:75,appTxt:"8 applied · 6 accepted · 2 rejected · 0 on backup",reason:"All videos delivered"},
   {id:"back-to-school",num:350,brandId:"cottonil",type:"UGC",status:"Published",created:"Nov 23",ts:20261123,am:"Salma Adel",amFace:"salma",
    en:{t:"Back to school",d:"Style a back-to-school look with Cottonil basics.",r:"Show the label, natural light."},ar:{t:"العودة للمدارس",d:"نسّقوا إطلالة العودة للمدارس مع أساسيات قطونيل.",r:"اظهروا الماركة وإضاءة طبيعية."},
-   concepts:2,waiting:0,del:9,total:18,review:2,day:21,noUpd:0,lateN:1,budget:36000,spent:18000,deduct:500,interests:["Fashion","Kids"],post:{on:true,pl:["Instagram"],code:true,ins:true},media:["laptop","sneakers","jeans","handbag"],dd:[3,5,1,0],slots:[9,9],appsWaiting:0,accRate:90,appTxt:"10 applied · 9 accepted · 1 rejected · 0 on backup"},
+   concepts:2,waiting:0,del:9,total:18,review:2,day:21,noUpd:10,lateN:2,budget:36000,spent:18000,deduct:500,interests:["Fashion","Kids"],post:{on:true,pl:["Instagram"],code:true,ins:true},media:["laptop","sneakers","jeans","handbag"],dd:[3,5,1,0],slots:[9,9],appsWaiting:0,accRate:90,appTxt:"10 applied · 9 accepted · 1 rejected · 0 on backup"},
   {id:"yellow-friday",num:349,brandId:"noon",type:"UGC",status:"Canceled",created:"Nov 18",ts:20261118,am:"Nada Samy",ended:"Dec 2",
    en:{t:"Yellow Friday",d:"Show your best Yellow Friday finds from Noon.",r:"Show the order screen."},ar:{t:"الجمعة الصفراء",d:"وروّنا أحلى مشترياتكم في الجمعة الصفراء من نون.",r:"اظهروا شاشة الطلب."},
    concepts:1,waiting:0,del:2,total:8,review:0,day:14,noUpd:0,lateN:0,budget:16000,spent:4000,deduct:0,interests:["Shopping"],post:{on:true,pl:["TikTok"],code:true,ins:false},media:["acai","handbag"],dd:[1,1,0,0],slots:[4,8],appsWaiting:0,accRate:50,appTxt:"8 applied · 4 accepted · 4 rejected · 0 on backup",reason:"Brand moved the sale dates",by:"Mariam Fouad"}];
@@ -170,7 +170,7 @@ function cmpTiming(c){
   if(c.status==="Draft") return `<span>Not published yet</span>`;
   if(c.status==="Completed") return `<span>Done in ${c.doneDays||c.day} days</span>`;
   if(c.status==="Canceled") return `<span>Canceled on ${esc(c.ended||"Dec 2")}</span>`;
-  const sub=c.noUpd>=11?`No update for ${c.noUpd} days`:c.lateN>1?`${c.lateN} creators late`:"";
+  const sub=c.noUpd>=10?`No update for ${c.noUpd} days`:c.lateN>1?`${c.lateN} creators late`:"";
   return `<span>Day ${c.day}</span>${sub?`<small class="cmp-warn">${sub}</small>`:""}`;
 }
 function cmpMenu(c,ctx){

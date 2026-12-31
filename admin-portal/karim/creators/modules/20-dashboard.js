@@ -122,7 +122,7 @@ function db2Menu(){
   const p=db2Cur(), c=DB2.custom;
   const items=DB2_PRESETS.map(x=>{ const on=p.k===x.k; return `<button type="button" role="menuitemradio" aria-checked="${on}" class="db2-mi${on?" on":""}" data-db2="preset" data-k="${x.k}"><span>${x.label}</span><em>${db2RangeTxt(x.s,x.e)}</em>${on?I("circle-check"):""}</button>`; }).join("");
   const cOn=p.k==="custom"||c;
-  let cust=`<button type="button" role="menuitemradio" aria-checked="${p.k==="custom"}" class="db2-mi cus${cOn?" on":""}" data-db2="custom" aria-expanded="${c}"><span>Custom range…</span>${cOn&&p.k==="custom"?I("circle-check"):""}</button>`;
+  let cust=`<button type="button" role="menuitemradio" aria-checked="${p.k==="custom"}" class="db2-mi cus${cOn?" on":""}" data-db2="custom" aria-expanded="${c}"><span>Custom range…</span>${c?"":"<em>Pick start and end dates</em>"}${cOn&&p.k==="custom"?I("circle-check"):""}</button>`;
   if(c){
     const f=DB2.draftS, t=DB2.draftE;
     cust+=`<div class="db2-cr"><div class="db2-flds"><div><span class="db2-fl" id="db2-fl1">From</span><button type="button" class="db2-fd${DB2.cal==="from"?" on":""}" id="db2-from" data-db2="field" data-f="from" aria-labelledby="db2-fl1 db2-from" aria-expanded="${DB2.cal==="from"}">${f?db2Long(f):"Pick a date"}</button></div>
@@ -226,7 +226,7 @@ function vDb2NoRole(){
 routes["db2-norole"]=vDb2NoRole;
 
 /* ---------- events ---------- */
-const db2On=()=>/^dashboard/.test(db2Hash())&&db2Hash()!=="dashboard-norole";
+const db2On=()=>/^(dashboard|overview$)/.test(db2Hash())&&db2Hash()!=="dashboard-norole";
 function db2Focus(sel){ setTimeout(()=>{ const el=typeof sel==="function"?sel():document.querySelector(sel); if(el) el.focus(); },0); }
 function db2Close(refocus){ DB2.menu=false; DB2.custom=false; DB2.cal=null; DB2.err=""; render(true); if(refocus) db2Focus("#db2-pt"); }
 function db2Open(){ DB2.menu=true; render(true); db2Focus(()=>document.querySelector("#db2-pm .db2-mi.on")||document.querySelector("#db2-pm .db2-mi")); }
