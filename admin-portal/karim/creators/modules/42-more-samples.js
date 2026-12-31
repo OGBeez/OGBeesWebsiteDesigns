@@ -19,8 +19,9 @@
   /* ---- campaigns ---- */
   const cs=k=>left(CMP_BASE[k],OB_CAMPAIGNS,c=>c.status===k);
   const cst=[...mix(rep(cs("Published"),"Published"),rep(cs("Draft"),"Draft")),...mix(rep(cs("Completed"),"Completed"),rep(cs("Canceled"),"Canceled"))], cno=Math.min(...OB_CAMPAIGNS.map(c=>c.num)), live=cs("Published")+cs("Draft");
+  const FEW={2:3,5:4,[live+31]:7,[live+9]:4,[live+14]:3,[live+20]:5,[live+70]:3,[live+90]:5};
   cst.forEach((status,i)=>{
-    const [bid,bar,prod,,,ints,med]=BR[(i*3+(i>>3))%8], se=SE[i%20], no=NO[(i+(i/20|0))%16], t=`${se[0]} ${no[0]}`, am=AMS[(i*2+(i%3))%5], ago=i<live?54+i*.6:90+(i-live)*1.5, day=status==="Draft"?0:status==="Published"?Math.round(ago)-5:14+i%13, budget=12000+i*7%9*4000;
+    const [bid,bar,prod,,,ints,med]=BR[FEW[i]??[0,1,2,6][(i*3+(i>>3))%4]], se=SE[i%20], no=NO[(i+(i/20|0))%16], t=`${se[0]} ${no[0]}`, am=AMS[(i*2+(i%3))%5], ago=i<live?54+i*.6:90+(i-live)*1.5, day=status==="Draft"?0:status==="Published"?Math.round(ago)-5:14+i%13, budget=12000+i*7%9*4000;
     CMP_MORE.push({id:slug(t),num:cno-1-i,brandId:bid,type:i%4===3?"Activation":"UGC",status,created:lab(ago),ts:num(ago),am,amFace:FACE[am],
       en:{t,d:`Show how ${prod} fits into your ${se[0].toLowerCase().replace("eid","Eid").replace("white friday","White Friday").replace("mother’s day","Mother’s Day")} plans, in your own style.`,r:"Film in daylight and show the product clearly."},ar:{t:`${no[1]} ${se[1]}`,d:`شاركونا ${no[1]} ${se[1]} مع ${bar} بطريقتكم.`,r:"صوّروا في ضوء النهار وأظهروا المنتج بوضوح."},
       concepts:0,waiting:0,del:0,total:0,review:0,day,noUpd:status==="Published"?i%7:0,lateN:0,budget,spent:0,deduct:0,interests:ints,post:{on:i%3>0,pl:i%3>1?["Instagram","TikTok"]:["Instagram"],code:i%2===0,ins:true},media:status==="Draft"?[]:med,dd:[0,0,0,0],slots:[0,0],appsWaiting:0,accRate:0,appTxt:"No applications yet",_b:i,

@@ -449,7 +449,7 @@ function cmpCreateBrand(S){
   const nm=S.name.trim(); let id=typeof br2Slug==="function"?br2Slug(nm,has):(nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"brand"); if(has(id)) id+="-"+Date.now()%1000;
   const ini=typeof br2Ini==="function"?br2Ini(nm):nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
   if(ext){ const num=Math.max(0,...ext.map(b=>+b.num||0))+1;
-    ext.unshift({id,num,name:nm,initials:ini,ar:S.ar.trim(),briefEn:S.briefEn.trim(),briefAr:S.briefAr.trim(),web:S.web.trim(),logo:S.logo||null,interests:S.ints.slice(),cat:S.ints[0],tone:"k",active:S.active,added:"Today",contact:"",portal:"",branches:[],products:[],log:[["Today","Brand created by Gamal Admin from New campaign"]]}); }
+    ext.unshift({id,num,name:nm,initials:ini,ar:S.ar.trim(),briefEn:S.briefEn.trim(),briefAr:S.briefAr.trim(),web:S.web.trim(),logo:S.logo||null,interests:S.ints.slice(),cat:S.ints[0],ind:"",client:"",phone:"",tone:"k",active:S.active,added:"Today",contact:"",portal:"",branches:[],products:[],log:[["Today","Brand created by Gamal Admin from New campaign"]]}); }
   else CMP_BRANDS_LOCAL.unshift({id,name:nm,ini,tone:"k",n:0,interests:S.ints.slice(),tag:"@"+id,logo:S.logo||null});
   return id; }
 function cmpBsSave(){ const S=CMP.bsheet; S.tried=true; const e=cmpBsErr(S);

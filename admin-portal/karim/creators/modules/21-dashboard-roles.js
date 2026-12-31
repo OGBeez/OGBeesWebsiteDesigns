@@ -40,7 +40,7 @@ function db3Data(){
     brandsN:155,brandsAct:31,branches:149,products:157,agencies:9,admins:16,sessions:14,roles:12,delReq:6};
 }
 /* links */
-const DB3_L={camp:"#campaigns",conc:"#concepts",apps:"#concept-requests",cr:"#creators",sreq:"#status-requests",brands:"#brands",branches:"#brand-branches",products:"#brand-products",tiers:"#tier-settings",act:"#activity-logs",adm:"#admins",del:"#deletion-requests",list:"#creator-lists",listDue:"#creator-lists-due"};
+const DB3_L={camp:"#campaigns",conc:"#concepts",apps:"#concept-requests",cr:"#creators",sreq:"#status-requests",brands:"#brands",branches:"#brands",products:"#brands",tiers:"#tier-settings",act:"#activity-logs",adm:"#admins",del:"#deletion-requests",list:"#creator-lists",listDue:"#creator-lists-due"};
 const db3Go=(txt,href)=>db2Link(href,txt,true);
 const db3CampHref=id=>typeof OB_CAMPAIGNS!=="undefined"&&Array.isArray(OB_CAMPAIGNS)&&OB_CAMPAIGNS.some(c=>c&&c.id===id)?"#campaign-"+id+"-overview":"#campaigns";
 
