@@ -129,7 +129,7 @@ function br2Toolbar(k,ph,chips,fltLabel,fltOpts,cols,more){ /* more: extra filte
     ${!cols?"":`<span class="br2pw"><button type="button" class="br2tbtn" data-br2-pop="col-${k}" aria-expanded="${co}" aria-haspopup="true">${I("element-3")}Columns</button>${co?`<div class="br2pop" role="group" aria-label="Columns"><b>Show columns</b>${(cols.some(c=>c.fix)?cols.filter(c=>!c.fix):cols.slice(1)).map(c=>`<label><input type="checkbox" data-br2-col="${k}|${c.k}" ${BR2.hide[k].includes(c.k)?"":"checked"}>${c.l}</label>`).join("")}</div>`:""}</span>`}
     <div class="vt2 br2vt" role="radiogroup" aria-label="Layout" data-v="${BR2.view[k]==="grid"?"grid":"list"}"><button type="button" role="radio" data-br2-view="${k}|grid" aria-checked="${BR2.view[k]==="grid"}" aria-label="Cards">${I("grid")}</button><button type="button" role="radio" data-br2-view="${k}|list" aria-checked="${BR2.view[k]!=="grid"}" aria-label="Table">${I("list")}</button></div></span></div>`;
 }
-function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row), act:"lx-w"} → checkboxes, sorting, widths that share the space */
+function br2Table(k,cols,rows,rowAttr,x){ /* x (admin lists): {id(row), name(row), } → checkboxes, sorting, widths that share the space */
   const vis=cols.filter(c=>!(BR2.hide[k]||[]).includes(c.k)), sel=x&&x.id&&lxSel(k), on=r=>sel&&sel.has(String(x.id(r))), tot=vis.reduce((a,c)=>a+(c.k==="act"?0:c.w||120),0);
   const w=c=>c.k==="act"?"":`width:${((c.w||120)/tot*100).toFixed(2)}%`, ac=c=>c.k==="act"?` class="br2ac${x?" "+(x.act||""):" lx-w"}"`:"";
   const n=sel?rows.filter(on).length:0;
@@ -148,14 +148,14 @@ function br2RCols(withBrand){ return [{k:"name",l:"Branch",w:210,f:r=>`<button t
   ...(withBrand?[{k:"brand",l:"Brand",w:170,f:r=>`<div class="br2who sm">${br2Logo(r._b,"sm")}<div><a class="br2nm br2v" href="#brand-${r._b.id}">${esc(r._b.name)}</a><small>#${r._b.num}</small></div></div>`}]:[]),
   {k:"loc",l:"Location",w:130,f:r=>r.map?`<a class="br2map" href="${esc(r.map)}" target="_blank" rel="noopener">Open map${br2Ext()}<span class="br2sr"> (opens in a new tab)</span></a>`:`<span class="ylpill sm a"><i></i>Link missing</span>`},
   {k:"used",l:"Used in",w:110,f:r=>r.used?`${r.used} concept${r.used>1?"s":""}`:"—"},{k:"next",l:"Next visit",w:124,f:r=>r.next||"—"},{k:"st",l:"Status",f:r=>br2Pill(r.status)},
-  {k:"act",l:"",f:(r,i,n)=>lxActs("r",r.id,[["edit-2","Edit branch","redit:"+r.id]],[["Edit","redit:"+r.id],[r.status==="Active"?"Deactivate":"Activate","rtoggle:"+r.id],["Delete","rdel:"+r.id,"br2danger"]],i,n)}]; }
+  {k:"act",l:"",f:(r,i,n)=>lxRow("r",r.id,["View branch","sumv:branch:"+r.id],["Edit branch","redit:"+r.id],[["View","sumv:branch:"+r.id],["Edit","redit:"+r.id],[r.status==="Active"?"Deactivate":"Activate","rtoggle:"+r.id],["Delete","rdel:"+r.id,"br2danger"]],i,n)}]; }
 /* ---------- 27.1–27.2 Products list ---------- */
 function br2Thumb(p){ return `<span class="br2th" aria-hidden="true">${p.img?`<img src="${p.img.startsWith("data:")?p.img:A(p.img)}" alt="">`:I("box")}</span>`; }
 function br2Type(p){ return typeTag(p.type); }
 function br2PCols(withBrand){ return [{k:"name",l:"Product",w:260,f:p=>`<div class="br2who">${br2Thumb(p)}<div><button type="button" class="br2nm" ${sumLink("product",p.id)}>${esc(p.name)}</button><small>${esc(p.desc)}</small></div></div>`},
   ...(withBrand?[{k:"brand",l:"Brand",w:180,f:p=>`<div class="br2who sm">${br2Logo(p._b,"sm")}<div><a class="br2nm br2v" href="#brand-${p._b.id}">${esc(p._b.name)}</a><small>#${p._b.num}</small></div></div>`}]:[]),
   {k:"type",l:"Type",w:110,f:br2Type},{k:"gift",l:"Gift",w:70,f:p=>p.type==="Digital"?"—":p.gift?"Yes":"No"},{k:"used",l:"Used in",w:120,f:p=>p.used?`${p.used} concept${p.used>1?"s":""}`:"—"},{k:"st",l:"Status",f:p=>br2Pill(p.status)},
-  {k:"act",l:"",f:(p,i,n)=>lxActs("p",p.id,[["edit-2","Edit product","pedit:"+p.id]],[["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],["Delete","pdel:"+p.id,"br2danger",p.used?`Used in ${p.used} concept${p.used>1?"s":""}`:""]],i,n)}]; }
+  {k:"act",l:"",f:(p,i,n)=>lxRow("p",p.id,["View product","sumv:product:"+p.id],["Edit product","pedit:"+p.id],[["View","sumv:product:"+p.id],["Edit","pedit:"+p.id],[p.status==="Active"?"Deactivate":"Activate","ptoggle:"+p.id],["Delete","pdel:"+p.id,"br2danger",p.used?`Used in ${p.used} concept${p.used>1?"s":""}`:""]],i,n)}]; }
 /* ---------- 25.6 / 25.7 Brand page ---------- */
 function br2Crumb(a,ah,b){ return `<nav class="br2crumb" aria-label="Breadcrumb"><a href="#${ah}">${a}</a>${I("chevron-right")}<b aria-current="page">${esc(b)}</b></nav>`; }
 function br2Page(p){
@@ -348,6 +348,7 @@ document.addEventListener("click",e=>{
   if(d.br2Row){ if(e.target.closest("a,button,input,label,.lx-c")) return; location.hash=d.br2Row.slice(1); return; }
   if(d.br2Act){ const [a,id]=d.br2Act.split(/:(.+)/); BR2.pop=null;
     if(a==="go"){ location.hash=id; return; } if(bpAct(a,id)) return;
+    if(a==="sumv"){ sumOpen(id); return; } if(a==="cedit"){ const c=cOf(id); render(); if(c) cfOpen(c); return; }
     if(a==="redit"){ location.hash="branch-edit-"+id; return; } if(a==="pedit"){ location.hash="product-edit-"+id; return; }
     if(a==="rtoggle"){ const [r,b]=br2FindR(id); if(r.status==="Active"&&r.used){ br2Open("blocked",id); return; } r.status=r.status==="Active"?"Inactive":"Active"; br2Log(b,`Branch “${r.name}” ${r.status==="Active"?"activated":"deactivated"}`); render(); yToast("ok",`${r.name} is ${r.status.toLowerCase()}`,""); return; }
     if(a==="rdel"){ br2Open("delete",id); return; }

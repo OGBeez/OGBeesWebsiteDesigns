@@ -21,6 +21,8 @@ function lxSort(k,rows,cols){ const s=BR2.sort[k], c=s&&cols.find(x=>x.k===s.c);
 const lxTg=(k,id,on,name)=>`<label class="br2tg lx-tg"><input type="checkbox" role="switch" data-lx-tg="${k}|${esc(id)}" aria-label="${esc(name)} is active"${on?" checked":""}${admAllow("Edit")?"":" disabled"}><span class="br2sw" aria-hidden="true"></span></label>`;
 /* quick: [icon, tooltip, action, "d" for red, reason when it can't be used] */
 const lxActs=(k,id,quick,menu,i,n)=>qActs((quick=quick.filter(q=>admAllow(q[1])),menu=menu&&menu.filter(q=>admAllow(q[0])),quick).map(([ic,l,a,c,why])=>qBtn(ic,esc(l),`data-br2-act="${a}"`,{d:c==="d",why:why?esc(why):"",cls:"lx-q"})),menu&&menu.length?admMenu(k,id,menu,i,n):"");
+/* every table row: View, Edit and the ⋯ list. view/edit: [tooltip, action]; edit as text = why it can't be edited */
+const lxRow=(k,id,view,edit,menu,i,n)=>lxActs(k,id,[["eye",...view],typeof edit==="string"?["edit-2","Edit","","",edit]:["edit-2",...edit]],menu,i,n);
 const lxShare=(n,max)=>`<span class="prog lx-sh"><span class="b"><i style="width:${max?Math.round(n/max*100):0}%"></i></span></span>`;
 const lxFlag=w=>w.length?`<span class="lx-fl" role="img" tabindex="0" aria-label="Needs attention: ${esc(w.join(", "))}" data-tip="${esc(w.join(" · "))}">${I("warning-2")}</span>`:"";
 

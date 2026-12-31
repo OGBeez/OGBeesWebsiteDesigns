@@ -12,7 +12,6 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 #view:has([data-adm-k=perf]) .lx-k .skp:nth-child(3) .skt b{color:var(--amber)}
 .prf-a{font-weight:600}.prf-a.B{color:var(--green-text)}.prf-a.D{color:var(--red)}.prf-a.W{color:var(--t3);font-weight:400}.prf-a.x{color:var(--t3);text-decoration:line-through}
 .br2t td .ylpill+.ylpill{margin-left:4px}
-.br2t th.br2ac.prf-ac,.br2t td.br2ac.prf-ac{width:84px}
 .prf-one{padding-top:12px;padding-bottom:0}.prf-one a{text-decoration:none}
 .prf-s+.prf-s{margin-top:20px}.prf-s h3{margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
 .prf-q dd b{display:block;font-weight:600}.prf-q dd small{display:block;margin-top:2px;font-size:12px;line-height:18px;font-weight:400;color:var(--t3)}

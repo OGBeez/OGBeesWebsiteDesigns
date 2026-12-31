@@ -79,7 +79,6 @@
 #view .cmp-search,#view .cnc-srch,#view .br2srch{flex:0 1 230px;width:auto;min-width:150px}
 @media (min-width:1400px){#view .cmp-tools,#view .cnc-tb,#view .br2tb{flex-wrap:nowrap}#view :is(.cmp-tools,.cnc-tb,.br2tb)>:not(label){flex-shrink:0}}
 @media (max-width:1520px){#view .cmp-vd{max-width:84px}}
-@media (max-width:1400px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:142px}}
 #view .ctab .prog .b{width:34px}
 #view .cmp-tr{margin-left:auto}
 #view .cmp-tabs button,#view .cmp-ptabs>a{box-sizing:border-box}
@@ -120,8 +119,8 @@
 @media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:6px;padding-right:6px}#view .cmp-tab .cmp-am{gap:6px}#view .cmp-tab .cmp-vd{max-width:76px}}
 #view .xph:not(.row){align-items:flex-start;gap:0}
 @media (min-width:1321px) and (max-width:1520px){#view .cmp-tab th,#view .cmp-tab td{padding-left:5px;padding-right:5px}#view .cmp-tab th:first-child,#view .cmp-tab td:first-child{padding-left:16px}#view .cmp-tab th:last-child,#view .cmp-tab td:last-child{padding-right:12px}#view .cmp-tab .cmp-who{gap:10px}#view .cmp-tab .cmp-vd{max-width:72px}}
-/* row actions: View, Edit and the menu. Delete lives at the bottom of the menu. */
-@media (min-width:1401px){#view .br2t th.br2ac.lx-w,#view .br2t td.br2ac.lx-w{width:152px}}
+/* row actions, the same in every table: View, Edit and the ⋯ menu (everything else). A row that can’t be edited keeps a greyed Edit with the reason. */
+#view .br2t th.br2ac,#view .br2t td.br2ac{width:142px}@media (min-width:1401px){#view .br2t th.br2ac,#view .br2t td.br2ac{width:152px}}
 #view .br2menu{min-width:200px}#view .br2menu .br2danger:last-child{position:relative;margin-top:9px}#view .br2menu .br2danger:last-child::before{content:"";position:absolute;left:0;right:0;top:-5px;height:1px;background:var(--line)}
 #view .cmp-tab th{border-top:0}#view .cmp-am{vertical-align:middle}
 #view :is(.cmp-tabs,.br2tabs)>button{margin-bottom:-1px}
@@ -132,9 +131,6 @@
 /* sort arrow: shown on the sorted column, and on hover or keyboard focus */
 #view .lx-so:not(.on) .ic,#view .cmp-tab th:not([aria-sort]) .cmp-sh .ic{opacity:0;transition:opacity .15s}
 #view .lx-so:is(:hover,:focus-visible) .ic,#view .cmp-tab th .cmp-sh:is(:hover,:focus-visible) .ic{opacity:1}
-/* accept and reject in rows: soft round buttons (Figma 23.1) */
-.rqa .dots.rnd{width:32px;height:32px;border-radius:50%;margin-right:6px}.rqa .dots.rnd.ok{background:var(--green-soft)}.rqa .dots.rnd.d{background:var(--red-soft)}
-.rqa .dots.rnd.ok:hover{box-shadow:inset 0 0 0 1px var(--green-text)}.rqa .dots.rnd.d:hover{box-shadow:inset 0 0 0 1px var(--red)}
 button.cnc-nm,button.cmp-nm{appearance:none;background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:start;cursor:pointer;color:var(--t1)}button.cmp-nm:hover{text-decoration:underline;text-underline-offset:3px}
 tr[data-cnc-rowans]{cursor:pointer}span.cnc-ct:hover b{text-decoration:none}
 /* sheet titles take focus for screen readers, no box needed */
