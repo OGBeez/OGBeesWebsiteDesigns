@@ -1,0 +1,22 @@
+/* 41 · campaign → concepts → who applied, inside the campaigns table */
+.cc-x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--t2);display:grid;place-items:center;cursor:pointer;padding:0}
+.cc-x:hover{background:var(--head);color:var(--t1)}.cc-x .ic{width:16px;height:16px;transition:transform .15s}.cc-x.on .ic{transform:rotate(90deg)}
+#view .cmp-tab .cc-xh,#view .cmp-tab .cc-xc{width:28px;padding-left:6px;padding-right:0}
+#view .cmp-tab tr.cc-on>td,#view .cmp-tab tr.cc-on:hover>td{background:var(--brand-soft)}
+#view .cmp-tab tr.cc-r{cursor:default}
+#view .cmp-tab tr.cc-r>td,#view .cmp-tab tr.cc-r:hover>td{padding:0;height:auto;background:var(--surface)}
+.cc-in{position:relative}.cc-in.cc-1{padding-left:40px;background:var(--head)}
+#view .cc-c>thead th{background:var(--head);border-top:0}
+#view .cc-c>tbody>tr:not(.cc-on):not(.cc-r)>td{background:var(--head)}#view .cc-c>tbody>tr:not(.cc-on):not(.cc-r):hover>td{background:var(--hover)}
+#view .cc-c>tbody>tr.cc-r>td>.cc-in{padding-left:40px;background:var(--surface)}
+#view .cc-a>tbody>tr>td{background:var(--surface)}#view .cc-a>tbody>tr:hover>td{background:var(--hover)}#view .cc-a>tbody>tr.sel>td{background:var(--brand-soft)}
+#view .cc-a>tbody>tr:last-child>td{border-bottom:0}
+#view .cmp-tab .cc-in .cnc-ct{white-space:normal}
+.cc-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px 12px 12px;font-size:13px;line-height:20px;white-space:normal}
+.cc-sum b{font-weight:500;color:var(--t2)}
+.cc-lk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-size:13px;line-height:20px;font-weight:600;color:var(--brand-text);cursor:pointer;text-align:left}
+.cc-lk:hover{text-decoration:underline}.cc-lk .ic{width:14px;height:14px}
+.cc-add{padding:12px 12px 14px}
+.cc-none{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 12px;font-size:13px;line-height:20px;color:var(--t2);white-space:normal}
+@media (max-width:760px){.cc-in.cc-1{padding-left:12px}#view .cc-c>tbody>tr.cc-r>td>.cc-in{padding-left:12px}}
+#view .cmp-tab .cc-in td small.cnc-wait,#view .cmp-tab .cc-a td small.w{color:var(--amber)}

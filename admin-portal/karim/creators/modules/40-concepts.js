@@ -106,7 +106,7 @@ const CNC_RTOT={All:507,Waiting:64,Approved:312,Backup:18,Rejected:85};
 const CNC_RTAB={All:()=>true,Waiting:r=>r.st==="Applicant",Approved:r=>r.st==="Admin approved",Backup:r=>r.st==="Backup",Rejected:r=>r.st==="Admin rejected"};
 
 /* ---------- module state ---------- */
-const CNC={tab:"All",chips:new Set(),q:"",view:"table",sel:new Set(),pop:null,last:null,
+const CNC={pop:null,last:null,
   rtab:"All",rchips:new Set(),rq:"",rsel:new Set(),sheet:null,w:null,stage:"before",keepY:null};
 
 /* ---------- small helpers ---------- */
@@ -138,15 +138,6 @@ function cncViewSw(v){ return `<div class="cnc-vsw" role="radiogroup" aria-label
 function cncOpenCampGroup(){ const g=document.querySelector('#rail .ngp[data-ng="campaigns"]'); if(g&&!g.classList.contains("open")){ g.classList.add("open"); const h=g.querySelector(".ngh"); h&&h.setAttribute("aria-expanded","true"); } }
 
 /* ======================= 22.1 · Concepts list ======================= */
-const CNC_TABF={All:()=>true,Draft:c=>c.status==="Draft",Published:c=>c.status==="Published",Active:c=>c.active};
-function cncRows(){ let L=cncAll().filter(CNC_TABF[CNC.tab]||CNC_TABF.All);
-  if(CNC.chips.has("needs")) L=L.filter(cncNeeds);
-  if(CNC.chips.has("apps")) L=L.filter(c=>cncWaiting(c)>0);
-  if(CNC.chips.has("branch")) L=L.filter(c=>c.type==="Branch visit");
-  const q=cncLow(CNC.q); if(q) L=L.filter(c=>cncLow(c.en+" "+cncCamp(c.camp).name+" #"+c.no+" "+c.id).includes(q));
-  return L; }
-const cncNeeds=c=>c.status==="Published"&&c.att<c.slots;
-function cncCount(k){ return cncAll().filter(CNC_TABF[k]).length; }
 function cncBar(c){ const p=c.slots?Math.round(c.att/c.slots*100):0; return `<div class="cnc-att"><b>${c.att} of ${c.slots} attached</b><span class="cnc-bar" role="img" aria-label="${p}% of slots attached"><i style="width:${Math.max(p,2)}%"></i></span></div>`; }
 function cncActSw(c){ const ok=c.status==="Published"; return `<button type="button" role="switch" class="cnc-sw cnc-asw" data-cnc-act="${c.id}" aria-checked="${!!(ok&&c.active)}"${ok?"":" disabled"} aria-label="${esc(c.en)} active${ok?"":" — only published concepts can be switched on"}"></button>`; }
 function cncConceptMenu(c){
@@ -160,40 +151,13 @@ function cncConceptMenu(c){
    <div class="mg" role="presentation">Status</div>
    ${it("close-circle","Cancel concept",`data-cnc-dlg="cancel" data-id="${c.id}"`,"",{d:1,off:!live})}${it("trash","Delete concept",`data-cnc-del="${c.id}"`,c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}
   </div>`; }
-function vCncList(){
-  const h=location.hash.slice(1), empty=h==="concepts-empty";
-  cncOnce(h,()=>{ CNC.pop=h==="concepts-actions"?"c:"+(OB_CONCEPTS[0]&&OB_CONCEPTS[0].id):null;
-    if(h==="concepts-deactivate"){ const k=cncOf("glow-serum"); if(k){ k.active=true; cncAfter(()=>cncDlg("deactivate","glow-serum")); } }
-    if(h==="concepts-deactivated"){ const k=cncOf("glow-serum"); if(k){ k.active=false; cncAfter(()=>cncToastOk(`“${k.en}” deactivated`)); } }
-    if(h==="concepts-activate"){ const k=cncOf("school-haul"); if(k){ k.active=false; cncAfter(()=>cncDlg("activate","school-haul")); } } if(CNC.pop) cncAfter(()=>$("#cncPop button:not([disabled])")?.focus({preventScroll:true})); });
-  cncAfter(cncPostRender);
-  const tabs=["All","Draft","Published","Active"].map(k=>[k,k,empty?0:cncCount(k)]);
-  const head=cncPhead("Concepts","What creators make for each campaign — and who applied.",`<a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`);
-  if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-tab","Concept status")}${cncEmpty("grid","No concepts yet","Concepts live inside a campaign. Open a campaign and add a concept, or start one here and pick its campaign on the first step.",`<a class="btn sec" href="#campaigns">Go To Campaigns</a><a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`)}</section>`;
-  selKeep(CNC.sel,cncRows());
-  const rows=pgSlice("concepts",cncRows(),JSON.stringify([CNC.tab,CNC.q,[...CNC.chips]])), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
-  const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}" ${sumLink("conc",c.id)}>${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
-  const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
-  const allOn=rows.length&&rows.every(c=>CNC.sel.has(c.id));
-  const table=`<div class="cnc-tw"><table class="cnc-t cnc-tc"><thead><tr><th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="c" aria-label="Select all concepts on this page"${allOn?" checked":""}></th><th>Concept · campaign</th><th class="h2">Type</th><th>Status</th><th class="h1">Tiers</th><th class="h2">Creators</th><th class="h0">Questions</th><th class="h3">Applications</th><th>Active</th><th class="cnc-acx">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>`<tr ${sumRow("conc",c.id)}${CNC.sel.has(c.id)?' class="sel"':""}><td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-sel="${c.id}" aria-label="Select ${esc(c.en)}"${CNC.sel.has(c.id)?" checked":""}></td><td>${pc(c)}</td><td class="h2">${typeTag(c.type)}</td><td>${cncSt(c.status)}</td><td class="h1">${cncTiers(c.tiers)}</td><td class="h2">${cncBar(c)}</td><td class="h0">${c.qs.length}</td><td class="h3">${appsCell(c)}</td><td>${cncActSw(c)}</td><td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${c.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`)],qBtn("ellipsis","More actions",`data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}"`,{aria:"Actions for "+esc(c.en)}))}</td></tr>`).join("")}</tbody></table></div>`;
-  const grid=`<div class="cnc-grid">${rows.map(c=>`<article class="cnc-gc" ${sumRow("conc",c.id)}><div class="cnc-gch">${pc(c)}<button type="button" class="dots" data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}" aria-label="Actions for ${esc(c.en)}">${I("ellipsis")}</button></div><div class="cnc-gcm">${cncActSw(c)}${cncSt(c.status)}${typeTag(c.type)}<span class="cnc-mut">${cncTiers(c.tiers)}</span></div>${cncBar(c)}<div class="cnc-gcf"><span>${cncPl(c.qs.length,"question")}</span><span>${cncApps(c)} applications${cncWaiting(c)?` · <em class="cnc-wait">${cncWaiting(c)} waiting</em>`:""}</span></div></article>`).join("")}</div>`;
-  const pop=CNC.pop&&CNC.pop.startsWith("c:")?cncOf(CNC.pop.slice(2)):null;
-  const n=CNC.sel.size;
-  return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.tab,"data-cnc-tab","Concept status")}
-   <div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncQ" value="${esc(CNC.q)}" placeholder="Concept, campaign or ID" aria-label="Search concepts"></label>
-   ${chip("needs","Needs creators",cncAll().filter(cncNeeds).length)}${chip("apps","Has applications to review",cncAll().filter(c=>cncWaiting(c)>0).length)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
-   <button type="button" class="btn sec cnc-tbb" data-toast="Filters: type, tiers, campaign and brand">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw(CNC.view)}</div>
-   ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",PGS.concepts.len,rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
-  </section>${n?selBar(n,"concept","",[["p","circle-check","Publish drafts",'data-cnc-bulk="publish"',[...CNC.sel].some(x=>(cncOf(x)||{}).status==="Draft"),"Publish drafts"]],'data-cnc-bulk="clear"'):""}<p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
-}
-
 /* ======================= 23 · Concept requests ======================= */
 function cncRCount(k){ return cncReqAll().filter(CNC_RTAB[k]).length; }
 function cncRRows(){ let L=cncReqAll().filter(CNC_RTAB[CNC.rtab]||CNC_RTAB.All);
   if(CNC.rchips.has("ns")) L=L.filter(r=>r.link==="Not shared");
   if(CNC.rchips.has("hw")) L=L.filter(r=>cncCr(r.c).warn>=2);
   if(CNC.rchips.has("mine")) L=L.filter(r=>cncCamp((cncOf(r.concept)||{}).camp).key==="winter-glow");
+  if(CNC.rqc){ const k=cncOf(CNC.rqc); if(k) ccFill(k); }
   if(CNC.rqc) L=L.filter(r=>r.concept===CNC.rqc);
   const q=cncLow(CNC.rq); if(q) L=L.filter(r=>{ const c=cncCr(r.c), k=cncOf(r.concept)||{}; return cncLow(c.name+" "+k.en+" "+r.id).includes(q); });
   return L; }
@@ -202,7 +166,7 @@ function cncReqRow(r,o={}){ const c=cncCr(r.c), k=cncOf(r.concept)||{en:"—",ca
   return `<tr data-cnc-rowans="${r.id}"${CNC.rsel.has(r.id)?' class="sel"':""}>${o.nosel?"":`<td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-rsel="${r.id}" aria-label="Select ${esc(c.name)}"${CNC.rsel.has(r.id)?" checked":""}></td>`}
    <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw,ans:r.id})}</td>
    ${o.noconcept?"":`<td class="h2"><span class="cnc-ct">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></span></td>`}
-   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">${cncLE(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
+   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">EGP ${fmt(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
    <td class="cnc-acx">${qActs(cncCanDecide(r)?[qBtn("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,{d:1,cls:"rnd",aria:"Reject "+esc(c.name)}),qBtn("circle-check","Accept",`data-cnc-acc="${r.id}"`,{ok:1,cls:"rnd",aria:"Accept "+esc(c.name)})]:[],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
 function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Apply link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
 function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDecide(r);
@@ -331,7 +295,7 @@ function cncAttn(k){ const a=[], nb=k.team.filter(t=>t.brief==="Not sent").lengt
   if(nb) a.push(`${nb} creator${nb>1?"s":""} hasn’t got the brief`); if(nd) a.push(`${nd} creator needs a delivery date`); if(w) a.push(cncPl(w,"application")+" waiting"); return a; }
 const cncAttnBar=a=>a.length?`<div class="cnc-attn" role="note">${I("info-circle")}<b>Needs attention:</b><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
 function cncPageHead(k,o){ const cp=cncCamp(k.camp), br=cncBrand(cp.brand);
-  return `<nav class="cnc-crumb" aria-label="Breadcrumb"><a href="#concepts">Concepts</a>${I("chevron-right")}<span aria-current="page">${o.trk?"Tracking":esc(k.en)}</span></nav>
+  return `<nav class="cnc-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<a href="#campaign-${esc(cp.id)}">${esc(cp.name)}</a>${I("chevron-right")}<span aria-current="page">${o.trk?"Tracking":esc(k.en)}</span></nav>
   <section class="cnc-card cnc-hd"><div class="cnc-hdr">${cncLogo(cp.brand)}<div class="cnc-hdt"><h1>${esc(k.en)} ${cncSt(k.status)}${typeTag(k.type)}</h1>
    <p>${o.trk?`Concept tracking · #${k.no} · ${cncCampLink(k.camp)} (<a class="cnc-lk" href="#brand-${esc(br.id)}">${esc(br.name)}</a>)`:`Concept #${k.no} · ${cncCampLink(k.camp)} (<a class="cnc-lk" href="#brand-${esc(br.id)}">${esc(br.name)}</a>) · ${k.type}${/gift/i.test(k.products)?", gifted":""} · ${cncPl(k.slots,"video")} · ${k.min}–${k.max} sec`}</p></div>
    <div class="cnc-hda">${o.trk?`<a class="btn sec" href="#campaign-${esc(cp.id)}">${I("pencil")}View Campaign</a><a class="btn sec" href="#concept-${k.id}">View Concept</a>`:`<button type="button" class="btn sec" data-toast="Editing “${esc(k.en)}” opens the same 6 steps">${I("pencil")}Edit</button><a class="btn pri" href="#concept-${k.id}-tracking">${I("circle-check")}Concept Tracking</a>`}
@@ -565,10 +529,9 @@ function cncPostRender(){ cncOpenCampGroup();
   if(CNC.keepY!=null){ const y=CNC.keepY; CNC.keepY=null; scrollTo(0,y); } }
 
 /* ---------- registration ---------- */
-routes["cnc-list"]=vCncList; routes["cnc-req"]=vCncReq; routes["cnc-page"]=vCncPage; routes["cnc-new"]=vCncNew;
-MODNAV["cnc-list"]="concepts"; MODNAV["cnc-page"]="concepts"; MODNAV["cnc-new"]="concepts"; MODNAV["cnc-req"]="concept-requests";
+routes["cnc-req"]=vCncReq; routes["cnc-page"]=vCncPage; routes["cnc-new"]=vCncNew;
+MODNAV["cnc-page"]="campaigns"; MODNAV["cnc-new"]="campaigns"; MODNAV["cnc-req"]="concept-requests";
 MODROUTES.push(h=>{
-  if(/^concepts(-actions|-empty|-deactivate|-deactivated|-activate)?$/.test(h)) return {r:"cnc-list"};
   if(/^concept-requests(-(actions|reject|answers|empty|accept3))?$/.test(h)) return {r:"cnc-req"};
   if(/^concept-new(-[1-6](-(pickcampaign|addproduct|mood|noquestions|type|options))?|-done)?$/.test(h)) return {r:"cnc-new"};
   const m=h.match(/^concept-(.+)$/); if(m&&cncSplit(m[1])) return {r:"cnc-page"};
@@ -577,19 +540,16 @@ MODROUTES.push(h=>{
 /* ---------- events ---------- */
 addEventListener("hashchange",()=>{ if(CNC.sheet&&CNC.sheet.k==="camp") CNC.sheet=null; },true); /* campaign answers belong to the page they were opened on */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-cnc-tab],[data-cnc-rtab],[data-cnc-chip],[data-cnc-rchip],[data-cnc-view],[data-cnc-menu],[data-cnc-go],[data-cnc-dlg],[data-cnc-do],[data-cnc-acc],[data-cnc-backup],[data-cnc-ans],[data-cnc-shclose],[data-cnc-copy],[data-cnc-del],[data-cnc-pub],[data-cnc-bulk],[data-cnc-bulkbk],[data-cnc-rclear],[data-cnc-rclearf],[data-cnc-clear],[data-cnc-qc],[data-cnc-qc-clear],[data-cnc-attach-any],[data-cnc-stage],[data-cnc-addq],[data-cnc-brief],[data-cnc-vid],[data-cnc-vacc],[data-cnc-vchg],[data-cnc-timer],[data-cnc-code],[data-cnc-appt],[data-cnc-wclose],[data-cnc-pick],[data-cnc-prod],[data-cnc-mode],[data-cnc-addprod],[data-cnc-wstage],[data-cnc-qreq],[data-cnc-qdel],[data-cnc-addwq],[data-cnc-again],[data-cnc-camp],[data-cnc-addsel],[data-cnc-wpop-close],[data-cnc-ms],[data-cnc-msrm],[data-cnc-msadd],[data-cnc-rt],[data-cnc-qt],[data-cnc-qtype],[data-cnc-oedit],[data-cnc-odone],[data-cnc-oadd],[data-cnc-odel],[data-cnc-act]");
+  const t=e.target.closest("[data-cnc-rtab],[data-cnc-rchip],[data-cnc-view],[data-cnc-menu],[data-cnc-go],[data-cnc-dlg],[data-cnc-do],[data-cnc-acc],[data-cnc-backup],[data-cnc-ans],[data-cnc-shclose],[data-cnc-copy],[data-cnc-del],[data-cnc-pub],[data-cnc-bulkbk],[data-cnc-rclear],[data-cnc-rclearf],[data-cnc-qc],[data-cnc-qc-clear],[data-cnc-attach-any],[data-cnc-stage],[data-cnc-addq],[data-cnc-brief],[data-cnc-vid],[data-cnc-vacc],[data-cnc-vchg],[data-cnc-timer],[data-cnc-code],[data-cnc-appt],[data-cnc-wclose],[data-cnc-pick],[data-cnc-prod],[data-cnc-mode],[data-cnc-addprod],[data-cnc-wstage],[data-cnc-qreq],[data-cnc-qdel],[data-cnc-addwq],[data-cnc-again],[data-cnc-camp],[data-cnc-addsel],[data-cnc-wpop-close],[data-cnc-ms],[data-cnc-msrm],[data-cnc-msadd],[data-cnc-rt],[data-cnc-qt],[data-cnc-qtype],[data-cnc-oedit],[data-cnc-odone],[data-cnc-oadd],[data-cnc-odel],[data-cnc-act]");
   if(CNC.w&&CNC.w.pop&&!e.target.closest(".cnc-wpop")&&!(t&&(t.dataset.cncPick!==undefined||t.dataset.cncAddprod!==undefined||t.dataset.cncMs||t.dataset.cncQt))){ CNC.w.pop=null; CNC.w.q=""; if(!t){ render(true); return; } }
   const ra=!t&&!CNC.pop&&e.target.closest("[data-cnc-rowans]"); if(ra&&!e.target.closest("a,button,input,label,.cb,.cnc-acx")){ cncOpenSheet({k:"ans",id:ra.dataset.cncRowans},`button.cnc-nm[data-cnc-ans="${ra.dataset.cncRowans}"]`); return; }
   if(!t){ if(CNC.pop&&(!e.target.closest("#cncPop")||e.target.closest("[role=menuitem]"))){ CNC.pop=null; render(); } return; }
   const d=t.dataset;
   if(d.cncMenu){ e.stopPropagation(); CNC.pop=CNC.pop===d.cncMenu?null:d.cncMenu; render(); if(CNC.pop) $("#cncPop button:not([disabled])")?.focus({preventScroll:true}); else t.focus(); return; }
   if(CNC.pop&&!t.closest("#cncPop")) CNC.pop=null;
-  if(d.cncTab){ CNC.tab=d.cncTab; CNC.sel.clear(); render(); return; }
   if(d.cncRtab){ CNC.rtab=d.cncRtab; CNC.rsel.clear(); render(); return; }
-  if(d.cncChip){ CNC.chips.has(d.cncChip)?CNC.chips.delete(d.cncChip):CNC.chips.add(d.cncChip); render(); return; }
   if(d.cncRchip){ CNC.rchips.has(d.cncRchip)?CNC.rchips.delete(d.cncRchip):CNC.rchips.add(d.cncRchip); render(); return; }
-  if(d.cncView){ if(t.closest(".cnc-card")&&location.hash.slice(1).startsWith("concepts")) { CNC.view=d.cncView; render(); } else toast("Card view is coming for applications"); return; }
-  if(d.cncClear!==undefined){ CNC.chips.clear(); CNC.q=""; CNC.tab="All"; render(); return; }
+  if(d.cncView){ toast("Card view is coming for applications"); return; }
   if(d.cncRclearf!==undefined){ CNC.rchips.clear(); CNC.rq=""; CNC.rtab="All"; CNC.rqc=null; render(); return; }
   if(d.cncQc&&!d.cncGo){ CNC.rqc=d.cncQc; CNC.rtab="All"; return; } /* let the link navigate */
   if(d.cncQcClear!==undefined){ CNC.rqc=null; render(); return; }
@@ -604,7 +564,6 @@ document.addEventListener("click",e=>{
   if(d.cncBackup){ CNC.pop=null; cncBackup([d.cncBackup]); return; }
   if(d.cncBulkbk!==undefined){ cncBackup([...CNC.rsel]); return; }
   if(d.cncRclear!==undefined){ CNC.rsel.clear(); render(); return; }
-  if(d.cncBulk){ if(d.cncBulk==="clear"){ CNC.sel.clear(); render(); return; } const L=[...CNC.sel].map(cncOf).filter(k=>k&&k.status==="Draft"); L.forEach(k=>{ k.status="Published"; k.active=true; }); CNC.sel.clear(); yToast(L.length?"ok":"warn",L.length?`${cncPl(L.length,"draft")} published`:"No drafts selected",L.length?"Creators in the picked tiers can apply now.":"Only Draft concepts can be published."); render(); return; }
   if(d.cncCopy){ CNC.pop=null; render(); const ok=()=>toast("Apply link copied"); try{ navigator.clipboard.writeText(d.cncCopy).then(ok,ok); }catch(err){ ok(); } return; }
   if(d.cncDel){ const k=cncOf(d.cncDel); CNC.pop=null; if(k&&k.status==="Draft"){ const ar=CNC_MORE.includes(k)?CNC_MORE:OB_CONCEPTS; ar.splice(ar.indexOf(k),1); yToast("ok",`“${k.en}” deleted`,"Drafts can be deleted because nobody has applied yet."); } render(); return; }
   if(d.cncPub){ const k=cncOf(d.cncPub); CNC.pop=null; if(k){ k.status="Published"; k.active=true; yToast("ok",`“${k.en}” published`,"Creators in the picked tiers can apply now."); } render(); return; }
@@ -633,7 +592,7 @@ document.addEventListener("click",e=>{
       const f=s=>new Date(s+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}); x.date=`${f(a1)} → ${f(a2)}`; M.close(); yToast("ok","Delivery date saved",`${cncCr(x.c).name}: ${x.date}`); render(); return; } }
   /* wizard */
   const w=CNC.w;
-  if(d.cncWclose!==undefined){ const was=w&&!w.created; CNC.w=null; location.hash="concepts"; if(was) toast("Nothing was saved"); return; }
+  if(d.cncWclose!==undefined){ const was=w&&!w.created; CNC.w=null; location.hash="campaigns"; if(was) toast("Nothing was saved"); return; }
   if(d.cncAgain!==undefined){ CNC.w=cncDraft(); const cp=cncCamp(CNC.w.camp); if(cp.free<1){ const alt=Object.keys(CNC_CP).find(k=>CNC_CP[k].free>0); if(alt) CNC.w.camp=alt; } CNC.w.n=Math.min(CNC.w.n,Math.max(cncCamp(CNC.w.camp).free,1)); CNC.w.en=""; CNC.w.den=""; CNC.last="concept-new-x"; location.hash="concept-new-1"; return; }
   if(!w) return;
   const wOpen=(k)=>{ w.pop=w.pop===k?null:k; w.q=""; render(true); if(w.pop) cncAfter(()=>$("#cncPopQ")?.focus({preventScroll:true})); };
@@ -660,9 +619,7 @@ document.addEventListener("click",e=>{
   if(d.cncAddwq!==undefined){ w.qs.push({stage:w.stage,type:null,req:false,en:"",ar:"",opts:[]}); w.pop="qt:"+(w.qs.length-1); w.q=""; render(true); cncAfter(()=>$("#cncPopQ")?.focus()); return; }
 });
 document.addEventListener("change",e=>{ const t=e.target;
-  if(t.dataset.cncSel){ t.checked?CNC.sel.add(t.dataset.cncSel):CNC.sel.delete(t.dataset.cncSel); render(); return; }
   if(t.dataset.cncRsel){ t.checked?CNC.rsel.add(t.dataset.cncRsel):CNC.rsel.delete(t.dataset.cncRsel); render(); return; }
-  if(t.dataset.cncSelall==="c"){ pgRows("concepts",cncRows()).forEach(c=>t.checked?CNC.sel.add(c.id):CNC.sel.delete(c.id)); render(); return; }
   if(t.dataset.cncSelall==="r"){ pgRows("requests",cncRRows()).forEach(r=>t.checked?CNC.rsel.add(r.id):CNC.rsel.delete(r.id)); render(); return; }
   if(t.name==="cncAtt"){ CNC.attSel=t.value; const b=$("#cncAttBtn",M); if(b) b.disabled=false; return; }
   const w=CNC.w; if(!w) return;
@@ -676,7 +633,6 @@ document.addEventListener("change",e=>{ const t=e.target;
   if(t.dataset.cncQ!=null&&t.tagName==="SELECT"){ w.qs[+t.dataset.cncQ].type=t.value; render(true); return; }
 });
 document.addEventListener("input",e=>{ const t=e.target;
-  if(t.id==="cncQ"){ CNC.q=t.value; render(true); return; }
   if(t.id==="cncRQ"){ CNC.rq=t.value; render(true); return; }
   if(t.id==="cncRC"&&t.value.trim()){ t.removeAttribute("aria-invalid"); const er=$("#cncRCe",M); if(er) er.hidden=true; }
   if(t.id==="cncNote"){ const s=CNC.sheet, k=s&&cncOf(s.cid), x=k&&k.team.find(y=>y.c===s.c); if(x) x.note=t.value; if(t.value.trim()) t.removeAttribute("aria-invalid"); return; }

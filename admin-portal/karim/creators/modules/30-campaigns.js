@@ -109,7 +109,7 @@ const CMP_RX=/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(o
 const cmpMatch=h=>{ const id=h.replace(/^campaign-/,""); return id!==h&&cmpById(id)?[h,id]:h.match(CMP_RX); };
 const CMP_LISTV=["menu","selected","filters","cards","cards-selected","empty","noresults","emptytab"];
 MODROUTES.push(h=>{
-  if(h==="campaigns"||CMP_LISTV.some(v=>h==="campaigns-"+v)) return {r:"campaigns"};
+  if(h==="campaigns"||h==="concepts"||CMP_LISTV.some(v=>h==="campaigns-"+v)||CC_PRE[h.slice(10)]&&h.startsWith("campaigns-")||h.startsWith("campaigns-open-")&&cmpById(h.slice(15))) return {r:"campaigns"};
   const w=h.match(/^campaign-new(?:-(.+))?$/); if(w&&(!w[1]||CMP_WZV.includes(w[1]))) return {r:"campaign-new"};
   const wb=h.match(/^campaign-new-([a-z0-9-]+)$/); if(wb&&cmpBrands().some(b=>b.id===wb[1])) return {r:"campaign-new"};
   const m=cmpMatch(h);
@@ -124,7 +124,7 @@ function cmpParse(){ const m=cmpMatch(cmpHash()); if(!m||!cmpById(m[1])) return 
 
 /* presets for the per-frame hashes (applied once when the hash changes) */
 function cmpListPreset(h){
-  if(CMP.lastHash===h) return; CMP.lastHash=h;
+  if(CMP.lastHash===h) return; CMP.lastHash=h; CNC.pop=null; CNC.rsel.clear(); ccPreset(h);
   const v=h.startsWith("campaigns-")?h.slice(10):"";
   if(CMP.preset==="noresults"){ CMP.q=""; CMP.qf.mine=false; }
   if(CMP.preset==="emptytab"||CMP.preset==="filters") { CMP.tab="All"; }
@@ -148,7 +148,7 @@ function cmpRows(){
   if(CMP.tab!=="All") r=r.filter(c=>c.status===CMP.tab);
   if(CMP.forceEmptyTab) r=r.filter(c=>c.status!=="Canceled");
   const q=CMP.q.trim().toLowerCase();
-  if(q) r=r.filter(c=>`${c.en.t} ${cmpBr(c).name} #${c.num} ${c.num} ${c.id} ${c.ar.t}`.toLowerCase().includes(q.replace(/^#/,"")));
+  if(q) r=r.filter(c=>`${c.en.t} ${cmpBr(c).name} #${c.num} ${c.num} ${c.id} ${c.ar.t}`.toLowerCase().includes(q.replace(/^#/,""))||q.length>1&&ccOf(c.id).some(k=>ccHit(k,q.replace(/^#/,""))));
   if(CMP.qf.noupd) r=r.filter(c=>c.noUpd>=10);
   if(CMP.qf.late) r=r.filter(c=>c.lateN>0);
   if(CMP.qf.mine) r=r.filter(c=>c.mine);
@@ -194,16 +194,16 @@ function cmpTable(rows){
   const sh=(k,l)=>`<button type="button" class="cmp-sh" data-cmp="sort" data-v="${k}" aria-label="Sort by ${l}">${l}${I(CMP.sort.k===k&&CMP.sort.dir<0?"chevron-up":"chevron-down")}</button>`;
   const ari=k=>CMP.sort.k===k?` aria-sort="${CMP.sort.dir>0?"descending":"ascending"}"`:"";
   return `<div class="cmp-tw"><table class="cmp-tab"><thead><tr>
-    <th class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="page" aria-label="Select all on this page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}"></th>
+    <th class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="page" aria-label="Select all on this page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}"></th><th class="cc-xh"><span class="cmp-sr">Open</span></th>
     <th${ari("created")}>${sh("created","Campaign · created")}</th>${C.type?`<th class="cmp-h1">Type</th>`:""}${C.status?`<th${ari("status")}>${sh("status","Status")}</th>`:""}${C.am?`<th class="cmp-h2">Account manager</th>`:""}${C.concepts?`<th${ari("concepts")}>${sh("concepts","Concepts")}</th>`:""}${C.videos?`<th${ari("videos")}>${sh("videos","Videos delivered")}</th>`:""}${C.timing?"<th>Timing</th>":""}<th class="cmp-ac">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id); return `<tr class="${on?"sel":""}" data-cmpopen="${c.id}" ${sumRow("camp",c.id)}>
-      <td class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></td>
+    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), ex=CC.open.has(c.id); return `<tr class="${on?"sel":""}${ex?" cc-on":""}" data-cmpopen="${c.id}" ${sumRow("camp",c.id)}>
+      <td class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></td><td class="cc-xc">${ccBtn(ex,`data-cc-camp="${c.id}"`,c.en.t,"cc-c-"+c.id)}</td>
       <td><div class="cmp-who">${cmpLogo(b)}<div><a href="#campaign-${c.id}" class="cmp-nm" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a><small>${esc(b.name)} · #${c.num} · ${esc(c.created)}</small></div></div></td>
       ${C.type?`<td class="cmp-h1">${typeTag(c.type)}</td>`:""}${C.status?`<td>${cmpPill(c.status)}</td>`:""}${C.am?`<td class="cmp-h2">${cmpAm(c)}</td>`:""}
-      ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"&&!c.concepts?`<small>add one</small>`:""}</div></td>`:""}
+      ${C.concepts?`<td><div class="cmp-two"><span>${lxN(c.concepts,"concept")}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"&&!c.concepts?`<small>add one</small>`:""}</div></td>`:""}
       ${C.videos?`<td><div class="cmp-vd"><b>${c.del} of ${c.total}</b>${cmpBar(c.del,c.total,c.status==="Canceled"?"mut":"")}</div></td>`:""}
       ${C.timing?`<td><div class="cmp-two">${cmpTiming(c)}</div></td>`:""}
-      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
+      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>${ccRow(c,4+["type","status","am","concepts","videos","timing"].filter(k=>C[k]).length)}`; }).join("")}
     </tbody></table></div>`;
 }
 function cmpCards(rows){
@@ -242,13 +242,13 @@ function cmpSheet(){
     <div class="cmp-shf"><button type="button" class="btn sec" data-cmp="filters-close">Cancel</button><button type="button" class="btn pri" data-cmp="filters-apply">Show ${m} Campaign${m===1?"":"s"}</button></div></aside>`;
 }
 function vCmpList(){
-  cmpSyncConcepts();
-  const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
+  ccSync();
+  const h=cmpHash(); if(h==="campaigns"||h==="concepts"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
   if(selKeep(CMP.sel,cmpRows())) CMP.selAll=false;
-  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"];
+  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"]; ccSearch(rowsAll);
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
-  const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
+  const head=sHead("Campaigns & concepts",CMP.qf.noupd?"Filtered to stuck campaigns: active, with no update for 10 days or more.":CMP.qf.late?"Filtered to campaigns with creators who are late.":"Every campaign with its concepts and the creators who applied — open a row to see what’s inside.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
   const tabsH=`<div class="cmp-tabs" role="tablist" aria-label="Campaign status">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${CMP.tab===t}" data-cmp="tab" data-v="${t}">${t}<span class="cmp-n">${fmt(cnt(t))}</span></button>`).join("")}</div>`;
   if(CMP.forceEmpty) return `${head}<section class="cmp-box">${tabsH}<div class="cmp-empty"><span class="cmp-eic">${I("element-3")}</span><h2>No campaigns yet</h2><p>A campaign groups a brand’s concepts, budget and creators in one place. Create the first one — it starts as a Draft, so nothing goes live until you publish it.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="how">How Campaigns Work</button><a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a></div></div></section><p class="note">Sample state: no campaigns exist yet.</p>`;
   const qf=(k,l,n)=>`<button type="button" class="cmp-qf" aria-pressed="${CMP.qf[k]}" data-cmp="qf" data-v="${k}">${l}${n!=null?`<span>${n}</span>`:""}</button>`;
@@ -268,9 +268,9 @@ function vCmpList(){
   const foot=rows.length?pager("campaigns",rowsAll.length,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
-  return `${head}<section class="cmp-box">${tabsH}${tools}${body}${foot}</section>${CMP.sel.size&&rows.length?cmpBulk(rows):""}
+  return `${head}<section class="cmp-box">${tabsH}${tools}${body}${foot}</section>${CNC.rsel.size?ccBar():CMP.sel.size&&rows.length?cmpBulk(rows):""}
   <p class="note">Sample data: all ${fmt(cmpCount("All"))} campaigns are made up.</p>
-  ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
+  ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}${ccExtras()}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
 }
 
 /* ---------------------------------------------------------------------
@@ -296,7 +296,7 @@ function cmpHeader(c,st,sub){
   else if(st==="Completed") ban=`<div class="cmp-ban g"><span>Completed by ${esc(c.by||c.am)} · ${c.del} of ${c.total} videos delivered · Reason: ${esc(c.reason||"Brand cancelled the last 8 videos")}</span></div>`;
   else if(st==="Canceled") ban=`<div class="cmp-ban g"><span>Canceled by ${esc(c.by||c.am)} on ${esc(c.endedLong||"12 Dec 2026")} · Reason: ${esc(c.reason||"brand paused the season")} · Running creators were notified</span></div>`;
   const tb=(k,l,n)=>{ const on=sub===k; return `<a role="tab" href="#campaign-${c.id}${c.as?"-as-"+c.as.toLowerCase():""}${k==="overview"?"":"-"+k}" aria-selected="${on}"${on?' aria-current="page"':""}>${l}${n!=null?`<span class="cmp-n">${n}</span>`:""}</a>`; };
-  return `<nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns</a>${I("chevron-right")}<b aria-current="page">${esc(c.en.t)}</b></nav>
+  return `<nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<b aria-current="page">${esc(c.en.t)}</b></nav>
   <section class="cmp-box cmp-hd"><div class="cmp-hr">${cmpLogo(b,"x2")}<div class="cmp-ht"><h1>${esc(c.en.t)} ${cmpPill(st)}${typeTag(c.type)}</h1><p><a href="#brand-${b.id}">${esc(b.name)}</a> · #${c.num} · Account manager: ${esc(c.am)} · Started ${esc(c.created)} · ${meta}</p></div>
     <div class="cmp-ha">${acts}<span class="cmp-rel"><button type="button" class="cmp-rb" id="cmp-pmb" data-cmp="pmenu" aria-haspopup="menu" aria-expanded="${CMP.pop==="page"}" aria-label="More actions">${I("ellipsis")}</button></span></div></div>
     ${ban}<div class="cmp-ptabs" role="tablist" aria-label="Campaign sections">${tb("overview","Overview")}${tb("concepts","Concepts",nC)}${tb("applications","Applications",st==="Draft"&&c.as?0:c.appsWaiting||0)}${tb("pricing","Pricing")}${tb("requirements","Requirements")}${tb("translations","Translations")}${tb("activity","Activity")}</div></section>`;
@@ -379,7 +379,7 @@ function cmpEdit(c){
     return `<label class="cmp-f" for="${id}"${ar?' dir="rtl" lang="ar"':""}><span class="cmp-fl">${label} *</span>${ta?`<textarea id="${id}" class="cmp-in${bad?" bad":""}" rows="3" data-cmpin="e-${lang}-${k}" ${ro?"disabled":""}${bad?' aria-invalid="true"':""}>${esc(v)}</textarea>`:`<input id="${id}" class="cmp-in${bad?" bad":""}" data-cmpin="e-${lang}-${k}" value="${esc(v)}" ${ro?"disabled":""}${bad?' aria-invalid="true"':""}>`}${bad?`<small class="cmp-err">${ar?"هذا الحقل مطلوب":"This field is required"}</small>`:""}</label>`; };
   const ints=[...new Set([...b.interests.slice(0,4),...E.interests])];
   const radio=(v,t,s,dis)=>`<label class="cmp-opt${E.status===v?" on":""}${dis?" off":""}"><input type="radio" name="cmp-est" value="${v}" data-cmpin="e-status" ${E.status===v?"checked":""} ${dis||ro?"disabled":""}><span class="cmp-rdot" aria-hidden="true">${I("check")}</span><span><b>${t}</b><small>${s}</small></span></label>`;
-  return `<div class="cmp-page"><nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns</a>${I("chevron-right")}<a href="#campaign-${c.id}">${esc(c.en.t)}</a>${I("chevron-right")}<b aria-current="page">Edit</b></nav>
+  return `<div class="cmp-page"><nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<a href="#campaign-${c.id}">${esc(c.en.t)}</a>${I("chevron-right")}<b aria-current="page">Edit</b></nav>
   <div class="cmp-eh">${cmpLogo(b,"x2")}<div><h1>Edit campaign</h1><p>${esc(c.en.t)} · ${esc(b.name)} · #${c.num} · ${c.status}</p></div><a class="btn sec" href="#campaign-${c.id}">View Campaign</a>${ro?"":`<a class="btn ylred" href="#campaign-${c.id}-delete">Delete</a>`}</div>
   ${ro?`<div class="cmp-ban g"><span>${c.status} campaigns can’t be edited. This page is read-only.</span></div>`:""}
   <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Names</h2><p>Both languages are required — creators see the one that matches their app.</p></div><span class="cmp-lb ${enOk&&arOk?"g":"r"}">${I(enOk&&arOk?"circle-check":"info-circle")}EN ${enOk?"✓":"✕"}&nbsp; AR ${arOk?"✓":"✕"}</span></div>

@@ -4768,6 +4768,30 @@ dialog.m.cnc-m{width:min(520px,calc(100vw - 32px));border-radius:24px;overflow:h
 
 .cnc-logo.im{background:var(--surface);overflow:hidden}.cnc-logo.im img{width:100%;height:100%;object-fit:contain}
 
+/* ---- modules/41-campaigns-concepts.css ---- */
+/* 41 · campaign → concepts → who applied, inside the campaigns table */
+.cc-x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--t2);display:grid;place-items:center;cursor:pointer;padding:0}
+.cc-x:hover{background:var(--head);color:var(--t1)}.cc-x .ic{width:16px;height:16px;transition:transform .15s}.cc-x.on .ic{transform:rotate(90deg)}
+#view .cmp-tab .cc-xh,#view .cmp-tab .cc-xc{width:28px;padding-left:6px;padding-right:0}
+#view .cmp-tab tr.cc-on>td,#view .cmp-tab tr.cc-on:hover>td{background:var(--brand-soft)}
+#view .cmp-tab tr.cc-r{cursor:default}
+#view .cmp-tab tr.cc-r>td,#view .cmp-tab tr.cc-r:hover>td{padding:0;height:auto;background:var(--surface)}
+.cc-in{position:relative}.cc-in.cc-1{padding-left:40px;background:var(--head)}
+#view .cc-c>thead th{background:var(--head);border-top:0}
+#view .cc-c>tbody>tr:not(.cc-on):not(.cc-r)>td{background:var(--head)}#view .cc-c>tbody>tr:not(.cc-on):not(.cc-r):hover>td{background:var(--hover)}
+#view .cc-c>tbody>tr.cc-r>td>.cc-in{padding-left:40px;background:var(--surface)}
+#view .cc-a>tbody>tr>td{background:var(--surface)}#view .cc-a>tbody>tr:hover>td{background:var(--hover)}#view .cc-a>tbody>tr.sel>td{background:var(--brand-soft)}
+#view .cc-a>tbody>tr:last-child>td{border-bottom:0}
+#view .cmp-tab .cc-in .cnc-ct{white-space:normal}
+.cc-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px 12px 12px;font-size:13px;line-height:20px;white-space:normal}
+.cc-sum b{font-weight:500;color:var(--t2)}
+.cc-lk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-size:13px;line-height:20px;font-weight:600;color:var(--brand-text);cursor:pointer;text-align:left}
+.cc-lk:hover{text-decoration:underline}.cc-lk .ic{width:14px;height:14px}
+.cc-add{padding:12px 12px 14px}
+.cc-none{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 12px;font-size:13px;line-height:20px;color:var(--t2);white-space:normal}
+@media (max-width:760px){.cc-in.cc-1{padding-left:12px}#view .cc-c>tbody>tr.cc-r>td>.cc-in{padding-left:12px}}
+#view .cmp-tab .cc-in td small.cnc-wait,#view .cmp-tab .cc-a td small.w{color:var(--amber)}
+
 /* ---- modules/45-list-tools.css ---- */
 /* ==== List tools (lx) — tokens only; bulk bar, icon buttons and summary cards come from app.html ==== */
 .br2t th.lx-c,.br2t td.lx-c{width:52px;padding-right:0;padding-left:24px}
@@ -5216,7 +5240,7 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 <div class="layout">
   <nav class="side" id="rail" aria-label="Main navigation">
     <div class="sh"><a class="logo" href="#overview" aria-label="OGBees Waggle, go to dashboard" id="logo"><svg aria-hidden="true"><use href="#ogb-logo-main"/></svg></a><button class="collapse" id="collapse" aria-label="Collapse navigation"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-    <div class="nvs"><a class="ri" data-label="Dashboard" data-r="overview" href="#overview"><svg class="ic" aria-hidden="true"><use href="#i-element-3"/></svg><span class="l">Dashboard</span></a><div class="ngp open" data-ng="creators"><button class="ngh" aria-expanded="true" aria-controls="ng-creators"><span class="ngt">CREATORS</span><span class="ngc">5</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-creators"><a class="ri" data-label="Creators" data-r="creators" href="#creators"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="l">Creators</span></a><a class="ri" data-label="Status requests" data-r="status-requests" href="#status-requests"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg><span class="l">Status requests</span><span class="bd" id="bdReq">3</span></a><a class="ri" data-label="Tier settings" data-r="tier-settings" href="#tier-settings"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><span class="l">Tier settings</span></a><a class="ri" data-label="Bonus &amp; deductions" data-r="bonus-deductions" href="#bonus-deductions"><svg class="ic" aria-hidden="true"><use href="#i-dollar-circle"/></svg><span class="l">Bonus &amp; deductions</span></a><a class="ri" data-label="Performance records" data-r="performance-records" href="#performance-records"><svg class="ic" aria-hidden="true"><use href="#i-document"/></svg><span class="l">Performance records</span></a></div></div><div class="ngp" data-ng="campaigns"><button class="ngh" aria-expanded="false" aria-controls="ng-campaigns"><span class="ngt">CAMPAIGNS</span><span class="ngc">3</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-campaigns"><a class="ri" data-label="Campaigns" href="#campaigns" data-r="campaigns"><svg class="ic" aria-hidden="true"><use href="#i-video-square"/></svg><span class="l">Campaigns</span></a><a class="ri" data-label="Concepts" href="#concepts" data-r="concepts"><svg class="ic" aria-hidden="true"><use href="#i-lamp"/></svg><span class="l">Concepts</span></a><a class="ri" data-label="Concept requests" href="#concept-requests" data-r="concept-requests"><svg class="ic" aria-hidden="true"><use href="#i-message-question"/></svg><span class="l">Concept requests</span></a></div></div><div class="ngp" data-ng="brands"><button class="ngh" aria-expanded="false" aria-controls="ng-brands"><span class="ngt">BRANDS</span><span class="ngc">3</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-brands"><a class="ri" data-label="Brands" href="#brands" data-r="brands"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg><span class="l">Brands</span></a><a class="ri" data-label="Brand branches" href="#brand-branches" data-r="brand-branches"><svg class="ic" aria-hidden="true"><use href="#i-location"/></svg><span class="l">Brand branches</span></a><a class="ri" data-label="Brand products" href="#brand-products" data-r="brand-products"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span class="l">Brand products</span></a></div></div><div class="ngp" data-ng="content"><button class="ngh" aria-expanded="false" aria-controls="ng-content"><span class="ngt">CONTENT SETUP</span><span class="ngc">7</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-content"><a class="ri" data-label="Countries" data-r="countries" href="#countries"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg><span class="l">Countries</span></a><a class="ri" data-label="Interests" data-r="interests" href="#interests"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span class="l">Interests</span></a><a class="ri" data-label="Places &amp; moods" data-r="places-moods" href="#places-moods"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg><span class="l">Places &amp; moods</span></a><a class="ri" data-label="Roles to play" data-r="roles-to-play" href="#roles-to-play"><svg class="ic" aria-hidden="true"><use href="#i-user-square"/></svg><span class="l">Roles to play</span></a><a class="ri" data-label="Creator tags" data-r="creator-tags" href="#creator-tags"><svg class="ic" aria-hidden="true"><use href="#i-user-square"/></svg><span class="l">Creator tags</span></a><a class="ri" data-label="Governance tags" data-r="governance-tags" href="#governance-tags"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span class="l">Governance tags</span></a><a class="ri" data-label="Leave reasons" data-r="leave-reasons" href="#leave-reasons"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg><span class="l">Leave reasons</span></a></div></div><div class="ngp" data-ng="app"><button class="ngh" aria-expanded="false" aria-controls="ng-app"><span class="ngt">APP CONTENT</span><span class="ngc">2</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-app"><a class="ri" data-label="FAQs" data-r="faqs" href="#faqs"><svg class="ic" aria-hidden="true"><use href="#i-message-question"/></svg><span class="l">FAQs</span></a><a class="ri" data-label="Static pages" data-r="static-pages" href="#static-pages"><svg class="ic" aria-hidden="true"><use href="#i-document"/></svg><span class="l">Static pages</span></a></div></div><div class="ngp" data-ng="admin"><button class="ngh" aria-expanded="false" aria-controls="ng-admin"><span class="ngt">ADMINISTRATION</span><span class="ngc">7</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-admin"><a class="ri" data-label="Admins" data-r="admins" href="#admins"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span class="l">Admins</span></a><a class="ri" data-label="Roles &amp; permissions" data-r="roles" href="#roles"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span class="l">Roles &amp; permissions</span></a><a class="ri" data-label="Activity logs" data-r="activity-logs" href="#activity-logs"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span class="l">Activity logs</span></a><a class="ri" data-label="User activities" data-r="user-activities" href="#user-activities"><svg class="ic" aria-hidden="true"><use href="#i-user-square"/></svg><span class="l">User activities</span></a><a class="ri" data-label="User sessions" data-r="user-sessions" href="#user-sessions"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span class="l">User sessions</span></a><a class="ri" data-label="Account deletion requests" data-r="deletion-requests" href="#deletion-requests"><svg class="ic" aria-hidden="true"><use href="#i-user-remove"/></svg><span class="l">Account deletion requests</span></a><a class="ri" data-label="Platform settings" data-r="platform-settings" href="#platform-settings"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><span class="l">Platform settings</span></a></div></div></div>
+    <div class="nvs"><a class="ri" data-label="Dashboard" data-r="overview" href="#overview"><svg class="ic" aria-hidden="true"><use href="#i-element-3"/></svg><span class="l">Dashboard</span></a><div class="ngp open" data-ng="creators"><button class="ngh" aria-expanded="true" aria-controls="ng-creators"><span class="ngt">CREATORS</span><span class="ngc">5</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-creators"><a class="ri" data-label="Creators" data-r="creators" href="#creators"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="l">Creators</span></a><a class="ri" data-label="Status requests" data-r="status-requests" href="#status-requests"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg><span class="l">Status requests</span><span class="bd" id="bdReq">3</span></a><a class="ri" data-label="Tier settings" data-r="tier-settings" href="#tier-settings"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg><span class="l">Tier settings</span></a><a class="ri" data-label="Bonus &amp; deductions" data-r="bonus-deductions" href="#bonus-deductions"><svg class="ic" aria-hidden="true"><use href="#i-dollar-circle"/></svg><span class="l">Bonus &amp; deductions</span></a><a class="ri" data-label="Performance records" data-r="performance-records" href="#performance-records"><svg class="ic" aria-hidden="true"><use href="#i-document"/></svg><span class="l">Performance records</span></a></div></div><div class="ngp" data-ng="campaigns"><button class="ngh" aria-expanded="false" aria-controls="ng-campaigns"><span class="ngt">CAMPAIGNS</span><span class="ngc">2</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-campaigns"><a class="ri" data-label="Campaigns &amp; concepts" href="#campaigns" data-r="campaigns"><svg class="ic" aria-hidden="true"><use href="#i-video-square"/></svg><span class="l">Campaigns &amp; concepts</span></a><a class="ri" data-label="Concept requests" href="#concept-requests" data-r="concept-requests"><svg class="ic" aria-hidden="true"><use href="#i-message-question"/></svg><span class="l">Concept requests</span></a></div></div><div class="ngp" data-ng="brands"><button class="ngh" aria-expanded="false" aria-controls="ng-brands"><span class="ngt">BRANDS</span><span class="ngc">3</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-brands"><a class="ri" data-label="Brands" href="#brands" data-r="brands"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg><span class="l">Brands</span></a><a class="ri" data-label="Brand branches" href="#brand-branches" data-r="brand-branches"><svg class="ic" aria-hidden="true"><use href="#i-location"/></svg><span class="l">Brand branches</span></a><a class="ri" data-label="Brand products" href="#brand-products" data-r="brand-products"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span class="l">Brand products</span></a></div></div><div class="ngp" data-ng="content"><button class="ngh" aria-expanded="false" aria-controls="ng-content"><span class="ngt">CONTENT SETUP</span><span class="ngc">7</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-content"><a class="ri" data-label="Countries" data-r="countries" href="#countries"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg><span class="l">Countries</span></a><a class="ri" data-label="Interests" data-r="interests" href="#interests"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span class="l">Interests</span></a><a class="ri" data-label="Places &amp; moods" data-r="places-moods" href="#places-moods"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg><span class="l">Places &amp; moods</span></a><a class="ri" data-label="Roles to play" data-r="roles-to-play" href="#roles-to-play"><svg class="ic" aria-hidden="true"><use href="#i-user-square"/></svg><span class="l">Roles to play</span></a><a class="ri" data-label="Creator tags" data-r="creator-tags" href="#creator-tags"><svg class="ic" aria-hidden="true"><use href="#i-user-square"/></svg><span class="l">Creator tags</span></a><a class="ri" data-label="Governance tags" data-r="governance-tags" href="#governance-tags"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span class="l">Governance tags</span></a><a class="ri" data-label="Leave reasons" data-r="leave-reasons" href="#leave-reasons"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg><span class="l">Leave reasons</span></a></div></div><div class="ngp" data-ng="app"><button class="ngh" aria-expanded="false" aria-controls="ng-app"><span class="ngt">APP CONTENT</span><span class="ngc">2</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-app"><a class="ri" data-label="FAQs" data-r="faqs" href="#faqs"><svg class="ic" aria-hidden="true"><use href="#i-message-question"/></svg><span class="l">FAQs</span></a><a class="ri" data-label="Static pages" data-r="static-pages" href="#static-pages"><svg class="ic" aria-hidden="true"><use href="#i-document"/></svg><span class="l">Static pages</span></a></div></div><div class="ngp" data-ng="admin"><button class="ngh" aria-expanded="false" aria-controls="ng-admin"><span class="ngt">ADMINISTRATION</span><span class="ngc">7</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="ngi" id="ng-admin"><a class="ri" data-label="Admins" data-r="admins" href="#admins"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span class="l">Admins</span></a><a class="ri" data-label="Roles &amp; permissions" data-r="roles" href="#roles"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span class="l">Roles &amp; permissions</span></a><a class="ri" data-label="Activity logs" data-r="activity-logs" href="#activity-logs"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span class="l">Activity logs</span></a><a class="ri" data-label="User activities" data-r="user-activities" href="#user-activities"><svg class="ic" aria-hidden="true"><use href="#i-user-square"/></svg><span class="l">User activities</span></a><a class="ri" data-label="User sessions" data-r="user-sessions" href="#user-sessions"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span class="l">User sessions</span></a><a class="ri" data-label="Account deletion requests" data-r="deletion-requests" href="#deletion-requests"><svg class="ic" aria-hidden="true"><use href="#i-user-remove"/></svg><span class="l">Account deletion requests</span></a><a class="ri" data-label="Platform settings" data-r="platform-settings" href="#platform-settings"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><span class="l">Platform settings</span></a></div></div></div>
     <div class="nsp"></div>
     <a class="ri" data-label="Help &amp; support" data-xhelpnav href="#"><svg class="ic" aria-hidden="true"><use href="#i-headphone"/></svg><span class="l">Help &amp; support</span></a>
     <button class="usr" aria-haspopup="dialog" aria-expanded="false" aria-label="Account: Gamal Admin, Super admin"><img src="assets/face-gamal.jpg" alt=""><span class="l"><b>Gamal Admin</b><small>Super admin</small></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
@@ -8313,7 +8337,7 @@ const CMP_RX=/^campaign-(.+?)(?:-as-(draft|published|completed|canceled))?(?:-(o
 const cmpMatch=h=>{ const id=h.replace(/^campaign-/,""); return id!==h&&cmpById(id)?[h,id]:h.match(CMP_RX); };
 const CMP_LISTV=["menu","selected","filters","cards","cards-selected","empty","noresults","emptytab"];
 MODROUTES.push(h=>{
-  if(h==="campaigns"||CMP_LISTV.some(v=>h==="campaigns-"+v)) return {r:"campaigns"};
+  if(h==="campaigns"||h==="concepts"||CMP_LISTV.some(v=>h==="campaigns-"+v)||CC_PRE[h.slice(10)]&&h.startsWith("campaigns-")||h.startsWith("campaigns-open-")&&cmpById(h.slice(15))) return {r:"campaigns"};
   const w=h.match(/^campaign-new(?:-(.+))?$/); if(w&&(!w[1]||CMP_WZV.includes(w[1]))) return {r:"campaign-new"};
   const wb=h.match(/^campaign-new-([a-z0-9-]+)$/); if(wb&&cmpBrands().some(b=>b.id===wb[1])) return {r:"campaign-new"};
   const m=cmpMatch(h);
@@ -8328,7 +8352,7 @@ function cmpParse(){ const m=cmpMatch(cmpHash()); if(!m||!cmpById(m[1])) return 
 
 /* presets for the per-frame hashes (applied once when the hash changes) */
 function cmpListPreset(h){
-  if(CMP.lastHash===h) return; CMP.lastHash=h;
+  if(CMP.lastHash===h) return; CMP.lastHash=h; CNC.pop=null; CNC.rsel.clear(); ccPreset(h);
   const v=h.startsWith("campaigns-")?h.slice(10):"";
   if(CMP.preset==="noresults"){ CMP.q=""; CMP.qf.mine=false; }
   if(CMP.preset==="emptytab"||CMP.preset==="filters") { CMP.tab="All"; }
@@ -8352,7 +8376,7 @@ function cmpRows(){
   if(CMP.tab!=="All") r=r.filter(c=>c.status===CMP.tab);
   if(CMP.forceEmptyTab) r=r.filter(c=>c.status!=="Canceled");
   const q=CMP.q.trim().toLowerCase();
-  if(q) r=r.filter(c=>`${c.en.t} ${cmpBr(c).name} #${c.num} ${c.num} ${c.id} ${c.ar.t}`.toLowerCase().includes(q.replace(/^#/,"")));
+  if(q) r=r.filter(c=>`${c.en.t} ${cmpBr(c).name} #${c.num} ${c.num} ${c.id} ${c.ar.t}`.toLowerCase().includes(q.replace(/^#/,""))||q.length>1&&ccOf(c.id).some(k=>ccHit(k,q.replace(/^#/,""))));
   if(CMP.qf.noupd) r=r.filter(c=>c.noUpd>=10);
   if(CMP.qf.late) r=r.filter(c=>c.lateN>0);
   if(CMP.qf.mine) r=r.filter(c=>c.mine);
@@ -8398,16 +8422,16 @@ function cmpTable(rows){
   const sh=(k,l)=>`<button type="button" class="cmp-sh" data-cmp="sort" data-v="${k}" aria-label="Sort by ${l}">${l}${I(CMP.sort.k===k&&CMP.sort.dir<0?"chevron-up":"chevron-down")}</button>`;
   const ari=k=>CMP.sort.k===k?` aria-sort="${CMP.sort.dir>0?"descending":"ascending"}"`:"";
   return `<div class="cmp-tw"><table class="cmp-tab"><thead><tr>
-    <th class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="page" aria-label="Select all on this page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}"></th>
+    <th class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="page" aria-label="Select all on this page" ${nS&&nS===ids.length?"checked":""} data-ind="${nS>0&&nS<ids.length?1:0}"></th><th class="cc-xh"><span class="cmp-sr">Open</span></th>
     <th${ari("created")}>${sh("created","Campaign · created")}</th>${C.type?`<th class="cmp-h1">Type</th>`:""}${C.status?`<th${ari("status")}>${sh("status","Status")}</th>`:""}${C.am?`<th class="cmp-h2">Account manager</th>`:""}${C.concepts?`<th${ari("concepts")}>${sh("concepts","Concepts")}</th>`:""}${C.videos?`<th${ari("videos")}>${sh("videos","Videos delivered")}</th>`:""}${C.timing?"<th>Timing</th>":""}<th class="cmp-ac">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id); return `<tr class="${on?"sel":""}" data-cmpopen="${c.id}" ${sumRow("camp",c.id)}>
-      <td class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></td>
+    ${rows.map(c=>{ const b=cmpBr(c), on=CMP.sel.has(c.id), ex=CC.open.has(c.id); return `<tr class="${on?"sel":""}${ex?" cc-on":""}" data-cmpopen="${c.id}" ${sumRow("camp",c.id)}>
+      <td class="cmp-cbc"><input type="checkbox" class="ck" data-cmpsel="${c.id}" aria-label="Select ${esc(c.en.t)}" ${on?"checked":""}></td><td class="cc-xc">${ccBtn(ex,`data-cc-camp="${c.id}"`,c.en.t,"cc-c-"+c.id)}</td>
       <td><div class="cmp-who">${cmpLogo(b)}<div><a href="#campaign-${c.id}" class="cmp-nm" ${sumLink("camp",c.id)}>${esc(c.en.t)}</a><small>${esc(b.name)} · #${c.num} · ${esc(c.created)}</small></div></div></td>
       ${C.type?`<td class="cmp-h1">${typeTag(c.type)}</td>`:""}${C.status?`<td>${cmpPill(c.status)}</td>`:""}${C.am?`<td class="cmp-h2">${cmpAm(c)}</td>`:""}
-      ${C.concepts?`<td><div class="cmp-two"><span>${c.concepts}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"&&!c.concepts?`<small>add one</small>`:""}</div></td>`:""}
+      ${C.concepts?`<td><div class="cmp-two"><span>${lxN(c.concepts,"concept")}</span>${c.waiting?`<small class="cmp-warn">${c.waiting} waiting</small>`:c.status==="Draft"&&!c.concepts?`<small>add one</small>`:""}</div></td>`:""}
       ${C.videos?`<td><div class="cmp-vd"><b>${c.del} of ${c.total}</b>${cmpBar(c.del,c.total,c.status==="Canceled"?"mut":"")}</div></td>`:""}
       ${C.timing?`<td><div class="cmp-two">${cmpTiming(c)}</div></td>`:""}
-      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>`; }).join("")}
+      <td class="cmp-ac">${qActs([qBtn("eye","View campaign",`data-cmp="mi" data-a="view" data-id="${c.id}"`),qBtn("edit-2","Edit campaign",`data-cmp="mi" data-a="edit" data-id="${c.id}"`,{why:c.status==="Completed"||c.status==="Canceled"?`${c.status} campaigns can’t be edited`:""})],qBtn("ellipsis","More actions",`id="cmp-mb-${c.id}" data-cmp="rowmenu" data-id="${c.id}" aria-haspopup="menu" aria-expanded="${CMP.pop==="row:"+c.id}"`,{aria:"Actions for "+esc(c.en.t)}))}</td></tr>${ccRow(c,4+["type","status","am","concepts","videos","timing"].filter(k=>C[k]).length)}`; }).join("")}
     </tbody></table></div>`;
 }
 function cmpCards(rows){
@@ -8446,13 +8470,13 @@ function cmpSheet(){
     <div class="cmp-shf"><button type="button" class="btn sec" data-cmp="filters-close">Cancel</button><button type="button" class="btn pri" data-cmp="filters-apply">Show ${m} Campaign${m===1?"":"s"}</button></div></aside>`;
 }
 function vCmpList(){
-  cmpSyncConcepts();
-  const h=cmpHash(); if(h==="campaigns"||h.startsWith("campaigns-")) cmpListPreset(h);
+  ccSync();
+  const h=cmpHash(); if(h==="campaigns"||h==="concepts"||h.startsWith("campaigns-")) cmpListPreset(h);
   const p=cmpParse(); if(p&&p.sub==="delete") cmpListPreset("campaign-"+p.id+"-delete");
   if(selKeep(CMP.sel,cmpRows())) CMP.selAll=false;
-  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"];
+  const rowsAll=cmpRows(), rows=pgSlice("campaigns",rowsAll,JSON.stringify([CMP.tab,CMP.q,CMP.qf,CMP.f])), tabs=["All","Draft","Published","Completed","Canceled"]; ccSearch(rowsAll);
   const cnt=k=>CMP.forceEmpty?0:(CMP.forceEmptyTab&&k==="Canceled")?0:cmpCount(k);
-  const head=sHead("Campaigns","Every campaign, how far it is, and what needs a push.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
+  const head=sHead("Campaigns & concepts",CMP.qf.noupd?"Filtered to stuck campaigns: active, with no update for 10 days or more.":CMP.qf.late?"Filtered to campaigns with creators who are late.":"Every campaign with its concepts and the creators who applied — open a row to see what’s inside.",`<a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a>`);
   const tabsH=`<div class="cmp-tabs" role="tablist" aria-label="Campaign status">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${CMP.tab===t}" data-cmp="tab" data-v="${t}">${t}<span class="cmp-n">${fmt(cnt(t))}</span></button>`).join("")}</div>`;
   if(CMP.forceEmpty) return `${head}<section class="cmp-box">${tabsH}<div class="cmp-empty"><span class="cmp-eic">${I("element-3")}</span><h2>No campaigns yet</h2><p>A campaign groups a brand’s concepts, budget and creators in one place. Create the first one — it starts as a Draft, so nothing goes live until you publish it.</p><div class="cmp-eb"><button type="button" class="btn sec" data-cmp="how">How Campaigns Work</button><a class="btn pri" href="#campaign-new-1" data-cmp="new">${I("plus")}New Campaign</a></div></div></section><p class="note">Sample state: no campaigns exist yet.</p>`;
   const qf=(k,l,n)=>`<button type="button" class="cmp-qf" aria-pressed="${CMP.qf[k]}" data-cmp="qf" data-v="${k}">${l}${n!=null?`<span>${n}</span>`:""}</button>`;
@@ -8472,9 +8496,9 @@ function vCmpList(){
   const foot=rows.length?pager("campaigns",rowsAll.length,rows.length):"";
   const popC=CMP.pop&&CMP.pop.startsWith("row:")?cmpById(CMP.pop.slice(4)):null;
   const colsPop=CMP.pop==="cols"?`<div class="cmp-pop cmp-cols" id="cmp-pop" data-for="cmp-colsb" role="group" aria-label="Columns">${[["type","Type"],["status","Status"],["am","Account manager"],["concepts","Concepts"],["videos","Videos delivered"],["timing","Timing"]].map(([k,l])=>`<label><input type="checkbox" class="ck" data-cmpin="col" value="${k}" ${CMP.cols[k]?"checked":""}>${l}</label>`).join("")}</div>`:"";
-  return `${head}<section class="cmp-box">${tabsH}${tools}${body}${foot}</section>${CMP.sel.size&&rows.length?cmpBulk(rows):""}
+  return `${head}<section class="cmp-box">${tabsH}${tools}${body}${foot}</section>${CNC.rsel.size?ccBar():CMP.sel.size&&rows.length?cmpBulk(rows):""}
   <p class="note">Sample data: all ${fmt(cmpCount("All"))} campaigns are made up.</p>
-  ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
+  ${popC?cmpMenu(popC,"cmp-mb-"+popC.id):""}${colsPop}${ccExtras()}<div class="cmp-shroot">${CMP.sheet?cmpSheet():""}</div>`;
 }
 
 /* ---------------------------------------------------------------------
@@ -8500,7 +8524,7 @@ function cmpHeader(c,st,sub){
   else if(st==="Completed") ban=`<div class="cmp-ban g"><span>Completed by ${esc(c.by||c.am)} · ${c.del} of ${c.total} videos delivered · Reason: ${esc(c.reason||"Brand cancelled the last 8 videos")}</span></div>`;
   else if(st==="Canceled") ban=`<div class="cmp-ban g"><span>Canceled by ${esc(c.by||c.am)} on ${esc(c.endedLong||"12 Dec 2026")} · Reason: ${esc(c.reason||"brand paused the season")} · Running creators were notified</span></div>`;
   const tb=(k,l,n)=>{ const on=sub===k; return `<a role="tab" href="#campaign-${c.id}${c.as?"-as-"+c.as.toLowerCase():""}${k==="overview"?"":"-"+k}" aria-selected="${on}"${on?' aria-current="page"':""}>${l}${n!=null?`<span class="cmp-n">${n}</span>`:""}</a>`; };
-  return `<nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns</a>${I("chevron-right")}<b aria-current="page">${esc(c.en.t)}</b></nav>
+  return `<nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<b aria-current="page">${esc(c.en.t)}</b></nav>
   <section class="cmp-box cmp-hd"><div class="cmp-hr">${cmpLogo(b,"x2")}<div class="cmp-ht"><h1>${esc(c.en.t)} ${cmpPill(st)}${typeTag(c.type)}</h1><p><a href="#brand-${b.id}">${esc(b.name)}</a> · #${c.num} · Account manager: ${esc(c.am)} · Started ${esc(c.created)} · ${meta}</p></div>
     <div class="cmp-ha">${acts}<span class="cmp-rel"><button type="button" class="cmp-rb" id="cmp-pmb" data-cmp="pmenu" aria-haspopup="menu" aria-expanded="${CMP.pop==="page"}" aria-label="More actions">${I("ellipsis")}</button></span></div></div>
     ${ban}<div class="cmp-ptabs" role="tablist" aria-label="Campaign sections">${tb("overview","Overview")}${tb("concepts","Concepts",nC)}${tb("applications","Applications",st==="Draft"&&c.as?0:c.appsWaiting||0)}${tb("pricing","Pricing")}${tb("requirements","Requirements")}${tb("translations","Translations")}${tb("activity","Activity")}</div></section>`;
@@ -8583,7 +8607,7 @@ function cmpEdit(c){
     return `<label class="cmp-f" for="${id}"${ar?' dir="rtl" lang="ar"':""}><span class="cmp-fl">${label} *</span>${ta?`<textarea id="${id}" class="cmp-in${bad?" bad":""}" rows="3" data-cmpin="e-${lang}-${k}" ${ro?"disabled":""}${bad?' aria-invalid="true"':""}>${esc(v)}</textarea>`:`<input id="${id}" class="cmp-in${bad?" bad":""}" data-cmpin="e-${lang}-${k}" value="${esc(v)}" ${ro?"disabled":""}${bad?' aria-invalid="true"':""}>`}${bad?`<small class="cmp-err">${ar?"هذا الحقل مطلوب":"This field is required"}</small>`:""}</label>`; };
   const ints=[...new Set([...b.interests.slice(0,4),...E.interests])];
   const radio=(v,t,s,dis)=>`<label class="cmp-opt${E.status===v?" on":""}${dis?" off":""}"><input type="radio" name="cmp-est" value="${v}" data-cmpin="e-status" ${E.status===v?"checked":""} ${dis||ro?"disabled":""}><span class="cmp-rdot" aria-hidden="true">${I("check")}</span><span><b>${t}</b><small>${s}</small></span></label>`;
-  return `<div class="cmp-page"><nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns</a>${I("chevron-right")}<a href="#campaign-${c.id}">${esc(c.en.t)}</a>${I("chevron-right")}<b aria-current="page">Edit</b></nav>
+  return `<div class="cmp-page"><nav class="cmp-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<a href="#campaign-${c.id}">${esc(c.en.t)}</a>${I("chevron-right")}<b aria-current="page">Edit</b></nav>
   <div class="cmp-eh">${cmpLogo(b,"x2")}<div><h1>Edit campaign</h1><p>${esc(c.en.t)} · ${esc(b.name)} · #${c.num} · ${c.status}</p></div><a class="btn sec" href="#campaign-${c.id}">View Campaign</a>${ro?"":`<a class="btn ylred" href="#campaign-${c.id}-delete">Delete</a>`}</div>
   ${ro?`<div class="cmp-ban g"><span>${c.status} campaigns can’t be edited. This page is read-only.</span></div>`:""}
   <section class="cmp-box cmp-pn"><div class="cmp-ph"><div><h2>Names</h2><p>Both languages are required — creators see the one that matches their app.</p></div><span class="cmp-lb ${enOk&&arOk?"g":"r"}">${I(enOk&&arOk?"circle-check":"info-circle")}EN ${enOk?"✓":"✕"}&nbsp; AR ${arOk?"✓":"✕"}</span></div>
@@ -9186,7 +9210,7 @@ const CNC_RTOT={All:507,Waiting:64,Approved:312,Backup:18,Rejected:85};
 const CNC_RTAB={All:()=>true,Waiting:r=>r.st==="Applicant",Approved:r=>r.st==="Admin approved",Backup:r=>r.st==="Backup",Rejected:r=>r.st==="Admin rejected"};
 
 /* ---------- module state ---------- */
-const CNC={tab:"All",chips:new Set(),q:"",view:"table",sel:new Set(),pop:null,last:null,
+const CNC={pop:null,last:null,
   rtab:"All",rchips:new Set(),rq:"",rsel:new Set(),sheet:null,w:null,stage:"before",keepY:null};
 
 /* ---------- small helpers ---------- */
@@ -9218,15 +9242,6 @@ function cncViewSw(v){ return `<div class="cnc-vsw" role="radiogroup" aria-label
 function cncOpenCampGroup(){ const g=document.querySelector('#rail .ngp[data-ng="campaigns"]'); if(g&&!g.classList.contains("open")){ g.classList.add("open"); const h=g.querySelector(".ngh"); h&&h.setAttribute("aria-expanded","true"); } }
 
 /* ======================= 22.1 · Concepts list ======================= */
-const CNC_TABF={All:()=>true,Draft:c=>c.status==="Draft",Published:c=>c.status==="Published",Active:c=>c.active};
-function cncRows(){ let L=cncAll().filter(CNC_TABF[CNC.tab]||CNC_TABF.All);
-  if(CNC.chips.has("needs")) L=L.filter(cncNeeds);
-  if(CNC.chips.has("apps")) L=L.filter(c=>cncWaiting(c)>0);
-  if(CNC.chips.has("branch")) L=L.filter(c=>c.type==="Branch visit");
-  const q=cncLow(CNC.q); if(q) L=L.filter(c=>cncLow(c.en+" "+cncCamp(c.camp).name+" #"+c.no+" "+c.id).includes(q));
-  return L; }
-const cncNeeds=c=>c.status==="Published"&&c.att<c.slots;
-function cncCount(k){ return cncAll().filter(CNC_TABF[k]).length; }
 function cncBar(c){ const p=c.slots?Math.round(c.att/c.slots*100):0; return `<div class="cnc-att"><b>${c.att} of ${c.slots} attached</b><span class="cnc-bar" role="img" aria-label="${p}% of slots attached"><i style="width:${Math.max(p,2)}%"></i></span></div>`; }
 function cncActSw(c){ const ok=c.status==="Published"; return `<button type="button" role="switch" class="cnc-sw cnc-asw" data-cnc-act="${c.id}" aria-checked="${!!(ok&&c.active)}"${ok?"":" disabled"} aria-label="${esc(c.en)} active${ok?"":" — only published concepts can be switched on"}"></button>`; }
 function cncConceptMenu(c){
@@ -9240,40 +9255,13 @@ function cncConceptMenu(c){
    <div class="mg" role="presentation">Status</div>
    ${it("close-circle","Cancel concept",`data-cnc-dlg="cancel" data-id="${c.id}"`,"",{d:1,off:!live})}${it("trash","Delete concept",`data-cnc-del="${c.id}"`,c.status==="Draft"?"Can’t be undone":"Drafts only",{d:1,off:c.status!=="Draft"})}
   </div>`; }
-function vCncList(){
-  const h=location.hash.slice(1), empty=h==="concepts-empty";
-  cncOnce(h,()=>{ CNC.pop=h==="concepts-actions"?"c:"+(OB_CONCEPTS[0]&&OB_CONCEPTS[0].id):null;
-    if(h==="concepts-deactivate"){ const k=cncOf("glow-serum"); if(k){ k.active=true; cncAfter(()=>cncDlg("deactivate","glow-serum")); } }
-    if(h==="concepts-deactivated"){ const k=cncOf("glow-serum"); if(k){ k.active=false; cncAfter(()=>cncToastOk(`“${k.en}” deactivated`)); } }
-    if(h==="concepts-activate"){ const k=cncOf("school-haul"); if(k){ k.active=false; cncAfter(()=>cncDlg("activate","school-haul")); } } if(CNC.pop) cncAfter(()=>$("#cncPop button:not([disabled])")?.focus({preventScroll:true})); });
-  cncAfter(cncPostRender);
-  const tabs=["All","Draft","Published","Active"].map(k=>[k,k,empty?0:cncCount(k)]);
-  const head=cncPhead("Concepts","What creators make for each campaign — and who applied.",`<a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`);
-  if(empty) return `${head}<section class="cnc-card">${cncTabs(tabs,"All","data-cnc-tab","Concept status")}${cncEmpty("grid","No concepts yet","Concepts live inside a campaign. Open a campaign and add a concept, or start one here and pick its campaign on the first step.",`<a class="btn sec" href="#campaigns">Go To Campaigns</a><a class="btn pri" href="#concept-new">${I("plus")}New Concept</a>`)}</section>`;
-  selKeep(CNC.sel,cncRows());
-  const rows=pgSlice("concepts",cncRows(),JSON.stringify([CNC.tab,CNC.q,[...CNC.chips]])), chip=(k,t,n)=>`<button type="button" class="cnc-chip" data-cnc-chip="${k}" aria-pressed="${CNC.chips.has(k)}">${t}${n!=null?`<span>${n}</span>`:""}</button>`;
-  const pc=c=>`<a class="cnc-ct" href="#concept-${c.id}" ${sumLink("conc",c.id)}>${cncLogo(cncCamp(c.camp).brand)}<span><b>${esc(c.en)}</b><small>${esc(cncCamp(c.camp).name)} · #${c.no}</small></span></a>`;
-  const appsCell=c=>{ const w=cncWaiting(c); return `<b class="cnc-num">${cncApps(c)}</b>${w?`<small class="cnc-wait">${w} waiting</small>`:""}`; };
-  const allOn=rows.length&&rows.every(c=>CNC.sel.has(c.id));
-  const table=`<div class="cnc-tw"><table class="cnc-t cnc-tc"><thead><tr><th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="c" aria-label="Select all concepts on this page"${allOn?" checked":""}></th><th>Concept · campaign</th><th class="h2">Type</th><th>Status</th><th class="h1">Tiers</th><th class="h2">Creators</th><th class="h0">Questions</th><th class="h3">Applications</th><th>Active</th><th class="cnc-acx">Actions</th></tr></thead><tbody>
-    ${rows.map(c=>`<tr ${sumRow("conc",c.id)}${CNC.sel.has(c.id)?' class="sel"':""}><td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-sel="${c.id}" aria-label="Select ${esc(c.en)}"${CNC.sel.has(c.id)?" checked":""}></td><td>${pc(c)}</td><td class="h2">${typeTag(c.type)}</td><td>${cncSt(c.status)}</td><td class="h1">${cncTiers(c.tiers)}</td><td class="h2">${cncBar(c)}</td><td class="h0">${c.qs.length}</td><td class="h3">${appsCell(c)}</td><td>${cncActSw(c)}</td><td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${c.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(c.en)}” opens the same 6 steps"`)],qBtn("ellipsis","More actions",`data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}"`,{aria:"Actions for "+esc(c.en)}))}</td></tr>`).join("")}</tbody></table></div>`;
-  const grid=`<div class="cnc-grid">${rows.map(c=>`<article class="cnc-gc" ${sumRow("conc",c.id)}><div class="cnc-gch">${pc(c)}<button type="button" class="dots" data-cnc-menu="c:${c.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+c.id}" aria-label="Actions for ${esc(c.en)}">${I("ellipsis")}</button></div><div class="cnc-gcm">${cncActSw(c)}${cncSt(c.status)}${typeTag(c.type)}<span class="cnc-mut">${cncTiers(c.tiers)}</span></div>${cncBar(c)}<div class="cnc-gcf"><span>${cncPl(c.qs.length,"question")}</span><span>${cncApps(c)} applications${cncWaiting(c)?` · <em class="cnc-wait">${cncWaiting(c)} waiting</em>`:""}</span></div></article>`).join("")}</div>`;
-  const pop=CNC.pop&&CNC.pop.startsWith("c:")?cncOf(CNC.pop.slice(2)):null;
-  const n=CNC.sel.size;
-  return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.tab,"data-cnc-tab","Concept status")}
-   <div class="cnc-tb"><label class="search cnc-srch">${I("search")}<input id="cncQ" value="${esc(CNC.q)}" placeholder="Concept, campaign or ID" aria-label="Search concepts"></label>
-   ${chip("needs","Needs creators",cncAll().filter(cncNeeds).length)}${chip("apps","Has applications to review",cncAll().filter(c=>cncWaiting(c)>0).length)}${chip("branch","Branch visits")}<span class="cnc-sp"></span>
-   <button type="button" class="btn sec cnc-tbb" data-toast="Filters: type, tiers, campaign and brand">${I("setting-4")}Filters</button><button type="button" class="btn sec cnc-tbb" data-toast="Choose which columns to show">${I("element-3")}Columns</button>${cncViewSw(CNC.view)}</div>
-   ${rows.length?(CNC.view==="grid"?grid:table)+pager("concepts",PGS.concepts.len,rows.length):cncEmpty("search","No concepts match","Try another tab, remove a quick filter or search by concept ID.",`<button type="button" class="btn sec" data-cnc-clear>Clear filters</button>`)}
-  </section>${n?selBar(n,"concept","",[["p","circle-check","Publish drafts",'data-cnc-bulk="publish"',[...CNC.sel].some(x=>(cncOf(x)||{}).status==="Draft"),"Publish drafts"]],'data-cnc-bulk="clear"'):""}<p class="note">Sample data: all ${fmt(cncCount("All"))} concepts are made up.</p>${pop?cncConceptMenu(pop):""}`;
-}
-
 /* ======================= 23 · Concept requests ======================= */
 function cncRCount(k){ return cncReqAll().filter(CNC_RTAB[k]).length; }
 function cncRRows(){ let L=cncReqAll().filter(CNC_RTAB[CNC.rtab]||CNC_RTAB.All);
   if(CNC.rchips.has("ns")) L=L.filter(r=>r.link==="Not shared");
   if(CNC.rchips.has("hw")) L=L.filter(r=>cncCr(r.c).warn>=2);
   if(CNC.rchips.has("mine")) L=L.filter(r=>cncCamp((cncOf(r.concept)||{}).camp).key==="winter-glow");
+  if(CNC.rqc){ const k=cncOf(CNC.rqc); if(k) ccFill(k); }
   if(CNC.rqc) L=L.filter(r=>r.concept===CNC.rqc);
   const q=cncLow(CNC.rq); if(q) L=L.filter(r=>{ const c=cncCr(r.c), k=cncOf(r.concept)||{}; return cncLow(c.name+" "+k.en+" "+r.id).includes(q); });
   return L; }
@@ -9282,7 +9270,7 @@ function cncReqRow(r,o={}){ const c=cncCr(r.c), k=cncOf(r.concept)||{en:"—",ca
   return `<tr data-cnc-rowans="${r.id}"${CNC.rsel.has(r.id)?' class="sel"':""}>${o.nosel?"":`<td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-rsel="${r.id}" aria-label="Select ${esc(c.name)}"${CNC.rsel.has(r.id)?" checked":""}></td>`}
    <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw,ans:r.id})}</td>
    ${o.noconcept?"":`<td class="h2"><span class="cnc-ct">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></span></td>`}
-   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">${cncLE(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
+   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">EGP ${fmt(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
    <td class="cnc-acx">${qActs(cncCanDecide(r)?[qBtn("close-circle","Reject",`data-cnc-dlg="reject" data-id="${r.id}"`,{d:1,cls:"rnd",aria:"Reject "+esc(c.name)}),qBtn("circle-check","Accept",`data-cnc-acc="${r.id}"`,{ok:1,cls:"rnd",aria:"Accept "+esc(c.name)})]:[],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
 function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Apply link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
 function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDecide(r);
@@ -9411,7 +9399,7 @@ function cncAttn(k){ const a=[], nb=k.team.filter(t=>t.brief==="Not sent").lengt
   if(nb) a.push(`${nb} creator${nb>1?"s":""} hasn’t got the brief`); if(nd) a.push(`${nd} creator needs a delivery date`); if(w) a.push(cncPl(w,"application")+" waiting"); return a; }
 const cncAttnBar=a=>a.length?`<div class="cnc-attn" role="note">${I("info-circle")}<b>Needs attention:</b><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
 function cncPageHead(k,o){ const cp=cncCamp(k.camp), br=cncBrand(cp.brand);
-  return `<nav class="cnc-crumb" aria-label="Breadcrumb"><a href="#concepts">Concepts</a>${I("chevron-right")}<span aria-current="page">${o.trk?"Tracking":esc(k.en)}</span></nav>
+  return `<nav class="cnc-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<a href="#campaign-${esc(cp.id)}">${esc(cp.name)}</a>${I("chevron-right")}<span aria-current="page">${o.trk?"Tracking":esc(k.en)}</span></nav>
   <section class="cnc-card cnc-hd"><div class="cnc-hdr">${cncLogo(cp.brand)}<div class="cnc-hdt"><h1>${esc(k.en)} ${cncSt(k.status)}${typeTag(k.type)}</h1>
    <p>${o.trk?`Concept tracking · #${k.no} · ${cncCampLink(k.camp)} (<a class="cnc-lk" href="#brand-${esc(br.id)}">${esc(br.name)}</a>)`:`Concept #${k.no} · ${cncCampLink(k.camp)} (<a class="cnc-lk" href="#brand-${esc(br.id)}">${esc(br.name)}</a>) · ${k.type}${/gift/i.test(k.products)?", gifted":""} · ${cncPl(k.slots,"video")} · ${k.min}–${k.max} sec`}</p></div>
    <div class="cnc-hda">${o.trk?`<a class="btn sec" href="#campaign-${esc(cp.id)}">${I("pencil")}View Campaign</a><a class="btn sec" href="#concept-${k.id}">View Concept</a>`:`<button type="button" class="btn sec" data-toast="Editing “${esc(k.en)}” opens the same 6 steps">${I("pencil")}Edit</button><a class="btn pri" href="#concept-${k.id}-tracking">${I("circle-check")}Concept Tracking</a>`}
@@ -9645,10 +9633,9 @@ function cncPostRender(){ cncOpenCampGroup();
   if(CNC.keepY!=null){ const y=CNC.keepY; CNC.keepY=null; scrollTo(0,y); } }
 
 /* ---------- registration ---------- */
-routes["cnc-list"]=vCncList; routes["cnc-req"]=vCncReq; routes["cnc-page"]=vCncPage; routes["cnc-new"]=vCncNew;
-MODNAV["cnc-list"]="concepts"; MODNAV["cnc-page"]="concepts"; MODNAV["cnc-new"]="concepts"; MODNAV["cnc-req"]="concept-requests";
+routes["cnc-req"]=vCncReq; routes["cnc-page"]=vCncPage; routes["cnc-new"]=vCncNew;
+MODNAV["cnc-page"]="campaigns"; MODNAV["cnc-new"]="campaigns"; MODNAV["cnc-req"]="concept-requests";
 MODROUTES.push(h=>{
-  if(/^concepts(-actions|-empty|-deactivate|-deactivated|-activate)?$/.test(h)) return {r:"cnc-list"};
   if(/^concept-requests(-(actions|reject|answers|empty|accept3))?$/.test(h)) return {r:"cnc-req"};
   if(/^concept-new(-[1-6](-(pickcampaign|addproduct|mood|noquestions|type|options))?|-done)?$/.test(h)) return {r:"cnc-new"};
   const m=h.match(/^concept-(.+)$/); if(m&&cncSplit(m[1])) return {r:"cnc-page"};
@@ -9657,19 +9644,16 @@ MODROUTES.push(h=>{
 /* ---------- events ---------- */
 addEventListener("hashchange",()=>{ if(CNC.sheet&&CNC.sheet.k==="camp") CNC.sheet=null; },true); /* campaign answers belong to the page they were opened on */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-cnc-tab],[data-cnc-rtab],[data-cnc-chip],[data-cnc-rchip],[data-cnc-view],[data-cnc-menu],[data-cnc-go],[data-cnc-dlg],[data-cnc-do],[data-cnc-acc],[data-cnc-backup],[data-cnc-ans],[data-cnc-shclose],[data-cnc-copy],[data-cnc-del],[data-cnc-pub],[data-cnc-bulk],[data-cnc-bulkbk],[data-cnc-rclear],[data-cnc-rclearf],[data-cnc-clear],[data-cnc-qc],[data-cnc-qc-clear],[data-cnc-attach-any],[data-cnc-stage],[data-cnc-addq],[data-cnc-brief],[data-cnc-vid],[data-cnc-vacc],[data-cnc-vchg],[data-cnc-timer],[data-cnc-code],[data-cnc-appt],[data-cnc-wclose],[data-cnc-pick],[data-cnc-prod],[data-cnc-mode],[data-cnc-addprod],[data-cnc-wstage],[data-cnc-qreq],[data-cnc-qdel],[data-cnc-addwq],[data-cnc-again],[data-cnc-camp],[data-cnc-addsel],[data-cnc-wpop-close],[data-cnc-ms],[data-cnc-msrm],[data-cnc-msadd],[data-cnc-rt],[data-cnc-qt],[data-cnc-qtype],[data-cnc-oedit],[data-cnc-odone],[data-cnc-oadd],[data-cnc-odel],[data-cnc-act]");
+  const t=e.target.closest("[data-cnc-rtab],[data-cnc-rchip],[data-cnc-view],[data-cnc-menu],[data-cnc-go],[data-cnc-dlg],[data-cnc-do],[data-cnc-acc],[data-cnc-backup],[data-cnc-ans],[data-cnc-shclose],[data-cnc-copy],[data-cnc-del],[data-cnc-pub],[data-cnc-bulkbk],[data-cnc-rclear],[data-cnc-rclearf],[data-cnc-qc],[data-cnc-qc-clear],[data-cnc-attach-any],[data-cnc-stage],[data-cnc-addq],[data-cnc-brief],[data-cnc-vid],[data-cnc-vacc],[data-cnc-vchg],[data-cnc-timer],[data-cnc-code],[data-cnc-appt],[data-cnc-wclose],[data-cnc-pick],[data-cnc-prod],[data-cnc-mode],[data-cnc-addprod],[data-cnc-wstage],[data-cnc-qreq],[data-cnc-qdel],[data-cnc-addwq],[data-cnc-again],[data-cnc-camp],[data-cnc-addsel],[data-cnc-wpop-close],[data-cnc-ms],[data-cnc-msrm],[data-cnc-msadd],[data-cnc-rt],[data-cnc-qt],[data-cnc-qtype],[data-cnc-oedit],[data-cnc-odone],[data-cnc-oadd],[data-cnc-odel],[data-cnc-act]");
   if(CNC.w&&CNC.w.pop&&!e.target.closest(".cnc-wpop")&&!(t&&(t.dataset.cncPick!==undefined||t.dataset.cncAddprod!==undefined||t.dataset.cncMs||t.dataset.cncQt))){ CNC.w.pop=null; CNC.w.q=""; if(!t){ render(true); return; } }
   const ra=!t&&!CNC.pop&&e.target.closest("[data-cnc-rowans]"); if(ra&&!e.target.closest("a,button,input,label,.cb,.cnc-acx")){ cncOpenSheet({k:"ans",id:ra.dataset.cncRowans},`button.cnc-nm[data-cnc-ans="${ra.dataset.cncRowans}"]`); return; }
   if(!t){ if(CNC.pop&&(!e.target.closest("#cncPop")||e.target.closest("[role=menuitem]"))){ CNC.pop=null; render(); } return; }
   const d=t.dataset;
   if(d.cncMenu){ e.stopPropagation(); CNC.pop=CNC.pop===d.cncMenu?null:d.cncMenu; render(); if(CNC.pop) $("#cncPop button:not([disabled])")?.focus({preventScroll:true}); else t.focus(); return; }
   if(CNC.pop&&!t.closest("#cncPop")) CNC.pop=null;
-  if(d.cncTab){ CNC.tab=d.cncTab; CNC.sel.clear(); render(); return; }
   if(d.cncRtab){ CNC.rtab=d.cncRtab; CNC.rsel.clear(); render(); return; }
-  if(d.cncChip){ CNC.chips.has(d.cncChip)?CNC.chips.delete(d.cncChip):CNC.chips.add(d.cncChip); render(); return; }
   if(d.cncRchip){ CNC.rchips.has(d.cncRchip)?CNC.rchips.delete(d.cncRchip):CNC.rchips.add(d.cncRchip); render(); return; }
-  if(d.cncView){ if(t.closest(".cnc-card")&&location.hash.slice(1).startsWith("concepts")) { CNC.view=d.cncView; render(); } else toast("Card view is coming for applications"); return; }
-  if(d.cncClear!==undefined){ CNC.chips.clear(); CNC.q=""; CNC.tab="All"; render(); return; }
+  if(d.cncView){ toast("Card view is coming for applications"); return; }
   if(d.cncRclearf!==undefined){ CNC.rchips.clear(); CNC.rq=""; CNC.rtab="All"; CNC.rqc=null; render(); return; }
   if(d.cncQc&&!d.cncGo){ CNC.rqc=d.cncQc; CNC.rtab="All"; return; } /* let the link navigate */
   if(d.cncQcClear!==undefined){ CNC.rqc=null; render(); return; }
@@ -9684,7 +9668,6 @@ document.addEventListener("click",e=>{
   if(d.cncBackup){ CNC.pop=null; cncBackup([d.cncBackup]); return; }
   if(d.cncBulkbk!==undefined){ cncBackup([...CNC.rsel]); return; }
   if(d.cncRclear!==undefined){ CNC.rsel.clear(); render(); return; }
-  if(d.cncBulk){ if(d.cncBulk==="clear"){ CNC.sel.clear(); render(); return; } const L=[...CNC.sel].map(cncOf).filter(k=>k&&k.status==="Draft"); L.forEach(k=>{ k.status="Published"; k.active=true; }); CNC.sel.clear(); yToast(L.length?"ok":"warn",L.length?`${cncPl(L.length,"draft")} published`:"No drafts selected",L.length?"Creators in the picked tiers can apply now.":"Only Draft concepts can be published."); render(); return; }
   if(d.cncCopy){ CNC.pop=null; render(); const ok=()=>toast("Apply link copied"); try{ navigator.clipboard.writeText(d.cncCopy).then(ok,ok); }catch(err){ ok(); } return; }
   if(d.cncDel){ const k=cncOf(d.cncDel); CNC.pop=null; if(k&&k.status==="Draft"){ const ar=CNC_MORE.includes(k)?CNC_MORE:OB_CONCEPTS; ar.splice(ar.indexOf(k),1); yToast("ok",`“${k.en}” deleted`,"Drafts can be deleted because nobody has applied yet."); } render(); return; }
   if(d.cncPub){ const k=cncOf(d.cncPub); CNC.pop=null; if(k){ k.status="Published"; k.active=true; yToast("ok",`“${k.en}” published`,"Creators in the picked tiers can apply now."); } render(); return; }
@@ -9713,7 +9696,7 @@ document.addEventListener("click",e=>{
       const f=s=>new Date(s+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}); x.date=`${f(a1)} → ${f(a2)}`; M.close(); yToast("ok","Delivery date saved",`${cncCr(x.c).name}: ${x.date}`); render(); return; } }
   /* wizard */
   const w=CNC.w;
-  if(d.cncWclose!==undefined){ const was=w&&!w.created; CNC.w=null; location.hash="concepts"; if(was) toast("Nothing was saved"); return; }
+  if(d.cncWclose!==undefined){ const was=w&&!w.created; CNC.w=null; location.hash="campaigns"; if(was) toast("Nothing was saved"); return; }
   if(d.cncAgain!==undefined){ CNC.w=cncDraft(); const cp=cncCamp(CNC.w.camp); if(cp.free<1){ const alt=Object.keys(CNC_CP).find(k=>CNC_CP[k].free>0); if(alt) CNC.w.camp=alt; } CNC.w.n=Math.min(CNC.w.n,Math.max(cncCamp(CNC.w.camp).free,1)); CNC.w.en=""; CNC.w.den=""; CNC.last="concept-new-x"; location.hash="concept-new-1"; return; }
   if(!w) return;
   const wOpen=(k)=>{ w.pop=w.pop===k?null:k; w.q=""; render(true); if(w.pop) cncAfter(()=>$("#cncPopQ")?.focus({preventScroll:true})); };
@@ -9740,9 +9723,7 @@ document.addEventListener("click",e=>{
   if(d.cncAddwq!==undefined){ w.qs.push({stage:w.stage,type:null,req:false,en:"",ar:"",opts:[]}); w.pop="qt:"+(w.qs.length-1); w.q=""; render(true); cncAfter(()=>$("#cncPopQ")?.focus()); return; }
 });
 document.addEventListener("change",e=>{ const t=e.target;
-  if(t.dataset.cncSel){ t.checked?CNC.sel.add(t.dataset.cncSel):CNC.sel.delete(t.dataset.cncSel); render(); return; }
   if(t.dataset.cncRsel){ t.checked?CNC.rsel.add(t.dataset.cncRsel):CNC.rsel.delete(t.dataset.cncRsel); render(); return; }
-  if(t.dataset.cncSelall==="c"){ pgRows("concepts",cncRows()).forEach(c=>t.checked?CNC.sel.add(c.id):CNC.sel.delete(c.id)); render(); return; }
   if(t.dataset.cncSelall==="r"){ pgRows("requests",cncRRows()).forEach(r=>t.checked?CNC.rsel.add(r.id):CNC.rsel.delete(r.id)); render(); return; }
   if(t.name==="cncAtt"){ CNC.attSel=t.value; const b=$("#cncAttBtn",M); if(b) b.disabled=false; return; }
   const w=CNC.w; if(!w) return;
@@ -9756,7 +9737,6 @@ document.addEventListener("change",e=>{ const t=e.target;
   if(t.dataset.cncQ!=null&&t.tagName==="SELECT"){ w.qs[+t.dataset.cncQ].type=t.value; render(true); return; }
 });
 document.addEventListener("input",e=>{ const t=e.target;
-  if(t.id==="cncQ"){ CNC.q=t.value; render(true); return; }
   if(t.id==="cncRQ"){ CNC.rq=t.value; render(true); return; }
   if(t.id==="cncRC"&&t.value.trim()){ t.removeAttribute("aria-invalid"); const er=$("#cncRCe",M); if(er) er.hidden=true; }
   if(t.id==="cncNote"){ const s=CNC.sheet, k=s&&cncOf(s.cid), x=k&&k.team.find(y=>y.c===s.c); if(x) x.note=t.value; if(t.value.trim()) t.removeAttribute("aria-invalid"); return; }
@@ -9781,6 +9761,61 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Tab"&&CNC.pop&&e.target.closest&&e.target.closest("#cncPop")){ CNC.pop=null; render(); }
   if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&e.target.closest&&e.target.closest(".cnc-tabs[role=tablist],.cnc-seg")){ const L=[...e.target.closest("[role=tablist]").querySelectorAll("[role=tab]")], i=L.indexOf(e.target); if(i<0) return; e.preventDefault(); const n=L[(i+(e.key==="ArrowRight"?1:-1)+L.length)%L.length]; n.click(); cncAfter(()=>{ const sel=n.getAttribute("data-cnc-tab")?`[data-cnc-tab="${n.dataset.cncTab}"]`:n.dataset.cncRtab?`[data-cnc-rtab="${n.dataset.cncRtab}"]`:n.dataset.cncStage?`[data-cnc-stage="${n.dataset.cncStage}"]`:`[data-cnc-wstage="${n.dataset.cncWstage}"]`; $(sel)?.focus(); }); }
 });
+
+/* ---- modules/41-campaigns-concepts.js ---- */
+/* =====================================================================
+   41 · Campaigns & concepts on one page (prefix cc; Figma 25.1–25.3)
+   A campaign row opens to its concepts, a concept row opens to who applied.
+   The list itself is vCmpList (30); the applicant rows, menus and dialogs are
+   the ones from Concept requests (40), so a decision made here shows there too.
+   #campaigns-open-<campaign> · #campaigns-stuck|-late|-draft|-published|-completed|-canceled
+   #concepts keeps working: it opens this page with the first campaign open.
+   SAMPLE DATA ONLY.
+   ===================================================================== */
+const CC={open:new Set(),conc:new Set(),q:""}, CC_PRE={stuck:1,late:1,draft:1,published:1,completed:1,canceled:1};
+const ccOf=cid=>cncAll().filter(k=>k.camp===cid&&!k.deleted).sort((a,b)=>b.no-a.no);
+/* counts shown on the campaign rows come from the concepts and applications themselves */
+function ccSync(){ const by={}, app={}; cncReqAll().forEach(r=>{ if(r.st==="Applicant") app[r.concept]=(app[r.concept]||0)+1; });
+  cncAll().forEach(k=>{ if(k.deleted) return; const b=by[k.camp]||(by[k.camp]=[0,0]); b[0]++; b[1]+=k.wBase+(app[k.id]||0); });
+  cmpAll().forEach(c=>{ const b=by[c.id]||[0,0]; c.concepts=b[0]; c.waiting=b[1]; }); }
+/* a concept's older applications are only a number until someone opens it; this turns them into rows */
+function ccFill(k){ const n=k.appsBase; if(!n) return; const have=cncReqAll().filter(r=>r.concept===k.id), w=Math.min(n,k.wBase), ok=Math.min(n-w,Math.max(0,k.att-have.filter(r=>r.st==="Admin approved").length)), used=new Set(have.map(r=>r.c));
+  const pool=[...k.team.map(t=>cOf(t.c)),...C,...CX].filter(c=>c&&c.name&&c.status==="Active"&&(k.tiers.includes(c.tier)||k.team.some(t=>t.c===c.id))), off=k.no%7;
+  let i=0; const next=()=>{ while(i<pool.length){ const c=pool[i<k.team.length?i++:(i+=1+off)-1]; if(c&&!used.has(c.id)){ used.add(c.id); return c; } } return null; };
+  for(let j=0;j<n;j++){ const c=next(); if(!c) break; const st=j<ok?"Admin approved":j<ok+w?"Applicant":"Admin rejected", ago=st==="Applicant"?9+j%4:11+j*2, d=new Date(ADM_NOW-ago*ADM_DAY);
+    REQ_MORE.push({id:"r"+(cncReqAll().length+1),c:c.id,concept:k.id,st,link:st==="Admin approved"||st==="Applicant"?"Shared":"—",at:`${ADM_MO[d.getUTCMonth()]} ${d.getUTCDate()}`,ago:ago<14?"1 week ago":Math.floor(ago/7)+" weeks ago",ans:[]}); }
+  k.appsBase=0; k.wBase=0; }
+/* the Yellow Friday campaign had its concept only on the campaign page */
+if(!cncOf("yellow-friday-haul")){ const g=cncOf("gift-box"); OB_CONCEPTS.push({...JSON.parse(JSON.stringify(g)),id:"yellow-friday-haul",no:379,en:"Yellow Friday haul",ar:"مشتريات الجمعة الصفراء",den:"Show what you picked in the sale and how much you saved.",dar:"ورّونا اشتريتوا إيه في التخفيضات ووفّرتوا كام.",camp:"yellow-friday",type:"Product",status:"Canceled",active:false,tiers:[1,2,3],att:4,slots:8,qs:[],appsBase:6,wBase:0,team:[],act:[],products:"Noon voucher",place:"Home, daylight",role:"Smart shopper"}); }
+
+const ccBtn=(on,attr,nm,id)=>`<button type="button" class="cc-x${on?" on":""}" ${attr} id="${id}" aria-expanded="${on}" aria-label="${on?"Close":"Open"} ${esc(nm)}" data-tip="${on?"Close":attr.includes("cc-camp")?"See its concepts":"See who applied"}">${I("chevron-right")}</button>`;
+const CC_ORD={Applicant:0,"Admin approved":1,Backup:2,"Admin rejected":3,"Cancelled by creator":4};
+function ccApplicants(k){ ccFill(k); const all=cncReqAll().filter(r=>r.concept===k.id), n=s=>all.filter(r=>r.st===s).length, L=all.slice().sort((a,b)=>CC_ORD[a.st]-CC_ORD[b.st]).slice(0,5);
+  const bits=[`${all.length} applied`,n("Applicant")&&`${n("Applicant")} waiting for review`,k.att&&`${k.att} attached`,n("Backup")&&`${n("Backup")} on backup`,n("Admin rejected")&&`${n("Admin rejected")} rejected`].filter(Boolean).join(" · ");
+  if(!all.length) return `<div class="cc-none"><span>${k.status==="Draft"?"Nobody can apply yet. Publish the concept to open it to creators.":"Nobody has applied yet."}</span>${k.status==="Published"&&k.att<k.slots?`<button type="button" class="btn sec sm" data-cnc-dlg="attach" data-id="${k.id}">${I("plus")}Attach Creator</button>`:""}</div>`;
+  const on=L.every(r=>CNC.rsel.has(r.id));
+  return `<div class="cc-sum"><b>${bits}</b><button type="button" class="cc-lk" data-cnc-go="concept-requests" data-cnc-qc="${k.id}">View all ${all.length} in Concept requests${I("arrow-right")}</button></div>
+    <table class="cnc-t cc-a">${cncReqHead({noconcept:1,all:on}).replace('data-cnc-selall="r"',`data-cc-all="${k.id}"`).replace("on this page",`for ${esc(k.en)}`)}<tbody>${L.map(r=>cncReqRow(r,{noconcept:1})).join("")}</tbody></table>`; }
+function ccConcepts(c){ const L=ccOf(c.id), ro=c.status==="Completed"||c.status==="Canceled", add=ro?"":`<button type="button" class="cc-lk cc-add" data-cmp="mi" data-a="addconcept" data-id="${c.id}">${I("plus")}Add concept to ${esc(c.en.t)}</button>`;
+  if(!L.length) return `<div class="cc-none"><span>No concepts yet. Creators apply to concepts, so add one to get started.</span></div>${add}`;
+  return `<table class="cnc-t cc-c"><thead><tr><th class="cc-xh"></th><th>Concept</th><th class="h2">Type</th><th>Status</th><th class="h1">Tiers</th><th class="h2">Creators</th><th class="h3">Applications</th><th>Active</th><th class="cnc-acx">Actions</th></tr></thead><tbody>${L.map(k=>{ const on=CC.conc.has(k.id), w=cncWaiting(k);
+    return `<tr class="${on?"cc-on":""}" ${sumRow("conc",k.id)}><td class="cc-xc">${ccBtn(on,`data-cc-conc="${k.id}"`,k.en,"cc-k-"+k.id)}</td><td><a class="cnc-ct" href="#concept-${k.id}" ${sumLink("conc",k.id)}>${cncLogo(cncCamp(k.camp).brand)}<span><b>${esc(k.en)}</b><small>#${k.no} · ${esc(k.type==="Product"?"Product video":k.type)}</small></span></a></td><td class="h2">${typeTag(k.type)}</td><td>${cncSt(k.status)}</td><td class="h1">${cncTiers(k.tiers)}</td><td class="h2">${cncBar(k)}</td><td class="h3"><span class="cnc-num">${cncApps(k)}</span>${w?`<small class="cnc-wait">${w} waiting</small>`:""}</td><td>${cncActSw(k)}</td>
+      <td class="cnc-acx">${qActs([qBtn("eye","View concept",`data-cnc-go="concept-${k.id}"`),qBtn("edit-2","Edit concept",`data-toast="Editing “${esc(k.en)}” opens the same 6 steps"`)],qBtn("ellipsis","More actions",`data-cnc-menu="c:${k.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="c:"+k.id}"`,{aria:"Actions for "+esc(k.en)}))}</td></tr>${on?`<tr class="cc-r"><td colspan="9"><div class="cc-in">${ccApplicants(k)}</div></td></tr>`:""}`; }).join("")}</tbody></table>${add}`; }
+const ccRow=(c,span)=>CC.open.has(c.id)?`<tr class="cc-r"><td colspan="${span}"><div class="cc-in cc-1">${ccConcepts(c)}</div></td></tr>`:"";
+/* searching a concept name opens the campaign it lives in */
+function ccSearch(rows){ const q=CMP.q.trim().toLowerCase().replace(/^#/,""); if(CC.q===q) return; CC.q=q; if(q.length<2) return; rows.forEach(c=>{ if(!c.en.t.toLowerCase().includes(q)&&ccOf(c.id).some(k=>ccHit(k,q))) CC.open.add(c.id); }); }
+const ccHit=(k,q)=>`${k.en} #${k.no}`.toLowerCase().includes(q);
+/* hashes that open the page already filtered or with a campaign open */
+function ccPreset(h){ let m; const clear=()=>{ CMP.q=""; CMP.f={st:[],ty:[],br:[],am:"Any",from:"",to:"",del:"without"}; CMP.qf={noupd:false,late:false,mine:false}; CMP.tab="All"; CMP.view="table"; CMP.sort={k:"created",dir:1}; };
+  if(CC.was&&h==="campaigns") clear(); CC.was=false;
+  if(/^concepts/.test(h)){ clear(); const f=cmpRows().find(c=>ccOf(c.id).length); if(f){ CC.open.clear(); CC.conc.clear(); CC.open.add(f.id); } return; }
+  if((m=h.match(/^campaigns-open-(.+)$/))&&cmpById(m[1])){ clear(); const c=cmpById(m[1]); CMP.q="#"+c.num; CC.q=String(c.num); CC.open.add(c.id); CC.was=true; return; }
+  if((m=h.match(/^campaigns-([a-z]+)$/))&&CC_PRE[m[1]]){ clear(); CC.was=true; if(m[1]==="stuck") CMP.qf.noupd=true; else if(m[1]==="late") CMP.qf.late=true; else CMP.tab=m[1][0].toUpperCase()+m[1].slice(1); } }
+/* menus, selection bar and answer sheet borrowed from the concept screens */
+function ccExtras(){ cncAfter(cncPostRender); const p=CNC.pop||"", k=p.startsWith("c:")&&cncOf(p.slice(2)), r=p.startsWith("r:")&&cncReqOf(p.slice(2)); return (k?cncConceptMenu(k):"")+(r?cncReqMenu(r):"")+cncSheet(); }
+function ccBar(){ const sel=[...CNC.rsel].map(cncReqOf).filter(Boolean), dec=sel.filter(cncCanDecide); return sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup","data-cnc-bulkbk",dec.length,"Keep as backup"]],"data-cnc-rclear"):""; }
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-cc-camp],[data-cc-conc]"); if(!t) return; e.stopPropagation(); e.preventDefault(); const S=t.dataset.ccCamp?CC.open:CC.conc, id=t.dataset.ccCamp||t.dataset.ccConc; S.has(id)?S.delete(id):S.add(id); CMP.pop=null; CNC.pop=null; render(true); document.getElementById(t.id)?.focus({preventScroll:true}); },true);
+document.addEventListener("change",e=>{ const id=e.target.dataset&&e.target.dataset.ccAll; if(!id) return; const box=e.target.closest("table"); box.querySelectorAll("[data-cnc-rsel]").forEach(x=>e.target.checked?CNC.rsel.add(x.dataset.cncRsel):CNC.rsel.delete(x.dataset.cncRsel)); render(true); });
 
 /* ---- modules/42-more-samples.js ---- */
 /* =====================================================================
