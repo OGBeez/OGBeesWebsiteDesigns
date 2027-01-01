@@ -20,6 +20,7 @@ Meetings are on hold and left out. The same gaps are marked on the FigJam board:
 | Branch appointments: real add and edit form, delete, missed visit, no free slot, asks for another time | 261 / 114, 187, 195 | Branch tracking |
 | Promo codes: one shared code or one each, typed by the admin; "Request new code"; "Force start" | 261 / 116, 212 | Service tracking |
 | Set or update the delivery window; "Not received" | 261 / 112 | Product tracking |
+| The delivery address the creator gave when applying, in their timeline, with a copy button | 261 / 112, 150 | Product tracking |
 | Brief: one shared file or one file for each creator, with upload; brief section for branch visits | 261 / 111, 164 | Concept tracking |
 
 ## 2. Missing fields, columns and lists
@@ -33,7 +34,7 @@ Meetings are on hold and left out. The same gaps are marked on the FigJam board:
 | Column selector on Brands; "Reset", "Apply columns" and remembering the choice | 254 | All tables |
 | Attach a creator by number, with an optional custom price | 260 / 14 | Attach a creator |
 | Form answers split into before and after filming | 260 | Form answers |
-| New concept: branch dates, promo code choice, delivery address switch, reference products for visits and services | 259 | New concept |
+| New concept: branch dates, promo code choice, reference products for visits and services | 259 | New concept |
 | Day, stage and amount for each creator | 235 | Concept tracking |
 | Pay for each tier by day range | 235 | Campaign pricing |
 | "Select all authorities" across all tabs | 264 / 57 | Admins, Roles |
@@ -62,7 +63,10 @@ Meetings are on hold and left out. The same gaps are marked on the FigJam board:
 
 Many button names and messages also differ from the exact text in the tickets.
 
-## Needs a clear answer in the tickets
+## Decided
 
-- **Collect delivery locations:** OGBEES-112 says there is no switch, OGBEES-109 and 160 ask for one.
+- **Delivery address on product concepts:** always required. The creator gives it in the app when applying, so the admin has no "Collect Delivery Locations" switch. This follows OGBEES-112. OGBEES-109, 160 and 259 still mention the switch and need an update. Decided by Karim, 1 January 2027.
+
+## Needs its own ticket
+
 - **Campaign share link:** see `FUTURE-ENHANCEMENTS.md`.
