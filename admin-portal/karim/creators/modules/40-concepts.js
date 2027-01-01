@@ -307,26 +307,29 @@ function cncPageMenu(k){ const it=(ic,t,a,h,o={})=>`<button role="menuitem" type
 const cncSecH=(t,sub,act)=>`<div class="cnc-sh"><div><h2>${t}</h2>${sub?`<p>${sub}</p>`:""}</div>${act||""}</div>`;
 const cncAct=(t,a)=>`<button type="button" class="cnc-more" ${a}>${t}${I("chevron-right")}</button>`;
 const cncKV=rows=>`<dl class="cnc-kv">${rows.map(([k,v,cl])=>`<div><dt>${k}</dt><dd${cl?` class="${cl}"`:""}>${v}</dd></div>`).join("")}</dl>`;
-/* search and filters for the creators on one concept: the same parts as every list (list key "ct") */
-Object.assign(BR2.tab,{ct:"All"}); Object.assign(BR2.q,{ct:""}); Object.assign(BR2.chip,{ct:null}); Object.assign(BR2.flt,{ct:"Any"}); Object.assign(BR2.hide,{ct:[]}); Object.assign(BR2.page,{ct:0});
-const CT_MORE=[{id:"tier",l:"Tier",opts:["Tier 1","Tier 2","Tier 3"]},{id:"brief",l:"Brief",opts:["Sent","Not sent"]}]; let ctOf=null;
-BR2_HOST.push(h=>/^concept-/.test(h)&&!/^concept-requests/.test(h)); /* lets the shared "clear" button work on a concept page */
-const ctRows=k=>{ const q=BR2.q.ct.trim().toLowerCase(), f=BR2.flt.ct, T=lxF("ct","tier"), B=lxF("ct","brief");
-  return k.team.filter(t=>{ const c=cncCr(t.c); return (!q||c.name.toLowerCase().includes(q))&&(f==="Any"||t.st===f)&&(T==="Any"||"Tier "+c.tier===T)&&(B==="Any"||t.brief===B); }); };
-function ctTools(k){ if(ctOf!==k.id){ ctOf=k.id; BR2.q.ct=""; BR2.flt.ct="Any"; BR2.fx.ct={}; } if(!k.team.length) return "";
-  const n=(BR2.flt.ct!=="Any"?1:0)+lxFon("ct",CT_MORE);
-  return `<div class="br2tb ct-tb"><label class="br2srch">${I("search")}<span class="br2sr">Search creators on this concept</span><input id="br2q-ct" data-br2-q="ct" value="${esc(BR2.q.ct)}" placeholder="Search creators" autocomplete="off"></label><span class="br2tbr"><button type="button" class="br2tbtn${n?" on":""}" data-lx-fs="ct" aria-expanded="${BR2.fsh==="ct"}" aria-haspopup="dialog">${I("setting-4")}Filters${n?" · "+n:""}</button></span></div>${lxOn("ct","Status",CT_MORE)}`; }
-const ctSheet=k=>BR2.fsh==="ct"?lxFsN(lxFSheet("ct","Status",["Running","Done"],CT_MORE),ctRows(k).length,"Creator"):"";
-function cncTeamTable(k){ const rows=ctRows(k); if(k.team.length&&!rows.length) return cncEmpty("search","No creators match","Try another name or change the filters.",`<button type="button" class="btn sec" data-br2-clear="ct">Clear Search and Filters</button>`);
-  if(!k.team.length) return cncEmpty("users","No creators yet",`Accept applications or attach a creator. ${cncPl(k.slots-k.att,"slot")} open.`,`<button type="button" class="btn sec" data-cnc-dlg="attach" data-id="${k.id}">Attach Creator</button>`);
-  return `<div class="cnc-tw in"><table class="cnc-t cnc-tm"><thead><tr><th>Creator</th><th>Tier</th><th>Status</th><th class="h2">Brief</th><th class="h1">Locked price</th><th class="h1">Payout now</th></tr></thead><tbody>${rows.map(t=>{ const c=cncCr(t.c); return `<tr><td>${cncWho(c,esc(t.how),{noav:0})}</td><td>Tier ${c.tier}</td><td>${cncSt(t.st)}</td><td class="h2">${esc(t.brief)}</td><td class="h1">${cncLE(cncPrice(c))}</td><td class="h1">${t.paid||t.st==="Done"?cncLE(cncPrice(c)):"—"}</td></tr>`; }).join("")}</tbody></table></div>`; }
+/* creators on one concept: the Creators page list (crList in app.html) with this concept's people, status, brief and price */
+function cncTeamSc(k){ const T=new Map(k.team.map(t=>[t.c,t])), base=()=>k.team.map(t=>cOf(t.c)).filter(Boolean), t=c=>T.get(c.id)||{}, is=v=>c=>t(c).st===v;
+  return {id:"concept-"+k.id,cid:k.id,base,st:c=>t(c).st,brief:c=>t(c).brief,stp:c=>t(c).st==="Done"?"":"s-run",fs:[["Running","blue"],["Done","green"]],
+   tabs:[["All","All creators"],["Running","Running",is("Running")],["Done","Done",is("Done")],["nobrief","Brief not sent",c=>t(c).brief==="Not sent"]],
+   head:`<th class="c">Brief</th><th class="c">Locked price</th><th class="c">Payout now</th>`,
+   cells:c=>{ const x=t(c), p=cncLE(cncPrice(c)); return `<td class="c">${x.brief==="Sent"?`<span class="chip green">Sent</span>`:`<span class="chip amber">Not sent</span>`}</td><td class="c">${p}</td><td class="c">${x.paid||x.st==="Done"?p:`<span style="color:var(--t4)">—</span>`}</td>`; },
+   pill:c=>`${cncSt(t(c).st)}<small class="ctt-h">${esc(t(c).how||"")}</small>`,
+   add:cncCanAttach(k)?`<button type="button" class="btn pri" data-cnc-dlg="attach" data-id="${k.id}">${I("user-plus")}Attach creator</button>`:"",
+   acts:()=>{ const open=[...ui.sel].some(id=>(T.get(id)||{}).brief==="Not sent"); return `<button class="ba p" data-bulk="brief"${open?"":" disabled"}>${I("document")}<span>Send brief</span></button><button class="ba s" data-bulk="message" aria-label="Message on WhatsApp" data-tip="Message on WhatsApp">${I("message-circle")}<span>Message</span></button><button class="ba s" data-bulk="warn">${I("triangle-alert")}<span>Send warning</span></button>`; }}; }
+const cncCanAttach=k=>k.att<k.slots&&k.status!=="Canceled";
+function cncTeamBrief(list){ const k=crSc&&cncOf(crSc.cid); if(!k) return; const on=new Set(list.map(c=>c.id)), L=k.team.filter(t=>on.has(t.c)&&t.brief==="Not sent"); L.forEach(t=>{ t.brief="Sent"; t.briefAt="20 Dec, now"; if(!t.file) t.file="page.pdf · shared file"; });
+  ui.sel.clear(); ui.selAll=false; render(); yToast("ok","Brief sent",`${cncPl(L.length,"creator")} can see it in the app now.`); }
+function cncTeam(k){ const at=cncCanAttach(k), H=b=>`<div class="ctt-hd"><div><h2>Creators on this concept</h2><p>${cncPl(cncInCamp(k),"concept")} in this campaign</p></div>${b}</div>`;
+  if(!k.team.length) return `<section class="cnc-card cnc-sec">${H("")}${cncEmpty("users","No creators yet",`Accept applications or attach a creator. ${cncPl(k.slots-k.att,"slot")} open.`,at?`<button type="button" class="btn sec" data-cnc-dlg="attach" data-id="${k.id}">Attach Creator</button>`:"")}</section>`;
+  crScope(cncTeamSc(k));
+  return `<section class="ctt-sec" aria-label="Creators on this concept">${H(at?`<button type="button" class="btn sec" data-cnc-dlg="attach" data-id="${k.id}">${I("user-plus")}Attach Creator</button>`:"")}${crList()}</section>`; }
 function cncApplyForm(k){ const st=CNC.stage, L=k.qs.filter(q=>q.stage===st);
   const seg=`<div class="cnc-seg" role="tablist" aria-label="Form stage"><button type="button" role="tab" aria-selected="${st==="before"}" data-cnc-stage="before">Pre Execution · ${cncQB(k)}</button><button type="button" role="tab" aria-selected="${st==="after"}" data-cnc-stage="after">Post Execution · ${cncQA(k)}</button></div>`;
   return `<section class="cnc-card cnc-sec">${cncSecH("Apply form",cncPl(cncInCamp(k),"concept")+" in this campaign",k.qs.length?cncAct("Add question",`data-cnc-addq="${k.id}"`):"")}${k.qs.length?seg:""}
    ${L.length?`<ol class="cnc-ql">${L.map((q,i)=>`<li><span class="cnc-qn">Q${i+1}</span><div><b>${esc(q.en)}</b><span dir="rtl" lang="ar">${esc(q.ar)}</span></div>${typeTag(q.type)}${q.req?cncPill("Required","g"):cncPill("Optional","n")}</li>`).join("")}</ol>`:
    cncEmpty("pencil","No questions in this stage","Creators apply with one tap. Add questions if you need answers before you accept them — for example their skin type or nearest branch.",`<button type="button" class="btn pri" data-cnc-addq="${k.id}">${I("plus")}Add Question</button>`)}</section>`; }
 function vCncPage(){
-  const h=location.hash.slice(1), sp=cncSplit(h.slice(8)), k=sp&&cncOf(sp.id); if(!k) return routes.notfound();
+  const h=ui.open&&listHash?listHash:location.hash.slice(1), /* the creator sheet opens over this page */ sp=cncSplit(h.slice(8)), k=sp&&cncOf(sp.id); if(!k) return routes.notfound();
   const sx=sp.sx; cncAfter(cncPostRender);
   if(sx.startsWith("tracking")) return vCncTrack(k,h,sx);
   cncOnce(h,()=>{ CNC.pop=null; CNC.sheet=null; if(["reroll","attach","cancel"].includes(sx)) cncAfter(()=>cncDlg(sx,k.id)); });
@@ -338,14 +341,14 @@ function vCncPage(){
   const vids=`<section class="cnc-card cnc-sec">${cncSecH("Videos",`${V.done} of ${V.total} delivered`,`<a class="cnc-more" href="#concepts">View concepts${I("chevron-right")}</a>`)}<p class="cnc-big"><b>${V.done}</b> of ${V.total} videos delivered</p><span class="cnc-bar lg" role="img" aria-label="${Math.round(V.done/V.total*100)}% delivered"><i style="width:${Math.round(V.done/V.total*100)}%"></i></span>
     <ul class="cnc-stats"><li><b>${V.ns}</b>Not started</li><li><b class="cnc-am">${V.rev}</b>Your review</li><li><b>${V.brand}</b>With the brand</li><li><b>${V.ok}</b>Approved</li><li><b>${V.done}</b>Delivered</li></ul></section>`;
   const budget=`<section class="cnc-card cnc-sec">${cncSecH("Budget","Spent so far, after bonuses and deductions")}<p class="cnc-big"><b>${fmt(B.spent)}</b> of ${fmt(B.total)} LE spent</p><span class="cnc-bar lg" role="img" aria-label="${Math.round(B.spent/B.total*100)}% spent"><i style="width:${Math.round(B.spent/B.total*100)}%"></i></span><p class="cnc-mut2">${fmt(B.total-B.spent)} LE left · ${fmt(B.ded)} LE taken in late-delivery deductions</p></section>`;
-  const team=`<section class="cnc-card cnc-sec">${cncSecH("Creators on this concept",cncPl(cncInCamp(k),"concept")+" in this campaign",k.att<k.slots&&k.status!=="Canceled"?cncAct("Attach creator",`data-cnc-dlg="attach" data-id="${k.id}"`):"")}${ctTools(k)}${cncTeamTable(k)}</section>`;
+  const team=tab==="overview"||tab==="creators"?cncTeam(k):"";
   const brief=`<section class="cnc-card cnc-sec">${cncSecH("Creative brief","",cncAct("Edit brief",`data-toast="Edit the brief for “${esc(k.en)}”"`))}${cncKV([["Products",esc(k.products)],["Video length",`${k.min}–${k.max} seconds`],["Place &amp; mood",esc(k.place)],["Creator’s role",esc(k.role)],["Channels",esc(k.channels)],["Interests",esc(k.interests)]])}</section>`;
   const sets=`<section class="cnc-card cnc-sec">${cncSecH("Settings","",cncAct("Edit",`data-toast="Concept settings"`))}${cncKV([["Active",k.status==="Published"&&k.active?"On":"Off"],["Accepting applications",k.status==="Published"&&k.att<k.slots?`On — ${k.slots-k.att} of ${k.slots} slots left`:"Off"],["Posting, code &amp; insights",`From the campaign (${esc(cp.name)})`]])}</section>`;
   const act=`<section class="cnc-card cnc-sec">${cncSecH("Latest activity","",cncAct("Full timeline",`data-toast="Full timeline of “${esc(k.en)}”"`))}${k.act.length?`<ul class="cnc-act">${k.act.map(([w,t,d])=>`<li><span><b>${esc(w)}</b> ${esc(t)} (${esc(k.en)})</span><small>${esc(d)}</small></li>`).join("")}</ul>`:`<p class="cnc-mut2">No activity yet.</p>`}</section>`;
   const appl=`<section class="cnc-card cnc-sec">${cncSecH("Applications",`${cncWaiting(k)} waiting`,`<a class="cnc-more" href="#concept-requests" data-cnc-qc="${k.id}">Open in Concept requests${I("chevron-right")}</a>`)}${reqs.length?`<div class="cnc-tw in"><table class="cnc-t cnc-tr">${cncReqHead({nosel:1,noconcept:1})}<tbody>${reqs.map(r=>cncReqRow(r,{nosel:1,noconcept:1})).join("")}</tbody></table></div>`:cncEmpty("clock","No applications on this page",k.wBase?`${cncPl(k.wBase,"application")} waiting in Concept requests.`:"Share the apply link to get applications.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/${k.id}">Copy Apply Link</button>`)}</section>`;
   const body={overview:`<div class="cnc-2">${vids}${budget}</div>${team}${brief}${sets}${act}`,creators:team,brief:brief+sets,payout:`<div class="cnc-2">${budget}${vids}</div>`,applyform:cncApplyForm(k),applications:appl,activity:act}[tab];
   const pop=CNC.pop==="p:"+k.id, rp=(CNC.pop||"").startsWith("r:")&&cncReqOf(CNC.pop.slice(2));
-  return `${cncPageHead(k,{attn:cncAttn(k),tabs})}${body}${pop?cncPageMenu(k):""}${rp?cncReqMenu(rp):""}${cncSheet()}${ctSheet(k)}`;
+  return `${cncPageHead(k,{attn:cncAttn(k),tabs})}${body}${pop?cncPageMenu(k):""}${rp?cncReqMenu(rp):""}${cncSheet()}`;
 }
 
 /* ======================= 24 · Concept tracking ======================= */

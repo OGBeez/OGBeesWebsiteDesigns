@@ -2862,7 +2862,13 @@ const SOCN={ig:"Instagram",tt:"TikTok"}, SOCU={ig:h=>`https://www.instagram.com/
 const GLYPH={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>',
   tt:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
 function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" data-tip="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
-const ui={dsec:{},pid:null,ptab:"overview",vf:"All",hf:"All",vlimit:12,from:"creators",orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"list",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",ft:[],fs:[],fi:[],fd:null,mdraft:null,sort:"desc",fx:{social:"Any",eng:"Any",del:"Any",late:"Any"},sd:null,selAll:false,lastSel:null,pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"All",rout:"All",rsort:"Deadline first",rhsort:"Newest decided",rseg:"review",rrev:null,rpast:null,rdec:"approve",rcm:"",rerr:0,raise:null,tDirty:false,bDirty:false,pT:1,pD:2};
+/* The creators list is one component with a scope: the Creators page (crSc null) or the creators on one concept (40-concepts.js, cncTeamSc).
+   scope={id, base() rows, tabs [[key,label,test]], fs status options, st(c) status, cells(c), head, acts, menu}. Each scope keeps its own filters and selection. */
+const FX0={social:"Any",eng:"Any",del:"Any",late:"Any",brief:"Any"}, FXK=["social","eng","del","late","brief"]; let crSc=null;
+const CR_KEYS=["tab","att","q","ft","fs","fi","fd","mdraft","country","fx","csort","sel","selAll","lastSel","ftFrom","fsheet","sd"], crKeep={};
+const crFresh=()=>({tab:"All",att:null,q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0},csort:"Any",sel:new Set(),selAll:false,lastSel:null,ftFrom:null,fsheet:false,sd:null});
+function crScope(sc){ const a=crSc?crSc.id:"", b=sc?sc.id:""; crSc=sc; if(a===b) return; crKeep[a]=Object.fromEntries(CR_KEYS.map(k=>[k,ui[k]])); Object.assign(ui,crKeep[b]||crFresh(),{fsheet:false,sd:null,mdraft:null}); }
+const ui={dsec:{},pid:null,ptab:"overview",vf:"All",hf:"All",vlimit:12,from:"creators",orange:"Any",obrand:"Any",oseg:"All active",sel:new Set(),tab:"All",cview:"list",cmode:"filters",cstatus:"Any",csort:"Any",att:null,q:"",tier:"Any",niche:"Any",country:"Any",ft:[],fs:[],fi:[],fd:null,mdraft:null,sort:"desc",fx:{...FX0},sd:null,selAll:false,lastSel:null,pop:null,open:null,dtab:"Overview",rtab:"Pending",ratt:null,rq:"",rtype:"All",rout:"All",rsort:"Deadline first",rhsort:"Newest decided",rseg:"review",rrev:null,rpast:null,rdec:"approve",rcm:"",rerr:0,raise:null,tDirty:false,bDirty:false,pT:1,pD:2};
 const cOf=id=>C.find(c=>c.id===id)||XC.find(c=>c.id===id)||CX.find(c=>c.id===id), crAll=()=>C.concat(CX), crArr=c=>CX.includes(c)?CX:C;
 const ME="Gamal Admin";
 const rc=r=>cOf(r.c)||{id:null,name:r.nm||"",face:r.face||null,niche:"",tier:1,status:"Active",warn:r.warn||0,phone:r.phone||"",joined:""};
@@ -2886,14 +2892,14 @@ function sdCount(){ const d=ui.sd; const keep={ft:ui.ft,fs:ui.fs,fi:ui.fi,fd:ui.
   Object.assign(ui,{ft:d.ft,fs:d.fs,fi:d.fi,fd:d.from!=null?{from:d.from,to:d.to!=null?d.to:d.from}:null,country:d.country,fx:d.fx}); const n=creatorRows().length; Object.assign(ui,keep); return n; }
 function isoD(t){ return t==null?"":new Date(t).toISOString().slice(0,10); }
 function fsheet(){
-  const d=ui.sd; const nSel=d.ft.length+d.fs.length+d.fi.length+(d.from!=null?1:0)+["social","eng","del","late"].filter(k=>d.fx[k]!=="Any").length+(d.country!=="Any"?1:0);
-  const multi=(k,label,ph)=>{ const v=d[k], o=d.open===k; return `<div class="sdf"><span class="sdl" id="sdl-${k}">${label}</span><button type="button" class="sdbtn${v.length?" on":""}" data-sdo="${k}" aria-expanded="${o}" aria-labelledby="sdl-${k}">${v.length?esc(v.join(", ")):`<span class="ph">${ph}</span>`}${I("chevron-down")}</button>${o?`<div class="sdlist" role="group" aria-labelledby="sdl-${k}">${SDOPT[k].map(x=>{const c=v.includes(x); return `<button type="button" class="mrow${c?" on":""}" role="menuitemcheckbox" aria-checked="${c}" data-sdk="${k}" data-v="${esc(x)}"><span class="mbox" aria-hidden="true">${c?I("check"):""}</span>${k==="ft"?tierMk(x):""}<span class="mt">${esc(x)}</span></button>`;}).join("")}</div>`:""}</div>`; };
+  const d=ui.sd; const nSel=d.ft.length+d.fs.length+d.fi.length+(d.from!=null?1:0)+FXK.filter(k=>d.fx[k]!=="Any").length+(d.country!=="Any"?1:0);
+  const multi=(k,label,ph)=>{ const v=d[k], o=d.open===k; return `<div class="sdf"><span class="sdl" id="sdl-${k}">${label}</span><button type="button" class="sdbtn${v.length?" on":""}" data-sdo="${k}" aria-expanded="${o}" aria-labelledby="sdl-${k}">${v.length?esc(v.join(", ")):`<span class="ph">${ph}</span>`}${I("chevron-down")}</button>${o?`<div class="sdlist" role="group" aria-labelledby="sdl-${k}">${(crSc&&k==="fs"?crSc.fs.map(o=>o[0]):SDOPT[k]).map(x=>{const c=v.includes(x); return `<button type="button" class="mrow${c?" on":""}" role="menuitemcheckbox" aria-checked="${c}" data-sdk="${k}" data-v="${esc(x)}"><span class="mbox" aria-hidden="true">${c?I("check"):""}</span>${k==="ft"?tierMk(x):""}<span class="mt">${esc(x)}</span></button>`;}).join("")}</div>`:""}</div>`; };
   const one=(k,label,opts,ph)=>`<label class="sdf"><span class="sdl">${label}</span><span class="sdsel"><select data-sdx="${k}">${["Any",...opts].map(o=>`<option value="${esc(o)}"${(k==="country"?d.country:d.fx[k])===o?" selected":""}>${o==="Any"?ph:esc(o)}</option>`).join("")}</select>${I("chevron-down")}</span></label>`;
   const n=sdCount();
   return `<div class="fscrim" data-fsheet="close"></div><aside class="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsT"><header><h2 id="fsT">Filters${nSel?` \u00b7 ${nSel} selected`:""}</h2><button class="rs" data-fsheet="reset">Reset</button><button class="xb" data-fsheet="close" aria-label="Close filters">${I("x")}</button></header>
   <div class="fb2">${multi("ft","Tier","All tiers")}${multi("fs","Status","All statuses")}
   <div class="two"><label class="sdf"><span class="sdl">Joined from</span><input type="date" data-sdd="from" value="${isoD(d.from)}"></label><label class="sdf"><span class="sdl">Until</span><input type="date" data-sdd="to" value="${isoD(d.to)}"></label></div>
-  ${multi("fi","Interests","All interests")}${one("late","Deliveries",["Late"],"All")}${one("social","Social class",SOC3,"All")}${one("eng","English level",ENG3,"All")}${one("del","Account deletion request",["No request","Requested"],"All")}${one("country","Country",["Egypt","UAE","KSA"],"All countries")}</div>
+  ${multi("fi","Interests","All interests")}${crSc?one("brief","Brief",["Sent","Not sent"],"All"):""}${one("late","Deliveries",["Late"],"All")}${one("social","Social class",SOC3,"All")}${one("eng","English level",ENG3,"All")}${one("del","Account deletion request",["No request","Requested"],"All")}${one("country","Country",["Egypt","UAE","KSA"],"All countries")}</div>
   <footer><button class="btn sec" data-fsheet="close">Cancel</button><button class="btn pri" data-fsheet="apply"${n?"":" disabled"}>${n?`Show ${fmt(n)} creator${n===1?"":"s"}`:"No creators match"}</button></footer></aside>`;
 }
 
@@ -2906,8 +2912,10 @@ const MD={
   fi:{label:"Interests",search:true,opts:[["Beauty",312],["Food",280],["Fashion",190],["Lifestyle",150],["Tech",88],["Fitness",64],["Travel",40],["Pets",32],["Home",27]],test:(v,c)=>c.niche===v},
   fs:{label:"Status",dots:true,opts:[["Active",980,"green"],["In review",4,"amber"],["Pending activation",45,"grey"],["Inactive",21,"grey2"],["Suspended",3,"red"]],test:(v,c)=>v==="Pending activation"?c.status==="Incomplete":v==="Inactive"?isInactive(c):c.status===v}
 };
+const mdOpts=k=>!crSc?MD[k].opts:k==="fs"?crSc.fs.map(([v,d])=>[v,crSc.base().filter(c=>crSc.st(c)===v).length,d]):MD[k].opts.map(o=>[o[0],crSc.base().filter(c=>MD[k].test(o[0],c)).length]);
+const mdTest=(k,v,c)=>crSc&&k==="fs"?crSc.st(c)===v:MD[k].test(v,c);
 function fActive(){ return ui.q.trim()||ui.ft.length||ui.fs.length||ui.fi.length||ui.fd||ui.country!=="Any"||sheetOnly()>0; }
-function sheetOnly(){ return ["social","eng","del","late"].filter(k=>ui.fx[k]!=="Any").length+(ui.country!=="Any"?1:0); }
+function sheetOnly(){ return FXK.filter(k=>ui.fx[k]!=="Any").length+(ui.country!=="Any"?1:0); }
 function fdLabel(fd){ if(!fd) return ""; const a=new Date(fd.from), b=new Date(fd.to), sm=a.getUTCFullYear()===b.getUTCFullYear(); if(fd.from===fd.to) return fmtD(fd.from); return sm?`${MON[a.getUTCMonth()].slice(0,3)}${a.getUTCDate()===1&&b.getUTCDate()===new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate()?"":" "+a.getUTCDate()} \u2013 ${MON[b.getUTCMonth()].slice(0,3)}${a.getUTCDate()===1&&b.getUTCDate()===new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate()?"":" "+b.getUTCDate()} ${b.getUTCFullYear()}`:fmtD(fd.from)+" \u2013 "+fmtD(fd.to); }
 function chipsRow(n){
   const ch=[]; const add=(k,label)=>ch.push(`<button class="fchip" data-rmf="${k}" aria-label="Remove filter ${esc(label)}">${esc(label)}${I("x")}</button>`);
@@ -2918,6 +2926,7 @@ function chipsRow(n){
   if(ui.country!=="Any") add("country","Country: "+ui.country);
   if(ui.fx.social!=="Any") add("social","Social class: "+ui.fx.social.split(" ")[0]);
   if(ui.fx.eng!=="Any") add("eng","English level: "+ui.fx.eng);
+  if(ui.fx.brief!=="Any") add("brief","Brief: "+ui.fx.brief);
   if(ui.fx.late!=="Any") add("late","Deliveries: Late");
   if(ui.fx.del!=="Any") add("del","Deletion request: "+(ui.fx.del==="No request"?"None":ui.fx.del));
   if(ui.q.trim()) add("q",`Search: \u201c${ui.q.trim()}\u201d`);
@@ -2926,11 +2935,11 @@ function chipsRow(n){
 function mdd(key){
   const cfg=MD[key], applied=ui[key], open=ui.pop===key;
   if(open&&(!ui.mdraft||ui.mdraft.key!==key)) ui.mdraft={key,sel:applied.slice(),q:""};
-  const dr=open?ui.mdraft:null, shown=dr?cfg.opts.filter(o=>!dr.q||o[0].toLowerCase().includes(dr.q.toLowerCase())):[];
+  const dr=open?ui.mdraft:null, opts=mdOpts(key), shown=dr?opts.filter(o=>!dr.q||o[0].toLowerCase().includes(dr.q.toLowerCase())):[];
   const cnt=dr?dr.sel.length:applied.length, on=cnt>0;
   return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${open}" aria-haspopup="true">${on?`${cfg.label} \u00b7 ${cnt}`:cfg.label}${I("chevron-down")}</button>${open?`<div class="pop mpop" role="group" aria-label="${cfg.label} filter">
     ${cfg.search?`<div class="msr" data-keep>${I("search")}<input id="mq" data-keep value="${esc(dr.q)}" placeholder="Search ${cfg.label.toLowerCase()}" autocomplete="off"></div>`:""}
-    <div class="mlist">${shown.map(o=>{const i=cfg.opts.indexOf(o), c=dr.sel.includes(o[0]); return `<button role="menuitemcheckbox" class="mrow${c?" on":""}" aria-checked="${c}" data-mck="${i}"><span class="mbox" aria-hidden="true">${c?I("check"):""}</span>${o[2]?`<i class="mdot ${o[2]}" aria-hidden="true"></i>`:""}${key==="ft"?tierMk(o[0]):""}<span class="mt">${esc(o[0])}</span><em>${o[1]}</em></button>`;}).join("")||`<p class="mno">No match</p>`}</div>
+    <div class="mlist">${shown.map(o=>{const i=opts.indexOf(o), c=dr.sel.includes(o[0]); return `<button role="menuitemcheckbox" class="mrow${c?" on":""}" aria-checked="${c}" data-mck="${i}"><span class="mbox" aria-hidden="true">${c?I("check"):""}</span>${o[2]?`<i class="mdot ${o[2]}" aria-hidden="true"></i>`:""}${key==="ft"?tierMk(o[0]):""}<span class="mt">${esc(o[0])}</span><em>${o[1]}</em></button>`;}).join("")||`<p class="mno">No match</p>`}</div>
     <div class="mft"><span>${dr.sel.length} selected</span><span class="mbt"><button class="mclr" data-mact="clear"${dr.sel.length?"":" disabled"}>Clear</button><button class="btn pri sm" data-mact="apply">Apply</button></span></div></div>`:""}</div>`;
 }
 function pickLabel(fd){ const a=new Date(fd.from), b=new Date(fd.to); if(fd.from===fd.to) return fmtD(fd.from); const ma=MON[a.getUTCMonth()].slice(0,3), mb=MON[b.getUTCMonth()].slice(0,3); return a.getUTCFullYear()===b.getUTCFullYear()?`${ma} ${a.getUTCDate()} \u2013 ${mb} ${b.getUTCDate()}, ${b.getUTCFullYear()}`:`${fmtD(fd.from)} \u2013 ${fmtD(fd.to)}`; }
@@ -2967,15 +2976,16 @@ function tabCount(k){ const a=crAll(); return k==="All"?a.length:a.filter(k==="I
 const SOC3=["A \u2014 Upper","B \u2014 Upper middle","C \u2014 Middle"], ENG3=["Fluent","Good","Basic"];
 function xf(c){ const i=c.xi??C.indexOf(c); return {social:SOC3[i%3],eng:ENG3[(i+1)%3],del:c.xi==null&&(i===5||i===11)?"Requested":"No request"}; }
 function creatorRows(){
-  let r=crAll();
-  if(ui.tab==="In review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
-  if(ui.fs.length) r=r.filter(c=>ui.fs.some(v=>MD.fs.test(v,c)));
+  let r=crSc?crSc.base():crAll();
+  if(crSc){ const t=crSc.tabs.find(x=>x[0]===ui.tab); if(t&&t[2]) r=r.filter(t[2]); }
+  else if(ui.tab==="In review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
+  if(ui.fs.length) r=r.filter(c=>ui.fs.some(v=>mdTest("fs",v,c)));
   if(ui.att==="late") r=r.filter(lateOf); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="In review"||c.status==="Incomplete");
   if(ui.ft.length) r=r.filter(c=>ui.ft.some(v=>MD.ft.test(v,c)));
   if(ui.fi.length) r=r.filter(c=>ui.fi.includes(c.niche));
   if(ui.fd){ r=r.filter(c=>{ const t=Date.parse(c.joined); return (ui.fd.from==null||t>=ui.fd.from)&&(ui.fd.to==null||t<=ui.fd.to+864e5-1); }); }
   if(ui.country!=="Any") r=r.filter(c=>c.city.endsWith(ui.country));
-  ["social","eng","del","late"].forEach(k=>{ if(ui.fx[k]!=="Any") r=r.filter(c=>k==="late"?lateOf(c):xf(c)[k]===ui.fx[k]); });
+  FXK.forEach(k=>{ if(ui.fx[k]!=="Any") r=r.filter(c=>k==="late"?lateOf(c):k==="brief"?crSc&&crSc.brief(c)===ui.fx.brief:xf(c)[k]===ui.fx[k]); });
   const q=ui.q.trim().toLowerCase().replace(/\s/g,""); if(q) r=r.filter(c=>(c.name+c.phone+c.id+c.niche+c.city).toLowerCase().replace(/\s/g,"").includes(q));
   const d=s=>Date.parse(s), k=ui.csort;
   r.sort((a,b)=>k==="Newest"?d(b.joined)-d(a.joined):k==="Oldest"?d(a.joined)-d(b.joined):k==="Highest approval"?(b.approval??-1)-(a.approval??-1):k==="Most warnings"?(b.warn*2+b.sus*3)-(a.warn*2+a.sus*3):b.earn-a.earn);
@@ -2990,7 +3000,7 @@ function ccard(c){
   const pf=socLinks(c);
   return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${nm}">
     <div class="cm${has?"":" empty"} n${has}">${has?vv.map(u=>`<span class="tl3"><img src="${A("ugc-"+u)}" alt="" loading="lazy"><span class="pbtn">${PLAY}</span></span>`).join(""):`<span class="nm2">${I("square-play")}No content yet</span>`}
-      <span class="stp ${stCls(c.status)}">${c.status}</span>
+      <span class="stp ${crSc?crSc.stp(c):stCls(c.status)}">${crSc?crSc.st(c):c.status}</span>
       <span class="cs" data-tip="${ui.sel.has(c.id)?"Deselect":"Select \u00b7 Shift-click to select a range"}"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${nm}" ${ui.sel.has(c.id)?"checked":""}></span>
       ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" data-tip="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn}</span>`:""}${c.sus?`<span class="chip red" data-tip="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus}</span>`:""}</span>`:""}
       <span class="cavr"><span class="cav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span>${tierB(c.tier)}</span></div>
@@ -3003,47 +3013,51 @@ function ccard(c){
 }
 /* #creators-tier-N(-accepted: from the dashboard, which counts accepted creators only), opened from a card in Tier settings: the same list, already filtered to that tier */
 let crTierH=null;
-function crTier(h){ if(h==="creators-late"){ if(location.hash.slice(1)===h&&crTierH!==h){ crTierH=h; Object.assign(ui,{tab:"All",att:null,q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any",late:"Late"},ftFrom:null}); ui.sel.clear(); } return {r:"creators"}; }
+function crTier(h){ if(h==="creators-late"){ if(location.hash.slice(1)===h&&crTierH!==h){ crTierH=h; crScope(null); Object.assign(ui,{tab:"All",att:null,q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0,late:"Late"},ftFrom:null}); ui.sel.clear(); } return {r:"creators"}; }
   const m=/^creators-tier-([1-3])(-accepted)?$/.exec(h), now=location.hash.slice(1)===h; if(!m){ if(now) crTierH=null; return null; }
-  if(now&&crTierH!==h){ crTierH=h; Object.assign(ui,{tab:"All",att:null,q:"",ft:["Tier "+m[1]],fs:m[2]?["Active"]:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any",late:"Any"},ftFrom:m[1]}); ui.sel.clear(); } return {r:"creators"}; }
+  if(now&&crTierH!==h){ crTierH=h; crScope(null); Object.assign(ui,{tab:"All",att:null,q:"",ft:["Tier "+m[1]],fs:m[2]?["Active"]:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0},ftFrom:m[1]}); ui.sel.clear(); } return {r:"creators"}; }
 const tierSubt=()=>{ const n=ui.ftFrom, t=tiers[n-1]; return n&&t&&ui.ft.length===1&&ui.ft[0]==="Tier "+n?`Tier ${n} · ${t.min}–${t.max} concepts · EGP ${fmt(t.price)} per concept${/-accepted$/.test(location.hash)?"":" — opened from Tier settings."}`:""; };
-function vCreators(){
-  const tabs=[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
-  const all=creatorRows(), rows=pgSlice("creators",all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
+function vCreators(){ crScope(null);
+  return `
+  <div class="ph"><h1 class="greet">Creators<small>${tierSubt()||"Add, vet and manage every creator producing UGC for OGBees brands."}</small></h1>
+    <button class="btn sec" data-impopen aria-haspopup="dialog">${I("download")}<span class="lbl">Import</span></button>
+    <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add Creator</span></button></div>
+  ${crList()}`; }
+/* tabs, sort, cards or table, filters, rows and bulk actions: the whole list */
+function crList(){ const sc=crSc, PK=sc?sc.id:"creators";
+  const tabs=sc?sc.tabs.map(([k,t,f])=>[k,t,f?sc.base().filter(f).length:sc.base().length]):[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
+  const all=creatorRows(), rows=pgSlice(PK,all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
   const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=n;
   const sumTxt=ui.selAll?`All ${fmt(n)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
   const lnk=ui.selAll?`<button class="lk" data-bulk="clear">Clear selection</button>`:`<button class="lk" data-bulk="all">Select all ${fmt(all.length)}${pageAll&&n>1?" matching":""}</button>`;
   const cntN=n;
-  const bulk=`<section class="fbar fb3" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${cntN>999?fmt(cntN):cntN}</span><span class="st" role="status" aria-live="polite">${sumTxt}</span>${lnk}</div><span class="dv" aria-hidden="true"></span><div class="acts"><button class="ba p" data-bulk="tier">${I("crown")}<span>Change tier</span></button><button class="ba s" data-bulk="password" aria-label="Send password instructions" data-tip="Send password instructions">${I("key-round")}<span>Password</span></button><button class="ba s" data-bulk="suspend">${I("ban")}<span>Suspend</span></button><span class="dv" aria-hidden="true"></span><button class="ba d" data-bulk="delete">${I("trash")}<span>Delete</span></button></div><button class="cl" data-bulk="clear" aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`;
-  const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or add a creator.</p><div class="ebtn"><button class="btn pri" data-act="new">${I("user-plus")}Add creator</button></div></div>`;
+  const bulk=`<section class="fbar fb3" role="region" aria-label="Bulk actions"><div class="sm1"><span class="cnt" aria-hidden="true">${cntN>999?fmt(cntN):cntN}</span><span class="st" role="status" aria-live="polite">${sumTxt}</span>${lnk}</div><span class="dv" aria-hidden="true"></span><div class="acts">${sc?sc.acts():`<button class="ba p" data-bulk="tier">${I("crown")}<span>Change tier</span></button><button class="ba s" data-bulk="password" aria-label="Send password instructions" data-tip="Send password instructions">${I("key-round")}<span>Password</span></button><button class="ba s" data-bulk="suspend">${I("ban")}<span>Suspend</span></button><span class="dv" aria-hidden="true"></span><button class="ba d" data-bulk="delete">${I("trash")}<span>Delete</span></button>`}</div><button class="cl" data-bulk="clear" aria-label="Clear selection" data-tip="Clear selection">${I("x")}</button></section>`;
+  const empty=fActive()?`<div class="empty card emp2"><span class="eico">${I("filter")}</span><b>No creators match these filters</b><p>No creator matches all of these filters. Try removing one, widening the joined date, or search by phone number instead.</p><div class="ebtn"><button class="btn sec" data-clearf>Clear all filters</button>${sc?sc.add:`<button class="btn pri" data-act="new">${I("user-plus")}Add creator</button>`}</div></div>`:`<div class="empty card emp2"><span class="eico">${I("users")}</span><b>No creators in this tab</b><p>Try another tab, or ${sc?"attach":"add"} a creator.</p><div class="ebtn">${sc?sc.add:`<button class="btn pri" data-act="new">${I("user-plus")}Add creator</button>`}</div></div>`;
   const grid=`<div class="cgrid${n?" selecting":""}">${rows.map(ccard).join("")}</div>${rows.length?"":empty}${n?bulk:""}`;
-  const pgBar=rows.length?pager("creators",all.length,rows.length):"";
-  const list=`<section class="tcard"><div class="tw"><table class="ctab">
-    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th><th>Next tier</th><th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th><th class="c">Suspensions</th><th class="c">Earnings</th><th>Status</th><th class="acth">Actions</th></tr></thead>
+  const pgBar=rows.length?pager(PK,all.length,rows.length):"";
+  const list=`<section class="tcard"><div class="tw"><table class="ctab${sc?" ctt":""}">
+    <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th>${sc?"":"<th>Next tier</th>"}<th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th>${sc?sc.head:`<th class="c">Suspensions</th><th class="c">Earnings</th>`}<th>Status</th><th class="acth">Actions</th></tr></thead>
     <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
       <td class="cb"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></td>
       <td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
-      <td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>
+      ${sc?"":`<td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>`}
       <td class="c">${apVal(c.approval)}</td>
       <td class="c dl">${lateOf(c)?`<span class="chip red">Late · Day ${lateOf(c).day}</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
       <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
-      <td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
-      <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>
-      <td>${crPill(c.status)}</td>
+      ${sc?sc.cells(c):`<td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
+      <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>`}
+      <td>${sc?sc.pill(c):crPill(c.status)}</td>
       <td class="act">${(nm=>qActs([qBtn("eye","View profile",`data-profile="${c.id}"`,{aria:"View profile: "+nm}),qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div>${pgBar}</section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
   return `
-  <div class="ph"><h1 class="greet">Creators<small>${tierSubt()||"Add, vet and manage every creator producing UGC for OGBees brands."}</small></h1>
-    <button class="btn sec" data-impopen aria-haspopup="dialog">${I("download")}<span class="lbl">Import</span></button>
-    <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add Creator</span></button></div>
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+(ui.csort==="Any"?"Top earners":esc(ui.csort)),["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners",true)}</span>${viewSw()}</div></div>
   ${filters}
   <div class="chw">${fActive()?chipsRow(all.length):""}</div>
   ${ui.cview==="grid"?grid+pgBar:list}
-  <p class="note">Sample data for design review: all ${fmt(crAll().length)} creators are made up.</p>
+  <p class="note">Sample data for design review${sc?"":`: all ${fmt(crAll().length)} creators are made up`}.</p>
   <div class="fsroot">${ui.fsheet?fsheet():""}</div>`;
 }
 function rowMenu(c,inl){
@@ -3604,7 +3618,7 @@ function vProfile(){
   const c=pvC(cOf(ui.pid));
   if(!c) return `<div class="empty card"><b>Creator not found</b><a href="#creators" class="btn sec" style="margin-top:12px">Back to creators</a></div>`;
   const X=px(c), nm=esc(c.name||"Unnamed creator"), rt=RATE[c.id], dl=DEL[c.id], nt=nextTier(c), V=videosOf(c), H=historyOf(c), P=projectsOf(c), PY=payoutsOf(c,V), tab=ui.ptab;
-  const from=ui.from==="overview"?"Overview":"Creators";
+  const fk=ui.from==="cnc-page"&&listHash&&crSc&&cncOf(crSc.cid), from=fk?esc(fk.en):ui.from==="overview"?"Overview":"Creators";
   const lc=lcOf(c), pre=lc==="incomplete"||lc==="review";
   const stat=(v,l,cls="")=>`<div class="pfs${cls?" "+cls:""}"><b>${v}</b><span>${l}</span></div>`;
   const tabs=[["overview","Overview",""],["videos","Videos",V.length||""],["projects","Projects",P.length||""],["payouts","Payouts",""],["history","History",H.length]];
@@ -3803,9 +3817,11 @@ function render(keep){ if(fsHold()) return;
   }
   if(keep&&fid){ let el=document.getElementById(fid); if(!el&&fid.startsWith("t-")){const [,i,k]=fid.split("-");el=$(`[data-tier="${i}"][data-k="${k}"]`);} if(!el&&fid.startsWith("r-")) el=$(`[data-rule="${fid.slice(2)}"]`); if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}} }
 }
+let listHash=""; /* full address of the page under the creator sheet, for pages with an id in it */
+const listBack=()=>lastList==="cnc-page"&&listHash?listHash:lastList;
 let lastList=routes[location.hash.slice(1)]&&!["profile","notfound","feedback"].includes(location.hash.slice(1))?location.hash.slice(1):(/^#profile-/.test(location.hash)?"creators":"overview");
 addEventListener("scroll",()=>{ if(ui.pop&&ui.pop.startsWith("row-")){ ui.pop=null; render(); } },{passive:true});
-addEventListener("hashchange",e=>{ if(fsGuard(e)) return; /* unsaved form, see 46-form-sheets.js; must stay the first hashchange listener */ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open&&r!=="profile") lastList=r; render(); if(!open) scrollTo(0,0); });
+addEventListener("hashchange",e=>{ if(fsGuard(e)) return; /* unsaved form, see 46-form-sheets.js; must stay the first hashchange listener */ ui.pop=null; $("#rail").classList.remove("open"); const {r,open}=parse(); if(!open&&r!=="profile"){ lastList=r; listHash=location.hash.slice(1); } render(); if(!open) scrollTo(0,0); });
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
@@ -3814,6 +3830,7 @@ document.addEventListener("click",e=>{
   const bk=e.target.closest("[data-bulk]"); if(bk){ const list=[...ui.sel].map(cOf).filter(Boolean); const k=bk.dataset.bulk;
     const N=list.length, NT=fmt(N);
     if(k==="clear"){ui.sel.clear();ui.selAll=false;render();} else if(k==="all"){ creatorRows().forEach(c=>ui.sel.add(c.id)); ui.selAll=true; render(); }
+    else if(k==="brief") cncTeamBrief(list);
     else if(k==="password") caPass(list,N);
     else if(k==="delete") caDelete(list,N); else if(k==="warn") warnModal(list); else if(k==="message") toast(`WhatsApp template sent to ${list.length} creators`); else if(k==="tier") toast("Bulk tier change opens here"); else if(k==="suspend") caSuspend(list,N); return; }
   if(e.target.closest(".cs")&&!e.target.matches(".ck")){ const k=e.target.closest(".cs").querySelector(".ck"); k.click(); return; }
@@ -3821,14 +3838,14 @@ document.addEventListener("click",e=>{
   if(!t){ if(ui.pop){ui.pop=null;render();} return; }
   const d=t.dataset;
   if(d.profile){ ui.pop=null; ui.from=lastList; location.hash="profile-"+d.profile; return; }
-  if(d.back!==undefined){ location.hash=ui.from&&routes[ui.from]&&ui.from!=="profile"?ui.from:"creators"; return; }
+  if(d.back!==undefined){ if(ui.from==="cnc-page"&&listHash){ location.hash=listHash; return; } location.hash=ui.from&&routes[ui.from]&&ui.from!=="profile"?ui.from:"creators"; return; }
   if(d.ptab||d.pgo){ ui.pop=null; ui.ptab=d.ptab||d.pgo; try{ history.replaceState(null,"","#profile-"+ui.pid+(ui.ptab==="overview"?"":"-"+ui.ptab)); }catch(err){} render(); scrollTo({top:0}); return; }
   if(d.vf){ ui.vf=d.vf; ui.vlimit=12; render(); return; }
   if(d.hf){ ui.hf=d.hf; render(); return; }
   if(d.vmore!==undefined){ ui.vlimit+=12; render(); return; }
   if(d.go){ ui.pop=null; if(ui.open===d.id){ ui.dtab=d.go; render(); } else { ui.nextTab=d.go; location.hash="creator-"+d.id; } return; }
   if(d.copy!==undefined){ ui.pop=null; render(); const done=()=>toast("Phone number copied"); try{ navigator.clipboard.writeText(d.copy).then(done,()=>toast(d.copy+" (copy it manually)")); }catch(err){ toast(d.copy+" (copy it manually)"); } return; }
-  if(d.clearf!==undefined){ Object.assign(ui,{q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any",late:"Any"}}); ui.pop=null; render(); return; }
+  if(d.clearf!==undefined){ Object.assign(ui,{q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0}}); ui.pop=null; render(); return; }
   if(d.dmore!==undefined){ e.stopPropagation(); ui.pop=ui.pop==="dmore"?null:"dmore"; render(); if(ui.pop) $(".dpop button:not([disabled])")?.focus({preventScroll:true}); return; }
   if(d.dsec){ const def=d.dsec==="info"||d.dsec==="activity"; ui.dsec[d.dsec]=!(ui.dsec[d.dsec]??def); render(); return; }
   if(d.dsecOpen){ ui.dsec[d.dsecOpen]=true; render(); const el=$(`[data-dsec="${d.dsecOpen}"]`); el&&el.scrollIntoView({block:"start",behavior:"smooth"}); return; }
@@ -3836,7 +3853,7 @@ document.addEventListener("click",e=>{
   else if(d.tab){ ui.tab=d.tab; ui.att=null; ui.sel.clear(); render(); }
   else if(d.att){ ui.att=ui.att===d.att?null:d.att; if(ui.att==="review") ui.tab="In review"; else if(ui.att) ui.tab="All"; render(); }
   else if(d.pop){ e.stopPropagation(); ui.pop=ui.pop===d.pop?null:d.pop; render(); }
-  else if(d.mck!==undefined){ e.stopPropagation(); const dr=ui.mdraft, v=MD[dr.key].opts[+d.mck][0], i=dr.sel.indexOf(v); if(i<0) dr.sel.push(v); else dr.sel.splice(i,1); render(); }
+  else if(d.mck!==undefined){ e.stopPropagation(); const dr=ui.mdraft, v=mdOpts(dr.key)[+d.mck][0], i=dr.sel.indexOf(v); if(i<0) dr.sel.push(v); else dr.sel.splice(i,1); render(); }
   else if(d.dpre){ e.stopPropagation(); const dr=ui.mdraft; dr.d.p=d.dpre; const r=dpreRange(d.dpre); if(r){ dr.d.from=r[0]; dr.d.to=r[1]; const b=new Date(r[1]); dr.y=b.getUTCFullYear(); dr.m=b.getUTCMonth()-1; } else { dr.d.from=null; dr.d.to=null; } render(); }
   else if(d.dnav){ e.stopPropagation(); ui.mdraft.m+=+d.dnav; render(); }
   else if(d.dday){ e.stopPropagation(); const dr=ui.mdraft, t=+d.dday; dr.d.p="Custom range"; if(dr.d.from==null||dr.d.to!=null){ dr.d.from=t; dr.d.to=null; } else if(t<dr.d.from){ dr.d.from=t; } else dr.d.to=t; render(); }
@@ -3849,7 +3866,7 @@ document.addEventListener("click",e=>{
   else if(d.fsheet){ const a=d.fsheet;
     if(a==="open"){ ui.pop=null; sdInit(); ui.fsheet=true; render(); $(".fsheet .sdbtn")?.focus({preventScroll:true}); }
     else if(a==="close"){ ui.fsheet=false; render(); $(".fb[data-fsheet]")?.focus({preventScroll:true}); }
-    else if(a==="reset"){ Object.assign(ui.sd,{ft:[],fs:[],fi:[],from:null,to:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any",late:"Any"},open:null}); render(); }
+    else if(a==="reset"){ Object.assign(ui.sd,{ft:[],fs:[],fi:[],from:null,to:null,country:"Any",fx:{...FX0},open:null}); render(); }
     else if(a==="apply"){ const d=ui.sd; Object.assign(ui,{ft:d.ft,fs:d.fs,fi:d.fi,fd:d.from!=null?{from:d.from,to:d.to!=null?d.to:d.from,p:"Custom range"}:null,country:d.country,fx:d.fx,fsheet:false}); render(); toast("Filters applied"); } }
   else if(d.sdo){ e.stopPropagation(); ui.sd.open=ui.sd.open===d.sdo?null:d.sdo; render(); }
   else if(d.sdk){ e.stopPropagation(); const arr=ui.sd[d.sdk], i=arr.indexOf(d.v); if(i<0) arr.push(d.v); else arr.splice(i,1); render(); }
@@ -3858,7 +3875,7 @@ document.addEventListener("click",e=>{
   else if(d.toast!==undefined){ e.stopPropagation(); ui.pop=null; toast(d.toast); render(); }
   else if(d.act){ e.stopPropagation(); ui.pop=null; render(); act(d.act,d.id); }
   else if(d.open){ ui.pop=null; location.hash="creator-"+d.open; }
-  else if(d.close!==undefined){ location.hash=lastList; }
+  else if(d.close!==undefined){ location.hash=listBack(); }
   else if(d.oseg){ ui.oseg=d.oseg; render(); }
   else if(d.dtab){ ui.dtab=d.dtab; render(); }
   else if(d.rtab){ ui.rtab=d.rtab; ui.ratt=null; render(); }
@@ -3907,7 +3924,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t.id==="selAll"){ u
     if(selShift&&ui.lastSel&&ui.lastSel!==id){ const ids=$$("[data-sel]").map(x=>x.dataset.sel), a=ids.indexOf(ui.lastSel), b=ids.indexOf(id); if(a>=0&&b>=0){ ids.slice(Math.min(a,b),Math.max(a,b)+1).forEach(x=>t.checked?ui.sel.add(x):ui.sel.delete(x)); } }
     else t.checked?ui.sel.add(id):ui.sel.delete(id);
     ui.lastSel=id; render(); return; } });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.fsheet){ ui.fsheet=false; render(); return; } if(e.key==="Escape"&&ui.pop){ ui.pop=null; render(); e.stopPropagation(); return; } if(e.key==="Escape"&&ui.open&&!M.open) location.hash=lastList; if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.fsheet){ ui.fsheet=false; render(); return; } if(e.key==="Escape"&&ui.pop){ ui.pop=null; render(); e.stopPropagation(); return; } if(e.key==="Escape"&&ui.open&&!M.open) location.hash=listBack(); if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#gq").focus();} });
 
 /* ---------- Status requests: events ---------- */
 function srOpenRaise(){ ui.pop=null; ui.raise={type:"Suspension",cid:null,pq:"",pk:false,pst:"All",pi:0,rs:null,msg:"",note:"",err:{}}; render(); $(".srto[aria-checked=true]")?.focus(); }
