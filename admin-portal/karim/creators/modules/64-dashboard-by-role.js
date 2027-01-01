@@ -97,22 +97,23 @@ const DR_K={ /* the four main cards: label, value, line under it, icon, section 
   brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",[["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]]],
   brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",[["New",D.brNew,"brand"],["Others",D.brN-D.brNew,"rest"]]],
   bon:D=>["Creators in Bonus",fmt(D.bon),`of ${fmt(D.run)} working now`,"star","vid",[["Bonus",D.bon,"brand"],["Others",D.run-D.bon,"rest"]]] };
+/* rows = what follows the first row, which is always "Needs you" beside Videos & delivery */
 const DR_V={
-  all:{k:["act","del","ont","run"],rows:[["vid"],["stuck"],["camp","brand"],["conc","team"],["cre"],["mon","am"],["act","why"]],need:["stuck","rev","apps","late","sreq"],
+  all:{k:["act","del","ont","run"],rows:[["stuck"],["camp","brand"],["conc","team"],["cre"],["mon","am"],["act","why"]],need:["stuck","rev","apps","late","sreq"],
     say:D=>[`<b>${D.act-D.stuck.length} of ${D.act}</b> active campaigns are moving. <b>${D.stuck.length}</b> ${D.stuck.length===1?"is":"are"} stuck.`]},
-  am:{k:["rev","late","ont","act"],rows:[["vid"],["stuck"],["am","mon"],["cre"],["camp","brand"],["conc","team"],["act","why"]],need:["myrev","mystuck","mylate","apps","sreq"],
+  am:{k:["rev","late","ont","act"],rows:[["stuck"],["am","mon"],["cre"],["camp","brand"],["conc","team"],["act","why"]],need:["myrev","mystuck","mylate","apps","sreq"],
     say:(D,m)=>{ const n=(D.am.find(x=>x[0]===m.name)||[0,0])[1]; return [`You have <b>${lxN(n,"video")}</b> left to deliver. <b>${m.rev.length}</b> ${m.rev.length===1?"waits":"wait"} for your review.`,"The numbers are for the whole company."]; }},
-  camp:{k:["act","pub","done","del"],rows:[["camp","brand"],["stuck"],["conc","team"],["vid"],["mon","am"],["cre"],["act","why"]],need:["stuck","apps","draft","rev","late"],
+  camp:{k:["act","pub","done","del"],rows:[["camp","brand"],["stuck"],["conc","team"],["mon","am"],["cre"],["act","why"]],need:["stuck","apps","draft","rev","late"],
     say:D=>[`<b>${D.act}</b> campaigns are running with <b>${fmt(D.ks[1][1])}</b> published concepts.`]},
-  cre:{k:["run","late","acc","mv"],rows:[["cre"],["vid"],["why","act"],["stuck"],["camp","brand"],["conc","team"],["mon","am"]],need:["sreq","ded","warn","del"],
+  cre:{k:["run","late","acc","mv"],rows:[["cre"],["why","act"],["stuck"],["camp","brand"],["conc","team"],["mon","am"]],need:["sreq","ded","warn","del"],
     say:D=>[`<b>${fmt(D.run)}</b> creators are working now. <b>${D.late}</b> ${drIs(D.late)} late.`]},
-  brand:{k:["brRun","brRet","brNew","act"],rows:[["brand","camp"],["stuck"],["mon","am"],["conc","team"],["vid"],["cre"],["act","why"]],need:["idle","brNew"],
+  brand:{k:["brRun","brRet","brNew","act"],rows:[["brand","camp"],["stuck"],["mon","am"],["conc","team"],["cre"],["act","why"]],need:["idle","brNew"],
     say:D=>[`<b>${D.brRun} of ${D.brN}</b> brands have a running campaign.`]},
-  vid:{k:["rev","cl","del","avg"],rows:[["vid"],["stuck"],["am","mon"],["cre"],["conc","team"],["camp","brand"],["act","why"]],need:["rev","rev3","stuck"],
+  vid:{k:["rev","cl","del","avg"],rows:[["stuck"],["am","mon"],["cre"],["conc","team"],["camp","brand"],["act","why"]],need:["rev","rev3","stuck"],
     say:D=>[`<b>${fmt(D.rev)}</b> videos are waiting for a review.`]},
-  fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["vid"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
+  fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
     say:D=>[`<b>${lxN(D.done,"campaign")}</b> completed ${D.inP}, and <b>${fmt(D.del)}</b> videos are delivered.`]},
-  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["vid"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
+  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
     say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
 function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
@@ -126,15 +127,16 @@ const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
   const q=V.need.map(k=>N[k]).filter(Boolean);
-  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map((k,i)=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k${i?"":" lead"}" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><strong>${x[1]}</strong>${drBar(x[5],x[0])}<span class="sub">${x[2]}</span></button>`; }).join("")}</div>
-  <section class="db2-card dr-todo" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul style="--n:${q.length}">${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
+  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map((k,i)=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k${i?"":" lead"}" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><strong>${x[1]}</strong>${drBar(x[5],x[0])}<span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
+  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
-  const D=dfData(), V=DR_V[me.f], top=drHero(D,me), all=V.rows.flat(), hi=greetHi()+(me.first?", "+esc(me.first):"");
+  const D=dfData(), V=DR_V[me.f], top=drHero(D,me), all=["vid",...V.rows.flat()], hi=greetHi()+(me.first?", "+esc(me.first):"");
   const head=sHead(hi,top.say,(ADM.as?"":droleChip())+db2Trigger());
   return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
   <nav class="dr-nav" aria-label="Dashboard sections"><div>${all.map(k=>`<button type="button" data-dr-jump="${k}">${DR_N[k]}</button>`).join("")}</div></nav>
+  <div class="dr-first">${top.todo}${DR_S.vid(D)}</div>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
 /* a role without the Dashboard: it isn't in the menu and its link doesn't open */
 function drNoDash(me){ const back=ui.drole&&!ADM.as?`<div class="dr-back">${droleChip()}</div>`:"";

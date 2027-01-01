@@ -5055,7 +5055,7 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 
 /* ---- modules/64-dashboard-by-role.css ---- */
 /* 64 · Dashboard for every role (dr). Tokens only. */
-.df-hd .s9h{align-items:center}.df-hd .db2-pw{margin:0}.df-hd .ydr{display:flex;margin:0 4px 0 0}
+.df-hd .s9h{align-items:center}.df-hd .db2-pw{margin:0;align-self:center}.df-hd .ydr{display:flex;margin:0 4px 0 0}
 .dr-pop{min-width:300px;max-height:calc(100vh - 150px);overflow:auto}.dr-pop button{min-height:34px;padding-block:6px;white-space:nowrap}.dr-pop button small{margin-left:auto;font-size:12px;color:var(--t3)}
 #rail [hidden]{display:none}
 .dr{--dr-gap:16px}.db2.dr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--dr-gap)}
@@ -5073,13 +5073,15 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr .dr-k.lead{--on2:color-mix(in srgb,var(--on-brand) 78%,var(--hero));border-color:var(--hero);background:var(--hero);color:var(--on-brand)}.dr .dr-k.lead:hover{border-color:var(--accent)}
 .dr-k.lead :is(.h,.sub,small,.h>.ic){color:var(--on2)}.dr-k.lead .h>i{background:color-mix(in srgb,var(--on-brand) 14%,var(--hero));color:var(--accent)}
 .dr .dr-k.lead .dr-bar .brand{background:var(--accent)}.dr .dr-k.lead .dr-bar :is(.rest,.track){background:color-mix(in srgb,var(--on-brand) 24%,var(--hero))}
-/* what needs you, one tile per list */
-.dr-todo header{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.dr-todo h2{margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}.dr-todo p{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
-.dr .dr-todo ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
-.dr-todo li>*{box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr) 16px;gap:0 12px;align-items:center;height:100%;padding:12px;border:1px solid var(--line-on-head);border-radius:12px;color:var(--t2);text-decoration:none}
+/* what needs you, on the right of Videos & delivery; above it when there is no room */
+.dr-first{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:2;grid-row:1}.dr-first>.dr-c{grid-column:1;grid-row:1}
+.dr-first .dr-2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.dr-first .dr-per dl{gap:8px 20px}
+.dr .dr-todo{display:flex;flex-direction:column}.dr-todo header{margin-bottom:12px}.dr-todo h2{margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}.dr-todo p{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
+.dr .dr-todo ul{display:flex;flex:1;flex-direction:column;gap:8px}.dr-todo li{flex:1}
+.dr-todo li>*{box-sizing:border-box;display:flex;align-items:center;gap:12px;height:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line-on-head);border-radius:12px;font-size:14px;line-height:20px;color:var(--t2);text-decoration:none}
 .dr-todo a:hover{border-color:var(--line-2);background:var(--hover)}.dr .dr-todo a:focus-visible{border-radius:12px}
-.dr-todo i{grid-row:1/span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--head);color:var(--t2)}.dr-todo i.w{background:var(--amber-soft);color:var(--amber)}.dr-todo i .ic{width:20px;height:20px}
-.dr-todo b{align-self:end;font-size:18px;line-height:24px;font-weight:700;color:var(--t1)}.dr-todo span{grid-column:2;align-self:start;font-size:13px;line-height:18px}.dr-todo a>.ic{grid-column:3;grid-row:1/span 2;width:16px;height:16px;color:var(--t3)}
+.dr-todo i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--head);color:var(--t2)}.dr-todo i.w{background:var(--amber-soft);color:var(--amber)}.dr-todo i .ic{width:20px;height:20px}
+.dr-todo b{min-width:24px;font-size:18px;line-height:24px;font-weight:700;color:var(--t1)}.dr-todo span{flex:1;min-width:0}.dr-todo a>.ic{flex:none;width:16px;height:16px;color:var(--t3)}
 /* jump bar */
 .dr-nav{position:sticky;top:76px;z-index:12;margin:0 -4px;padding:4px;background:var(--canvas)}
 .dr-nav>div{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.dr-nav>div::-webkit-scrollbar{display:none}
@@ -5141,9 +5143,9 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-back{display:flex;justify-content:flex-end;margin-bottom:8px}.dr-back .ydr{margin:0}
 /* role map */
 .dr-map .yrr{grid-template-columns:minmax(140px,1.1fr) minmax(150px,1.2fr) repeat(4,minmax(96px,1fr))}.dr-map .yrr>span:nth-child(2){text-align:left}
-@media (max-width:1180px){ .dr .dr-k{padding:16px}.dr .dr-todo li>*{gap:0 10px;padding:12px 10px} .dr-tb .m .tr{display:none} }
+@media (max-width:1180px){ .dr .dr-k{padding:16px}.dr-first{grid-template-columns:minmax(0,1fr) 272px}.dr-todo li>*{gap:10px;padding:8px 10px}.dr-steps li{padding:0 8px}.dr-steps .h{gap:5px;font-size:13px;white-space:nowrap}.dr-go{white-space:nowrap;gap:2px}.dr-first .dr-2{grid-template-columns:minmax(0,1fr)} .dr-tb .m .tr{display:none} }
 @media (max-width:900px){
-  .dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr .dr-todo ul{display:flex;flex-wrap:wrap}.dr-todo li{flex:1 1 220px}
+  .dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-first{grid-template-columns:minmax(0,1fr)}.dr-first>:is(.dr-todo,.dr-c){grid-column:1;grid-row:auto}
   .dr-g,.dr-2,.dr-2.cre{grid-template-columns:minmax(0,1fr)}.dr-2.cre{gap:24px}.dr-2>.dr-per{margin:0}
   .dr .dr-steps{grid-template-columns:minmax(0,1fr)}.dr-steps li,.dr-steps li:first-child,.dr-steps li:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:10px 0;border-left:0;border-top:1px solid var(--line-on-head)}.dr-steps li:first-child{border-top:0}
   .dr-steps strong{grid-column:2;grid-row:1/span 2;margin:0;font-size:22px;line-height:28px}.dr-steps li>span{grid-column:1}.dr-steps .dr-go{grid-column:1}
@@ -5154,10 +5156,10 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 }
 @media (max-width:640px){
   .dr-kpis{gap:12px}.dr .dr-k{padding:14px}.dr-k .h{flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start;font-size:13px}.dr-k .h>i{width:32px;height:32px;margin-right:calc(100% - 56px)}.dr-k .h>.ic{position:absolute;display:none}.dr-k strong{margin:6px 0 10px;font-size:32px;line-height:40px}.dr-k .sub{font-size:12px;line-height:18px}
-  .dr .dr-todo ul{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.dr-todo li>*{display:flex;padding:8px 12px}.dr-todo span{flex:1;align-self:center;font-size:14px;line-height:20px}.dr-todo b{min-width:24px;align-self:center}
   .dr-nav{top:64px;margin:0 -16px;padding:4px 16px}.dr .dr-l.four{grid-template-columns:minmax(0,1fr)}.dr-per dl{gap:8px 24px}
   .dr-tt .m .tr{display:none}.dr .db2-ch{flex-wrap:nowrap}.dr .dr-tt thead th{white-space:normal;vertical-align:bottom}.dr .dr-tt :is(td,th):last-child{width:56px}.dr-tt .m{gap:6px}.dr-hb.long li>*{flex-wrap:wrap;gap:0 10px;padding:4px 0}.dr-hb.long .n{width:auto;flex:1}.dr-hb.long .tr{order:9;flex:1 1 100%}
 }
+@media (min-width:901px){ .dr-todo.few li>*{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:auto auto auto;align-content:center;gap:0 12px;padding:12px 16px}.dr-todo.few i{margin-bottom:8px}.dr-todo.few b{grid-column:1;grid-row:2;font-size:28px;line-height:36px}.dr-todo.few span{grid-column:1;grid-row:3}.dr-todo.few a>.ic{grid-column:2;grid-row:1/span 3} }
 
 /* ---- modules/90-sizes.css ---- */
 /* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
@@ -11301,22 +11303,23 @@ const DR_K={ /* the four main cards: label, value, line under it, icon, section 
   brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",[["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]]],
   brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",[["New",D.brNew,"brand"],["Others",D.brN-D.brNew,"rest"]]],
   bon:D=>["Creators in Bonus",fmt(D.bon),`of ${fmt(D.run)} working now`,"star","vid",[["Bonus",D.bon,"brand"],["Others",D.run-D.bon,"rest"]]] };
+/* rows = what follows the first row, which is always "Needs you" beside Videos & delivery */
 const DR_V={
-  all:{k:["act","del","ont","run"],rows:[["vid"],["stuck"],["camp","brand"],["conc","team"],["cre"],["mon","am"],["act","why"]],need:["stuck","rev","apps","late","sreq"],
+  all:{k:["act","del","ont","run"],rows:[["stuck"],["camp","brand"],["conc","team"],["cre"],["mon","am"],["act","why"]],need:["stuck","rev","apps","late","sreq"],
     say:D=>[`<b>${D.act-D.stuck.length} of ${D.act}</b> active campaigns are moving. <b>${D.stuck.length}</b> ${D.stuck.length===1?"is":"are"} stuck.`]},
-  am:{k:["rev","late","ont","act"],rows:[["vid"],["stuck"],["am","mon"],["cre"],["camp","brand"],["conc","team"],["act","why"]],need:["myrev","mystuck","mylate","apps","sreq"],
+  am:{k:["rev","late","ont","act"],rows:[["stuck"],["am","mon"],["cre"],["camp","brand"],["conc","team"],["act","why"]],need:["myrev","mystuck","mylate","apps","sreq"],
     say:(D,m)=>{ const n=(D.am.find(x=>x[0]===m.name)||[0,0])[1]; return [`You have <b>${lxN(n,"video")}</b> left to deliver. <b>${m.rev.length}</b> ${m.rev.length===1?"waits":"wait"} for your review.`,"The numbers are for the whole company."]; }},
-  camp:{k:["act","pub","done","del"],rows:[["camp","brand"],["stuck"],["conc","team"],["vid"],["mon","am"],["cre"],["act","why"]],need:["stuck","apps","draft","rev","late"],
+  camp:{k:["act","pub","done","del"],rows:[["camp","brand"],["stuck"],["conc","team"],["mon","am"],["cre"],["act","why"]],need:["stuck","apps","draft","rev","late"],
     say:D=>[`<b>${D.act}</b> campaigns are running with <b>${fmt(D.ks[1][1])}</b> published concepts.`]},
-  cre:{k:["run","late","acc","mv"],rows:[["cre"],["vid"],["why","act"],["stuck"],["camp","brand"],["conc","team"],["mon","am"]],need:["sreq","ded","warn","del"],
+  cre:{k:["run","late","acc","mv"],rows:[["cre"],["why","act"],["stuck"],["camp","brand"],["conc","team"],["mon","am"]],need:["sreq","ded","warn","del"],
     say:D=>[`<b>${fmt(D.run)}</b> creators are working now. <b>${D.late}</b> ${drIs(D.late)} late.`]},
-  brand:{k:["brRun","brRet","brNew","act"],rows:[["brand","camp"],["stuck"],["mon","am"],["conc","team"],["vid"],["cre"],["act","why"]],need:["idle","brNew"],
+  brand:{k:["brRun","brRet","brNew","act"],rows:[["brand","camp"],["stuck"],["mon","am"],["conc","team"],["cre"],["act","why"]],need:["idle","brNew"],
     say:D=>[`<b>${D.brRun} of ${D.brN}</b> brands have a running campaign.`]},
-  vid:{k:["rev","cl","del","avg"],rows:[["vid"],["stuck"],["am","mon"],["cre"],["conc","team"],["camp","brand"],["act","why"]],need:["rev","rev3","stuck"],
+  vid:{k:["rev","cl","del","avg"],rows:[["stuck"],["am","mon"],["cre"],["conc","team"],["camp","brand"],["act","why"]],need:["rev","rev3","stuck"],
     say:D=>[`<b>${fmt(D.rev)}</b> videos are waiting for a review.`]},
-  fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["vid"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
+  fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
     say:D=>[`<b>${lxN(D.done,"campaign")}</b> completed ${D.inP}, and <b>${fmt(D.del)}</b> videos are delivered.`]},
-  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["vid"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
+  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
     say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
 function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
@@ -11330,15 +11333,16 @@ const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
   const q=V.need.map(k=>N[k]).filter(Boolean);
-  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map((k,i)=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k${i?"":" lead"}" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><strong>${x[1]}</strong>${drBar(x[5],x[0])}<span class="sub">${x[2]}</span></button>`; }).join("")}</div>
-  <section class="db2-card dr-todo" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul style="--n:${q.length}">${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
+  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map((k,i)=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k${i?"":" lead"}" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><strong>${x[1]}</strong>${drBar(x[5],x[0])}<span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
+  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
-  const D=dfData(), V=DR_V[me.f], top=drHero(D,me), all=V.rows.flat(), hi=greetHi()+(me.first?", "+esc(me.first):"");
+  const D=dfData(), V=DR_V[me.f], top=drHero(D,me), all=["vid",...V.rows.flat()], hi=greetHi()+(me.first?", "+esc(me.first):"");
   const head=sHead(hi,top.say,(ADM.as?"":droleChip())+db2Trigger());
   return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
   <nav class="dr-nav" aria-label="Dashboard sections"><div>${all.map(k=>`<button type="button" data-dr-jump="${k}">${DR_N[k]}</button>`).join("")}</div></nav>
+  <div class="dr-first">${top.todo}${DR_S.vid(D)}</div>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
 /* a role without the Dashboard: it isn't in the menu and its link doesn't open */
 function drNoDash(me){ const back=ui.drole&&!ADM.as?`<div class="dr-back">${droleChip()}</div>`:"";
