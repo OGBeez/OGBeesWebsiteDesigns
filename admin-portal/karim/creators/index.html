@@ -5057,12 +5057,13 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 /* two equal halves, so its edges line up with the third and fourth main card */
 /* the role sits next to the name */
 .dr-hi>h1{flex:0 1 auto;width:auto}.dr-hi .ydr{flex:none;margin:0}.dr-hi{display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:4px 16px}.dr-hi .ydrp{top:44px;left:0;right:auto}
-/* four columns, like the main cards: Videos & delivery takes three, Needs you sits under the last card */
-.dr-first{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:4;grid-row:1}.dr-first>.dr-c{grid-column:1/4;grid-row:1}
+/* Needs you: right of Videos & delivery, its right edge on the last main card. With few items it is one line above it */
+.dr-first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,384px);gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:2;grid-row:1}.dr-first>.dr-c{grid-column:1;grid-row:1}
+.dr-first.line{grid-template-columns:minmax(0,1fr)}.dr-first.line>*{grid-column:1;grid-row:auto}.dr .line .dr-todo ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .dr-first .dr-2{flex:1;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:stretch}.dr-first .dr-2>div:first-child{display:flex;flex-direction:column;justify-content:space-between}.dr-first .dr-per{display:flex;flex-direction:column;padding:16px 20px}.dr-first .dr-per dl{flex:1;flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly;gap:12px}
 
 .dr .dr-todo{display:flex;flex-direction:column}.dr-todo header{margin-bottom:12px}.dr-todo h2{margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}.dr-todo p{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
-.dr .dr-todo ul{display:flex;flex:1;flex-direction:column;gap:8px}.dr-todo li{flex:1}
+.dr .dr-todo ul{display:flex;flex:1;flex-direction:column;gap:8px}.dr-todo li{flex:1;max-height:64px}.dr-todo:not(.few) li:first-child:nth-last-child(-n+6),.dr-todo:not(.few) li:first-child:nth-last-child(-n+6)~li{max-height:84px}
 .dr-todo li>*{box-sizing:border-box;display:flex;align-items:center;gap:12px;height:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line-on-head);border-radius:12px;font-size:14px;line-height:20px;color:var(--t2);text-decoration:none}
 .dr-todo a:hover{border-color:var(--line-2);background:var(--hover)}.dr .dr-todo a:focus-visible{border-radius:12px}
 .dr-todo i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--head);color:var(--t2)}.dr-todo i.w{background:var(--amber-soft);color:var(--amber)}.dr-todo i .ic{width:20px;height:20px}
@@ -5140,7 +5141,7 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-back{display:flex;justify-content:flex-end;margin-bottom:8px}.dr-back .ydr{margin:0}
 /* role map */
 .dr-map .yrr{grid-template-columns:minmax(140px,1.1fr) minmax(150px,1.2fr) repeat(4,minmax(96px,1fr))}.dr-map .yrr>span:nth-child(2){text-align:left}
-@media (min-width:901px) and (max-width:1320px){ .dr-todo a>.ic{display:none}.dr .dr-todo{padding:16px}.dr-todo li>*{gap:10px} }
+@media (min-width:901px) and (max-width:1320px){ .dr-first:not(.line){grid-template-columns:minmax(0,1fr) minmax(0,320px)}.dr .dr-todo{padding:20px 16px}.dr-todo li>*{gap:10px} }
 @media (max-width:1180px){ .dr-k .v{gap:8px}.dr-k strong{font-size:36px}.dr-gauge{width:84px;height:48px}.dr-scale,.dr-mc{width:84px} .dr .dr-k{padding:16px}.dr-first .dr-2{gap:32px} .dr-tb .m .tr{display:none} }
 @media (max-width:900px){
   .dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-first{grid-template-columns:minmax(0,1fr)}.dr-first>:is(.dr-todo,.dr-c){grid-column:1;grid-row:auto}.dr-first .dr-2{grid-template-columns:minmax(0,1fr)}
@@ -5159,9 +5160,11 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
   .dr-per dl{gap:8px 24px}
   .dr-tt .m .tr{display:none}.dr .db2-ch{flex-wrap:nowrap}.dr .dr-tt thead th{white-space:normal;vertical-align:bottom}.dr .dr-tt :is(td,th):last-child{width:56px}.dr-tt .m{gap:6px}.dr-hb.long li>*{flex-wrap:wrap;gap:0 10px;padding:4px 0}.dr-hb.long .n{width:auto;flex:1}.dr-hb.long .tr{order:9;flex:1 1 100%}
 }
-@media (min-width:901px){ .dr-todo:not(.few) li>*{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-content:center;column-gap:12px;row-gap:0}.dr-todo:not(.few) i{grid-row:1/3}.dr-todo:not(.few) b{grid-column:2}.dr-todo:not(.few) span{grid-column:2;grid-row:2;font-size:13px;line-height:18px}.dr-todo:not(.few) a>.ic{grid-column:3;grid-row:1/3;align-self:center}
-  .dr-todo.few li>*{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:auto auto auto;align-content:center;gap:0 12px;padding:12px 16px}.dr-todo.few i{margin-bottom:8px}.dr-todo.few b{grid-column:1;grid-row:2;font-size:28px;line-height:36px}.dr-todo.few span{grid-column:1;grid-row:3}.dr-todo.few a>.ic{grid-column:2;grid-row:1/span 3} }
-@media (min-width:901px) and (max-width:1040px){ .dr-todo li>*{padding:8px}.dr-todo:not(.few) li>*{grid-template-columns:28px minmax(0,1fr);column-gap:8px}.dr-todo i{width:28px;height:28px}.dr-todo i .ic{width:16px;height:16px} }
+@media (min-width:901px) and (max-width:1040px){ .dr-first:not(.line){grid-template-columns:minmax(0,1fr) minmax(0,272px)}.dr .dr-todo{padding:16px 12px}.dr-todo i{width:28px;height:28px}.dr-todo i .ic{width:16px;height:16px}.dr-todo li>*{gap:8px;padding:8px;font-size:13px}.dr-todo b{font-size:16px}.dr-todo a>.ic{display:none} }
+/* narrow main cards: number and chart shrink together so nothing touches the card's edge */
+@media (min-width:901px){ .dr .dr-k{container-type:inline-size}
+  @container (max-width:192px){ .dr .dr-k strong{font-size:30px;line-height:40px}.dr .dr-k strong small{font-size:13px}.dr .dr-k .v>div{zoom:.88} }
+  @container (max-width:164px){ .dr .dr-k strong{font-size:26px;letter-spacing:-.5px}.dr .dr-k .v{gap:6px}.dr .dr-k .v>div{zoom:.76} } }
 
 /* ---- modules/65-dashboard-sheet.css ---- */
 /* 65 · Dashboard sheet (ds). Tokens only. */
@@ -5271,7 +5274,7 @@ dialog.m.xdsdlg>.toast{flex-direction:row;left:50%}dialog.m.xdsdlg>.toast .ytt{f
 #view .pgr select{height:var(--sz-sm);border-radius:10px;font-size:14px;line-height:20px;font-weight:500}
 .pgr-b{display:flex;align-items:center;gap:4px;margin-left:auto}
 .pgr-b button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:var(--sz-sm);height:var(--sz-sm);padding:0 6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2);text-align:center;cursor:pointer}
-.pgr-b button:hover{background:var(--hover)}.pgr-b button.on{background:var(--green);color:var(--on-accent);font-weight:600}
+.pgr-b button:hover{background:var(--hover)}/* white number; the green is a little deeper so white stays readable */.pgr-b button.on{background:color-mix(in srgb,var(--green) 60%,var(--hero));color:var(--on-brand);font-weight:600}
 .pgr-b button:disabled{color:var(--t4);opacity:.6;background:none;cursor:not-allowed}.pgr-b button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
 .pgr-b .ic{width:16px;height:16px}.pgr-b .prev .ic{transform:scaleX(-1)}.pgr-g{min-width:20px;text-align:center}
 .cgrid~.pgr{margin-top:16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh)}
@@ -11375,26 +11378,28 @@ const DR_V={
   con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"See what’s live and switch items on or off",
     say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
-function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
+function drNeed(D,m){ const set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
   return {stuck:["camp",D.stuck.length,`${D.stuck.length===1?"campaign is":"campaigns are"} stuck`,"#campaigns-stuck","warning-2",1], rev:["camp",D.rev,`${D.rev===1?"video":"videos"} to review`,"#videos-to-review","square-play"], rev3:["camp",dfRev().filter(r=>r.w>=3).length,"videos waiting 3 days or more","#videos-to-review","clock",1,"","wait"],
     apps:["apps",D.apps[1],"applications to answer","#concept-requests-waiting","clipboard-check"], late:["cr",D.late,`${D.late===1?"creator is":"creators are"} late`,"#late-creators","clock",1], sreq:["sreq",D.sreq,`status ${D.sreq===1?"request":"requests"} to review`,"#status-requests","shield-tick"],
-    ded:["cr",D.ded,`creators in Deduction (${S.d})`,"#late-creators-deduction","clock",1], warn:["cr",D.warn,`creators in Warning (${S.w})`,"#late-creators-warning","warning-2",1], del:["del",D.delReq,"account deletion requests","#deletion-requests","user-remove"], draft:["camp",cmpAll().filter(c=>c.status==="Draft"&&!c.deleted).length*(D.empty?0:1),"campaigns still in draft","#campaigns-draft","edit-2"],
+    ded:["cr",D.ded,"creators in Deduction","#late-creators-deduction","clock",1], warn:["cr",D.warn,"creators in Warning","#late-creators-warning","warning-2",1], del:["del",D.delReq,"account deletion requests","#deletion-requests","user-remove"], draft:["camp",cmpAll().filter(c=>c.status==="Draft"&&!c.deleted).length*(D.empty?0:1),"campaigns still in draft","#campaigns-draft","edit-2"],
     idle:["brand",D.brN-D.brRun,"brands with nothing running","#brands","shop"], brNew:["brand",D.brNew,`new brands ${D.inP}`,"#brands","box"],
     myrev:["camp",m.rev.length,"videos wait for your review","#videos-to-review","square-play",0,"vrev"], mylate:["cr",m.late.length,"of your creators are late","#late-creators","clock",1,"late"], mystuck:["camp",m.stuck.length,`of your campaigns ${m.stuck.length===1?"is":"are"} stuck`,m.stuck.length===1?`#campaign-${one.id}-overview`:"#campaigns-stuck","warning-2",1],
     faqs:set("faqs"),"static-pages":set("static-pages"),"leave-reasons":set("leave-reasons"),"governance-tags":set("governance-tags")}; }
 const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
-  const q=V.need.map(k=>{ const x=N[k]&&[...N[k]]; if(x) x[8]=k; return x; }).filter(Boolean);
+  /* the role's own items first, then what else it may open, up to seven rows */
+  const more=V.need.length>3||V.need.includes("stuck")||V.need.includes("sreq")?["stuck","rev","apps","late","sreq","draft","del"].filter(k=>!V.need.includes(k)&&N[k]&&N[k][1]&&drOpen(N[k][0])&&!(k==="late"&&V.need.some(x=>/^(ded|warn|mylate)$/.test(x)))&&!(k==="rev"&&V.need.includes("myrev"))&&!(k==="stuck"&&V.need.includes("mystuck"))):[];
+  const q=[...V.need,...more].slice(0,7).map(k=>{ const x=N[k]&&[...N[k]]; if(x) x[8]=k; return x; }).filter(Boolean);
   return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map(k=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k" data-ds="${k}" aria-haspopup="dialog" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Open the details`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}</span><span class="v"><strong>${x[1]}</strong>${x[5]}</span><span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
-  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Open one to see it and act on it"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait,key])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}" data-ds-need="${key}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
+  todo:`<section class="db2-card dr-todo${q.length<5?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Open one to see it and act on it"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait,key])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}" data-ds-need="${key}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
   const D=dfData(), V=DR_V[me.f], top=drHero(D,me), hi=greetHi()+(me.first?", "+esc(me.first):"");
   const head=sHead(hi,top.say,db2Trigger()).replace(/<h1>.*?<\/h1>/,h=>`<div class="dr-hi">${h}${ADM.as?"":droleChip()}</div>`);
   return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
-  <div class="dr-first">${top.todo}${DR_S.vid(D)}</div>
+  <div class="dr-first${/dr-todo few/.test(top.todo)?" line":""}">${top.todo}${DR_S.vid(D)}</div>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
 /* a role without the Dashboard: it isn't in the menu and its link doesn't open */
 function drNoDash(me){ const back=ui.drole&&!ADM.as?`<div class="dr-back">${droleChip()}</div>`:"";

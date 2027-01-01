@@ -57,7 +57,7 @@
 #view .pgr select{height:var(--sz-sm);border-radius:10px;font-size:14px;line-height:20px;font-weight:500}
 .pgr-b{display:flex;align-items:center;gap:4px;margin-left:auto}
 .pgr-b button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:var(--sz-sm);height:var(--sz-sm);padding:0 6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2);text-align:center;cursor:pointer}
-.pgr-b button:hover{background:var(--hover)}.pgr-b button.on{background:var(--green);color:var(--on-accent);font-weight:600}
+.pgr-b button:hover{background:var(--hover)}/* white number; the green is a little deeper so white stays readable */.pgr-b button.on{background:color-mix(in srgb,var(--green) 60%,var(--hero));color:var(--on-brand);font-weight:600}
 .pgr-b button:disabled{color:var(--t4);opacity:.6;background:none;cursor:not-allowed}.pgr-b button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
 .pgr-b .ic{width:16px;height:16px}.pgr-b .prev .ic{transform:scaleX(-1)}.pgr-g{min-width:20px;text-align:center}
 .cgrid~.pgr{margin-top:16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh)}

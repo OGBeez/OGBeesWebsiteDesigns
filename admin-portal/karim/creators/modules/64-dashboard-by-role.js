@@ -131,26 +131,28 @@ const DR_V={
   con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"See what’s live and switch items on or off",
     say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
-function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
+function drNeed(D,m){ const set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
   return {stuck:["camp",D.stuck.length,`${D.stuck.length===1?"campaign is":"campaigns are"} stuck`,"#campaigns-stuck","warning-2",1], rev:["camp",D.rev,`${D.rev===1?"video":"videos"} to review`,"#videos-to-review","square-play"], rev3:["camp",dfRev().filter(r=>r.w>=3).length,"videos waiting 3 days or more","#videos-to-review","clock",1,"","wait"],
     apps:["apps",D.apps[1],"applications to answer","#concept-requests-waiting","clipboard-check"], late:["cr",D.late,`${D.late===1?"creator is":"creators are"} late`,"#late-creators","clock",1], sreq:["sreq",D.sreq,`status ${D.sreq===1?"request":"requests"} to review`,"#status-requests","shield-tick"],
-    ded:["cr",D.ded,`creators in Deduction (${S.d})`,"#late-creators-deduction","clock",1], warn:["cr",D.warn,`creators in Warning (${S.w})`,"#late-creators-warning","warning-2",1], del:["del",D.delReq,"account deletion requests","#deletion-requests","user-remove"], draft:["camp",cmpAll().filter(c=>c.status==="Draft"&&!c.deleted).length*(D.empty?0:1),"campaigns still in draft","#campaigns-draft","edit-2"],
+    ded:["cr",D.ded,"creators in Deduction","#late-creators-deduction","clock",1], warn:["cr",D.warn,"creators in Warning","#late-creators-warning","warning-2",1], del:["del",D.delReq,"account deletion requests","#deletion-requests","user-remove"], draft:["camp",cmpAll().filter(c=>c.status==="Draft"&&!c.deleted).length*(D.empty?0:1),"campaigns still in draft","#campaigns-draft","edit-2"],
     idle:["brand",D.brN-D.brRun,"brands with nothing running","#brands","shop"], brNew:["brand",D.brNew,`new brands ${D.inP}`,"#brands","box"],
     myrev:["camp",m.rev.length,"videos wait for your review","#videos-to-review","square-play",0,"vrev"], mylate:["cr",m.late.length,"of your creators are late","#late-creators","clock",1,"late"], mystuck:["camp",m.stuck.length,`of your campaigns ${m.stuck.length===1?"is":"are"} stuck`,m.stuck.length===1?`#campaign-${one.id}-overview`:"#campaigns-stuck","warning-2",1],
     faqs:set("faqs"),"static-pages":set("static-pages"),"leave-reasons":set("leave-reasons"),"governance-tags":set("governance-tags")}; }
 const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
-  const q=V.need.map(k=>{ const x=N[k]&&[...N[k]]; if(x) x[8]=k; return x; }).filter(Boolean);
+  /* the role's own items first, then what else it may open, up to seven rows */
+  const more=V.need.length>3||V.need.includes("stuck")||V.need.includes("sreq")?["stuck","rev","apps","late","sreq","draft","del"].filter(k=>!V.need.includes(k)&&N[k]&&N[k][1]&&drOpen(N[k][0])&&!(k==="late"&&V.need.some(x=>/^(ded|warn|mylate)$/.test(x)))&&!(k==="rev"&&V.need.includes("myrev"))&&!(k==="stuck"&&V.need.includes("mystuck"))):[];
+  const q=[...V.need,...more].slice(0,7).map(k=>{ const x=N[k]&&[...N[k]]; if(x) x[8]=k; return x; }).filter(Boolean);
   return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map(k=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k" data-ds="${k}" aria-haspopup="dialog" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Open the details`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}</span><span class="v"><strong>${x[1]}</strong>${x[5]}</span><span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
-  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Open one to see it and act on it"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait,key])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}" data-ds-need="${key}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
+  todo:`<section class="db2-card dr-todo${q.length<5?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Open one to see it and act on it"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait,key])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}" data-ds-need="${key}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
   const D=dfData(), V=DR_V[me.f], top=drHero(D,me), hi=greetHi()+(me.first?", "+esc(me.first):"");
   const head=sHead(hi,top.say,db2Trigger()).replace(/<h1>.*?<\/h1>/,h=>`<div class="dr-hi">${h}${ADM.as?"":droleChip()}</div>`);
   return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
-  <div class="dr-first">${top.todo}${DR_S.vid(D)}</div>
+  <div class="dr-first${/dr-todo few/.test(top.todo)?" line":""}">${top.todo}${DR_S.vid(D)}</div>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
 /* a role without the Dashboard: it isn't in the menu and its link doesn't open */
 function drNoDash(me){ const back=ui.drole&&!ADM.as?`<div class="dr-back">${droleChip()}</div>`:"";
