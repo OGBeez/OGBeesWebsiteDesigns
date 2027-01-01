@@ -5273,6 +5273,52 @@ dialog.m.xdsdlg>.toast{flex-direction:row;left:50%}dialog.m.xdsdlg>.toast .ytt{f
 .tcm-s{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex:none;max-width:60%}
 @media (max-width:600px){.tcm-l li{flex-direction:column;align-items:stretch;gap:8px}.tcm-s{max-width:none;justify-content:flex-start;padding-inline-start:52px}}
 
+/* ---- modules/68-share-link.css ---- */
+/* Creator Share Link: panel, and the two pages the client opens */
+.rqa .dots.shr-on{background:var(--green-soft);color:var(--green-text)}
+.shrp .shr-tt{flex:1;min-width:0}.shrp .shr-tt h2{margin:0}.shrp .shr-tt p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--t3)}
+.shr-c{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:20px;font-size:14px;line-height:20px}
+.shr-c b{font-weight:600}.shr-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--t2)}
+.shr-m{margin:0;font-size:13px;line-height:20px;color:var(--t3)}
+.shr-u{display:flex;align-items:center;gap:8px}.shr-u .cnc-in{flex:1;min-width:0;text-overflow:ellipsis}
+.shr-b{display:flex;flex-wrap:wrap;gap:8px}.shr-b .btn{flex:1}
+.shr-f{min-width:0;margin:0;padding:0;border:0}.shr-f legend,.shr-h h3{margin:0;padding:0;font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}.shr-f legend{margin-bottom:8px}
+.shr-d{display:flex;flex-wrap:wrap;gap:8px}.shr-f .cnc-seg+.shr-m{margin-top:8px}
+.shr-n{display:block;margin-top:12px;font-size:14px;font-weight:600}.shr-n .cnc-in{width:100%;margin-top:6px;font-weight:400}
+.shr-e{margin:6px 0 0;font-size:13px;line-height:20px;color:var(--red)}
+.shr-h{display:flex;align-items:center;gap:12px}.shr-h h3{flex:1}.shr-h h3 span{margin-inline-start:4px;font-weight:500;color:var(--t3)}.shrp .shr-h .cnc-more{height:32px}
+.shr-g{margin-top:12px;padding:12px 16px 4px;border:1px solid var(--line);border-radius:16px}.shr-g h4{margin:0 0 4px;font-size:13px;line-height:20px;font-weight:500;color:var(--t3)}
+.shr-g .shr-i{display:flex;width:100%;max-width:none;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0}
+.shr-i b{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--t1)}.shr-i small{display:block;font-size:13px;line-height:20px;color:var(--t3)}
+.shr-i+.shr-i{border-top:1px solid var(--line)}
+
+body.shc-on .layout{display:none}
+#shc{min-height:100vh;display:flex;flex-direction:column;background:var(--canvas);color:var(--t1);font-size:14px;line-height:20px}
+.shc-pv{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:var(--hero);color:var(--on-hero)}.shc-pv span{display:flex;align-items:center;gap:8px;font-weight:500}
+.shc-top{display:flex;align-items:center;gap:16px;padding:16px 24px;background:var(--surface);border-bottom:1px solid var(--line)}.shc-top>span{flex:1;text-align:end;color:var(--t2)}.shc-top>.cnc-seg{margin-inline-start:auto}
+.shc-lg{width:70px;height:56px;flex:none}
+.shc-m{flex:1;width:min(1040px,100%);margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+.shc-c{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;min-width:0}
+.shc-c h2{margin:0 0 16px;font-size:18px;line-height:28px;font-weight:600}.shc-c h3{margin:16px 0 8px;font-size:14px;line-height:20px;font-weight:600;color:var(--t2)}.shc-c h2+h3{margin-top:0}
+.shc-p{display:flex;gap:24px;align-items:flex-start}.shc-p>div{min-width:0}.shc-p h1,.shc-hd h1,.shc-x h1{margin:0;font-size:28px;line-height:36px;font-weight:600;text-wrap:balance}
+.shc-av .av,.shc-av .av :is(img,.q){display:grid;place-items:center;width:112px;height:112px;border-radius:28px;object-fit:cover;font-size:32px;font-weight:600}.shc-av.sm .av,.shc-av.sm .av :is(img,.q){width:64px;height:64px;border-radius:18px;font-size:20px}.shc-av{flex:none}
+.shc-me{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 0;color:var(--t2)}.shc-ch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.shc-ex{display:flex;flex-wrap:wrap;gap:12px 32px;margin:16px 0 0}.shc-c dl{min-width:0}.shc-c dt{font-size:13px;color:var(--t3)}.shc-c dd{margin:2px 0 0;font-weight:600}
+.shc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}.shc-so article{padding:16px;border:1px solid var(--line);border-radius:16px}.shc-so header{display:flex;align-items:center;gap:12px}.shc-so header b{display:block;font-weight:600}.shc-so header a{color:var(--brand-text);text-decoration:underline}
+.shc-g{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--bar);flex:none}.shc-g svg{width:20px;height:20px}:root[data-theme="dark"] .shc-g{background:var(--line-2)}
+.shc-so dl,.shc-gr dl{display:flex;gap:12px;margin:16px 0 0}.shc-so dl>div,.shc-gr dl>div{flex:1}.shc-so dd,.shc-gr dd{font-size:18px;line-height:28px}
+.shc-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.shc-v button{position:relative;padding:0;border:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--line);cursor:pointer}.shc-v img{width:100%;height:100%;object-fit:cover;display:block}.shc-v .ic{position:absolute;inset:0;margin:auto;width:40px;height:40px;color:var(--on-hero);filter:drop-shadow(0 1px 4px var(--scrim))}
+.shc-qa{display:grid;gap:16px;margin:0}
+.shc-hd p{margin:0;color:var(--t3)}.shc-hd span{display:block;margin-top:4px;color:var(--t2)}
+.shc-tb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.shc-tb>div:first-child{display:flex;flex-wrap:wrap;gap:8px}
+.shc-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}.shc-gr .shc-c{display:flex;flex-direction:column;padding:16px}.shc-gr h2{margin:0;font-size:16px;line-height:24px}.shc-k{display:flex;gap:12px;align-items:center}.shc-k>div{min-width:0}.shc-gr .btn{margin-top:auto}.shc-gr dl{margin-bottom:16px}.shc-gr .shc-me{gap:0 12px;font-size:13px}.shc-gr .shc-ch{margin-bottom:auto}
+.shc-bk{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:600;color:var(--brand-text)}[dir=ltr] .shc-bk .ic{transform:rotate(180deg)}
+.shc-x{margin:auto;max-width:480px;text-align:center}.shc-x p{margin:8px 0 0;color:var(--t2)}.shc-i{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:16px;border-radius:50%;background:var(--head);color:var(--t2)}
+.shc-ft{padding:16px 24px 32px;text-align:center;font-size:13px;color:var(--t3)}
+@media (max-width:640px){.shc-top{flex-wrap:wrap;gap:8px 12px;padding:12px 16px}.shc-top>span{order:3;flex-basis:100%;text-align:start}.shc-m{padding:16px}.shc-c{padding:16px}.shc-p{flex-direction:column;gap:16px}.shc-pv{padding:10px 16px}.shc-v{grid-template-columns:repeat(2,1fr)}.shc-tb .cnc-seg{width:100%}.shc-tb .cnc-seg button{flex:1}}
+.shr-ok{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;color:var(--green-text)}
+.shrp .cnc-seg,#shc .cnc-seg{margin:0}.shr-h h3 span{white-space:nowrap}
+
 /* ---- modules/90-sizes.css ---- */
 /* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
    Page title 28/36 · item title 24/32 · section title 18/26 · text 14/20 · small text 12/18
@@ -7235,9 +7281,9 @@ function lcJourney(c){ const d=setupDone(c), n=fnm(c), pct=Math.round(d/7*100), 
   const row=(s,i)=>{ const st=i<d?"done":i===d?"now":"todo";
     return `<li class="ylj ${st}"><span class="yljn">${st==="done"?I("check"):i+1}</span><div class="yljt"><b>${s[0]}</b><small>${s[1]}</small></div><div class="yljs">${st==="done"?`<span class="ylpill sm g"><i></i>Completed</span><small>Dec 07 \u00b7 6:26 PM</small>`:st==="now"?`<span class="ylpill sm a"><i></i>Waiting for creator</span><small>Link sent Dec 07 \u00b7 expires in 24 h</small>`:`<small>Not started</small>`}</div></li>`; };
   const b2=ui.b2?`<div class="ylsj"><div class="ylsh"><h3>Delivery vs project timeline</h3><p>Measured against each project\u2019s deadline</p></div><div class="ylempty yldv"><span class="yldvb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>No deliveries yet</b><span>Shows up after ${esc(n)} delivers ${p[2]} first concept \u2014 each one is compared with its project deadline, not a fixed number of days.</span></div></div>`:"";
-  return `${b2}<div class="ylsj"><div class="ylsh"><h3>Profile setup journey</h3><p>What ${esc(n)} has finished in the OGBees app, and when. ${p[3]} moves to \u201cIn review\u201d once all 7 steps are done.</p></div>
+  return `${b2}<div class="ylsj"><div class="ylsh"><h3>Profile setup journey</h3><p>What ${esc(n)} has finished in the OGBees app, and when. The status changes to \u201cIn review\u201d once all 7 steps are done.</p></div>
     <div class="ylsjk"><div class="ylsjp"><div><b>Steps progress</b><b>${pct}%</b></div><span class="p2pg" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${d}" aria-label="Setup steps"><i style="width:${pct}%"></i></span></div><div class="p2t"><span>Completed steps</span><b>${d} / 7</b></div><div class="p2t"><span>Pending steps</span><b>${7-d}</b></div></div>
-    <div class="ylsjl"><ol>${SJ.map(row).join("")}</ol><div class="ylsjf"><span>${esc(n)} hasn\u2019t opened the setup link yet.</span><button class="btn sec sm" data-toast="Setup link resent to ${esc(c.phone)} on WhatsApp">${I("whatsapp")}Resend Setup Link</button></div></div></div>
+    <div class="ylsjl"><ol>${SJ.map(row).join("")}</ol><div class="ylsjf"><span>${esc(n[0].toUpperCase()+n.slice(1))} hasn\u2019t opened the setup link yet.</span><button class="btn sec sm" data-toast="Setup link resent to ${esc(c.phone)} on WhatsApp">${I("whatsapp")}Resend Setup Link</button></div></div></div>
     <div><div class="ylsh"><h3>Experience videos</h3><p>Videos the creator adds in the app to show their style, grouped by interest.</p></div><div class="ylempty">${I("video-square")}<b>No experience videos yet</b><span>${esc(n)} can add them from the OGBees app after ${p[0]} sets a password.</span></div></div>`; }
 
 /* ---- 07C · saved addresses card ---- */
@@ -9434,9 +9480,9 @@ function cncReqRow(r,o={}){ const c=cncCr(r.c), k=cncOf(r.concept)||{en:"—",ca
   return `<tr data-cnc-rowans="${r.id}"${CNC.rsel.has(r.id)?' class="sel"':""}>${o.nosel?"":`<td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-rsel="${r.id}" aria-label="Select ${esc(c.name)}"${CNC.rsel.has(r.id)?" checked":""}></td>`}
    <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw,ans:r.id})}</td>
    ${o.noconcept?"":`<td class="h2"><span class="cnc-ct">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></span></td>`}
-   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">EGP ${fmt(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
-   <td class="cnc-acx">${qActs([qBtn("eye","View application",`data-cnc-ans="${r.id}"`,{aria:"View "+esc(c.name)+"’s application"}),qBtn("edit-2","Edit","",{why:"Applications can’t be edited. Accept or reject from the list."})],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
-function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Apply link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
+   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">EGP ${fmt(cncPrice(c))}</b></td><td class="h3${shrLive(r)?" cnc-gr":""}">${esc(shrCell(r))}</td><td class="h1">${esc(r.at)}</td>
+   <td class="cnc-acx">${qActs([qBtn("eye","View application",`data-cnc-ans="${r.id}"`,{aria:"View "+esc(c.name)+"’s application"}),shrBtn(r)],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
+function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Client link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
 function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDecide(r);
   const it=(ic,t,a,h,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${a}${o.off?" disabled":""}>${I(ic)}<span class="mi">${t}</span>${h?`<em class="mx">${h}</em>`:""}</button>`;
   return `<div class="pop mnu fx cnc-pop" id="cncPop" role="menu" aria-label="Actions for ${esc(c.name)}’s application">
@@ -9445,6 +9491,7 @@ function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDeci
    <div class="mg" role="presentation">Open</div>
    ${it("clipboard-check","Form answers",`data-cnc-ans="${r.id}"`,r.ans.length?cncPl(r.ans.length,"answer"):"No answers")}${it("user","Creator profile",`data-cnc-go="profile-${c.id}"`)}${it("lamp","View concept",`data-cnc-go="concept-${k.id}"`)}
    <div class="mg" role="presentation">Share</div>
+   ${it("link","Share with the client",`data-shr="${r.id}"`,shrLive(r)?"Active":shrOf(r)?"Expired":"No link")}
    ${it("cnc-copy","Copy apply link",`data-cnc-copy="https://ogbees.app/apply/${k.id}"`)}
   </div>`; }
 function vCncReq(){
@@ -9468,14 +9515,14 @@ function vCncReq(){
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.rtab,"data-cnc-rtab","Application status")}${tb}
    ${qc?`<div class="cnc-bulk"><span>Showing applications for <b>${esc(qc.en)}</b></span><button type="button" class="btn sec sm" data-cnc-qc-clear>Show all</button></div>`:""}
    ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",PGS.requests.len,rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
-  </section>${sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup",'data-cnc-bulkbk',dec.length,"Keep as backup"]],"data-cnc-rclear"):""}<p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
+  </section>${sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup",'data-cnc-bulkbk',dec.length,"Keep as backup"],["s","link","Share creators",'data-shr-bulk',sel.length,"Share creators with the client"]],"data-cnc-rclear"):""}<p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
 }
 
 /* ---------- decisions (update OB_REQUESTS + OB_CONCEPTS) ---------- */
 function cncAccept(ids,quiet){ const done=[], backup=[];
   ids.map(cncReqOf).filter(r=>r&&cncCanDecide(r)).forEach(r=>{ const k=cncOf(r.concept), c=cncCr(r.c);
     if(k&&k.att>=k.slots){ r.st="Backup"; backup.push(c.name); return; }
-    r.st="Admin approved"; r.link="Not shared"; done.push(c.name);
+    r.st="Admin approved"; if(r.link!=="Shared") r.link="Not shared"; done.push(c.name);
     if(k){ k.att++; if(!k.team.some(t=>t.c===r.c)) k.team.push({c:r.c,how:"Accepted 20 Dec",st:"Running",brief:"Not sent",briefAt:"",file:"page.pdf · shared file",step:"Waiting",video:"Not submitted",late:!!(k.trk&&k.trk.kind==="product"),date:""}); } });
   CNC.rsel.clear();
   if(!quiet){ if(done.length) yToast("ok",done.length===1?`${done[0]} accepted`:`${done.length} applications accepted`,"Tier price locked. They’re notified to wait for the brief."+(backup.length?` ${backup.join(", ")} kept as backup (no slots left).`:""));
@@ -11844,6 +11891,153 @@ function tcaLogHtml(k,t){ const L=[...(t.log||[])], has=x=>L.some(l=>l[0].starts
 /* Sample data: one delivery problem and one overdue delivery, so those actions can be tried. Rows listed on the dashboard are left alone. */
 { const used=new Set([...DF_LATE,...DF_REV].map(r=>r.k+r.c)), free=k=>k.team.filter(t=>t.st==="Running"&&t.video==="In review"&&!used.has(k.id+t.c)), k=CNC_MORE.find(k=>k.status==="Published"&&k.trk&&k.trk.kind==="product"&&k.team.length<=10&&free(k).length>1);
   if(k){ const [a,b]=free(k); a.video=b.video="Not submitted"; a.issue="The box arrived open and one item is broken."; a.step="Problem reported"; b.step="Overdue"; k.trk.problems=1; } }
+
+/* ---- modules/68-share-link.js ---- */
+/* ======================= Creator Share Link (OGBEES-274) =======================
+   Share one creator, or several as a shortlist with an Excel sheet, with the client. The client opens the link with no login.
+   Client pages: #client-creator-<request id> and #client-shortlist-<list id>. All links and numbers are samples. */
+const SHR_NOW=Date.UTC(2026,11,20), SHR_DAY=864e5, SHR_DAYS=[7,14,30,60,90];
+const SHR_ITEMS=[["Basics",[["photo","Profile photo",1],["age","Age",1],["city","City","1","The area only, never the street address"],["tier","Tier",1],["interests","Interests",1]]],
+  ["Contact",[["phone","Phone number",0,"The client can reach the creator directly"]]],
+  ["Social",[["social","Social numbers",1,"Followers, average views and engagement"],["accounts","Account links and usernames",0,"The client can reach the creator directly"]]],
+  ["Track record",[["projects","Projects with OGBees",0,"Completed projects and member since"]]],
+  ["Content",[["videos","Experience videos",1],["answers","Application answers",1]]]];
+const SHR_ALL=SHR_ITEMS.flatMap(g=>g[1]), SHR_DEF=()=>new Set(SHR_ALL.filter(x=>+x[2]).map(x=>x[0]));
+const SHR={lists:null,back:null,list:null,lang:null,ints:null,sort:"f"};
+const shrHash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%99991,7);
+const shrUrl=p=>"https://ogbees.app/share/"+p, shrDate=(t,ar)=>new Date(t).toLocaleDateString(ar?"ar-EG-u-nu-latn":"en-US",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+/* requests that were already shared get a link with the default settings */
+function shrOf(r){ if(r.link!=="Shared") return null; if(!r.share){ const h=shrHash(r.id+r.c), ex=r.id==="r6"; r.share={days:ex?7:30,exp:ex?SHR_NOW-SHR_DAY:SHR_NOW+SHR_DAY*(9+h%19),lang:"en",on:SHR_DEF()}; } return r.share; }
+const shrLive=r=>{ const s=shrOf(r); return s&&(s.exp===null||s.exp>=SHR_NOW)?s:null; };
+const shrLeft=s=>{ if(s.exp===null) return "Never expires"; const n=Math.round((s.exp-SHR_NOW)/SHR_DAY); return `Works until ${shrDate(s.exp)} · ${n?cncPl(n,"day")+" left":"last day"}`; };
+const shrCell=r=>shrLive(r)?"Shared":shrOf(r)?"Expired":r.link;
+function shrMake(r,o){ r.share={...o,on:new Set(o.on)}; r.link="Shared"; }
+function shrLists(){ if(SHR.lists) return SHR.lists; const m={}; cncReqAll().filter(r=>r.id!=="r6"&&shrLive(r)).forEach(r=>(m[r.concept]=m[r.concept]||[]).push(r.id)); const [k,rs]=Object.entries(m).sort((a,b)=>b[1].length-a[1].length)[0]||["",[]]; return SHR.lists=[{id:"s1",concept:k,rs:rs.slice(0,8),exp:SHR_NOW+30*SHR_DAY,lang:"en"}]; }
+function shrStop(r){ r.share=null; r.link="Not shared"; shrLists().forEach(l=>{ l.rs=l.rs.filter(i=>i!==r.id); }); }
+
+/* ---------- the button on each row, and the row menu ---------- */
+const shrBtn=r=>{ const on=!!shrLive(r), n=esc(cncCr(r.c).name); return qBtn("link",on?"Share Link · active":"Share Link",`data-shr="${r.id}"`,{cls:on?"shr-on":"",aria:`Share link for ${n}${on?", active":""}`}); };
+
+/* ---------- panel ---------- */
+function shrDraft(r){ const s=shrLive(r); return s?{days:s.days,num:s.days&&!SHR_DAYS.includes(s.days)?String(s.days):"",cus:!!s.days&&!SHR_DAYS.includes(s.days),lang:s.lang,on:new Set(s.on),err:""}:{days:30,num:"",cus:false,lang:"en",on:SHR_DEF(),err:""}; }
+function shrOpen(id,from){ const r=cncReqOf(id); if(r) cncOpenSheet({k:"shr",id,d:shrDraft(r)},from||`[data-shr="${id}"]`); }
+function shrBody(r,d){ const s=shrLive(r), old=shrOf(r), N=SHR_ALL.length, url=shrUrl("creator-"+r.id);
+  const day=(v,t)=>`<button type="button" class="cnc-chip" data-shr-day="${v}" aria-pressed="${v==="c"?d.cus:!d.cus&&String(d.days)===v}">${t}</button>`;
+  const top=s?`<section class="shr-c"><div class="shr-t"><span class="chip green">Active</span><span>${shrLeft(s)}</span></div>
+     <div class="shr-u"><input class="cnc-in" readonly value="${url.slice(8)}" aria-label="Link for the client"><button type="button" class="dots" data-cnc-copy="${url}" aria-label="Copy link" data-tip="Copy link">${I("cnc-copy")}</button><button type="button" class="dots" data-shr-see="${r.id}" aria-label="Open link" data-tip="Open link">${I("arrow-right")}</button></div>
+     ${d.msg?`<p class="shr-ok" role="status">${I("circle-check")}${d.msg}</p>`:""}<p class="shr-m">${s.lang==="ar"?"Arabic":"English"} page · ${s.on.size} of ${N} sections shown</p>
+     <div class="shr-b"><button type="button" class="btn sec" data-shr-see="${r.id}">${I("eye")}Preview As Client</button><button type="button" class="btn dan-o" data-shr-stop="${r.id}">Stop Sharing</button></div></section>`
+   :`<section class="shr-c"><b>${old?"The link expired on "+shrDate(old.exp):"No link yet"}</b><p class="shr-m">Choose what the client sees, then create the link.</p></section>`;
+  return `${top}
+   <fieldset class="shr-f"><legend>Link lasts *</legend><div class="shr-d">${SHR_DAYS.map(n=>day(String(n),n+" days")).join("")}${day("null","Never expires")}${day("c","Custom")}</div>
+    ${d.cus?`<label class="shr-n"><span>Number of days *</span><input class="cnc-in" type="number" min="1" max="365" inputmode="numeric" id="shrN" value="${esc(d.num)}"${d.err?' aria-invalid="true" aria-describedby="shrE"':""}></label>`:""}<p class="shr-e" id="shrE" role="alert"${d.err?"":" hidden"}>${d.err}</p></fieldset>
+   <fieldset class="shr-f"><legend>Page language *</legend><div class="cnc-seg">${[["en","English"],["ar","Arabic"]].map(([k,t])=>`<button type="button" data-shr-lang="${k}" aria-pressed="${d.lang===k}"${d.lang===k?' aria-selected="true"':""}>${t}</button>`).join("")}</div><p class="shr-m">The client can still switch the language on the page.</p></fieldset>
+   <section class="shr-f"><div class="shr-h"><h3>What the client sees <span>${d.on.size} of ${N}</span></h3><button type="button" class="cnc-more" data-shr-all>Show all</button><button type="button" class="cnc-more" data-shr-reset>Reset</button></div>
+    ${SHR_ITEMS.map(([g,l])=>`<div class="shr-g" role="group" aria-label="${g}"><h4>${g}</h4>${l.map(([k,t,,h])=>`<label class="br2tg shr-i"><input type="checkbox" role="switch" data-shr-on="${k}"${d.on.has(k)?" checked":""}><span class="br2sw" aria-hidden="true"></span><span><b>${t}</b>${h?`<small>${h}</small>`:""}</span></label>`).join("")}</div>`).join("")}</section>`; }
+{ const base=cncSheet; cncSheet=function(){ const s=CNC.sheet; if(!s||s.k!=="shr") return base(); const r=cncReqOf(s.id); if(!r) return ""; const c=cncCr(r.c), k=cncOf(r.concept)||{en:""};
+  return `<div class="cnc-scrim" data-cnc-shclose></div><aside class="cnc-sheet shrp" role="dialog" aria-modal="true" aria-labelledby="cncShT"><header class="cnc-shh"><div class="shr-tt"><h2 id="cncShT" tabindex="-1">Share creator profile</h2><p>${esc(c.name)} · ${esc(k.en)}</p></div><button type="button" class="cnc-x" data-cnc-shclose aria-label="Close">${I("x")}</button></header><div class="cnc-shb">${shrBody(r,s.d)}</div><footer class="cnc-shf"><button type="button" class="btn sec" data-cnc-shclose>Cancel</button><button type="button" class="btn pri" data-shr-save="${r.id}">${shrLive(r)?"Update Link":"Create Link"}</button></footer></aside>`; }; }
+function shrPaint(focus){ const s=CNC.sheet, b=$(".cnc-sheet.shrp .cnc-shb"); if(!s||!b) return; const y=b.scrollTop; b.innerHTML=shrBody(cncReqOf(s.id),s.d); b.scrollTop=y; focus&&$(focus,b)?.focus({preventScroll:true}); }
+function shrSave(r){ const s=CNC.sheet, d=s.d, was=shrLive(r); let days=d.days;
+  if(d.cus){ const n=Number(d.num); if(!Number.isInteger(n)||n<1||n>365){ d.err="Type the number of days, from 1 to 365."; shrPaint("#shrN"); return; } days=n; }
+  shrMake(r,{days,lang:d.lang,on:d.on,exp:was&&was.days===days?was.exp:days===null?null:SHR_NOW+days*SHR_DAY});
+  s.d=shrDraft(r); s.d.msg=was?"Link updated. The same link now shows your changes.":"Link created. Copy it and send it to the client."; $("#toast").hidden=true; render(); const b=$(".cnc-sheet.shrp .cnc-shb"); if(b) b.scrollTop=0; $("#cncShT")?.focus({preventScroll:true}); }
+
+/* ---------- share several ---------- */
+function shrBulk(){ const L=[...CNC.rsel].map(cncReqOf).filter(Boolean); if(!L.length) return;
+  if(new Set(L.map(r=>r.concept)).size>1){ yToast("warn","Choose creators from one concept","A shortlist is for one concept. Search for the concept, then select its creators."); return; }
+  L.forEach(r=>{ if(!shrLive(r)) shrMake(r,{days:30,exp:SHR_NOW+30*SHR_DAY,lang:"en",on:SHR_DEF()}); });
+  const all=shrLists(), l={id:"s"+(all.length+1),concept:L[0].concept,rs:L.map(r=>r.id),exp:SHR_NOW+30*SHR_DAY,lang:"en"}; all.push(l); CNC.rsel.clear(); render(); shrReady(l); shrXlsx(l); }
+function shrReady(l){ const k=cncOf(l.concept)||{en:""}, url=shrUrl("shortlist-"+l.id), n=l.rs.length;
+  lcDlg({title:"Shortlist ready",sub:`${cncPl(n,"creator")} for “${esc(k.en)}”. The link works until ${shrDate(l.exp)}.`,body:`<div class="shr-u"><input class="cnc-in" readonly value="${url.slice(8)}" aria-label="Shortlist link"><button type="button" class="dots" data-cnc-copy="${url}" aria-label="Copy link" data-tip="Copy link">${I("cnc-copy")}</button><button type="button" class="dots" data-shr-seel="${l.id}" aria-label="Open the shortlist" data-tip="Open the shortlist">${I("arrow-right")}</button></div><p class="shr-m">An Excel sheet with a profile link for each creator is downloading. The client picks Approved or Rejected in it and sends it back. Sample links.</p>`,
+    foot:`<button type="button" class="btn sec" data-shr-xl="${l.id}">${I("download")}Download Excel Again</button><button type="button" class="btn pri" data-mclose>Done</button>`}); }
+
+/* ---------- Excel file, written by hand so the page needs no library ---------- */
+const shrCrc=(()=>{ const t=Array.from({length:256},(_,n)=>{ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; return c>>>0; }); return b=>{ let c=~0; for(const x of b) c=t[(c^x)&255]^(c>>>8); return ~c>>>0; }; })();
+function shrZip(files){ const te=new TextEncoder(), out=[], cd=[]; let off=0; const u=(n,v)=>{ const a=new Uint8Array(n); for(let i=0;i<n;i++) a[i]=v>>>(8*i)&255; return a; }, cat=p=>{ const a=new Uint8Array(p.reduce((s,x)=>s+x.length,0)); let o=0; p.forEach(x=>{ a.set(x,o); o+=x.length; }); return a; };
+  for(const [n,d] of files){ const nm=te.encode(n), b=typeof d==="string"?te.encode(d):d, h=cat([u(2,20),u(2,0x800),u(2,0),u(2,0),u(2,0x5D94),u(4,shrCrc(b)),u(4,b.length),u(4,b.length),u(2,nm.length),u(2,0)]);
+    out.push(u(4,0x04034b50),h,nm,b); cd.push(cat([u(4,0x02014b50),u(2,20),h,u(2,0),u(2,0),u(2,0),u(4,0),u(4,off),nm])); off+=4+h.length+nm.length+b.length; }
+  const c=cat(cd); return cat([...out,c,u(4,0x06054b50),u(2,0),u(2,0),u(2,cd.length),u(2,cd.length),u(4,c.length),u(4,off),u(2,0)]); }
+/* the file is always light, so it uses the tokens that stay the same in dark mode */
+const shrTok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+async function shrLogo(){ try{ const s=$("#ogb-logo-main"), g=shrTok("--pv-l-bar"), x=s.innerHTML.replace(/var\(--logo-[12][^)]*\)/g,g).replace(/currentColor/g,g), im=new Image(); im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s.getAttribute("viewBox")}" width="308" height="246">${x}</svg>`); await im.decode(); const c=document.createElement("canvas"); c.width=308; c.height=246; c.getContext("2d").drawImage(im,0,0); return Uint8Array.from(atob(c.toDataURL("image/png").split(",")[1]),ch=>ch.charCodeAt(0)); }catch(e){ return null; } }
+async function shrXlsx(l){ const k=cncOf(l.concept)||{en:"Concept"}, logo=await shrLogo(), X=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]), R=[], HL=[], rel=[];
+  const cell=(a,v,s)=>v===""?`<c r="${a}" s="${s}"/>`:`<c r="${a}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`, link=(a,url)=>{ rel.push(url); HL.push(`<hyperlink ref="${a}" r:id="rId${rel.length}"/>`); }, row=(n,h,c)=>R.push(`<row r="${n}" ht="${h}" customHeight="1">${c}</row>`), n=l.rs.length, first=7;
+  row(1,48,cell("B1",k.en+" · Creator shortlist",1)); row(2,20,cell("B2",`${cncPl(n,"creator")} · the links work until ${shrDate(l.exp)}`,2)); row(3,22,cell("B3","Open the shortlist",3)); link("B3",shrUrl("shortlist-"+l.id));
+  row(4,34,cell("A4","Pick Approved or Rejected in the Decision column, add any notes, then send the file back to us. Only these two columns can be edited.",2));
+  row(6,24,["Creator","Tier","City","Total followers","Engagement rate","Profile link","Decision","Client notes"].map((t,i)=>cell("ABCDEFGH"[i]+6,t,4)).join(""));
+  l.rs.map(cncReqOf).forEach((r,i)=>{ const q=first+i, c=cncCr(r.c), on=(shrOf(r)||{on:new Set()}).on, S=shrSoc(c), has=on.has("social")&&S.f, v=[c.name,on.has("tier")?"Tier "+c.tier:"—",on.has("city")?c.city:"—",has?S.f:"—",has?S.e+"%":"—","Open profile"]; row(q,22,v.map((t,j)=>cell("ABCDEF"[j]+q,t,j===5?6:5)).join("")+cell("G"+q,"",7)+cell("H"+q,"",7)); link("F"+q,shrUrl("creator-"+r.id)); });
+  const last=first+n-1, ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"', H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', RT="http://schemas.openxmlformats.org/officeDocument/2006/relationships/", RN='xmlns="http://schemas.openxmlformats.org/package/2006/relationships"', ar8=n=>"FF"+shrTok(n).slice(1), gr=ar8("--pv-l-bar"), ln=ar8("--pv-l-line");
+  const sheet=`${H}<worksheet ${ns}><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="6" topLeftCell="A7" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${[24,10,22,16,17,16,16,40].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${R.join("")}</sheetData><sheetProtection sheet="1" objects="1" scenarios="1"/><mergeCells count="4"><mergeCell ref="B1:H1"/><mergeCell ref="B2:H2"/><mergeCell ref="B3:D3"/><mergeCell ref="A4:H4"/></mergeCells><dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="Decision" error="Pick Approved or Rejected." sqref="G${first}:G${last}"><formula1>"Approved,Rejected"</formula1></dataValidation></dataValidations><hyperlinks>${HL.join("")}</hyperlinks><pageSetup orientation="landscape" fitToHeight="0"/>${logo?`<drawing r:id="rId${rel.length+1}"/>`:""}</worksheet>`;
+  const bd=`<border><left/><right/><top/><bottom style="thin"><color rgb="${ln}"/></bottom><diagonal/></border>`, f=(z,b,c,u)=>`<font>${b?"<b/>":""}${u?"<u/>":""}<sz val="${z}"/>${c?`<color rgb="${c}"/>`:""}<name val="Calibri"/></font>`, xf=(fo,fi,bo,un)=>`<xf numFmtId="0" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment vertical="center" wrapText="1"/><protection locked="${un?0:1}"/></xf>`, fl=c=>`<fill><patternFill patternType="solid"><fgColor rgb="${c}"/></patternFill></fill>`;
+  const styles=`${H}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="5">${f(11)}${f(16,1,gr)}${f(11,0,gr,1)}${f(11,1,ar8("--pv-l-side"))}${f(11)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fl(gr)}${fl(ar8("--pv-l-bg"))}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(1,0,0)}${xf(4,0,0)}${xf(2,0,0)}${xf(3,2,0)}${xf(0,0,1)}${xf(2,0,1)}${xf(0,3,1,1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const files=[["[Content_Types].xml",`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${logo?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':""}</Types>`],
+   ["_rels/.rels",`${H}<Relationships ${RN}><Relationship Id="rId1" Type="${RT}officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ["xl/workbook.xml",`${H}<workbook ${ns}><sheets><sheet name="Creator shortlist" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+   ["xl/_rels/workbook.xml.rels",`${H}<Relationships ${RN}><Relationship Id="rId1" Type="${RT}worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RT}styles" Target="styles.xml"/></Relationships>`],
+   ["xl/styles.xml",styles],["xl/worksheets/sheet1.xml",sheet],
+   ["xl/worksheets/_rels/sheet1.xml.rels",`${H}<Relationships ${RN}>${rel.map((u,i)=>`<Relationship Id="rId${i+1}" Type="${RT}hyperlink" Target="${X(u)}" TargetMode="External"/>`).join("")}${logo?`<Relationship Id="rId${rel.length+1}" Type="${RT}drawing" Target="../drawings/drawing1.xml"/>`:""}</Relationships>`]];
+  if(logo) files.push(["xl/drawings/drawing1.xml",`${H}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>76200</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>76200</xdr:rowOff></xdr:from><xdr:ext cx="1173480" cy="937260"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="OGBees logo" descr="OGBees logo"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1173480" cy="937260"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`],["xl/drawings/_rels/drawing1.xml.rels",`${H}<Relationships ${RN}><Relationship Id="rId1" Type="${RT}image" Target="../media/image1.png"/></Relationships>`],["xl/media/image1.png",logo]);
+  const a=document.createElement("a"), u=URL.createObjectURL(new Blob([shrZip(files)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.href=u; a.download=`creator-shortlist-${k.en.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}-${new Date(SHR_NOW).toISOString().slice(0,10)}-${new Date().toTimeString().slice(0,5).replace(":","")}.xlsx`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+
+/* ---------- client pages ---------- */
+const SHR_AR={"Beauty":"جمال","Skincare":"العناية بالبشرة","Lifestyle":"أسلوب حياة","Fashion":"موضة","Food":"طعام","Cafés":"مقاهي","Pets":"حيوانات أليفة","Tech":"تقنية","Home":"المنزل","Travel":"سفر","Fitness":"لياقة","Gaming":"ألعاب","Unboxing":"فتح العلب","Decor":"ديكور","Style":"أناقة","Female":"أنثى","Male":"ذكر","Cairo, Egypt":"القاهرة، مصر","Giza, Egypt":"الجيزة، مصر","Alexandria, Egypt":"الإسكندرية، مصر","Mansoura, Egypt":"المنصورة، مصر","Tanta, Egypt":"طنطا، مصر","Riyadh, KSA":"الرياض، السعودية","Jeddah, KSA":"جدة، السعودية","Dubai, UAE":"دبي، الإمارات","Instagram":"إنستغرام","TikTok":"تيك توك",
+ "What’s your skin type?":"ما نوع بشرتك؟","Have you used Vitamin C serums before?":"هل استخدمت سيروم فيتامين سي من قبل؟","Nearest branch for pickup":"أقرب فرع للاستلام","Link to a skincare video you made":"رابط فيديو عناية بالبشرة صورته","Which branch is nearest to you?":"ما أقرب فرع إليك؟","Your favourite flavour?":"ما نكهتك المفضلة؟","Which gym do you go to?":"إلى أي نادٍ رياضي تذهب؟","How often do you train?":"كم مرة تتمرن؟","Have you used this brand before?":"هل استخدمت هذه العلامة من قبل؟",
+ "Link works until {0}":"الرابط صالح حتى {0}","This link never expires":"هذا الرابط لا تنتهي صلاحيته","Tier {0}":"الفئة {0}","{0} years old":"العمر {0} سنة","Social platforms":"منصات التواصل","Followers":"المتابعون","Average views":"متوسط المشاهدات","Engagement":"التفاعل","Numbers are not available for this account yet.":"الأرقام غير متاحة لهذا الحساب بعد.","Experience videos":"فيديوهات سابقة","Application answers":"إجابات التقديم","No answers to show.":"لا توجد إجابات لعرضها.","Shared by OGBees · This page is private to whoever holds the link.":"تمت المشاركة بواسطة OGBees · هذه الصفحة خاصة بمن يملك الرابط.","Phone":"الهاتف","Projects with OGBees":"مشاريع مع OGBees","{0} completed":"{0} مكتملة","Member since {0}":"عضو منذ {0}","Back to the shortlist":"العودة إلى القائمة","Creator shortlist":"قائمة صناع المحتوى","{0} creators picked for you. Open any card for the full profile.":"اخترنا لك {0} من صناع المحتوى. افتح أي بطاقة لرؤية الملف الكامل.","1 creator picked for you. Open the card for the full profile.":"اخترنا لك صانع محتوى واحدًا. افتح البطاقة لرؤية الملف الكامل.","All":"الكل","Most followers":"الأكثر متابعة","Highest engagement":"الأعلى تفاعلًا","View profile":"عرض الملف","This link no longer works":"هذا الرابط لم يعد يعمل","It expired, or OGBees stopped sharing it. Ask your account manager for a new one.":"انتهت صلاحيته أو أوقفت OGBees مشاركته. اطلب رابطًا جديدًا من مدير حسابك.","Filter by interest":"تصفية حسب الاهتمام","Sort by":"ترتيب حسب","Sample data":"بيانات تجريبية","Play video":"تشغيل الفيديو","None of these creators are shared now.":"لا يوجد صناع محتوى مشتركون الآن."};
+const SHR_UG={serum:"Beauty",lipstick:"Beauty",perfume:"Beauty",acai:"Food",burger:"Food",pasta:"Food",latte:"Food",jeans:"Fashion",handbag:"Fashion",sneakers:"Fashion",suitcase:"Travel",sunset:"Travel",plant:"Home",candle:"Home",yoga:"Fitness",running:"Fitness",cat:"Pets",dog:"Pets",gamepad:"Gaming",laptop:"Tech",phone:"Tech"};
+const shrN=s=>{ const m=/^([\d.]+)([KM]?)$/.exec(s||""); return m?+m[1]*({K:1e3,M:1e6}[m[2]]||1):0; }, shrK=v=>v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,"")+"M":v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(Math.round(v));
+function shrSoc(c){ const so=SOC[c.id]||{}, si=px(c).si||{}, P=["tt","ig"].filter(k=>so[k]).map(k=>{ const v=si[k], h=shrHash(c.id+k); return {k,u:so[k],f:v?v[0]:"",v:v?shrK(shrN(v[2])/30):"",e:v?(2.4+h%56/10).toFixed(1):""}; }), L=P.filter(x=>x.f), t=L.reduce((s,x)=>s+shrN(x.f),0); return {P,n:t,f:t?shrK(t):"",e:L.length?(L.reduce((s,x)=>s+ +x.e,0)/L.length).toFixed(1):""}; }
+const shrT=(s,...a)=>{ const t=SHR.lang==="ar"&&SHR_AR[s]||s; return t.replace(/\{(\d)\}/g,(m,i)=>a[i]); };
+const shrInts=c=>c.tags&&c.tags.length?c.tags:[c.niche].filter(Boolean);
+const shrAv=(c,on)=>avatar(on.has("photo")?c:{...c,face:null});
+const shrMeta=(c,on)=>[c.gender&&shrT(c.gender),on.has("age")&&shrT("{0} years old",c.age||px(c).age),on.has("city")&&shrT(c.city)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+const shrChips=(c,on)=>`${on.has("tier")?`<span class="chip brand">${shrT("Tier {0}",c.tier)}</span>`:""}${on.has("interests")?shrInts(c).map(t=>`<span class="chip grey">${esc(shrT(t))}</span>`).join(""):""}`;
+const shrOff=()=>`<main class="shc-m"><section class="shc-c shc-x"><span class="shc-i">${I("link")}</span><h1>${shrT("This link no longer works")}</h1><p>${shrT("It expired, or OGBees stopped sharing it. Ask your account manager for a new one.")}</p></section></main>`;
+function shrProfile(r,s){ const c=cncCr(r.c), on=s.on, S=shrSoc(c), g={}, sec=(t,b)=>`<section class="shc-c"><h2>${shrT(t)}</h2>${b}</section>`; (c.ugc||[]).forEach(u=>(g[SHR_UG[u]||c.niche]=g[SHR_UG[u]||c.niche]||[]).push(u));
+  const ex=[on.has("phone")&&c.phone&&[shrT("Phone"),`<bdi dir="ltr">${esc(c.phone)}</bdi>`],on.has("projects")&&[shrT("Projects with OGBees"),`${shrT("{0} completed",c.concepts||0)} · ${shrT("Member since {0}",shrDate(Date.parse(c.joined+" UTC"),SHR.lang==="ar"))}`]].filter(Boolean);
+  return `<main class="shc-m">${SHR.list?`<a class="shc-bk" href="#client-shortlist-${SHR.list}">${I("arrow-right")}${shrT("Back to the shortlist")}</a>`:""}
+   <section class="shc-c shc-p"><span class="shc-av">${shrAv(c,on)}</span><div><h1>${esc(c.name)}</h1><p class="shc-me">${shrMeta(c,on)}</p><p class="shc-ch">${shrChips(c,on)}</p>${ex.length?`<dl class="shc-ex">${ex.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`:""}</div></section>
+   ${on.has("social")||on.has("accounts")?sec("Social platforms",S.P.length?`<div class="shc-so">${S.P.map(p=>`<article><header><span class="shc-g ${p.k}">${GLYPH[p.k]}</span><div><b>${shrT(SOCN[p.k])}</b>${on.has("accounts")?`<a href="${SOCU[p.k](p.u)}" target="_blank" rel="noopener"><bdi dir="ltr">@${esc(p.u)}</bdi></a>`:""}</div></header>${!on.has("social")?"":p.f?`<dl>${[["Followers",p.f],["Average views",p.v],["Engagement",p.e+"%"]].map(([a,b])=>`<div><dt>${shrT(a)}</dt><dd>${b}</dd></div>`).join("")}</dl>`:`<p>${shrT("Numbers are not available for this account yet.")}</p>`}</article>`).join("")}</div>`:`<p class="shr-m">${shrT("Numbers are not available for this account yet.")}</p>`):""}
+   ${on.has("videos")&&Object.keys(g).length?sec("Experience videos",Object.entries(g).map(([t,l])=>`<h3>${shrT(t)}</h3><div class="shc-v">${l.map(u=>`<button type="button" data-toast="Video preview plays here" aria-label="${shrT("Play video")}"><img src="${A("ugc-"+u)}" alt="">${I("circle-play")}</button>`).join("")}</div>`).join("")):""}
+   ${on.has("answers")?sec("Application answers",r.ans.length?`<dl class="shc-qa">${r.ans.map(([q,a])=>`<div><dt>${esc(shrT(q))}</dt><dd><bdi>${esc(a)}</bdi></dd></div>`).join("")}</dl>`:`<p class="shr-m">${shrT("No answers to show.")}</p>`):""}</main>`; }
+function shrShort(l){ const k=cncOf(l.concept)||{en:""}, all=l.rs.map(cncReqOf).filter(r=>r&&shrLive(r)).map(r=>({r,s:shrOf(r),c:cncCr(r.c)})).map(x=>({...x,S:shrSoc(x.c)})), I0=[...new Set(all.filter(x=>x.s.on.has("interests")).flatMap(x=>shrInts(x.c)))]; if(SHR.ints&&!I0.includes(SHR.ints)) SHR.ints=null;
+  const v=x=>x.s.on.has("social")?(SHR.sort==="f"?x.S.n:+x.S.e):-1, L=all.filter(x=>!SHR.ints||x.s.on.has("interests")&&shrInts(x.c).includes(SHR.ints)).sort((a,b)=>v(b)-v(a)), ch=(t,a,p)=>`<button type="button" class="cnc-chip" ${a} aria-pressed="${p}">${shrT(t)}</button>`;
+  return `<main class="shc-m"><header class="shc-hd"><p>${shrT("Creator shortlist")}</p><h1>${esc(SHR.lang==="ar"&&k.ar||k.en)}</h1><span>${all.length===1?shrT("1 creator picked for you. Open the card for the full profile."):all.length?shrT("{0} creators picked for you. Open any card for the full profile.",all.length):shrT("None of these creators are shared now.")}</span></header>
+   ${all.length>1?`<div class="shc-tb"><div role="group" aria-label="${shrT("Filter by interest")}">${ch("All",'data-shr-int=""',!SHR.ints)}${I0.map(t=>ch(t,`data-shr-int="${esc(t)}"`,SHR.ints===t)).join("")}</div><div role="group" aria-label="${shrT("Sort by")}" class="cnc-seg">${[["f","Most followers"],["e","Highest engagement"]].map(([a,t])=>`<button type="button" data-shr-sort="${a}" aria-pressed="${SHR.sort===a}"${SHR.sort===a?' aria-selected="true"':""}>${shrT(t)}</button>`).join("")}</div></div>`:""}
+   <div class="shc-gr">${L.map(({r,s,c,S})=>`<article class="shc-c"><div class="shc-k"><span class="shc-av sm">${shrAv(c,s.on)}</span><div><h2>${esc(c.name)}</h2><p class="shc-me">${shrMeta(c,s.on)}</p></div></div><p class="shc-ch">${shrChips(c,s.on)}</p>${s.on.has("social")?`<dl><div><dt>${shrT("Followers")}</dt><dd>${S.f||"—"}</dd></div><div><dt>${shrT("Engagement")}</dt><dd>${S.e?S.e+"%":"—"}</dd></div></dl>`:""}<a class="btn sec" href="#client-creator-${r.id}" data-shr-from="${l.id}">${shrT("View profile")}</a></article>`).join("")}</div></main>`; }
+const shrRoute=h=>/^client-(creator|shortlist)-([a-z0-9]+)$/.exec(h);
+routes["shr-client"]=()=>""; MODNAV["shr-client"]="concept-requests"; MODROUTES.push(h=>shrRoute(h)?{r:"shr-client"}:null);
+function shrClient(){ const m=shrRoute(location.hash.slice(1)); let el=$("#shc"); document.body.classList.toggle("shc-on",!!m); if(!m){ if(el) el.remove(); SHR.cur=null; SHR.list=null; return; }
+  const key=m[0]; let s=null, body="", r=null, l=null; if(m[1]==="creator"){ r=cncReqOf(m[2]); s=r&&shrLive(r); } else { l=shrLists().find(x=>x.id===m[2]); s=l; SHR.list=null; }
+  if(SHR.cur!==key){ if(SHR.lang===null||!SHR.list&&!(SHR.cur||"").includes("shortlist")) SHR.lang=s?s.lang:"en"; SHR.cur=key; scrollTo(0,0); }
+  const ar=SHR.lang==="ar"; body=!s?shrOff():r?shrProfile(r,s):shrShort(l);
+  if(!el){ el=document.createElement("div"); el.id="shc"; document.body.append(el); }
+  el.lang=SHR.lang; el.dir=ar?"rtl":"ltr";
+  el.innerHTML=`${SHR.back?`<div class="shc-pv" dir="ltr" lang="en"><span>${I("eye")}This is what the client sees</span><button type="button" class="btn sec sm" data-shr-back>Back To The Portal</button></div>`:""}<header class="shc-top"><svg class="shc-lg" role="img" aria-label="OGBees"><use href="#ogb-logo-main"/></svg>${s?`<span>${s.exp===null?shrT("This link never expires"):shrT("Link works until {0}",shrDate(s.exp,ar))}</span>`:""}<div class="cnc-seg" role="group" aria-label="Language">${[["en","EN"],["ar","عربي"]].map(([k,t])=>`<button type="button" lang="${k}" data-shr-cl="${k}" aria-pressed="${SHR.lang===k}"${SHR.lang===k?' aria-selected="true"':""}>${t}</button>`).join("")}</div></header>${body}<footer class="shc-ft">${shrT("Shared by OGBees · This page is private to whoever holds the link.")}<br>${shrT("Sample data")}</footer>`; }
+const shrSee=h=>{ SHR.back={h:location.hash,sheet:CNC.sheet}; if(CNC.sheet&&CNC.sheet.d) CNC.sheet.d.msg=""; SHR.list=null; SHR.lang=null; SHR.cur=null; if(M.open) M.close(); $("#toast").hidden=true; CNC.sheet=null; location.hash=h; };
+
+/* ---------- events ---------- */
+addEventListener("hashchange",()=>{ if(CNC.sheet&&CNC.sheet.k==="shr") CNC.sheet=null; },true); /* the panel belongs to the page it was opened on */
+addEventListener("hashchange",shrClient); shrClient();
+addEventListener("hashchange",()=>{ if(!shrRoute(location.hash.slice(1))) SHR.back=null; });
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-shr],[data-shr-day],[data-shr-lang],[data-shr-all],[data-shr-reset],[data-shr-save],[data-shr-stop],[data-shr-see],[data-shr-seel],[data-shr-bulk],[data-shr-xl],[data-shr-back],[data-shr-cl],[data-shr-int],[data-shr-sort],[data-shr-from]"); if(!t) return; const d=t.dataset, s=CNC.sheet, D=s&&s.k==="shr"?s.d:null;
+  if(d.shr){ e.stopPropagation(); CNC.pop=null; shrOpen(d.shr); }
+  else if(d.shrDay&&D){ D.err=""; if(d.shrDay==="c") D.cus=true; else { D.cus=false; D.days=d.shrDay==="null"?null:+d.shrDay; } shrPaint(D.cus?"#shrN":`[data-shr-day="${d.shrDay}"]`); }
+  else if(d.shrLang&&D){ D.lang=d.shrLang; shrPaint(`[data-shr-lang="${D.lang}"]`); }
+  else if(d.shrAll!==undefined&&D){ D.on=new Set(SHR_ALL.map(x=>x[0])); shrPaint("[data-shr-all]"); }
+  else if(d.shrReset!==undefined&&D){ D.on=SHR_DEF(); shrPaint("[data-shr-reset]"); }
+  else if(d.shrSave) shrSave(cncReqOf(d.shrSave));
+  else if(d.shrStop){ const r=cncReqOf(d.shrStop); lxAsk("r","close-circle","Stop sharing this profile?","The current link stops working right away, and the creator is removed from the shortlist sent to the client. You can create a new link later.","","Confirm",()=>{ shrStop(r); if(CNC.sheet) CNC.sheet.d=shrDraft(r); render(); yToast("ok","Sharing stopped",`The link for ${cncCr(r.c).name} no longer works.`); $("#cncShT")?.focus({preventScroll:true}); }); }
+  else if(d.shrSee) shrSee("client-creator-"+d.shrSee);
+  else if(d.shrSeel) shrSee("client-shortlist-"+d.shrSeel);
+  else if(d.shrBulk!==undefined) shrBulk();
+  else if(d.shrXl) shrXlsx(shrLists().find(x=>x.id===d.shrXl));
+  else if(d.shrBack!==undefined){ const b=SHR.back; SHR.back=null; location.hash=b.h||"#concept-requests"; if(b.sheet) setTimeout(()=>{ CNC.sheet=b.sheet; render(); },60); }
+  else if(d.shrCl){ SHR.lang=d.shrCl; shrClient(); $(`[data-shr-cl="${d.shrCl}"]`)?.focus({preventScroll:true}); }
+  else if(d.shrInt!==undefined){ SHR.ints=d.shrInt||null; shrClient(); $(`[data-shr-int="${d.shrInt}"]`)?.focus({preventScroll:true}); }
+  else if(d.shrSort){ SHR.sort=d.shrSort; shrClient(); $(`[data-shr-sort="${d.shrSort}"]`)?.focus({preventScroll:true}); }
+  else if(d.shrFrom) setTimeout(()=>{ SHR.list=d.shrFrom; shrClient(); },0); });
+document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.shrOn, s=CNC.sheet; if(!k||!s||s.k!=="shr") return; e.target.checked?s.d.on.add(k):s.d.on.delete(k); const n=$(".shr-h h3 span"); if(n) n.textContent=`${s.d.on.size} of ${SHR_ALL.length}`; });
+document.addEventListener("input",e=>{ if(e.target.id==="shrN"&&CNC.sheet&&CNC.sheet.d) CNC.sheet.d.num=e.target.value; });
 
 /* ---------- Theme ---------- */
 const isDark=()=>THEME.now()==="dark";

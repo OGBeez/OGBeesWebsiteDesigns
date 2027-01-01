@@ -18,6 +18,18 @@ When one is approved, add the ticket number and move it to "Moved into the desig
 - **Why it is here:** Karim asked to leave AI out for now and add it later.
 - **Status:** not in the HTML.
 
+### 14. Campaign share link: campaign data for the client
+- **What:** the account manager shares a campaign's data with the client as a link.
+- **Why it is here:** OGBEES-274 was created for this on 21 December 2026, under the revamp epic. It was later rewritten as the Creator Share Link (creator profiles only), so no ticket describes the campaign version now.
+- **To decide in the ticket:** which numbers the client sees, how long the link lasts, and whether it can be stopped.
+- **Status:** not in the HTML. The Creator Share Link is.
+
+## On hold
+
+### 15. Meetings
+- **Tickets:** OGBEES-132, 137 to 140, and 226.
+- **Status:** on hold, asked by Karim. Not in the HTML, the FigJam flows or the gap list.
+
 ## Shortcuts to confirm with the developers
 
 ### 3. Send warning outside Concept tracking
@@ -43,4 +55,6 @@ These buttons are in the HTML and show a short message when clicked. Their scree
 
 ## Moved into the design
 
-Nothing yet.
+| Item | Ticket | Version |
+|---|---|---|
+| Creator Share Link: share one creator or a shortlist with the client | OGBEES-274 | v144 |

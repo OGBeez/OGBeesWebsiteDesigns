@@ -3,6 +3,7 @@
 Admin portal designs go in this folder. Work happens on the `admin-portal/...` branches.
 
 Ideas for later are in [`FUTURE-ENHANCEMENTS.md`](FUTURE-ENHANCEMENTS.md).
+What the tickets ask for and the design does not have yet is in [`TICKET-GAPS.md`](TICKET-GAPS.md).
 
 ## Sections
 

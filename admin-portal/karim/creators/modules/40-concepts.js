@@ -166,9 +166,9 @@ function cncReqRow(r,o={}){ const c=cncCr(r.c), k=cncOf(r.concept)||{en:"—",ca
   return `<tr data-cnc-rowans="${r.id}"${CNC.rsel.has(r.id)?' class="sel"':""}>${o.nosel?"":`<td class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-rsel="${r.id}" aria-label="Select ${esc(c.name)}"${CNC.rsel.has(r.id)?" checked":""}></td>`}
    <td>${cncWho(c,`Tier ${c.tier} · ${c.warn} warnings`,{warn:hw,ans:r.id})}</td>
    ${o.noconcept?"":`<td class="h2"><span class="cnc-ct">${cncLogo(cp.brand)}<span><b>${esc(k.en)}</b><small>${esc(cp.name)}</small></span></span></td>`}
-   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">EGP ${fmt(cncPrice(c))}</b></td><td class="h3${r.link==="Shared"?" cnc-gr":""}">${esc(r.link)}</td><td class="h1">${esc(r.at)}</td>
-   <td class="cnc-acx">${qActs([qBtn("eye","View application",`data-cnc-ans="${r.id}"`,{aria:"View "+esc(c.name)+"’s application"}),qBtn("edit-2","Edit","",{why:"Applications can’t be edited. Accept or reject from the list."})],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
-function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Apply link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
+   <td>${cncSt(r.st)}</td><td class="h1"><b class="cnc-num">EGP ${fmt(cncPrice(c))}</b></td><td class="h3${shrLive(r)?" cnc-gr":""}">${esc(shrCell(r))}</td><td class="h1">${esc(r.at)}</td>
+   <td class="cnc-acx">${qActs([qBtn("eye","View application",`data-cnc-ans="${r.id}"`,{aria:"View "+esc(c.name)+"’s application"}),shrBtn(r)],qBtn("ellipsis","More actions",`data-cnc-menu="r:${r.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="r:"+r.id}"`,{aria:`Actions for ${esc(c.name)}’s application`}))}</td></tr>`; }
+function cncReqHead(o={}){ return `<thead><tr>${o.nosel?"":`<th class="cb"><input type="checkbox" class="ck cnc-ck" data-cnc-selall="r" aria-label="Select all applications on this page"${o.all?" checked":""}></th>`}<th>Creator</th>${o.noconcept?"":`<th class="h2">Concept · campaign</th>`}<th>Status</th><th class="h1">Price</th><th class="h3">Client link</th><th class="h1">Applied</th><th class="cnc-acx">Actions</th></tr></thead>`; }
 function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDecide(r);
   const it=(ic,t,a,h,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${a}${o.off?" disabled":""}>${I(ic)}<span class="mi">${t}</span>${h?`<em class="mx">${h}</em>`:""}</button>`;
   return `<div class="pop mnu fx cnc-pop" id="cncPop" role="menu" aria-label="Actions for ${esc(c.name)}’s application">
@@ -177,6 +177,7 @@ function cncReqMenu(r){ const c=cncCr(r.c), k=cncOf(r.concept)||{}, d=cncCanDeci
    <div class="mg" role="presentation">Open</div>
    ${it("clipboard-check","Form answers",`data-cnc-ans="${r.id}"`,r.ans.length?cncPl(r.ans.length,"answer"):"No answers")}${it("user","Creator profile",`data-cnc-go="profile-${c.id}"`)}${it("lamp","View concept",`data-cnc-go="concept-${k.id}"`)}
    <div class="mg" role="presentation">Share</div>
+   ${it("link","Share with the client",`data-shr="${r.id}"`,shrLive(r)?"Active":shrOf(r)?"Expired":"No link")}
    ${it("cnc-copy","Copy apply link",`data-cnc-copy="https://ogbees.app/apply/${k.id}"`)}
   </div>`; }
 function vCncReq(){
@@ -200,14 +201,14 @@ function vCncReq(){
   return `${head}<section class="cnc-card">${cncTabs(tabs,CNC.rtab,"data-cnc-rtab","Application status")}${tb}
    ${qc?`<div class="cnc-bulk"><span>Showing applications for <b>${esc(qc.en)}</b></span><button type="button" class="btn sec sm" data-cnc-qc-clear>Show all</button></div>`:""}
    ${rows.length?`<div class="cnc-tw"><table class="cnc-t cnc-tr">${cncReqHead({all:allOn})}<tbody>${rows.map(r=>cncReqRow(r)).join("")}</tbody></table></div>${pager("requests",PGS.requests.len,rows.length)}`:cncEmpty("clock","Nothing in this tab","Try another tab or remove a quick filter.",`<button type="button" class="btn sec" data-cnc-rclearf>Clear filters</button>`)}
-  </section>${sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup",'data-cnc-bulkbk',dec.length,"Keep as backup"]],"data-cnc-rclear"):""}<p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
+  </section>${sel.length?selBar(sel.length,"application","",[["p","circle-check",`Accept ${dec.length}`,'data-cnc-dlg="accept"',dec.length,`Accept ${dec.length}`],["s","clock","Keep as backup",'data-cnc-bulkbk',dec.length,"Keep as backup"],["s","link","Share creators",'data-shr-bulk',sel.length,"Share creators with the client"]],"data-cnc-rclear"):""}<p class="note">Sample data: all ${fmt(cncRCount("All"))} applications are made up. Creators are the sample creators from Creators.</p>${pop?cncReqMenu(pop):""}${cncSheet()}`;
 }
 
 /* ---------- decisions (update OB_REQUESTS + OB_CONCEPTS) ---------- */
 function cncAccept(ids,quiet){ const done=[], backup=[];
   ids.map(cncReqOf).filter(r=>r&&cncCanDecide(r)).forEach(r=>{ const k=cncOf(r.concept), c=cncCr(r.c);
     if(k&&k.att>=k.slots){ r.st="Backup"; backup.push(c.name); return; }
-    r.st="Admin approved"; r.link="Not shared"; done.push(c.name);
+    r.st="Admin approved"; if(r.link!=="Shared") r.link="Not shared"; done.push(c.name);
     if(k){ k.att++; if(!k.team.some(t=>t.c===r.c)) k.team.push({c:r.c,how:"Accepted 20 Dec",st:"Running",brief:"Not sent",briefAt:"",file:"page.pdf · shared file",step:"Waiting",video:"Not submitted",late:!!(k.trk&&k.trk.kind==="product"),date:""}); } });
   CNC.rsel.clear();
   if(!quiet){ if(done.length) yToast("ok",done.length===1?`${done[0]} accepted`:`${done.length} applications accepted`,"Tier price locked. They’re notified to wait for the brief."+(backup.length?` ${backup.join(", ")} kept as backup (no slots left).`:""));
