@@ -211,3 +211,6 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 
 /* phone: filter menus line up with the filter row, so Apply always stays on screen */
 @media (max-width:480px){#view .frow .grp2{position:relative}#view .frow .grp2>.dd{position:static}#view .frow .grp2>.dd>.mpop{top:auto;left:0;right:auto;max-width:100%}}
+/* creator lists: the row and the name open the creator page, the eye opens the side sheet */
+.crn{display:block;min-width:0;color:inherit;text-decoration:none}.cn>.crn{display:flex;min-width:0}tr:hover .crn,.crn:hover{text-decoration:underline;text-underline-offset:3px}
+.crn:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px;border-radius:4px}.tcm-n{text-decoration:none}

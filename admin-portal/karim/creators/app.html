@@ -3003,17 +3003,17 @@ const PLAY='<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6
 function ccard(c){
   const vv=vids(c,3), has=vv.length, rt=RATE[c.id], ctry=(c.city.split(", ")[1]||""), nm=esc(c.name||"Unnamed creator");
   const pf=socLinks(c);
-  return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-open="${c.id}" aria-label="${nm}">
+  return `<article class="cc ${ui.sel.has(c.id)?"sel":""}" data-profile="${c.id}" aria-label="${nm}">
     <div class="cm${has?"":" empty"} n${has}">${has?vv.map(u=>`<span class="tl3"><img src="${A("ugc-"+u)}" alt="" loading="lazy"><span class="pbtn">${PLAY}</span></span>`).join(""):`<span class="nm2">${I("square-play")}No content yet</span>`}
       <span class="stp ${crSc?crSc.stp(c):stCls(c.status)}">${crSc?crSc.st(c):c.status}</span>
       <span class="cs" data-tip="${ui.sel.has(c.id)?"Deselect":"Select \u00b7 Shift-click to select a range"}"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${nm}" ${ui.sel.has(c.id)?"checked":""}></span>
       ${c.warn||c.sus?`<span class="flags">${c.warn?`<span class="chip amber" data-tip="${c.warn} warning${c.warn>1?"s":""}">${I("triangle-alert")}${c.warn}</span>`:""}${c.sus?`<span class="chip red" data-tip="${c.sus} suspension${c.sus>1?"s":""}">${I("ban")}${c.sus}</span>`:""}</span>`:""}
       <span class="cavr"><span class="cav${ic(c)}">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:ini(c)}</span>${tierB(c.tier)}</span></div>
     <div class="cb2">
-      <div class="cnr"><div class="cn"><b class="${c.name?"":"muted"}">${nm}</b>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${pf?`<span class="nsoc">${pf}</span>`:""}</div></div>
+      <div class="cnr"><div class="cn"><a class="crn" href="#profile-${c.id}"><b class="${c.name?"":"muted"}">${nm}</b></a>${c.v?`<span class="vf" data-tip="Verified">${I("badge-check")}</span>`:""}${pf?`<span class="nsoc">${pf}</span>`:""}</div></div>
       <div class="cmeta"><span class="loc">${I("location")}${esc(c.city||"Location not set")}</span><span class="rt">${I("star")}${rt?`<b>${rt.toFixed(1)}</b><em>(${c.concepts})</em>`:"—"}</span></div>
       <div class="cst"><div><b>${c.concepts}</b><small>Concepts</small></div><div><b>${c.approval==null?"—":c.approval+"%"}</b><small>Approval</small></div><div><b>${kfmt(c.earn)}</b><small>EGP earned</small></div></div>
-      <div class="cact"><button class="btn pri sm vp" data-profile="${c.id}">${I("user")}View Profile</button>${crSc&&crSc.card?crSc.card(c):`<button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${nm}" data-tip="Change tier">${I("crown")}</button>`}<div class="rmw"><button class="ib2" data-rowmenu="${c.id}" data-tip="More actions" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${ui.pop==="row-"+c.id}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div>
+      <div class="cact"><button class="btn pri sm vp" data-open="${c.id}" aria-haspopup="dialog" aria-label="Quick view: ${nm}">${I("eye")}Quick View</button>${crSc&&crSc.card?crSc.card(c):`<button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${nm}" data-tip="Change tier">${I("crown")}</button>`}<div class="rmw"><button class="ib2" data-rowmenu="${c.id}" data-tip="More actions" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${ui.pop==="row-"+c.id}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div>
     </div></article>`;
 }
 /* #creators-tier-N(-accepted: from the dashboard, which counts accepted creators only), opened from a card in Tier settings: the same list, already filtered to that tier */
@@ -3042,9 +3042,9 @@ function crList(){ const sc=crSc, PK=sc?sc.id:"creators";
   const pgBar=rows.length?pager(PK,all.length,rows.length):"";
   const list=`<section class="tcard"><div class="tw"><table class="ctab${sc?" ctt":""}">
     <thead><tr><th class="cb"><input type="checkbox" class="ck" id="selAll" aria-label="Select all"></th><th>Creator</th>${sc?"":"<th>Next tier</th>"}<th class="c">Approval</th><th class="c">Deliveries</th><th class="c">Warnings</th>${sc?sc.head:`<th class="c">Suspensions</th><th class="c">Earnings</th>`}<th>Status</th><th class="acth">Actions</th></tr></thead>
-    <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-open="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
+    <tbody>${rows.map(c=>{const nt=nextTier(c);return `<tr data-profile="${c.id}" class="${ui.open===c.id||ui.sel.has(c.id)?"sel":""}">
       <td class="cb"><input type="checkbox" class="ck" data-sel="${c.id}" aria-label="Select ${esc(c.name||"creator")}" ${ui.sel.has(c.id)?"checked":""}></td>
-      <td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
+      <td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><a class="crn" href="#profile-${c.id}"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b></a><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
       ${sc?"":`<td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>`}
       <td class="c">${apVal(c.approval)}</td>
       <td class="c dl">${lateOf(c)?`<span class="chip red">Late · Day ${lateOf(c).day}</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
@@ -3052,7 +3052,7 @@ function crList(){ const sc=crSc, PK=sc?sc.id:"creators";
       ${sc?sc.cells(c):`<td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>`}
       <td>${sc?sc.pill(c):crPill(c.status)}</td>
-      <td class="act">${(nm=>qActs([qBtn("eye","Open profile",`data-profile="${c.id}"`,{aria:"Open profile: "+nm}),sc&&sc.quick?sc.quick(c):qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div>${pgBar}</section>${rows.length?"":empty}${n?bulk:""}`;
+      <td class="act">${(nm=>qActs([qBtn("eye","Quick view",`data-open="${c.id}" aria-haspopup="dialog"`,{aria:"Quick view: "+nm}),sc&&sc.quick?sc.quick(c):qBtn("edit-2","Edit creator",`data-act="edit" data-id="${c.id}"`,{aria:"Edit "+nm})],`<div class="rmw">${qBtn("ellipsis","More actions",`data-rowmenu="${c.id}" aria-haspopup="menu"`,{aria:"Actions for "+nm})}${ui.pop==="row-"+c.id?rowMenu(c):""}</div>`))(esc(c.name||"creator"))}</td></tr>`}).join("")||""}</tbody></table></div>${pgBar}</section>${rows.length?"":empty}${n?bulk:""}`;
   const filters=`<div class="fl2 frow"><div class="grp2">
     ${mdd("ft")}${mdd("fi")}${mdd("fs")}${dpick()}
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
@@ -3071,7 +3071,7 @@ function rowMenu(c,inl){
   const g=t=>`<div class="mg" role="presentation">${t}</div>`;
   return `<div class="pop r mnu${inl?" dpop":" fx"}" ${inl?"":'id="rowPop" '}role="menu" aria-label="Actions for ${nm}">
   ${g("Open")}
-  ${inl===1?it("user","Open full profile",`data-profile="${c.id}"`):""}${!inl?it("user","View profile",`data-go="Overview" ${id}`):""}
+  ${inl===1?it("user","Open full profile",`data-profile="${c.id}"`):""}${!inl?it("user","View profile",`data-profile="${c.id}"`):""}
   ${it("square-play",pg?"Videos":"Content",pg?`data-pgo="videos" ${id}`:`data-go="Content" ${id}`,c.concepts?`${c.concepts} concepts`:"None yet",{off:!c.concepts})}
   ${it("wallet","Payouts",pg?`data-pgo="payouts" ${id}`:`data-go="Payouts" ${id}`,c.earn?egp(c.earn):"None yet",{off:!c.concepts})}
   ${it("clock",pg?"History":"Activity history",pg?`data-pgo="history" ${id}`:`data-go="Activity" ${id}`)}
