@@ -5055,7 +5055,9 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 
 /* ---- modules/64-dashboard-by-role.css ---- */
 /* 64 · Dashboard for every role (dr). Tokens only. */
-.df-hd .s9h{align-items:center}.df-hd .db2-pw{margin:0;align-self:center}.df-hd .ydr{display:flex;margin:0 4px 0 0}
+.df-hd .s9h{align-items:center}.df-hd .db2-pw{margin:0;align-self:center}.df-hd .ydr{display:flex;margin:0}
+/* the role button has the same size as the period filter */
+:is(.df-hd,.dr-back) .ydrb{box-sizing:border-box;height:38px;min-height:0;padding:0 14px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500}:is(.df-hd,.dr-back) .ydrb .ic{width:16px;height:16px}
 .dr-pop{min-width:300px;max-height:calc(100vh - 150px);overflow:auto}.dr-pop button{min-height:34px;padding-block:6px;white-space:nowrap}.dr-pop button small{margin-left:auto;font-size:12px;color:var(--t3)}
 #rail [hidden]{display:none}
 .dr{--dr-gap:16px}.db2.dr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--dr-gap)}
@@ -5071,8 +5073,10 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-k .v{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;margin-top:12px}.dr-k strong{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-1px;white-space:nowrap}.dr-k strong small{line-height:1;font-size:16px;font-weight:500;letter-spacing:0;color:var(--t2)}
 .dr-k .sub{margin-top:8px;font-size:13px;line-height:20px;color:var(--t3)}
 /* what needs you, on the right of Videos & delivery; above it when there is no room */
-.dr-first{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:2;grid-row:1}.dr-first>.dr-c{grid-column:1;grid-row:1}
-.dr-first .dr-2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.dr-first .dr-per dl{gap:8px 20px}
+/* two equal halves, so its edges line up with the third and fourth main card */
+.dr-first{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:2;grid-row:1}.dr-first>.dr-c{grid-column:1;grid-row:1}
+.dr-first .dr-2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.dr-first .dr-2{gap:20px}.dr-first .dr-per dl{flex-direction:column;gap:8px}
+
 .dr .dr-todo{display:flex;flex-direction:column}.dr-todo header{margin-bottom:12px}.dr-todo h2{margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}.dr-todo p{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
 .dr .dr-todo ul{display:flex;flex:1;flex-direction:column;gap:8px}.dr-todo li{flex:1}
 .dr-todo li>*{box-sizing:border-box;display:flex;align-items:center;gap:12px;height:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line-on-head);border-radius:12px;font-size:14px;line-height:20px;color:var(--t2);text-decoration:none}
@@ -5120,10 +5124,10 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr .dr-per h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;line-height:18px;font-weight:600;letter-spacing:0;color:var(--t3)}.dr-per h3 .ic{width:14px;height:14px}
 .dr-per dl{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}.dr-per dl>div{display:flex;flex-direction:column-reverse}.dr-per dd{margin:0;font-size:20px;line-height:28px;font-weight:700;color:var(--t1)}.dr-per dd small{font-size:12px;font-weight:400;color:var(--t3)}.dr-per dt{font-size:12px;line-height:18px;color:var(--t2)}
 /* videos */
-.dr .dr-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:16px 0 0}
-.dr-steps li{display:flex;flex-direction:column;min-width:0;padding:0 16px;border-left:1px solid var(--line-on-head);font-size:12px;line-height:18px;color:var(--t3)}.dr-steps li:first-child{padding-left:0;border-left:0}.dr-steps li:last-child{padding-right:0}
-.dr-steps .h{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:var(--t-strong)}.dr-steps .h i{width:10px;height:10px;border-radius:3px}
-.dr-steps strong{margin:2px 0;font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.5px;color:var(--t1)}.dr-steps .w strong{color:var(--amber)}
+.dr .dr-steps{margin:12px 0 0}
+.dr-steps li{display:flex;align-items:center;gap:12px;min-height:40px;border-top:1px solid var(--line-on-head);font-size:13px;line-height:20px;color:var(--t3)}.dr-steps li:first-child{border-top:0}
+.dr-steps .h{display:flex;flex:none;align-items:center;gap:8px;width:112px;font-size:14px;line-height:20px;font-weight:500;color:var(--t-strong)}.dr-steps .h i{flex:none;width:10px;height:10px;border-radius:3px}.dr-steps li>span:not(.h){flex:1;min-width:0}
+.dr-steps strong{order:9;min-width:40px;font-size:18px;line-height:24px;font-weight:700;text-align:right;color:var(--t1)}.dr-steps .w strong{color:var(--amber)}.dr-steps .dr-go{flex:none;margin:0}
 .dr-go{all:unset;display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:13px;line-height:20px;font-weight:600;color:var(--brand-text);cursor:pointer}.dr-go:hover{text-decoration:underline;text-underline-offset:3px}.dr-go .ic{width:14px;height:14px}
 .dr-2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--line-on-head)}.dr-2>.dr-per{margin:0}
 .dr-2.cre{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:stretch;margin-top:0;padding-top:0;border-top:0}
@@ -5151,18 +5155,21 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-back{display:flex;justify-content:flex-end;margin-bottom:8px}.dr-back .ydr{margin:0}
 /* role map */
 .dr-map .yrr{grid-template-columns:minmax(140px,1.1fr) minmax(150px,1.2fr) repeat(4,minmax(96px,1fr))}.dr-map .yrr>span:nth-child(2){text-align:left}
-@media (max-width:1180px){ .dr-k .v{gap:8px}.dr-k strong{font-size:36px}.dr-gauge{width:84px;height:48px}.dr-scale,.dr-mc{width:84px} .dr .dr-k{padding:16px}.dr-first{grid-template-columns:minmax(0,1fr) 272px}.dr-todo li>*{gap:10px;padding:8px 10px}.dr-steps li{padding:0 8px}.dr-steps .h{gap:5px;font-size:13px;white-space:nowrap}.dr-go{white-space:nowrap;gap:2px}.dr-first .dr-2{grid-template-columns:minmax(0,1fr)} .dr-tb .m .tr{display:none} }
+@media (max-width:1320px){ .dr-first .dr-stg span{font-size:12px}.dr-first .dr-steps li{gap:8px}.dr-first .dr-steps .h{width:106px} }
+@media (max-width:1180px){ .dr-k .v{gap:8px}.dr-k strong{font-size:36px}.dr-gauge{width:84px;height:48px}.dr-scale,.dr-mc{width:84px} .dr .dr-k{padding:16px}.dr-first .dr-2{grid-template-columns:minmax(0,1fr)}.dr-first .dr-per dl{flex-direction:row;gap:8px 20px} .dr-tb .m .tr{display:none} }
 @media (max-width:900px){
   .dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-first{grid-template-columns:minmax(0,1fr)}.dr-first>:is(.dr-todo,.dr-c){grid-column:1;grid-row:auto}
   .dr-g,.dr-2,.dr-2.cre{grid-template-columns:minmax(0,1fr)}.dr-2.cre{gap:24px}.dr-2>.dr-per{margin:0}
-  .dr .dr-steps{grid-template-columns:minmax(0,1fr)}.dr-steps li,.dr-steps li:first-child,.dr-steps li:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:10px 0;border-left:0;border-top:1px solid var(--line-on-head)}.dr-steps li:first-child{border-top:0}
-  .dr-steps strong{grid-column:2;grid-row:1/span 2;margin:0;font-size:22px;line-height:28px}.dr-steps li>span{grid-column:1}.dr-steps .dr-go{grid-column:1}
   /* each stuck campaign becomes a small card */
   .dr-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dr .dr-tb,.dr .dr-tb tbody{display:block}
   .dr .dr-tb tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:16px 0;border-top:1px solid var(--line-on-head)}.dr .dr-tb tr:first-child{padding-top:0;border-top:0}.dr .dr-tb tr:last-child{padding-bottom:0}
   .dr .dr-tb tr td{display:block;padding:0;border:0}.dr .dr-tb td:first-child{grid-column:1/-1}.dr-tb td[data-l]::before{content:attr(data-l);display:block;font-size:12px;line-height:18px;color:var(--t3)}
 }
+@media (max-width:640px),(min-width:901px) and (max-width:1040px){
+  .dr-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0}.dr-steps .h{width:auto}.dr-steps strong{grid-column:2;grid-row:1/span 2;font-size:22px;line-height:28px}.dr-steps li>span,.dr-steps .dr-go{grid-column:1}
+}
 @media (max-width:640px){
+  .df-hd .ydr{flex:1 1 100%}.df-hd .ydrb{width:100%}.df-hd .ydrb .ic:last-child{margin-left:auto}
   .dr-kpis{gap:12px}.dr .dr-k{padding:14px}.dr-k .h{flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start;font-size:13px}.dr-k .h>i{width:32px;height:32px;margin-right:calc(100% - 56px)}.dr-k .h>.ic{position:absolute;display:none}.dr-k .v{flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}.dr-k strong{font-size:32px;line-height:40px}.dr-k .v>div{height:60px}.dr-k .dr-ring{width:60px}.dr-hb.wide .n{width:120px}.dr-hb .fk{gap:2px}.dr-hb .fk .ic{width:16px;height:16px}.dr-k .sub{flex:1;display:flex;align-items:flex-end}.dr-don{flex-direction:column;align-items:stretch}.dr-don>.dr-ring{align-self:center}.dr-k .sub{font-size:12px;line-height:18px}
   .dr-per dl{gap:8px 24px}
   .dr-tt .m .tr{display:none}.dr .db2-ch{flex-wrap:nowrap}.dr .dr-tt thead th{white-space:normal;vertical-align:bottom}.dr .dr-tt :is(td,th):last-child{width:56px}.dr-tt .m{gap:6px}.dr-hb.long li>*{flex-wrap:wrap;gap:0 10px;padding:4px 0}.dr-hb.long .n{width:auto;flex:1}.dr-hb.long .tr{order:9;flex:1 1 100%}
@@ -11285,7 +11292,7 @@ const DR_T={vid:"Videos & delivery",stuck:"Stuck campaigns",camp:"Campaigns",con
 const DR_S={
   vid(D){ const S=dfStage(), T=D.need, c=dfCan("camp"), L=[["Not started",D.ns,"rest","Creators are filming"],["AM review",D.rev,"amber","Waiting for the AM"],["Client review",D.cl,"aqua","Accepted by the AM"],["Approved",D.ap,"teal","Approved by the client"],["Delivered",D.del,"brand","Done"]];
     const st=[["Bonus",D.bon,"brand",S.b],["Neutral",D.neu,"teal",S.n],["Deduction",D.ded,"amber",S.d,"-deduction"],["Warning",D.warn,"red2",S.w,"-warning"]];
-    return drC("vid","Videos &amp; delivery",`Where the ${fmt(T)} videos needed in active campaigns are right now`,dfL("camp","#campaigns","View campaigns"),`${drBar(L,"Videos by status","tall")}
+    return drC("vid","Videos &amp; delivery",`${fmt(T)} videos needed in active campaigns`,dfL("camp","#campaigns","View campaigns"),`${drBar(L,"Videos by status","tall")}
     <ol class="dr-steps">${L.map((s,i)=>`<li${i===1&&s[1]?' class="w"':""}><span class="h"><i class="${s[2]}"></i>${s[0]}</span><strong>${fmt(s[1])}</strong><span>${dfPc(s[1],T)}% · ${s[3]}</span>${i===1&&s[1]&&c?`<a class="dr-go" href="#videos-to-review">Review videos${I("chevron-right")}</a>`:""}</li>`).join("")}</ol>
     <div class="dr-2"><div><h3 class="dr-h3">Creators by delivery stage <span>${fmt(D.run)} working now · ${drLk("cr","#late-creators",`${D.late} late`)}</span></h3><ul class="dr-stg">${st.map(s=>{ const m=Math.max(1,...st.map(v=>v[1])), x=`<b>${fmt(s[1])}</b><i class="${s[1]?s[2]:"track"}" style="height:${s[1]?Math.max(4,Math.round(s[1]/m*72)):2}px"></i><span>${s[0]}<small>${s[3]}</small></span>`; return `<li>${s[4]&&s[1]&&dfCan("cr")?`<a href="#late-creators${s[4]}">${x}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></div>
     ${drPer(D,[[`${drN1(D.avg)} days`,"Average delivery time"],[D.ont+"%","Delivered on time",`${D.on} of ${D.deliv}`]])}</div>`,1); },
