@@ -208,3 +208,6 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 /* initials: a solid colour, so the tile stands out from the card behind it (light and dark) */
 :is(.cav,.dav,.pfav .big,.av .q,.avc).i0{background:var(--brand-text);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i1{background:var(--amber);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i2{background:var(--blue);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i3{background:var(--green-text);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i4{background:var(--red);color:var(--surface)}
 .yini{background:var(--amber);color:var(--surface)}
+
+/* phone: filter menus line up with the filter row, so Apply always stays on screen */
+@media (max-width:480px){#view .frow .grp2{position:relative}#view .frow .grp2>.dd{position:static}#view .frow .grp2>.dd>.mpop{top:auto;left:0;right:auto;max-width:100%}}

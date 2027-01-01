@@ -309,7 +309,7 @@ const cncAct=(t,a)=>`<button type="button" class="cnc-more" ${a}>${t}${I("chevro
 const cncKV=rows=>`<dl class="cnc-kv">${rows.map(([k,v,cl])=>`<div><dt>${k}</dt><dd${cl?` class="${cl}"`:""}>${v}</dd></div>`).join("")}</dl>`;
 /* creators on one concept: the Creators page list (crList in app.html) with this concept's people, status, brief and price */
 function cncTeamSc(k){ const T=new Map(k.team.map(t=>[t.c,t])), base=()=>k.team.map(t=>cOf(t.c)).filter(Boolean), t=c=>T.get(c.id)||{}, is=v=>c=>t(c).st===v;
-  return {id:"concept-"+k.id,cid:k.id,base,st:c=>t(c).st,brief:c=>t(c).brief,stp:c=>t(c).st==="Done"?"":"s-run",fs:[["Running","blue"],["Done","green"]],
+  return {id:"concept-"+k.id,cid:k.id,base,st:c=>t(c).st,brief:c=>t(c).brief,stp:c=>t(c).st==="Done"?"":"s-run",fs:[["Running","blue"],["Late","red"],["Done","green"]],
    tabs:[["All","All creators"],["Running","Running",is("Running")],["Done","Done",is("Done")],["nobrief","Brief not sent",c=>t(c).brief==="Not sent"]],
    head:`<th class="c">Brief</th><th class="c">Locked price</th><th class="c">Payout now</th>`,
    cells:c=>{ const x=t(c), p=cncLE(cncPrice(c)); return `<td class="c">${x.brief==="Sent"?`<span class="chip green">Sent</span>`:`<span class="chip amber">Not sent</span>`}</td><td class="c">${p}</td><td class="c">${x.paid||x.st==="Done"?p:`<span style="color:var(--t4)">—</span>`}</td>`; },

@@ -2864,7 +2864,7 @@ const GLYPH={ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
 function socLinks(c,cls){ const o=SOC[c.id]||{}; return Object.keys(o).map(k=>`<a class="pfb ${k}${cls?" "+cls:""}" href="${SOCU[k](o[k])}" target="_blank" rel="noopener noreferrer" data-ext aria-label="Open ${esc(c.name||"creator")} on ${SOCN[k]}" data-tip="${SOCN[k]} · @${o[k]}">${GLYPH[k]}</a>`).join(""); }
 /* The creators list is one component with a scope: the Creators page (crSc null) or the creators on one concept (40-concepts.js, cncTeamSc).
    scope={id, base() rows, tabs [[key,label,test]], fs status options, st(c) status, cells(c), head, acts, menu}. Each scope keeps its own filters and selection. */
-const FX0={social:"Any",eng:"Any",del:"Any",late:"Any",brief:"Any"}, FXK=["social","eng","del","late","brief"]; let crSc=null;
+const FX0={social:"Any",eng:"Any",del:"Any",brief:"Any"}, FXK=["social","eng","del","brief"]; let crSc=null;
 const CR_KEYS=["tab","att","q","ft","fs","fi","fd","mdraft","country","fx","csort","sel","selAll","lastSel","ftFrom","fsheet","sd"], crKeep={};
 const crFresh=()=>({tab:"All",att:null,q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0},csort:"Any",sel:new Set(),selAll:false,lastSel:null,ftFrom:null,fsheet:false,sd:null});
 function crScope(sc){ const a=crSc?crSc.id:"", b=sc?sc.id:""; crSc=sc; if(a===b) return; crKeep[a]=Object.fromEntries(CR_KEYS.map(k=>[k,ui[k]])); Object.assign(ui,crKeep[b]||crFresh(),{fsheet:false,sd:null,mdraft:null}); }
@@ -2886,7 +2886,7 @@ const ini=c=>c.name?c.name.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCa
 const ic=c=>c.face?"":" i"+hue(c);
 const avatar=c=>`<span class="av">${c.face?`<img src="${A("face-"+c.face)}" alt="">`:`<span class="q${ic(c)}">${ini(c)}</span>`}</span>`;
 function nextTier(c){ const t=tiers[c.tier]; return t?{have:c.concepts,need:t.min}:null; }
-const SDOPT={ft:["Tier 1","Tier 2","Tier 3"],fs:["Active","In review","Pending activation","Inactive","Suspended"],fi:["Beauty","Food","Fashion","Lifestyle","Tech","Fitness","Travel","Pets","Home"]};
+const SDOPT={ft:["Tier 1","Tier 2","Tier 3"],fs:["Active","Late","In review","Pending activation","Inactive","Suspended"],fi:["Beauty","Food","Fashion","Lifestyle","Tech","Fitness","Travel","Pets","Home"]};
 function sdInit(){ ui.sd={ft:ui.ft.slice(),fs:ui.fs.slice(),fi:ui.fi.slice(),from:ui.fd?ui.fd.from:null,to:ui.fd?ui.fd.to:null,country:ui.country,fx:{...ui.fx},open:null}; }
 function sdCount(){ const d=ui.sd; const keep={ft:ui.ft,fs:ui.fs,fi:ui.fi,fd:ui.fd,country:ui.country,fx:ui.fx};
   Object.assign(ui,{ft:d.ft,fs:d.fs,fi:d.fi,fd:d.from!=null?{from:d.from,to:d.to!=null?d.to:d.from}:null,country:d.country,fx:d.fx}); const n=creatorRows().length; Object.assign(ui,keep); return n; }
@@ -2899,7 +2899,7 @@ function fsheet(){
   return `<div class="fscrim" data-fsheet="close"></div><aside class="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsT"><header><h2 id="fsT">Filters${nSel?` \u00b7 ${nSel} selected`:""}</h2><button class="rs" data-fsheet="reset">Reset</button><button class="xb" data-fsheet="close" aria-label="Close filters">${I("x")}</button></header>
   <div class="fb2">${multi("ft","Tier","All tiers")}${multi("fs","Status","All statuses")}
   <div class="two"><label class="sdf"><span class="sdl">Joined from</span><input type="date" data-sdd="from" value="${isoD(d.from)}"></label><label class="sdf"><span class="sdl">Until</span><input type="date" data-sdd="to" value="${isoD(d.to)}"></label></div>
-  ${multi("fi","Interests","All interests")}${crSc?one("brief","Brief",["Sent","Not sent"],"All"):""}${one("late","Deliveries",["Late"],"All")}${one("social","Social class",SOC3,"All")}${one("eng","English level",ENG3,"All")}${one("del","Account deletion request",["No request","Requested"],"All")}${one("country","Country",["Egypt","UAE","KSA"],"All countries")}</div>
+  ${multi("fi","Interests","All interests")}${crSc?one("brief","Brief",["Sent","Not sent"],"All"):""}${one("social","Social class",SOC3,"All")}${one("eng","English level",ENG3,"All")}${one("del","Account deletion request",["No request","Requested"],"All")}${one("country","Country",["Egypt","UAE","KSA"],"All countries")}</div>
   <footer><button class="btn sec" data-fsheet="close">Cancel</button><button class="btn pri" data-fsheet="apply"${n?"":" disabled"}>${n?`Show ${fmt(n)} creator${n===1?"":"s"}`:"No creators match"}</button></footer></aside>`;
 }
 
@@ -2910,10 +2910,10 @@ const FTODAY=Date.UTC(2026,10,30), DAY=864e5, MON=["January","February","March",
 const MD={
   ft:{label:"Tier",opts:[["Tier 1",214],["Tier 2",96],["Tier 3",41]],test:(v,c)=>"Tier "+c.tier===v},
   fi:{label:"Interests",search:true,opts:[["Beauty",312],["Food",280],["Fashion",190],["Lifestyle",150],["Tech",88],["Fitness",64],["Travel",40],["Pets",32],["Home",27]],test:(v,c)=>c.niche===v},
-  fs:{label:"Status",dots:true,opts:[["Active",980,"green"],["In review",4,"amber"],["Pending activation",45,"grey"],["Inactive",21,"grey2"],["Suspended",3,"red"]],test:(v,c)=>v==="Pending activation"?c.status==="Incomplete":v==="Inactive"?isInactive(c):c.status===v}
+  fs:{label:"Status",dots:true,opts:[["Active",980,"green"],["Late",7,"red"],["In review",4,"amber"],["Pending activation",45,"grey"],["Inactive",21,"grey2"],["Suspended",3,"red"]],test:(v,c)=>v==="Pending activation"?c.status==="Incomplete":v==="Inactive"?isInactive(c):v==="Late"?!!lateOf(c):c.status===v}
 };
-const mdOpts=k=>!crSc?MD[k].opts:k==="fs"?crSc.fs.map(([v,d])=>[v,crSc.base().filter(c=>crSc.st(c)===v).length,d]):MD[k].opts.map(o=>[o[0],crSc.base().filter(c=>MD[k].test(o[0],c)).length]);
-const mdTest=(k,v,c)=>crSc&&k==="fs"?crSc.st(c)===v:MD[k].test(v,c);
+const mdOpts=k=>{ const L=crSc?crSc.base():crAll(); return (crSc&&k==="fs"?crSc.fs.map(([v,d])=>[v,0,d]):MD[k].opts).map(o=>[o[0],L.filter(c=>mdTest(k,o[0],c)).length,...o.slice(2)]); };
+const mdTest=(k,v,c)=>crSc&&k==="fs"?(v==="Late"?!!lateOf(c):crSc.st(c)===v):MD[k].test(v,c);
 function fActive(){ return ui.q.trim()||ui.ft.length||ui.fs.length||ui.fi.length||ui.fd||ui.country!=="Any"||sheetOnly()>0; }
 function sheetOnly(){ return FXK.filter(k=>ui.fx[k]!=="Any").length+(ui.country!=="Any"?1:0); }
 function fdLabel(fd){ if(!fd) return ""; const a=new Date(fd.from), b=new Date(fd.to), sm=a.getUTCFullYear()===b.getUTCFullYear(); if(fd.from===fd.to) return fmtD(fd.from); return sm?`${MON[a.getUTCMonth()].slice(0,3)}${a.getUTCDate()===1&&b.getUTCDate()===new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate()?"":" "+a.getUTCDate()} \u2013 ${MON[b.getUTCMonth()].slice(0,3)}${a.getUTCDate()===1&&b.getUTCDate()===new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate()?"":" "+b.getUTCDate()} ${b.getUTCFullYear()}`:fmtD(fd.from)+" \u2013 "+fmtD(fd.to); }
@@ -2927,7 +2927,6 @@ function chipsRow(n){
   if(ui.fx.social!=="Any") add("social","Social class: "+ui.fx.social.split(" ")[0]);
   if(ui.fx.eng!=="Any") add("eng","English level: "+ui.fx.eng);
   if(ui.fx.brief!=="Any") add("brief","Brief: "+ui.fx.brief);
-  if(ui.fx.late!=="Any") add("late","Deliveries: Late");
   if(ui.fx.del!=="Any") add("del","Deletion request: "+(ui.fx.del==="No request"?"None":ui.fx.del));
   if(ui.q.trim()) add("q",`Search: \u201c${ui.q.trim()}\u201d`);
   return `<div class="rbar fchips" aria-live="polite"><span class="cnt"><b>${n}</b> ${n===1?"creator matches":"creators match"}</span>${ch.join("")}<button class="fclr" data-clearf>Clear All</button></div>`;
@@ -2939,7 +2938,7 @@ function mdd(key){
   const cnt=dr?dr.sel.length:applied.length, on=cnt>0;
   return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${open}" aria-haspopup="true">${on?`${cfg.label} \u00b7 ${cnt}`:cfg.label}${I("chevron-down")}</button>${open?`<div class="pop mpop" role="group" aria-label="${cfg.label} filter">
     ${cfg.search?`<div class="msr" data-keep>${I("search")}<input id="mq" data-keep value="${esc(dr.q)}" placeholder="Search ${cfg.label.toLowerCase()}" autocomplete="off"></div>`:""}
-    <div class="mlist">${shown.map(o=>{const i=opts.indexOf(o), c=dr.sel.includes(o[0]); return `<button role="menuitemcheckbox" class="mrow${c?" on":""}" aria-checked="${c}" data-mck="${i}"><span class="mbox" aria-hidden="true">${c?I("check"):""}</span>${o[2]?`<i class="mdot ${o[2]}" aria-hidden="true"></i>`:""}${key==="ft"?tierMk(o[0]):""}<span class="mt">${esc(o[0])}</span><em>${o[1]}</em></button>`;}).join("")||`<p class="mno">No match</p>`}</div>
+    <div class="mlist">${shown.map(o=>{const i=opts.indexOf(o), c=dr.sel.includes(o[0]); return `<button role="menuitemcheckbox" class="mrow${c?" on":""}" aria-checked="${c}" data-mck="${i}"><span class="mbox" aria-hidden="true">${c?I("check"):""}</span>${o[2]?`<i class="mdot ${o[2]}" aria-hidden="true"></i>`:""}${key==="ft"?tierMk(o[0]):""}<span class="mt">${esc(o[0])}</span><em>${fmt(o[1])}</em></button>`;}).join("")||`<p class="mno">No match</p>`}</div>
     <div class="mft"><span>${dr.sel.length} selected</span><span class="mbt"><button class="mclr" data-mact="clear"${dr.sel.length?"":" disabled"}>Clear</button><button class="btn pri sm" data-mact="apply">Apply</button></span></div></div>`:""}</div>`;
 }
 function pickLabel(fd){ const a=new Date(fd.from), b=new Date(fd.to); if(fd.from===fd.to) return fmtD(fd.from); const ma=MON[a.getUTCMonth()].slice(0,3), mb=MON[b.getUTCMonth()].slice(0,3); return a.getUTCFullYear()===b.getUTCFullYear()?`${ma} ${a.getUTCDate()} \u2013 ${mb} ${b.getUTCDate()}, ${b.getUTCFullYear()}`:`${fmtD(fd.from)} \u2013 ${fmtD(fd.to)}`; }
@@ -2985,7 +2984,7 @@ function creatorRows(){
   if(ui.fi.length) r=r.filter(c=>ui.fi.includes(c.niche));
   if(ui.fd){ r=r.filter(c=>{ const t=Date.parse(c.joined); return (ui.fd.from==null||t>=ui.fd.from)&&(ui.fd.to==null||t<=ui.fd.to+864e5-1); }); }
   if(ui.country!=="Any") r=r.filter(c=>c.city.endsWith(ui.country));
-  FXK.forEach(k=>{ if(ui.fx[k]!=="Any") r=r.filter(c=>k==="late"?lateOf(c):k==="brief"?crSc&&crSc.brief(c)===ui.fx.brief:xf(c)[k]===ui.fx[k]); });
+  FXK.forEach(k=>{ if(ui.fx[k]!=="Any") r=r.filter(c=>k==="brief"?crSc&&crSc.brief(c)===ui.fx.brief:xf(c)[k]===ui.fx[k]); });
   const q=ui.q.trim().toLowerCase().replace(/\s/g,""); if(q) r=r.filter(c=>(c.name+c.phone+c.id+c.niche+c.city).toLowerCase().replace(/\s/g,"").includes(q));
   const d=s=>Date.parse(s), k=ui.csort;
   r.sort((a,b)=>k==="Newest"?d(b.joined)-d(a.joined):k==="Oldest"?d(a.joined)-d(b.joined):k==="Highest approval"?(b.approval??-1)-(a.approval??-1):k==="Most warnings"?(b.warn*2+b.sus*3)-(a.warn*2+a.sus*3):b.earn-a.earn);
@@ -3013,7 +3012,7 @@ function ccard(c){
 }
 /* #creators-tier-N(-accepted: from the dashboard, which counts accepted creators only), opened from a card in Tier settings: the same list, already filtered to that tier */
 let crTierH=null;
-function crTier(h){ if(h==="creators-late"){ if(location.hash.slice(1)===h&&crTierH!==h){ crTierH=h; crScope(null); Object.assign(ui,{tab:"All",att:null,q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0,late:"Late"},ftFrom:null}); ui.sel.clear(); } return {r:"creators"}; }
+function crTier(h){ if(h==="creators-late"){ if(location.hash.slice(1)===h&&crTierH!==h){ crTierH=h; crScope(null); Object.assign(ui,{tab:"All",att:null,q:"",ft:[],fs:["Late"],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0},ftFrom:null}); ui.sel.clear(); } return {r:"creators"}; }
   const m=/^creators-tier-([1-3])(-accepted)?$/.exec(h), now=location.hash.slice(1)===h; if(!m){ if(now) crTierH=null; return null; }
   if(now&&crTierH!==h){ crTierH=h; crScope(null); Object.assign(ui,{tab:"All",att:null,q:"",ft:["Tier "+m[1]],fs:m[2]?["Active"]:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0},ftFrom:m[1]}); ui.sel.clear(); } return {r:"creators"}; }
 const tierSubt=()=>{ const n=ui.ftFrom, t=tiers[n-1]; return n&&t&&ui.ft.length===1&&ui.ft[0]==="Tier "+n?`Tier ${n} · ${t.min}–${t.max} concepts · EGP ${fmt(t.price)} per concept${/-accepted$/.test(location.hash)?"":" — opened from Tier settings."}`:""; };
