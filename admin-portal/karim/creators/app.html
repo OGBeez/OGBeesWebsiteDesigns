@@ -698,7 +698,7 @@ tbody tr:hover .avt .tier,tbody tr.sel .avt .tier{filter:drop-shadow(1.4px 0 0 v
 .tright{display:flex;align-items:center;gap:8px;margin-left:auto}
 @media (max-width:1366px){.fl2 .srt .lb{display:none}}
 /* tooltips */
-#tip{position:fixed;z-index:90;max-width:260px;padding:6px 10px;border-radius:8px;background:var(--t1);color:var(--surface);font-size:12px;line-height:16px;font-weight:500;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;box-shadow:0 4px 12px rgba(16,24,40,.25)}
+#tip{inset:auto;margin:0;border:0;overflow:visible;position:fixed;z-index:90;max-width:260px;padding:6px 10px;border-radius:8px;background:var(--t1);color:var(--surface);font-size:12px;line-height:16px;font-weight:500;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .12s,transform .12s;box-shadow:0 4px 12px rgba(16,24,40,.25)}
 #tip.on{opacity:1;transform:none}
 #tip::after{content:"";position:absolute;left:var(--ax,50%);width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg);bottom:-3px}
 #tip.below::after{bottom:auto;top:-3px}
@@ -4029,10 +4029,13 @@ function applyNav(){ const m=navPref?navPref==="mini":mqTab.matches; $("#rail").
 const tipEl=document.createElement("div"); tipEl.id="tip"; tipEl.setAttribute("role","tooltip"); document.body.appendChild(tipEl);
 const TIPSEL=".ib2,.sq,.dx,.ib,.rb,.collapse,.dots,.pfb,.tier,.cs,.vf,.chip[data-tip],[data-tip]";
 let tipT=null,tipFor=null;
-function hideTip(){ clearTimeout(tipT); tipT=null; tipFor=null; tipEl.classList.remove("on"); }
+/* a popover sits above open dialogs, so tooltips also show inside popups */
+if(tipEl.showPopover) tipEl.popover="manual";
+const tipUp=()=>{ if(!tipEl.showPopover) return; if(tipEl.matches(":popover-open")) tipEl.hidePopover(); tipEl.showPopover(); };
+function hideTip(){ clearTimeout(tipT); tipT=null; tipFor=null; tipEl.classList.remove("on"); if(tipEl.showPopover&&tipEl.matches(":popover-open")) tipEl.hidePopover(); }
 function showTip(el){
   const txt=el.dataset.tip||el.getAttribute("aria-label"); if(!txt||el.closest(".pop")) return;
-  tipFor=el; tipEl.textContent=txt; tipEl.classList.add("on"); tipEl.classList.remove("below");
+  tipFor=el; tipEl.textContent=txt; tipEl.classList.remove("ct"); tipUp(); tipEl.classList.add("on"); tipEl.classList.remove("below");
   const r=el.getBoundingClientRect(), w=tipEl.offsetWidth, h=tipEl.offsetHeight;
   let x=r.left+r.width/2-w/2; x=Math.max(8,Math.min(innerWidth-w-8,x));
   let y=r.top-h-8, below=false; if(y<8){ y=r.bottom+8; below=true; }
