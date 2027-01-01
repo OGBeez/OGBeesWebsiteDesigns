@@ -8,4 +8,4 @@
 @media (min-width:1000px){#view .adm-pk .br2srch{flex:0 1 310px}}
 
 /* Creators table: the "Late · Day 11" chip may use the cell padding */
-#view .ctab td.dl{overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}#view h1.greet small a{color:var(--brand-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#view .ctab td.dl{overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}

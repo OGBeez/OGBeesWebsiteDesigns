@@ -5035,7 +5035,7 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 @media (min-width:1000px){#view .adm-pk .br2srch{flex:0 1 310px}}
 
 /* Creators table: the "Late · Day 11" chip may use the cell padding */
-#view .ctab td.dl{overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}#view h1.greet small a{color:var(--brand-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#view .ctab td.dl{overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}
 
 /* ---- modules/64-dashboard-by-role.css ---- */
 /* 64 · Dashboard for every role (dr). Tokens only. */
@@ -5699,7 +5699,7 @@ function vCreators(){
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
   return `
-  <div class="ph"><h1 class="greet">Creators<small>${ui.fx.late==="Late"?`Past their delivery time right now. <a href="#late-creators">See the campaign and stage of each one</a>`:tierSubt()||"Add, vet and manage every creator producing UGC for OGBees brands."}</small></h1>
+  <div class="ph"><h1 class="greet">Creators<small>${tierSubt()||"Add, vet and manage every creator producing UGC for OGBees brands."}</small></h1>
     <button class="btn sec" data-impopen aria-haspopup="dialog">${I("download")}<span class="lbl">Import</span></button>
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add Creator</span></button></div>
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+(ui.csort==="Any"?"Top earners":esc(ui.csort)),["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners",true)}</span>${viewSw()}</div></div>
