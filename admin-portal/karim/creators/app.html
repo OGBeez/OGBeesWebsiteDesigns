@@ -2959,15 +2959,17 @@ function dpick(){
 function dd(key,label,options,right,anyText,fixed){ const v=ui[key],on=!fixed&&v!=="Any"; return `<div class="dd"><button data-pop="${key}" class="${on?"on":""}" aria-expanded="${ui.pop===key}" aria-haspopup="menu">${on?esc(v):label}${I("chevron-down")}</button>${ui.pop===key?`<div class="pop${right?" r":""}" role="menu">${options.map(o=>`<button role="menuitemradio" aria-checked="${o===v}" data-set="${key}" data-v="${esc(o)}">${o==="Any"?(anyText||"All"):esc(o)}</button>`).join("")}</div>`:""}</div>`; }
 
 /* ---------- Creators ---------- */
-const isTop=c=>c.approval>=88&&!c.late&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="In review"||c.status==="Incomplete";
-function tabCount(k){ const a=crAll(); return k==="All"?a.length:a.filter(k==="In review"?isReview:k==="Top performers"?isTop:k==="Inactive"?isInactive:c=>c.status==="Suspended").length; }
+/* late = past the delivery window right now; the same list the dashboard counts (63) */
+const lateOf=c=>window.dfLateOf?window.dfLateOf(c):null;
+const isTop=c=>c.approval>=88&&!lateOf(c)&&c.concepts>=5, isInactive=c=>c.concepts<=1, isReview=c=>c.status==="In review"||c.status==="Incomplete";
+function tabCount(k){ const a=crAll(); return k==="All"?a.length:a.filter(k==="In review"?isReview:k==="Late"?lateOf:k==="Top performers"?isTop:k==="Inactive"?isInactive:c=>c.status==="Suspended").length; }
 const SOC3=["A \u2014 Upper","B \u2014 Upper middle","C \u2014 Middle"], ENG3=["Fluent","Good","Basic"];
 function xf(c){ const i=c.xi??C.indexOf(c); return {social:SOC3[i%3],eng:ENG3[(i+1)%3],del:c.xi==null&&(i===5||i===11)?"Requested":"No request"}; }
 function creatorRows(){
   let r=crAll();
-  if(ui.tab==="In review") r=r.filter(isReview); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
+  if(ui.tab==="In review") r=r.filter(isReview); else if(ui.tab==="Late") r=r.filter(lateOf); else if(ui.tab==="Suspended") r=r.filter(c=>c.status==="Suspended"); else if(ui.tab==="Top performers") r=r.filter(isTop); else if(ui.tab==="Inactive") r=r.filter(isInactive);
   if(ui.fs.length) r=r.filter(c=>ui.fs.some(v=>MD.fs.test(v,c)));
-  if(ui.att==="late") r=r.filter(c=>c.late>0); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="In review"||c.status==="Incomplete");
+  if(ui.att==="late") r=r.filter(lateOf); if(ui.att==="payout") r=r.filter(c=>/Not added|pending/.test(c.payout)); if(ui.att==="review") r=r.filter(c=>c.status==="In review"||c.status==="Incomplete");
   if(ui.ft.length) r=r.filter(c=>ui.ft.some(v=>MD.ft.test(v,c)));
   if(ui.fi.length) r=r.filter(c=>ui.fi.includes(c.niche));
   if(ui.fd){ r=r.filter(c=>{ const t=Date.parse(c.joined); return (ui.fd.from==null||t>=ui.fd.from)&&(ui.fd.to==null||t<=ui.fd.to+864e5-1); }); }
@@ -3000,11 +3002,12 @@ function ccard(c){
 }
 /* #creators-tier-N(-accepted: from the dashboard, which counts accepted creators only), opened from a card in Tier settings: the same list, already filtered to that tier */
 let crTierH=null;
-function crTier(h){ const m=/^creators-tier-([1-3])(-accepted)?$/.exec(h), now=location.hash.slice(1)===h; if(!m){ if(now) crTierH=null; return null; }
+function crTier(h){ if(h==="creators-late"){ if(location.hash.slice(1)===h&&crTierH!==h){ crTierH=h; Object.assign(ui,{tab:"Late",att:null,q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any"},ftFrom:null}); ui.sel.clear(); } return {r:"creators"}; }
+  const m=/^creators-tier-([1-3])(-accepted)?$/.exec(h), now=location.hash.slice(1)===h; if(!m){ if(now) crTierH=null; return null; }
   if(now&&crTierH!==h){ crTierH=h; Object.assign(ui,{tab:"All",att:null,q:"",ft:["Tier "+m[1]],fs:m[2]?["Active"]:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any"},ftFrom:m[1]}); ui.sel.clear(); } return {r:"creators"}; }
 const tierSubt=()=>{ const n=ui.ftFrom, t=tiers[n-1]; return n&&t&&ui.ft.length===1&&ui.ft[0]==="Tier "+n?`Tier ${n} · ${t.min}–${t.max} concepts · EGP ${fmt(t.price)} per concept${/-accepted$/.test(location.hash)?"":" — opened from Tier settings."}`:""; };
 function vCreators(){
-  const tabs=[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
+  const tabs=[["All","All creators"],["In review","In review"],["Late","Late"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
   const all=creatorRows(), rows=pgSlice("creators",all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
   const pageAll=rows.length>0&&rows.every(c=>ui.sel.has(c.id)), shownN=n;
   const sumTxt=ui.selAll?`All ${fmt(n)} creators selected`:pageAll&&n>1?`All ${n} on this page selected`:`${n} creator${n===1?"":"s"} selected`;
@@ -3021,7 +3024,7 @@ function vCreators(){
       <td><div class="who"><span class="avt">${avatar(c)}${tierB(c.tier)}</span><div class="nm"><b class="${c.name?"":"muted"}">${esc(c.name||"Unnamed creator")}</b><small>${c.niche?`${c.niche} · ${esc(c.city)}`:"Profile not completed"}</small></div></div></td>
       <td>${nt?`<span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span><span>${nt.have} <em>/ ${nt.need}</em></span></span>`:`<span class="chip grey">Top tier</span>`}</td>
       <td class="c">${apVal(c.approval)}</td>
-      <td class="c">${c.late?`<span class="chip red">${c.late} late</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
+      <td class="c dl">${lateOf(c)?`<span class="chip red">Late · Day ${lateOf(c).day}</span>`:c.due?`<span class="chip amber">${c.due} due today</span>`:c.concepts?`<span class="chip green">On time</span>`:"—"}</td>
       <td class="c">${c.warn?`<span class="chip amber">${I("triangle-alert")}${c.warn}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.sus?`<span class="chip red">${I("circle-pause")}${c.sus}</span>`:`<span style="color:var(--t4)">0</span>`}</td>
       <td class="c">${c.earn?egp(c.earn):`<span style="color:var(--t4)">—</span>`}</td>
@@ -3032,7 +3035,7 @@ function vCreators(){
     <button class="btn sec fb${sheetOnly()?" on":""}" data-fsheet="open" aria-haspopup="dialog" aria-expanded="${!!ui.fsheet}">${I("setting-4")}All filters${sheetOnly()?` \u00b7 ${sheetOnly()}`:""}</button></div>
     <div class="grp3"><label class="search sm">${I("search")}<input id="q" value="${esc(ui.q)}" placeholder="Search by name, phone or ID"></label></div></div>`;
   return `
-  <div class="ph"><h1 class="greet">Creators<small>${tierSubt()||"Add, vet and manage every creator producing UGC for OGBees brands."}</small></h1>
+  <div class="ph"><h1 class="greet">Creators<small>${ui.tab==="Late"?`Past their delivery time right now. <a href="#late-creators">See the campaign and stage of each one</a>`:tierSubt()||"Add, vet and manage every creator producing UGC for OGBees brands."}</small></h1>
     <button class="btn sec" data-impopen aria-haspopup="dialog">${I("download")}<span class="lbl">Import</span></button>
     <button class="btn pri" data-act="new">${I("user-plus")}<span class="lbl">Add Creator</span></button></div>
   <div class="fl2"><div class="seg lg tb2" role="tablist" aria-label="Creator groups">${tabs.map(([k,t,c])=>`<button role="tab" data-tab="${k}" aria-selected="${ui.tab===k}">${t}<span class="n">${fmt(c)}</span></button>`).join("")}</div><div class="tright"><span class="srt"><span class="lb">Sort by</span>${dd("csort",I("sort")+(ui.csort==="Any"?"Top earners":esc(ui.csort)),["Any","Newest","Oldest","Highest approval","Most warnings"],1,"Top earners",true)}</span>${viewSw()}</div></div>
@@ -3518,7 +3521,7 @@ function historyOf(c){
   PRF_L.filter(r=>r.c===c.id&&r.t==="W").forEach(r=>add(new Date(r.ts),"Warnings","Warning issued",`${prfWhy(r)} · by ${r.by}`,"var(--amber-dot)"));
   for(let i=0;i<c.sus;i++){ add(.4+i*.25,"Status","Suspended","Repeated late deliveries · by Ops Team","var(--red-solid)"); if(!(i===c.sus-1&&c.status==="Suspended")) add(.45+i*.25,"Status","Reactivated","Reviewed and approved · by Super Admin","var(--green)"); }
   R.filter(r=>r.c===c.id).forEach(r=>{ const t=Date.parse(r.at); add(isNaN(t)?TODAY:new Date(t),"Status",`${verb(r)} ${r.status==="Pending"?"requested":r.status.toLowerCase()}`,`Raised by ${r.by} · ${r.reason}`,r.status==="Rejected"?"var(--red-solid)":r.status==="Approved"?"var(--green)":"var(--amber-dot)"); });
-  if(c.earn){ add(.55,"Payouts",`Payout EGP ${fmt(Math.round(c.earn*.4))} paid`,c.payout.split(" · ")[0],"var(--green)"); if(c.approval>=88) add(.85,"Payouts",`Bonus +EGP ${fmt(rules.bonus)}`,"Delivered inside the bonus window","var(--green)"); if(c.late) add(.7,"Payouts",`Deduction −EGP ${fmt(rules.ded)}`,"Delivered inside the deduction window","var(--red-solid)"); }
+  if(c.earn){ add(.55,"Payouts",`Payout EGP ${fmt(Math.round(c.earn*.4))} paid`,c.payout.split(" · ")[0],"var(--green)"); if(c.approval>=88) add(.85,"Payouts",`Bonus +EGP ${fmt(rules.bonus)}`,"Delivered inside the bonus window","var(--green)"); if(lateOf(c)) add(.7,"Payouts",`Deduction −EGP ${fmt(rules.ded)}`,"Delivered inside the deduction window","var(--red-solid)"); }
   if(c.late) add(.62,"Account","WhatsApp reminder sent","Late delivery · by Ops Team","var(--line-2)");
   return ev.sort((a,b)=>b.d-a.d);
 }

@@ -24,6 +24,7 @@ function dfPick(c,n,want,seed){ const out=[], add=(k,id,t)=>{ const key=k.id+id;
 const DF_LATE=(()=>{ const D=[[9,6],[5],[8,5],[11,6]]; let n=0; return dfPub().filter(c=>c.lateN).flatMap((c,i)=>dfPick(c,c.lateN,t=>t.st==="Running"&&(t.late||t.video==="Not submitted"),i+3).map((x,j)=>({n:++n,c:x.c,k:x.k.id,camp:c.id,am:c.am,day:(D[i%4][j]||5+j%2),of:1+(x.k.no+j)%3,up:(i+j)%3===2?1:0}))).map(r=>({...r,up:r.of>1?r.up:0})).sort((a,b)=>b.day-a.day); })();
 const DF_REV=(()=>{ let n=0; return dfPub().filter(c=>c.review).flatMap((c,i)=>dfPick(c,c.review,t=>t.video==="In review",i+11).map((x,j)=>{ const w=[1,2,1,3,2,0,2,5,1,4,2,3,6][(i*3+j)%13], of=1+(x.k.no+j)%2; return {n:++n,c:x.c,k:x.k.id,camp:c.id,am:c.am,type:x.k.type,ts:ADM_NOW-w*ADM_DAY-((i*5+j*3)%9+1)*36e5,w,of,v:of>1&&j%2===0?2:1,t:x.t}; })).sort((a,b)=>b.ts-a.ts); })();
 const DF={client:0}, dfRev=()=>DF_REV.filter(r=>!r.done&&(!r.t||r.t.video==="In review")), dfLate=()=>DF_LATE.filter(r=>r.day>rules.nT), dfWarn=r=>r.day>rules.dT;
+window.dfLateOf=c=>dfLate().filter(r=>r.c===c.id).sort((a,b)=>b.day-a.day)[0]||null;
 const dfRg=(a,b)=>a===b?`Day ${a}`:`Day ${a}–${b}`, dfStage=()=>({b:dfRg(1,rules.bT),n:dfRg(rules.bT+1,rules.nT),d:dfRg(rules.nT+1,rules.dT),w:`Day ${rules.dT+1}+`});
 const dfK=r=>cncOf(r.k)||{en:""}, dfC=r=>cmpById(r.camp), dfCr=r=>cncCr(r.c), dfCell=r=>`<span class="br2v">${esc(dfK(r).en)}</span><small>${esc(dfBr(dfC(r)).name)} · ${esc(dfC(r).en.t)}</small>`, dfSub=r=>`Tier ${dfCr(r).tier}${dfCr(r).niche?" · "+esc(dfCr(r).niche):""}`;
 
