@@ -5069,13 +5069,16 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--dr-gap)}
 .dr .dr-k{all:unset;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--sh);color:var(--t1);cursor:pointer}
 .dr .dr-k:hover{border-color:var(--line-2)}.dr .dr-k:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px;border-radius:16px}
-.dr-k .h{display:flex;align-items:center;min-height:40px;gap:10px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2)}.dr-k .h>i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-text)}.dr-k .h>i .ic{width:20px;height:20px}.dr-k .h>.ic{flex:none;width:16px;height:16px;margin-left:auto;color:var(--t3)}
+.dr-k .h{display:flex;align-items:center;min-height:40px;gap:10px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2)}.dr-k .h>i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-text)}.dr-k .h>i .ic{width:20px;height:20px}
 .dr-k .v{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;margin-top:12px}.dr-k strong{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-1px;white-space:nowrap}.dr-k strong small{line-height:1;font-size:16px;font-weight:500;letter-spacing:0;color:var(--t2)}
 .dr-k .sub{margin-top:8px;font-size:13px;line-height:20px;color:var(--t3)}
 /* what needs you, on the right of Videos & delivery; above it when there is no room */
 /* two equal halves, so its edges line up with the third and fourth main card */
-.dr-first{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:2;grid-row:1}.dr-first>.dr-c{grid-column:1;grid-row:1}
-.dr-first .dr-2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.dr-first .dr-2{gap:20px}.dr-first .dr-per dl{flex-direction:column;gap:8px}
+/* the role sits next to the name */
+.dr-hi>h1{flex:0 1 auto;width:auto}.dr-hi .ydr{flex:none;margin:0}.dr-hi{display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:4px 16px}.dr-hi .ydrp{top:44px;left:0;right:auto}
+/* four columns, like the main cards: Videos & delivery takes three, Needs you sits under the last card */
+.dr-first{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:4;grid-row:1}.dr-first>.dr-c{grid-column:1/4;grid-row:1}
+.dr-first .dr-2{flex:1;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:stretch}.dr-first .dr-2>div:first-child{display:flex;flex-direction:column;justify-content:space-between}.dr-first .dr-per{display:flex;flex-direction:column;padding:16px 20px}.dr-first .dr-per dl{flex:1;flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly;gap:12px}
 
 .dr .dr-todo{display:flex;flex-direction:column}.dr-todo header{margin-bottom:12px}.dr-todo h2{margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--t1);letter-spacing:-.2px}.dr-todo p{margin:0;font-size:12px;line-height:18px;color:var(--t3)}
 .dr .dr-todo ul{display:flex;flex:1;flex-direction:column;gap:8px}.dr-todo li{flex:1}
@@ -5091,7 +5094,8 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-ring.md{width:84px;height:84px}.dr-ring.md strong{font-size:22px;line-height:28px;font-weight:700}.dr .dr-ring:is(.lg,.md) path{stroke-width:11}.dr .dr-ring:is(.lg,.md) path:hover{stroke-width:13}
 .dr-gauge{flex:none;width:104px;height:58px}
 .dr-mc{flex:none;display:flex;align-items:flex-end;gap:4px;width:96px;height:64px;border-bottom:1px solid var(--line-2)}.dr-mc i{flex:1;border-radius:4px 4px 0 0}.dr-mc i:hover{opacity:.8}
-.dr-dots{flex:none;display:flex;flex-wrap:wrap;align-content:center;gap:3px;width:97px}.dr-dots i{width:7px;height:7px;border-radius:50%}.dr-dots.big{gap:6px;width:90px}.dr-dots.big i{width:18px;height:18px}
+.dr-line{flex:none;width:104px}.dr-line svg{display:block;width:100%;overflow:visible}.dr svg .ar{fill:var(--brand-soft);stroke:none}.dr .dr-line .ln,.dr .dr-line .ln:hover{stroke:var(--brand-text);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.dr-line circle{fill:var(--brand-text);stroke:var(--surface);stroke-width:2}.dr-line rect{fill:transparent}
+.dr-line.lg{width:auto}.dr-line p{display:flex;justify-content:space-between;margin:8px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
 .dr-scale{position:relative;flex:none;width:112px;padding-top:14px}.dr-scale>div{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden}.dr-scale i{flex:1 1 0}.dr-scale>b{position:absolute;top:2px;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:8px solid var(--t1);border-bottom:0}
 .dr-scale p{display:flex;justify-content:space-between;margin:4px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
 .dr .dr-stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.dr-stg li>*{display:flex;flex-direction:column;align-items:center;color:var(--t2);text-decoration:none}.dr-stg b{margin-bottom:4px;font-size:16px;line-height:24px;font-weight:700;color:var(--t1)}.dr-stg i{width:32px;border-radius:4px 4px 0 0}
@@ -5155,26 +5159,76 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-back{display:flex;justify-content:flex-end;margin-bottom:8px}.dr-back .ydr{margin:0}
 /* role map */
 .dr-map .yrr{grid-template-columns:minmax(140px,1.1fr) minmax(150px,1.2fr) repeat(4,minmax(96px,1fr))}.dr-map .yrr>span:nth-child(2){text-align:left}
-@media (max-width:1320px){ .dr-first .dr-stg span{font-size:12px}.dr-first .dr-steps li{gap:8px}.dr-first .dr-steps .h{width:106px} }
-@media (max-width:1180px){ .dr-k .v{gap:8px}.dr-k strong{font-size:36px}.dr-gauge{width:84px;height:48px}.dr-scale,.dr-mc{width:84px} .dr .dr-k{padding:16px}.dr-first .dr-2{grid-template-columns:minmax(0,1fr)}.dr-first .dr-per dl{flex-direction:row;gap:8px 20px} .dr-tb .m .tr{display:none} }
+@media (min-width:901px) and (max-width:1320px){ .dr-todo a>.ic{display:none}.dr .dr-todo{padding:16px}.dr-todo li>*{gap:10px} }
+@media (max-width:1180px){ .dr-k .v{gap:8px}.dr-k strong{font-size:36px}.dr-gauge{width:84px;height:48px}.dr-scale,.dr-mc{width:84px} .dr .dr-k{padding:16px}.dr-first .dr-2{gap:32px} .dr-tb .m .tr{display:none} }
 @media (max-width:900px){
-  .dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-first{grid-template-columns:minmax(0,1fr)}.dr-first>:is(.dr-todo,.dr-c){grid-column:1;grid-row:auto}
+  .dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-first{grid-template-columns:minmax(0,1fr)}.dr-first>:is(.dr-todo,.dr-c){grid-column:1;grid-row:auto}.dr-first .dr-2{grid-template-columns:minmax(0,1fr)}
   .dr-g,.dr-2,.dr-2.cre{grid-template-columns:minmax(0,1fr)}.dr-2.cre{gap:24px}.dr-2>.dr-per{margin:0}
   /* each stuck campaign becomes a small card */
   .dr-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dr .dr-tb,.dr .dr-tb tbody{display:block}
   .dr .dr-tb tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:16px 0;border-top:1px solid var(--line-on-head)}.dr .dr-tb tr:first-child{padding-top:0;border-top:0}.dr .dr-tb tr:last-child{padding-bottom:0}
   .dr .dr-tb tr td{display:block;padding:0;border:0}.dr .dr-tb td:first-child{grid-column:1/-1}.dr-tb td[data-l]::before{content:attr(data-l);display:block;font-size:12px;line-height:18px;color:var(--t3)}
 }
-@media (max-width:640px),(min-width:901px) and (max-width:1040px){
+@media (max-width:640px){
   .dr-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0}.dr-steps .h{width:auto}.dr-steps strong{grid-column:2;grid-row:1/span 2;font-size:22px;line-height:28px}.dr-steps li>span,.dr-steps .dr-go{grid-column:1}
 }
 @media (max-width:640px){
-  .df-hd .ydr{flex:1 1 100%}.df-hd .ydrb{width:100%}.df-hd .ydrb .ic:last-child{margin-left:auto}
-  .dr-kpis{gap:12px}.dr .dr-k{padding:14px}.dr-k .h{flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start;font-size:13px}.dr-k .h>i{width:32px;height:32px;margin-right:calc(100% - 56px)}.dr-k .h>.ic{position:absolute;display:none}.dr-k .v{flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}.dr-k strong{font-size:32px;line-height:40px}.dr-k .v>div{height:60px}.dr-k .dr-ring{width:60px}.dr-hb.wide .n{width:120px}.dr-hb .fk{gap:2px}.dr-hb .fk .ic{width:16px;height:16px}.dr-k .sub{flex:1;display:flex;align-items:flex-end}.dr-don{flex-direction:column;align-items:stretch}.dr-don>.dr-ring{align-self:center}.dr-k .sub{font-size:12px;line-height:18px}
+  .dr-hi{gap:8px 12px}
+  .dr-kpis{gap:12px}.dr .dr-k{padding:14px}.dr-k .h{flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start;font-size:13px}.dr-k .h>i{width:32px;height:32px;margin-right:calc(100% - 56px)}.dr-k .v{flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}.dr-k strong{font-size:32px;line-height:40px}.dr-k .v>div{height:60px}.dr-k .dr-ring{width:60px}.dr-hb.wide .n{width:120px}.dr-hb .fk{gap:2px}.dr-hb .fk .ic{width:16px;height:16px}.dr-k .sub{flex:1;display:flex;align-items:flex-end}.dr-don{flex-direction:column;align-items:stretch}.dr-don>.dr-ring{align-self:center}.dr-k .sub{font-size:12px;line-height:18px}
   .dr-per dl{gap:8px 24px}
   .dr-tt .m .tr{display:none}.dr .db2-ch{flex-wrap:nowrap}.dr .dr-tt thead th{white-space:normal;vertical-align:bottom}.dr .dr-tt :is(td,th):last-child{width:56px}.dr-tt .m{gap:6px}.dr-hb.long li>*{flex-wrap:wrap;gap:0 10px;padding:4px 0}.dr-hb.long .n{width:auto;flex:1}.dr-hb.long .tr{order:9;flex:1 1 100%}
 }
-@media (min-width:901px){ .dr-todo.few li>*{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:auto auto auto;align-content:center;gap:0 12px;padding:12px 16px}.dr-todo.few i{margin-bottom:8px}.dr-todo.few b{grid-column:1;grid-row:2;font-size:28px;line-height:36px}.dr-todo.few span{grid-column:1;grid-row:3}.dr-todo.few a>.ic{grid-column:2;grid-row:1/span 3} }
+@media (min-width:901px){ .dr-todo:not(.few) li>*{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-content:center;column-gap:12px;row-gap:0}.dr-todo:not(.few) i{grid-row:1/3}.dr-todo:not(.few) b{grid-column:2}.dr-todo:not(.few) span{grid-column:2;grid-row:2;font-size:13px;line-height:18px}.dr-todo:not(.few) a>.ic{grid-column:3;grid-row:1/3;align-self:center}
+  .dr-todo.few li>*{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:auto auto auto;align-content:center;gap:0 12px;padding:12px 16px}.dr-todo.few i{margin-bottom:8px}.dr-todo.few b{grid-column:1;grid-row:2;font-size:28px;line-height:36px}.dr-todo.few span{grid-column:1;grid-row:3}.dr-todo.few a>.ic{grid-column:2;grid-row:1/span 3} }
+@media (min-width:901px) and (max-width:1040px){ .dr-todo li>*{padding:8px}.dr-todo:not(.few) li>*{grid-template-columns:28px minmax(0,1fr);column-gap:8px}.dr-todo i{width:28px;height:28px}.dr-todo i .ic{width:16px;height:16px} }
+
+/* ---- modules/65-dashboard-sheet.css ---- */
+/* 65 · Dashboard sheet (ds). Tokens only. */
+body.ds-on{overflow:hidden}
+dialog.m.xdsdlg{width:min(880px,calc(100vw - 48px));max-width:none;height:calc(100dvh - 40px);max-height:none;margin:40px auto 0;border-radius:20px 20px 0 0;overflow:auto;overscroll-behavior:contain}
+@media (prefers-reduced-motion:no-preference){ dialog.m.xdsdlg[open]{animation:dsIn .24s ease-out}@keyframes dsIn{from{transform:translateY(32px);opacity:0}} }
+dialog.m.xdsdlg>.ds{position:relative;display:block;min-height:100%;max-height:none;overflow:visible}
+.ds-top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;height:0;padding:0 16px}.ds-x{all:unset;box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;margin-top:16px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--t1);cursor:pointer}.ds-x:hover{background:var(--head)}.ds-x .ic{width:20px;height:20px}.ds-x[aria-label=Back] .ic{transform:rotate(180deg)}
+:is(.ds a,.ds button):focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+/* banner */
+.ds-h{--on2:color-mix(in srgb,var(--on-brand) 80%,var(--hero));position:relative;display:flex;align-items:flex-end;min-height:320px;background:var(--hero);color:var(--on-brand);overflow:hidden}
+.ds-h>img{position:absolute;inset:0 0 0 auto;width:62%;height:100%;object-fit:cover}.ds-h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--hero) 38%,color-mix(in srgb,var(--hero) 30%,transparent)),linear-gradient(0deg,var(--hero),transparent 45%)}
+.ds-h>div{position:relative;z-index:1;padding:32px 40px}.ds-h p{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;line-height:24px;font-weight:600}.ds-h p .ic{width:20px;height:20px;color:var(--accent)}
+.ds-h h2{margin:4px 0;font-size:88px;line-height:96px;font-weight:700;letter-spacing:-3px;color:var(--on-brand);outline:0}.ds-h h2 small{font-size:28px;font-weight:500;letter-spacing:0}.ds-h div>span{font-size:16px;line-height:24px;color:var(--on2)}
+.ds-a{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.ds-a :is(a,button){font:inherit;cursor:pointer;border:0;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;white-space:nowrap}.ds-a .ic{width:16px;height:16px}
+.ds-a .p,.ds-a button.p{background:var(--accent);color:var(--on-accent)}.ds-a .s{border:1px solid color-mix(in srgb,var(--on-brand) 50%,transparent);background:color-mix(in srgb,var(--hero) 60%,transparent);color:var(--on-brand)}.ds-a :is(a,button):not(:disabled):hover{filter:brightness(.95)}.ds-a :is(a,button):focus-visible{outline-color:var(--on-brand)}.ds-a button:disabled{opacity:.75;cursor:default}
+.ds-h h2.nm{margin:8px 0;max-width:600px;font-size:48px;line-height:56px;letter-spacing:-1px;overflow-wrap:anywhere}.ds-h p .br2logo{width:28px;height:28px}.ds-play{all:unset;position:absolute;z-index:2;right:25%;top:50%;transform:translate(50%,-50%);display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--on-accent);cursor:pointer}.ds-play .ic{width:36px;height:36px}
+/* chart and facts */
+.ds h3{margin:0 0 16px;font-size:18px;line-height:28px;font-weight:700;letter-spacing:-.2px;color:var(--t1)}
+.ds-b{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;padding:32px 40px}.ds-b .dr-line+.dr-bar,.ds-b .dr-stg+.dr-bar{margin-top:20px}
+.ds-f{display:flex;flex-direction:column;gap:16px;margin:0}.ds-f dt{font-size:13px;line-height:20px;color:var(--t3)}.ds-f dd{margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--t1)}
+/* the records behind the number */
+.ds-m{padding:8px 40px 32px}.dr .ds-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.dr .ds-g.flat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ds-g:not(.flat):has(.ds-n){align-items:start}
+.dr .ds-g.flat.one{grid-template-columns:minmax(0,1fr)}
+.ds-m.lst{padding-top:32px}.ds-g li{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}.ds-g li:has(a:hover){border-color:var(--line-2)}
+.ds-g li>:is(a,div){display:flex;flex:1;flex-direction:column;min-width:0;color:var(--t2);text-decoration:none}.ds-g li>a:hover{background:var(--hover)}.dr .ds-g a:focus-visible{outline-offset:-2px;border-radius:12px}
+.ds-g .ph{position:relative;display:block;aspect-ratio:16/10;background:var(--head)}.ds-g .ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}.ds-g .ph{overflow:hidden}.ds-g .ph em{position:absolute;left:8px;top:8px}
+.ds-g em{flex:none;padding:2px 8px;border-radius:99px;background:var(--head);font-style:normal;font-size:12px;line-height:18px;font-weight:600;white-space:nowrap;color:var(--t2)}.ds-g .ph em.n{background:var(--surface)}.ds-g em:is(.a,.amber){background:var(--amber-soft);color:var(--amber)}.ds-g em.r{background:var(--red-soft);color:var(--red)}.ds-g em.g{background:var(--green-soft);color:var(--green-text)}
+.ds-g .w{display:flex;align-items:center;gap:10px;padding:12px}.ds-g .tx{flex:1;min-width:0}.ds-g b,.ds-g .tx small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-g b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}.ds-g small{font-size:12px;line-height:18px;color:var(--t3)}
+.ds-g .gi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-text)}.ds-g .gi .ic{width:20px;height:20px}
+.ds-g .pr{margin-top:auto;padding:0 12px 12px}.ds-g .pr small{display:block;margin-top:6px}
+/* quick actions */
+.ds-g .qa{display:flex;gap:8px;padding:0 12px 12px}.ds-g:not(.flat) .qa .sb{flex:1;padding:0 8px}.ds-g .qa .sb .ic{width:16px;height:16px}
+.ds-g.flat li{flex-flow:row wrap;align-items:center}.ds-g.flat .qa{padding:12px 12px 12px 0}.ds-g.flat li>.ds-n{flex:1 0 100%}
+.ds-n{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:12px;border-top:1px solid var(--line);background:var(--head)}.ds-n label{font-size:13px;line-height:20px;font-weight:600;color:var(--t1)}.ds-n label span{font-weight:400;color:var(--t3)}.ds-n textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--t1);font:inherit;font-size:14px;line-height:20px;resize:vertical}.ds-n textarea:focus-visible{outline:2px solid var(--brand-text);outline-offset:1px}.ds-n textarea[aria-invalid]{border-color:var(--red)}.ds-n small{font-size:12px;line-height:18px;color:var(--red)}.ds-n>span{display:flex;justify-content:flex-end;gap:8px}
+.ds-nt{padding:24px 40px 0}.ds-nt .ds-n{padding:16px;border:1px solid var(--line);border-radius:12px}
+.ds-more{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 0;font-size:13px;color:var(--t3)}
+.ds-0{display:flex;flex-direction:column;align-items:center;gap:4px;padding:40px 0;text-align:center;font-size:14px;line-height:20px;color:var(--t3)}.ds-0 i{display:grid;place-items:center;width:48px;height:48px;margin-bottom:8px;border-radius:50%;background:var(--green-soft);color:var(--green-text)}.ds-0 b{font-size:16px;line-height:24px;color:var(--t1)}
+/* plain facts, answers and changes */
+.dr .ds-q{display:flex;flex-direction:column;gap:12px}.ds-q li{padding-bottom:12px;border-bottom:1px solid var(--line)}.ds-q li:last-child{padding:0;border:0}.ds-q small{display:block;font-size:13px;line-height:20px;color:var(--t3)}.ds-q b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:600;color:var(--t1);overflow-wrap:anywhere}.ds-q s{font-weight:400;color:var(--t3)}.ds-q .ic{width:16px;height:16px;color:var(--t3)}
+.dr .ds-li{display:flex;flex-direction:column;gap:8px;padding-left:20px;list-style:disc;font-size:14px;line-height:20px;color:var(--t1)}.ds-p{margin:16px 0 0;font-size:14px;line-height:22px;color:var(--t2)}h3+.ds-p{margin-top:0}.ds-p b{display:block;color:var(--t1)}
+.ds .db2-sample{margin:0;padding:0 40px 24px}
+dialog.m.xdsdlg>.toast{flex-direction:row;left:50%}dialog.m.xdsdlg>.toast .ytt{flex:1}
+@media (max-width:720px){
+  dialog.m.xdsdlg{width:100vw;height:calc(100dvh - 24px);margin-top:24px}.ds-h{min-height:280px}.ds-h>img{width:100%}.ds-h>div{padding:72px 20px 24px}.ds-h h2{font-size:64px;line-height:72px;letter-spacing:-2px}
+  .ds-b{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 20px}.ds-m{padding:0 20px 24px}.dr .ds-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dr .ds-g.flat{grid-template-columns:minmax(0,1fr)}.ds-h h2.nm{font-size:36px;line-height:44px}.ds-nt{padding:20px 20px 0}.ds-g:not(.flat) .ph+.w>:is(.br2logo,.av,img){display:none}.ds-g:not(.flat):has(.qa){grid-template-columns:minmax(0,1fr)}.ds-g.flat.one li:has(.qa .sb)>a{flex:1 0 100%}.ds-g.flat.one .qa:has(.sb){width:100%;padding:0 12px 12px}.ds-g.flat .qa .sb{flex:1}.ds-play{right:20%;top:30%;width:56px;height:56px}
+}
 
 /* ---- modules/90-sizes.css ---- */
 /* ==== One size standard for every page. Change a size here, not in a page's own CSS. ====
@@ -5382,6 +5436,9 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 .avc.i0{background:var(--brand-soft);color:var(--brand-text)}.avc.i1{background:var(--amber-soft);color:var(--amber)}.avc.i2{background:var(--blue-soft);color:var(--blue)}.avc.i3{background:var(--green-soft);color:var(--green-text)}.avc.i4{background:var(--red-soft);color:var(--red)}
 .cnc-av.ini.avc{border:0}img.adm-av{object-fit:cover}.adm-av.tm{border-radius:10px}
 .cmp-am img,.cmp-am .cmp-ini{border-radius:8px}.cmp-cam .cmp-am img,.cmp-cam .cmp-am .cmp-ini{border-radius:6px}
+/* initials: a solid colour, so the tile stands out from the card behind it (light and dark) */
+:is(.cav,.dav,.pfav .big,.av .q,.avc).i0{background:var(--brand-text);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i1{background:var(--amber);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i2{background:var(--blue);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i3{background:var(--green-text);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i4{background:var(--red);color:var(--surface)}
+.yini{background:var(--amber);color:var(--surface)}
 
 </style>
 
@@ -11168,8 +11225,11 @@ function dfData(){
   const span=(p.e.getFullYear()-p.s.getFullYear())*12+p.e.getMonth()-p.s.getMonth()+1, mo=[]; for(let i=Math.min(12,Math.max(6,span))-1;i>=0;i--){ const d=db2D(p.e.getFullYear(),p.e.getMonth()-i,1), m=d.getFullYear()*100+d.getMonth()+1, l=all.filter(c=>(c.ts/100|0)===m); mo.push({name:DB2_MON[d.getMonth()],m,v:l.length,u:l.filter(c=>c.type==="UGC").length}); }
   const six=all.filter(c=>mo.some(m=>m.m===(c.ts/100|0))), brs=empty?[]:OB_BRANDS, inP=b=>{ const t=new Date(b.added); return t>=p.s&&t<=db2D(p.e.getFullYear(),p.e.getMonth(),p.e.getDate()+1); };
   const team=empty?[]:OB_ADMINS.filter(a=>a.st!=="Deleted"), dn=all.filter(c=>c.status==="Completed");
+  /* every two weeks for 6 months: campaigns running, and brands on board */
+  const dt=t=>Date.UTC(t/10000|0,(t/100|0)%100-1,t%100), now=dt(20261214), pts=f=>[...Array(13)].map((_,i)=>{ const d=now-(12-i)*14*864e5, x=new Date(d); return [`${x.getUTCDate()} ${DB2_MON[x.getUTCMonth()]}`,empty?0:f(d,i===12)]; });
+  const actTr=pts((d,l)=>l?pub.length:all.filter(c=>{ const s=dt(c.ts); return s<=d&&(c.status==="Published"||c.status==="Completed"&&s+(c.doneDays||c.day)*864e5>d); }).length), brTr=pts((d,l)=>l?brs.length:brs.filter(b=>new Date(b.added)<=d).length);
   const am={}; pub.forEach(c=>{ am[c.am]=(am[c.am]||0)+c.total-c.del; });
-  return {empty,p,z,inP:DB3_IN[p.k]||"in this period",need,del,rev:rev.length,cl,ap,ns,act:pub.length,stuck,late:late.length,ded,warn,bon,neu:ok-bon,run:run.size,runT:[1,2,3].map(t=>[...run].filter(id=>cncCr(id).tier===t).length),
+  return {empty,p,z,actTr,brTr,inP:DB3_IN[p.k]||"in this period",need,del,rev:rev.length,cl,ap,ns,act:pub.length,stuck,late:late.length,ded,warn,bon,neu:ok-bon,run:run.size,runT:[1,2,3].map(t=>[...run].filter(id=>cncCr(id).tier===t).length),
     deliv,on,ont,avg:B.vid.avg,done:P(4,"cp"),doneAll:dn.length,dur:dn.length?Math.round(dfSum(dn,c=>c.doneDays||c.day)/dn.length):0,
     apps:[rqOf("Admin approved"),rqOf("Applicant"),rqOf("Admin rejected")],ks:["Draft","Published","Completed","Canceled"].map(s=>[s,ksOf(s)]),kn:ks.length,kP:[P(6,"kd"),P(14,"kp"),P(4,"kc"),P(2,"kx")],per:nc.length?nc.length/new Set(nc.map(k=>k.camp)).size:0,vids:dfSum(nc,k=>k.slots),ncN:nc.length,all:all.length,
     crN:cr.length,cr:[["Accepted",acc.length,"brand"],["In review",crOf("In review"),"amber"],["Incomplete",crOf("Incomplete"),"rest"],["Suspended",crOf("Suspended"),"grey"]],accN:acc.length,tier:[1,2,3].map(t=>[t,acc.filter(c=>c.tier===t).length]),sign:B.cr.sign,mv:B.cr.up,rate:B.cr.rate,
@@ -11194,11 +11254,11 @@ function dfRevSheet(r){ const c=dfCr(r), k=dfK(r), cp=dfC(r);
     <dl class="cnc-kv sm"><div><dt>Video status</dt><dd class="cnc-am">Waiting for AM review</dd></div><div><dt>Campaign</dt><dd><a class="cnc-lk" href="#campaign-${cp.id}">${esc(cp.en.t)}</a></dd></div><div><dt>Account manager</dt><dd>${esc(r.am)}</dd></div><div><dt>Uploaded</dt><dd>${admDate(r.ts,true)}</dd></div></dl>
     <label class="cnc-fl" for="dfNote"><span>Note To The Creator (Needed To Request Changes)</span><input id="dfNote" class="cnc-in" placeholder="e.g. Please show the label for 2 seconds at the start" autocomplete="off"></label>`,
     foot:`<button type="button" class="btn sec" data-toast="Downloading ${esc(c.name)}’s video">Download</button><button type="button" class="btn sec" data-df-rev="chg:${r.n}">Request Changes</button><button type="button" class="btn pri" data-df-rev="ok:${r.n}">${I("plus")}Accept Video</button>`}; }
-function dfDecide(a,r){ const c=dfCr(r), k=dfK(r), cp=dfC(r), note=$("#dfNote");
+function dfDecide(a,r,txt){ /* txt: decided from the dashboard sheet, with the note it was given */ const c=dfCr(r), k=dfK(r), cp=dfC(r), note=txt===undefined?$("#dfNote"):{value:txt};
   if(a==="chg"&&!note.value.trim()){ note.setAttribute("aria-invalid","true"); note.focus(); toast("Write a note so the creator knows what to change"); return; }
   const back=[r.t&&r.t.video,k.vid&&k.vid.rev,cp.review,DF.client]; r.done=true; cp.review=Math.max(0,cp.review-1); if(k.vid) k.vid.rev=Math.max(0,k.vid.rev-1);
   if(a==="ok"){ DF.client++; if(r.t) r.t.video="Accepted"; } else if(r.t){ r.t.video="Changes requested"; r.t.note=note.value; }
-  admClose(); yToast("ok",a==="ok"?"Video accepted":"Changes requested",a==="ok"?`${c.name}’s video goes to the client for review.`:`${c.name} sees your note in the app.`,"Undo",()=>{ r.done=false; if(r.t) r.t.video=back[0]; if(k.vid) k.vid.rev=back[1]; cp.review=back[2]; DF.client=back[3]; render(true); }); }
+  if(txt===undefined) admClose(); else render(true); yToast("ok",a==="ok"?"Video accepted":"Changes requested",a==="ok"?`${c.name}’s video goes to the client for review.`:`${c.name} sees your note in the app.`,"Undo",()=>{ r.done=false; if(r.t) r.t.video=back[0]; if(k.vid) k.vid.rev=back[1]; cp.review=back[2]; DF.client=back[3]; render(true); }); }
 
 /* ---------- N3 · late creators ---------- */
 function dfLateList(){ const s="late", all=dfLate(), t=BR2.tab[s], S=dfStage(), tD="Deduction · "+S.d, tW="Warning · "+S.w, cp=lxF(s,"camp"), ty=lxF(s,"tier"), f=r=>ADM_NOW-(r.day-1)*ADM_DAY;
@@ -11265,16 +11325,19 @@ const drTip=s=>` data-tip="${esc(s)}"`;
 /* one bar split in parts: [label, value, colour] */
 const drBar=(segs,lab,cls)=>{ const t=dfSum(segs,s=>s[1]); return `<div class="dr-bar ${cls||""}" role="img" aria-label="${esc(lab+": "+segs.map(s=>s[1]+" "+s[0]).join(", "))}">${t?segs.map(s=>s[1]?`<i class="${s[2]}" style="flex-grow:${s[1]}"${drTip(`${s[0]} · ${fmt(s[1])} · ${dfPc(s[1],t)}%`)}></i>`:"").join(""):`<i class="track"></i>`}</div>`; };
 /* charts, each for one kind of data. segs = [label, value, colour]
-   ring: parts of one whole · gauge: a rate · cols: steps in order (hi = the one this card is about) · dots: a small count, one dot each · scale: an average on the delivery days */
+   ring: parts of one whole · gauge: a rate · cols: steps in order (hi = the one this card is about) · line: how a count moved over time · scale: an average on the delivery days */
 const drAria=(lab,segs)=>` role="img" aria-label="${esc(lab+": "+segs.map(s=>fmt(s[1])+" "+s[0]).join(", "))}"`;
 const drArc=(segs,len,d)=>{ const t=dfSum(segs,s=>s[1]), on=segs.filter(s=>s[1]), g=on.length>1?len*.012:0; let at=0; return `<path class="track" d="${d}"/>`+(t?on.map(s=>{ const w=s[1]/t*len, x=`<path class="${s[2]}" d="${d}" stroke-dasharray="${Math.max(w-g,len*.012).toFixed(2)} ${len*2}" stroke-dashoffset="${(-at).toFixed(2)}"${drTip(`${s[0]} · ${fmt(s[1])} · ${dfPc(s[1],t)||"<1"}%`)}/>`; at+=w; return x; }).join(""):""); };
 const drRing=(segs,lab,mid="",cls="")=>`<div class="dr-ring ${cls}"${drAria(lab,segs)}><svg viewBox="0 0 100 100">${drArc(segs,263.9,"M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84")}</svg>${mid?`<span>${mid}</span>`:""}</div>`;
 const drGauge=(segs,lab)=>`<div class="dr-gauge"${drAria(lab,segs)}><svg viewBox="0 0 100 56">${drArc(segs,131.95,"M8 50a42 42 0 0 1 84 0")}</svg></div>`;
 const drCols=(segs,lab,hi)=>{ const m=Math.max(1,...segs.map(s=>s[1])); return `<div class="dr-mc"${drAria(lab,segs)}>${segs.map((s,i)=>`<i class="${!s[1]||hi&&!hi.includes(i)?"rest":s[2]}" style="height:${s[1]?Math.max(5,s[1]/m*100):2}%"${drTip(`${s[0]} · ${fmt(s[1])}`)}></i>`).join("")}</div>`; };
-const drDots=(segs,lab)=>{ const t=dfSum(segs,s=>s[1]); return !t||t>80?drRing(segs,lab):`<div class="dr-dots${t<=12?" big":""}"${drAria(lab,segs)}>${segs.map(s=>`<i class="${s[2]}"${drTip(`${s[0]} · ${fmt(s[1])}`)}></i>`.repeat(s[1])).join("")}</div>`; };
+/* trend: [label, value] over time, the last point marked; big = with a scale and month names */
+const drLine=(pts,lab,big)=>{ const W=big?480:100, H=big?120:56, m=Math.max(1,...pts.map(p=>p[1])), n=pts.length-1, x=i=>+(4+i/n*(W-8)).toFixed(1), y=v=>+(H-4-v/m*(H-10)).toFixed(1), l=pts.map((p,i)=>`${x(i)} ${y(p[1])}`).join("L"), last=pts[n];
+  return `<div class="dr-line${big?" lg":""}" role="img" aria-label="${esc(`${lab}: from ${pts[0][1]} on ${pts[0][0]} to ${last[1]} on ${last[0]}`)}"><svg viewBox="0 0 ${W} ${H}"><path class="ar" d="M${x(0)} ${H}L${l}L${x(n)} ${H}Z"/><path class="ln" d="M${l}"/><circle cx="${x(n)}" cy="${y(last[1])}" r="4"/>${big?pts.map((p,i)=>`<rect x="${x(i)-W/n/2}" y="0" width="${W/n}" height="${H}"${drTip(`${p[0]} · ${p[1]}`)}/>`).join(""):""}</svg>${big?`<p>${pts.filter((p,i)=>i%3===0).map(p=>`<span>${p[0]}</span>`).join("")}</p>`:""}</div>`; };
 const drScale=D=>{ const S=dfStage(), z=[["Bonus",rules.bT,"brand",S.b],["Neutral",rules.nT-rules.bT,"teal",S.n],["Deduction",rules.dT-rules.nT,"amber",S.d],["Warning",1,"red2",S.w]], m=rules.dT+1, x=Math.min(99,Math.max(1,(D.avg-.5)/m*100)); return `<div class="dr-scale" role="img" aria-label="${esc(`${drN1(D.avg)} days on average, on a scale of ${z.map(v=>v[0]+" "+v[3]).join(", ")}`)}">${D.avg?`<b style="left:${x}%"></b>`:""}<div>${z.map(v=>`<i class="${v[2]}" style="flex-grow:${v[1]}"${drTip(`${v[0]} · ${v[3]}`)}></i>`).join("")}</div><p><span>Day 1</span><span>${m}+</span></p></div>`; };
 const drSteps=D=>[["Not started",D.ns,"rest"],["AM review",D.rev,"amber"],["Client review",D.cl,"aqua"],["Approved",D.ap,"teal"],["Delivered",D.del,"brand"]];
 const drStages=D=>[["Bonus",D.bon,"brand"],["Neutral",D.neu,"teal"],["Deduction",D.ded,"amber"],["Warning",D.warn,"red2"]];
+const drStg=D=>{ const S=dfStage(), st=[["Bonus",D.bon,"brand",S.b],["Neutral",D.neu,"teal",S.n],["Deduction",D.ded,"amber",S.d,"-deduction"],["Warning",D.warn,"red2",S.w,"-warning"]]; return `<ul class="dr-stg">${st.map(s=>{ const m=Math.max(1,...st.map(v=>v[1])), x=`<b>${fmt(s[1])}</b><i class="${s[1]?s[2]:"track"}" style="height:${s[1]?Math.max(4,Math.round(s[1]/m*72)):2}px"></i><span>${s[0]}<small>${s[3]}</small></span>`; return `<li>${s[4]&&s[1]&&dfCan("cr")?`<a href="#late-creators${s[4]}">${x}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul>`; };
 /* people: one figure each, a bar when there are too many to count */
 const drFolk=(l,n,m)=>m>12?drHB(l,n,m):`<li><div><span class="n">${l}</span><span class="fk" aria-hidden="true">${I("user").repeat(n)}</span><b>${fmt(n)}</b></div></li>`;
 const drStars=n=>`<span class="dr-stars" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="--f:${Math.round(Math.min(1,Math.max(0,n-i))*100)}%"></i>`).join("")}</span>`;
@@ -11290,11 +11353,10 @@ const drNone=t=>`<p class="dr-none">${t}</p>`;
 /* ---------- the sections ---------- */
 const DR_T={vid:"Videos & delivery",stuck:"Stuck campaigns",camp:"Campaigns",conc:"Concepts",cre:"Creators & tiers",brand:"Brands",team:"Team & roles",mon:"Campaigns started",am:"Videos left per AM",act:"Latest activity",why:"Why accounts are deleted"};
 const DR_S={
-  vid(D){ const S=dfStage(), T=D.need, c=dfCan("camp"), L=[["Not started",D.ns,"rest","Creators are filming"],["AM review",D.rev,"amber","Waiting for the AM"],["Client review",D.cl,"aqua","Accepted by the AM"],["Approved",D.ap,"teal","Approved by the client"],["Delivered",D.del,"brand","Done"]];
-    const st=[["Bonus",D.bon,"brand",S.b],["Neutral",D.neu,"teal",S.n],["Deduction",D.ded,"amber",S.d,"-deduction"],["Warning",D.warn,"red2",S.w,"-warning"]];
+  vid(D){ const T=D.need, c=dfCan("camp"), L=[["Not started",D.ns,"rest","Creators are filming"],["AM review",D.rev,"amber","Waiting for the AM"],["Client review",D.cl,"aqua","Accepted by the AM"],["Approved",D.ap,"teal","Approved by the client"],["Delivered",D.del,"brand","Done"]];
     return drC("vid","Videos &amp; delivery",`${fmt(T)} videos needed in active campaigns`,dfL("camp","#campaigns","View campaigns"),`${drBar(L,"Videos by status","tall")}
     <ol class="dr-steps">${L.map((s,i)=>`<li${i===1&&s[1]?' class="w"':""}><span class="h"><i class="${s[2]}"></i>${s[0]}</span><strong>${fmt(s[1])}</strong><span>${dfPc(s[1],T)}% · ${s[3]}</span>${i===1&&s[1]&&c?`<a class="dr-go" href="#videos-to-review">Review videos${I("chevron-right")}</a>`:""}</li>`).join("")}</ol>
-    <div class="dr-2"><div><h3 class="dr-h3">Creators by delivery stage <span>${fmt(D.run)} working now · ${drLk("cr","#late-creators",`${D.late} late`)}</span></h3><ul class="dr-stg">${st.map(s=>{ const m=Math.max(1,...st.map(v=>v[1])), x=`<b>${fmt(s[1])}</b><i class="${s[1]?s[2]:"track"}" style="height:${s[1]?Math.max(4,Math.round(s[1]/m*72)):2}px"></i><span>${s[0]}<small>${s[3]}</small></span>`; return `<li>${s[4]&&s[1]&&dfCan("cr")?`<a href="#late-creators${s[4]}">${x}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></div>
+    <div class="dr-2"><div><h3 class="dr-h3">Creators by delivery stage <span>${fmt(D.run)} working now · ${drLk("cr","#late-creators",`${D.late} late`)}</span></h3>${drStg(D)}</div>
     ${drPer(D,[[`${drN1(D.avg)} days`,"Average delivery time"],[D.ont+"%","Delivered on time",`${D.on} of ${D.deliv}`]])}</div>`,1); },
   stuck(D){ const c=dfCan("camp"), me=drMe(), mine=x=>me.f==="am"&&x.am===me.name;
     return drC("stuck","Stuck campaigns","No update for 10 days or more",dfL("camp","#campaigns-stuck","View all"),D.stuck.length?`<table class="dr-tb"><thead><tr>${["Campaign","Type","Account manager","Running","Videos delivered","Late creators","Last update"].map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${D.stuck.slice(0,5).map(x=>{ const b=dfBr(x), t=`${esc(b.name)} · ${esc(x.en.t)}`; return `<tr class="${c?"go":""}"><td><div class="n">${br2Logo(b)}<div>${c?`<a href="#campaign-${x.id}-overview">${t}</a>`:`<b>${t}</b>`}<small>#${x.num}</small></div></div></td><td data-l="Type">${esc(x.type)}</td><td data-l="AM">${esc(x.am)}${mine(x)?` <em class="dr-you">You</em>`:""}</td><td data-l="Running">${lxN(x.day,"day")}</td><td data-l="Videos delivered"><span class="m"><span>${x.del} of ${x.total}</span><span class="tr"><i class="brand" style="width:${dfPc(x.del,x.total)}%"></i></span></span></td><td data-l="Late creators">${x.lateN||0}</td><td data-l="Last update"><span class="dr-ago">${I("clock")}${x.noUpd} days ago</span></td></tr>`; }).join("")}</tbody></table>`:drNone("No stuck campaigns. Every active campaign had an update in the last 10 days."),1); },
@@ -11315,11 +11377,11 @@ const DR_S={
 
 /* ---------- what each role sees first ---------- */
 const DR_K={ /* the four main cards: label, value, line under it, icon, section it opens, chart that fits the number */
-  act:D=>["Active campaigns",fmt(D.act),`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,"video-square","camp",drDots([["Moving",D.act-D.stuck.length,"brand"],["Stuck",D.stuck.length,"amber"]],"Active campaigns")],
+  act:D=>["Active campaigns",fmt(D.act),`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,"video-square","camp",drLine(D.actTr,"Active campaigns, last 6 months")],
   del:D=>["Videos delivered",fmt(D.del),`of ${fmt(D.need)} videos needed`,"square-play","vid",drRing([["Delivered",D.del,"brand"],["Still to go",D.need-D.del,"rest"]],"Videos delivered",dfPc(D.del,D.need)+"%")],
   ont:D=>["Delivered on time",D.ont+"%",`${D.on} of ${D.deliv} ${D.inP}`,"circle-check","vid",drGauge([["On time",D.on,"brand"],["Late",D.deliv-D.on,"rest"]],"Delivered on time")],
   run:D=>["Creators working now",fmt(D.run),`${D.run-D.late} in time · ${D.late} late`,"users","vid",drCols(drStages(D),"Creators by delivery stage")],
-  late:D=>["Late creators",fmt(D.late),`${D.ded} Deduction · ${D.warn} Warning`,"clock","vid",drDots(D.late?drStages(D).slice(2):[["In time",D.run,"rest"]],"Late creators")],
+  late:D=>["Late creators",fmt(D.late),`${D.ded} Deduction · ${D.warn} Warning`,"clock","vid",drRing(drStages(D).slice(2),"Late creators")],
   rev:D=>["Waiting for AM review",fmt(D.rev),`of ${fmt(D.need)} videos`,"clipboard-check","vid",drCols(drSteps(D),"Videos by status",[1])],
   cl:D=>["With the client",fmt(D.cl),"videos waiting for an answer","message-question","vid",drCols(drSteps(D).map(s=>s[0]==="Client review"?[s[0],s[1],"teal"]:s),"Videos by status",[2])],
   avg:D=>["Average delivery",`${drN1(D.avg)}<small> days</small>`,`${fmt(D.deliv)} deliveries ${D.inP}`,"calendar","vid",drScale(D)],
@@ -11327,9 +11389,9 @@ const DR_K={ /* the four main cards: label, value, line under it, icon, section 
   pub:D=>["Published concepts",fmt(D.ks[1][1]),`of ${fmt(D.kn)} · ${D.ks[0][1]} in draft`,"lamp","conc",drRing([["Published",D.ks[1][1],"brand"],["Draft",D.ks[0][1],"amber"],["Finished",D.ks[2][1]+D.ks[3][1],"rest"]],"Concepts",dfPc(D.ks[1][1],D.kn)+"%")],
   acc:D=>["Accepted creators",fmt(D.accN),`of ${fmt(D.crN)} · ${fmt(D.sign)} joined ${D.inP}`,"users","cre",drRing([["Accepted",D.accN,"brand"],["Others",D.crN-D.accN,"rest"]],"Creators",dfPc(D.accN,D.crN)+"%")],
   mv:D=>["Moved up a tier",fmt(D.mv),`${D.inP} · ${fmt(D.tier[1][1]+D.tier[2][1])} in Tier 2 or 3`,"crown","cre",drCols(D.tier.map(([t,n])=>["Tier "+t,n,"brand"]),"Accepted creators by tier",[1,2])],
-  brRun:D=>["Active brands",fmt(D.brRun),`of ${D.brN} brands`,"shop","brand",drDots([["Active",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]],"Brands")],
-  brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",drRing([["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]],"Brands",dfPc(D.brRet,D.brN)+"%")],
-  brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",drDots([["New",D.brNew,"teal"],["Others",D.brN-D.brNew,"rest"]],"Brands")],
+  brRun:D=>["Active brands",fmt(D.brRun),`of ${D.brN} brands`,"shop","brand",drRing([["Active",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]],"Brands",dfPc(D.brRun,D.brN)+"%")],
+  brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",drGauge([["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]],"Brands")],
+  brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",drLine(D.brTr,"All brands, last 6 months")],
   bon:D=>["Creators in Bonus",fmt(D.bon),`of ${fmt(D.run)} working now`,"star","vid",drCols(drStages(D),"Creators by delivery stage",[0])] };
 /* rows = what follows the first row, which is always "Needs you" beside Videos & delivery */
 const DR_V={
@@ -11347,7 +11409,7 @@ const DR_V={
     say:D=>[`<b>${fmt(D.rev)}</b> videos are waiting for a review.`]},
   fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
     say:D=>[`<b>${lxN(D.done,"campaign")}</b> completed ${D.inP}, and <b>${fmt(D.del)}</b> videos are delivered.`]},
-  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
+  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"See what’s live and switch items on or off",
     say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
 function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
@@ -11360,14 +11422,14 @@ function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_
 const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
-  const q=V.need.map(k=>N[k]).filter(Boolean);
-  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map(k=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><span class="v"><strong>${x[1]}</strong>${x[5]}</span><span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
-  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
+  const q=V.need.map(k=>{ const x=N[k]&&[...N[k]]; if(x) x[8]=k; return x; }).filter(Boolean);
+  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map(k=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k" data-ds="${k}" aria-haspopup="dialog" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Open the details`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}</span><span class="v"><strong>${x[1]}</strong>${x[5]}</span><span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
+  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Open one to see it and act on it"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait,key])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}" data-ds-need="${key}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
   const D=dfData(), V=DR_V[me.f], top=drHero(D,me), hi=greetHi()+(me.first?", "+esc(me.first):"");
-  const head=sHead(hi,top.say,(ADM.as?"":droleChip())+db2Trigger());
+  const head=sHead(hi,top.say,db2Trigger()).replace(/<h1>.*?<\/h1>/,h=>`<div class="dr-hi">${h}${ADM.as?"":droleChip()}</div>`);
   return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
   <div class="dr-first">${top.todo}${DR_S.vid(D)}</div>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
@@ -11379,13 +11441,185 @@ function drNoDash(me){ const back=ui.drole&&!ADM.as?`<div class="dr-back">${drol
 routes.overview=routes.dashboard=drView;
 
 /* ---------- events ---------- */
-document.addEventListener("click",e=>{ const t=e.target.closest("[data-drole],[data-drolemap],[data-dr-jump],[data-dr-sort],[data-dr-mine],[data-dr-wait]"); if(!t) return; const d=t.dataset;
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-drole],[data-drolemap],[data-dr-sort],[data-dr-mine],[data-dr-wait]"); if(!t) return; const d=t.dataset;
   if(d.drole){ drGo(d.drole); setTimeout(()=>$(".ydrb")?.focus(),0); return; }
   if(d.drolemap!==undefined){ ui.pop=null; render(); droleMap(); return; }
   if(d.drSort!==undefined){ DF.asc=!DF.asc; render(true); $("[data-dr-sort]")?.focus(); return; }
   if(d.drMine){ BR2.tab[d.drMine]=d.drMine==="late"?"All late":"All"; BR2.flt[d.drMine]=drMe().name; return; }
   if(d.drWait!==undefined){ BR2.tab.vrev="Waiting 3+ days"; BR2.flt.vrev="Any"; return; }
-  const s=$("#dr-"+d.drJump); if(s){ scrollTo({top:s.getBoundingClientRect().top+scrollY-$(".top").offsetHeight-12,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); s.focus({preventScroll:true}); } });
+});
+
+/* ---- modules/65-dashboard-sheet.js ---- */
+/* =====================================================================
+   65 · Dashboard sheet (prefix ds)
+   Every click on the dashboard opens here, over the page: a main number, a list
+   behind a link, or one record. The sheet shows the details and the quick
+   actions the role may use, and it has a Back button. Ctrl or ⌘ + click still opens
+   the page itself. Records show only to roles that may open them. No money amounts.
+   ===================================================================== */
+/* st: what is open, oldest first · note: the action that waits for a comment · done: reminders already sent */
+const DSV={st:[],note:null,txt:"",bad:false,done:new Set(),from:""};
+const dsCan=p=>!dfPerm()||dfPerm().has(p), BC="Brands & campaigns/";
+const dsMay={vid:()=>dsCan(BC+"Campaigns/Edit")||drMe().role==="Video reviewer",camp:()=>dsCan(BC+"Campaigns/Edit"),cr:()=>dsCan("Creators/Creators/Edit"),sreq:()=>dsCan("Creators/Status requests/Approve"),app:()=>dsCan(BC+"Concept applications/Edit"),conc:()=>dsCan(BC+"Concepts/Edit"),del:()=>dsCan("Creators/Account deletion requests/Delete")};
+/* a button: [label, action, look, already done] */
+const dsB=([l,a,t,done])=>`<button type="button" class="sb ${t||"s"} sm" data-dsa="${esc(a)}"${done?" disabled":""}>${done?I("check")+esc(done):l}</button>`;
+const dsNudge=(a,l)=>[l||"Nudge",a,"s",DSV.done.has(a)?"Nudged":""];
+
+/* ---------- one record as a card (with a photo) or a row ---------- */
+const DSR={
+  camp:c=>({go:`campaign-${c.id}-overview`,img:A("ugc-"+((c.media||[])[0]||"serum")),lg:br2Logo(dfBr(c)),n:c.en.t,s:dfBr(c).name,b:c.status==="Published"&&c.noUpd>=10?["a",`Stuck ${c.noUpd} days`]:c.status==="Draft"?["n","Draft"]:null,p:c.status==="Draft"?null:[c.del,c.total,"videos delivered"],
+    acts:!dsMay.camp()?[]:c.status==="Draft"?[cmpConcepts(c).some(k=>k.status==="Published")?["Publish","pub:"+c.id,"p"]:["Add a concept","addc:"+c.id]]:c.status==="Published"&&c.noUpd>=10?[dsNudge("am:"+c.id,"Nudge "+esc(c.am.split(" ")[0]))]:[]}),
+  vid:r=>({go:"video-review-"+r.n,img:A("ugc-"+((dfCr(r).ugc||[])[0]||"serum")),av:avatar(dfCr(r)),n:dfCr(r).name,s:dfC(r).en.t,b:[r.w>=3?"a":"n",r.w?`Waiting ${lxN(r.w,"day")}`:"Today"],acts:dsMay.vid()?[["Ask for changes","chg:"+r.n],["Accept","ok:"+r.n,"p"]]:[]}),
+  late:r=>({go:"profile-"+r.c,av:avatar(dfCr(r)),n:dfCr(r).name,s:`${dfC(r).en.t} · ${r.up?`${r.up} of ${r.of} uploaded`:"no video yet"}`,b:[dfWarn(r)?"r":"a","Day "+r.day],acts:dsMay.cr()?[dsNudge("late:"+r.n)]:[]}),
+  cre:c=>({go:"profile-"+c.id,av:avatar(c),n:c.name,s:c.city,b:["n","Tier "+c.tier]}),
+  conc:k=>{ const c=cmpAll().find(x=>x.id===k.camp); return {go:"concept-"+k.id,img:A("ugc-"+(((c&&c.media)||[])[k.no%4]||"serum")),lg:c?br2Logo(dfBr(c)):"",n:k.en,s:c?c.en.t:"",b:k.slots>k.att&&k.status==="Published"?["n",`${k.slots-k.att} free slots`]:null,p:k.slots?[k.att,k.slots,"creators"]:null}; },
+  brand:b=>{ const n=dfPub().filter(c=>c.brandId===b.id).length; return {go:"brand-"+b.id,lg:br2Logo(b),n:b.name,s:b.ind||b.cat||"",b:n?["g",`${n} running`]:["n","Nothing running"],acts:!n&&dsCan(BC+"Campaigns/Create")?[["New campaign","go:"+br2NewCmpHash(b)]]:[]}; },
+  sreq:r=>({go:"dsr-"+r.id,av:avatar(rc(r)),n:`${verb(r)} ${rc(r).name}`,s:r.reason,b:[r.urgent?"r":"n","Auto-approves "+r.left],acts:dsMay.sreq()?[["Reject","sno:"+r.id],["Approve","sok:"+r.id,"p"]]:[]}),
+  app:r=>{ const k=cncOf(r.concept)||{}; return {go:"dsa-"+r.id,av:avatar(cncCr(r.c)),n:cncCr(r.c).name,s:`${k.en||"—"} · applied ${r.ago||r.at}`,b:r.st==="Backup"?["a","Backup"]:null,acts:dsMay.app()?[["Reject","ano:"+r.id],["Accept","aok:"+r.id,"p"]]:[]}; },
+  list:x=>({go:"creator-list-"+x.id,ic:"clipboard-check",n:x.name,s:`${x.got} of ${x.need} creators · asked by ${x.by}`,b:[x.week?"a":"n","Due "+x.due],acts:!dsMay.camp()?[]:x.st==="New"?[["Start","start:"+x.id,"p"]]:x.st==="In progress"?[["Mark as sent","listsent:"+x.id,"p"]]:[]}),
+  del:x=>({go:"deletion-"+x.id,av:admAv(x.name),n:x.name,s:x.why.join(", "),b:[ADM_DS[x.st],x.st],acts:[]}),
+  adm:x=>({go:"admin-"+x.id,av:admAv(x.name,1),n:x.name,s:x.role||"No role yet",b:["n",x.st==="Invited"?"Invited":admSeen(x)]}),
+  log:x=>({go:"activity-"+x.n,av:admAv(x.who),n:x.who,s:`${x.ev} ${x.s1}`,b:["n",admAgo(x.ts)]}),
+  set:(k,x)=>({go:`${SET[k].one}-${x.id}`,...(x.img&&k==="countries"?{av:setImg(SET[k].pic(x))}:{ic:SET[k].ic}),n:x.name,s:dsTxt(x.ans||x.desc||"").slice(0,90)||x.ar,sw:x.fixed?null:[k,x.id,x.on!==false]}) };
+const dsTxt=h=>{ const e=document.createElement("div"); e.innerHTML=String(h).replace(/<\/(h2|p|li)>/g,". "); return e.textContent.replace(/\.\. /g,". ").trim(); };
+function dsItem(x){ const key=(x.acts||[]).map(a=>a[1]).find(a=>a===DSV.note), ac=(x.acts||[]).length?`<span class="qa">${x.acts.map(dsB).join("")}</span>`:"", bd=x.b?`<em class="${x.b[0]}">${esc(x.b[1])}</em>`:"", tag=x.go?["a",` href="#${x.go}" data-dsg="${x.go}"`]:["div",""];
+  return `<li><${tag[0]}${tag[1]}>${x.img?`<span class="ph"><img src="${x.img}" alt="" loading="lazy">${bd}</span>`:""}<span class="w">${x.lg||x.av||(x.ic?`<i class="gi">${I(x.ic)}</i>`:"")}<span class="tx"><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span>${x.img?"":bd}</span>${x.p?`<span class="pr"><span class="tr"><i class="brand" style="width:${dfPc(x.p[0],x.p[1])}%"></i></span><small>${x.p[0]} of ${x.p[1]} ${x.p[2]}</small></span>`:""}</${tag[0]}>${x.sw?`<span class="qa">${dsSw(x.sw,x.n)}</span>`:ac}${key?dsNote(key):""}</li>`; }
+const dsSw=([k,id,on],n)=>`<label class="br2tg"><input type="checkbox" role="switch" data-dst="${k}|${id}" aria-label="${esc(n)} is active"${on?" checked":""}${dsCan(FS_ACC[k]+"/Edit")?"":" disabled"}><span class="br2sw" aria-hidden="true"></span></label>`;
+/* a comment the creator or the requester will read; the action waits for it */
+const DS_NOTE={chg:["Note to the creator","e.g. Please show the label for 2 seconds at the start","Send"],sno:["Comment for the requester","Why is this request rejected?","Reject request"],ano:["Comment for the creator","Why isn’t this a match?","Reject application"]};
+function dsNote(a){ const n=DS_NOTE[a.split(":")[0]]; return `<form class="ds-n" data-dsn="${esc(a)}" novalidate><label for="dsN">${n[0]} <span>(required)</span></label><textarea id="dsN" rows="2" placeholder="${n[1]}"${DSV.bad?' aria-invalid="true" aria-describedby="dsNe"':""}>${esc(DSV.txt)}</textarea>${DSV.bad?`<small id="dsNe">Write a short comment first.</small>`:""}<span><button type="button" class="sb s sm" data-dsa="nonote">Cancel</button><button type="submit" class="sb p sm">${n[2]}</button></span></form>`; }
+
+const dsDay=n=>`${drN1(n)} days`, dsRun=D=>D.p.k==="custom"?"Selected dates":D.p.label;
+const dsStageRows=D=>{ const S=dfStage(); return [["Bonus",D.bon,"brand","",S.b],["Neutral",D.neu,"teal","",S.n],["Deduction",D.ded,"amber",["cr","#late-creators-deduction"],S.d],["Warning",D.warn,"red2",["cr","#late-creators-warning"],S.w]]; };
+const dsStepRows=D=>drSteps(D).map((s,i)=>i===1?[...s,["camp","#videos-to-review"]]:s);
+const dsPick={
+  camps:(t,f)=>D=>({k:"camp",t,l:(D.empty?[]:f(D).slice(0,6)).map(DSR.camp)}),
+  late:D=>({k:"cr",t:"Late creators",l:dsLate(D).slice(0,6).map(DSR.late)}),
+  rev:D=>({k:"camp",t:"Waiting the longest",l:dsRev(D).slice(0,6).map(DSR.vid)}),
+  conc:D=>({k:"conc",t:"Published concepts",l:(D.empty?[]:cncAll()).filter(k=>k.status==="Published"&&k.slots).slice(0,6).map(DSR.conc)}),
+  cre:(t,f)=>D=>({k:"cr",t,l:(D.empty?[]:crAll()).filter(c=>c.status==="Active"&&f(c)).slice(0,6).map(DSR.cre)}),
+  brands:(t,f)=>D=>({k:"brand",t,l:(D.empty?[]:OB_BRANDS).filter(b=>f(b,D)).slice(0,8).map(DSR.brand)}) };
+const dsLate=D=>(D.empty?[]:[...dfLate()]).sort((a,b)=>b.day-a.day), dsRev=D=>(D.empty?[]:[...dfRev()]).sort((a,b)=>b.w-a.w), dsNew=(b,D)=>{ const t=new Date(b.added); return t>=D.p.s&&t<=db2D(D.p.e.getFullYear(),D.p.e.getMonth(),D.p.e.getDate()+1); };
+const dsCampF=D=>[[dsRun(D),`${D.done} completed`],["Average duration",lxN(D.dur,"day")],["All campaigns so far",fmt(D.all)]], dsVidF=D=>[["Still to deliver",lxN(D.need-D.del,"video")],["Average delivery",dsDay(D.avg)],["Delivered on time",`${D.ont}% ${D.inP}`]];
+const dsBrF=D=>[["All brands",fmt(D.brN)],["Agencies",fmt(D.brAg)],[dsRun(D),`${D.brNew} new`]], dsLeft=dsPick.camps("Most videos still to deliver",()=>dfPub().sort((a,b)=>(b.total-b.del)-(a.total-a.del)));
+const DS={
+  act:{im:"yoga",to:["camp","#campaigns","View campaigns"],two:["camp","#campaigns-stuck","See stuck ones"],cap:"Active campaigns, last 6 months",ch:D=>drLine(D.actTr,"Active campaigns, last 6 months",1),rows:D=>[["In progress",D.act-D.stuck.length,"brand"],["Stuck",D.stuck.length,"amber",["camp","#campaigns-stuck"],"no update for 10 days"]],f:dsCampF,l:dsPick.camps("Running campaigns",D=>[...D.stuck,...dfPub().filter(c=>c.noUpd<10).sort((a,b)=>b.ts-a.ts)])},
+  done:{im:"latte",to:["camp","#campaigns","View campaigns"],cap:"All campaigns by status",rows:D=>{ const n=s=>D.empty?0:cmpAll().filter(c=>c.status===s&&!c.deleted).length; return [["Completed",D.doneAll,"brand"],["Active",D.act,"teal"],["Draft",n("Draft"),"rest"],["Canceled",n("Canceled"),"grey"]]; },f:dsCampF,l:dsPick.camps("Completed most recently",()=>cmpAll().filter(c=>c.status==="Completed"&&!c.deleted).sort((a,b)=>b.ts-a.ts))},
+  del:{im:"serum",to:["camp","#campaigns","View campaigns"],cap:"Where the videos are now",rows:dsStepRows,f:dsVidF,l:dsLeft},
+  cl:{im:"lipstick",to:["camp","#campaigns","View campaigns"],cap:"Where the videos are now",rows:dsStepRows,f:dsVidF,l:dsLeft},
+  rev:{im:"perfume",to:["camp","#videos-to-review","Review videos"],cap:"Where the videos are now",rows:dsStepRows,f:dsVidF,l:dsPick.rev},
+  ont:{im:"candle",to:["cr","#late-creators","See late creators"],cap:D=>`Deliveries ${D.inP}`,rows:D=>[["On time",D.on,"brand"],["Late",D.deliv-D.on,"amber"]],f:D=>[["Deliveries",`${fmt(D.deliv)} ${D.inP}`],["Average delivery",dsDay(D.avg)],["Late right now",lxN(D.late,"creator")]],l:dsPick.late},
+  avg:{im:"candle",to:["cr","#late-creators","See late creators"],cap:"Creators by delivery stage",rows:dsStageRows,f:D=>[["Deliveries",`${fmt(D.deliv)} ${D.inP}`],["Delivered on time",D.ont+"%"],["Late right now",lxN(D.late,"creator")]],l:dsPick.late},
+  run:{im:"lipstick",to:["cr","#creators","View creators"],two:["cr","#late-creators","See late ones"],cap:"Creators by delivery stage",ch:D=>drStg(D),rows:null,f:D=>[["Working now",`${fmt(D.run)} of ${fmt(D.accN)} accepted`],["Late",lxN(D.late,"creator")],["By tier",D.runT.map((n,i)=>`Tier ${i+1}: ${n}`).join(", ")]],l:dsPick.late},
+  pub:{im:"acai",to:["conc","#concepts","View concepts"],cap:"All concepts by status",rows:D=>D.ks.map((k,i)=>[k[0],k[1],["amber","brand","teal","grey"][i]]),f:D=>[["Concepts per campaign",drN1(D.per)],["Videos needed",fmt(D.vids)],[dsRun(D),`${D.kP[1]} published`]],l:dsPick.conc},
+  acc:{im:"lipstick",to:["cr","#creators","View creators"],cap:"Accepted creators by tier",rows:D=>D.tier.map(([t,n],i)=>["Tier "+t,n,["brand","teal","aqua"][i],["tier",`#creators-tier-${t}-accepted`],`${tiers[i].min}–${tiers[i].max} concepts`]),f:D=>[["All creators",fmt(D.crN)],[dsRun(D),`${fmt(D.sign)} joined`],["Average AM rating",`${db2N(D.rate)} of 5`]],l:dsPick.cre("Accepted creators",()=>1)},
+  brRun:{im:"yoga",to:["brand","#brands","View brands"],cap:"Brands right now",rows:D=>[["With a running campaign",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]],f:dsBrF,l:dsPick.brands("All brands",()=>1)},
+  brRet:{im:"latte",to:["brand","#brands","View brands"],cap:"Brands by number of campaigns",rows:D=>[["2 campaigns or more",D.brRet,"brand"],["Fewer",D.brN-D.brRet,"rest"]],f:dsBrF,l:dsPick.brands("Returning brands",b=>cmpAll().filter(c=>!c.deleted&&c.brandId===b.id&&c.status!=="Draft").length>1)},
+  brNew:{im:"acai",to:["brand","#brands","View brands"],cap:"All brands, last 6 months",ch:D=>drLine(D.brTr,"All brands, last 6 months",1),rows:D=>[["New",D.brNew,"teal"],["Joined before",D.brN-D.brNew,"rest"]],f:dsBrF,l:dsPick.brands("New brands",dsNew)} };
+DS.late={...DS.run,im:"candle",to:["cr","#late-creators","See late creators"],two:null}; DS.bon={...DS.run,im:"serum",two:null}; DS.mv={...DS.acc,im:"perfume",l:dsPick.cre("Creators in Tier 2 or 3",c=>c.tier>1)};
+
+/* ---------- lists behind the links and the “Needs you” items ---------- */
+function dsList(h,need,D){ const me=drMe().name, E=D.empty, mine=l=>/^my/.test(need||"")?l.filter(x=>x.am===me):l, L=(perm,ic,im,t,sub,items,to,all)=>({perm,ic,im,t,sub,items,to,all}), cs=E?[]:cmpAll().filter(c=>!c.deleted), S=dfStage(); let m;
+  const camps=(t,sub,l,to,all)=>L("camp","cmp-cal","yoga",t,sub,l.map(DSR.camp),to,all);
+  if(h==="campaigns-stuck"){ const l=mine(E?[]:D.stuck); return camps("Stuck campaigns","No update for 10 days or more",l,"Open all stuck campaigns",dsMay.camp()&&l.length>1&&[`Nudge all ${l.length} account managers`,l.map(c=>"am:"+c.id)]); }
+  if(h==="campaigns-draft") return camps("Draft campaigns","A campaign goes live once one of its concepts is published",cs.filter(c=>c.status==="Draft"),"Open all drafts");
+  if(h==="campaigns") return camps("Active campaigns",`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,[...D.stuck,...(E?[]:dfPub()).filter(c=>c.noUpd<10).sort((a,b)=>b.ts-a.ts)],"Open the campaigns page");
+  if(m=h.match(/^late-creators(-deduction|-warning)?$/)){ const l=mine(dsLate(D)).filter(r=>!m[1]||dfWarn(r)===(m[1]==="-warning")); return L("cr","clock","candle",m[1]?`Creators in ${m[1]==="-warning"?"Warning":"Deduction"}`:"Late creators",m[1]?(m[1]==="-warning"?S.w:S.d)+" of their delivery window":`Deduction is ${S.d}, Warning is ${S.w}`,l.map(DSR.late),"Open the late creators page",dsMay.cr()&&l.length>1&&[`Nudge all ${l.length}`,l.map(r=>"late:"+r.n)]); }
+  if(h==="videos-to-review"){ const l=mine(dsRev(D)).filter(r=>need!=="rev3"||r.w>=3); return L("camp","square-play","perfume",need==="rev3"?"Videos waiting 3 days or more":"Videos to review","The longest wait comes first",l.map(DSR.vid),"Open the review page"); }
+  if(h==="status-requests") return L("sreq","shield-tick","candle","Status requests","Each one approves itself when its time is up",(E?[]:R.filter(r=>r.status==="Pending"&&!r.mine)).map(DSR.sreq),"Open the requests page");
+  if(h==="concept-requests-waiting") return L("apps","clipboard-check","lipstick","Applications to answer","Creators who want to join a concept",(E?[]:cncReqAll().filter(r=>r.st==="Applicant")).map(DSR.app),"Open the applications page");
+  if(h==="concepts") return L("conc","cmp-cal","acai","Published concepts",`${fmt(D.vids)} videos needed`,(E?[]:cncAll().filter(k=>k.status==="Published")).map(DSR.conc),"Open the concepts page");
+  if(h==="brands"){ const run=b=>dfPub().some(c=>c.brandId===b.id), A1=E?[]:OB_BRANDS, l=need==="idle"?A1.filter(b=>!run(b)):need==="brNew"?A1.filter(b=>dsNew(b,D)):A1; return L("brand","shop","yoga",need==="idle"?"Brands with nothing running":need==="brNew"?"New brands":"Brands",need==="brNew"?`Joined ${D.inP}`:`${D.brRun} of ${D.brN} have a running campaign`,l.map(DSR.brand),"Open the brands page"); }
+  if(m=h.match(/^creators(?:-tier-(\d)-accepted)?$/)){ const l=E?[]:crAll().filter(c=>c.status==="Active"&&(!m[1]||c.tier===+m[1])); return L("cr","users","lipstick",m[1]?`Tier ${m[1]} creators`:"Accepted creators",m[1]?`${tiers[m[1]-1].min}–${tiers[m[1]-1].max} concepts done`:`${fmt(D.run)} are working now`,l.map(DSR.cre),"Open the creators page"); }
+  if(h==="deletion-requests") return L("del","user-remove","candle","Account deletion requests","Each account is removed for good 30 days after the request",(E?[]:admDAll()).map(DSR.del),"Open the requests page");
+  if(h==="creator-lists-due") return L("camp","clipboard-check","latte","Creator lists due this week","Account managers wait for these",(E?[]:OB_LISTREQ.filter(x=>admOpen(x)&&x.week)).map(DSR.list),"Open all list requests");
+  if(h==="activity-logs") return L("act","activity","latte","Latest activity","What people changed in the portal",(E?[]:ADM_LOGS).slice(0,48).map(DSR.log),"Open the activity log");
+  if(h==="admins") return L("adm","people","acai","Team","People who can sign in to this portal",OB_ADMINS.map(DSR.adm),"Open the admins page");
+  if(SET[h]&&h in FS_ACC){ const d=SET[h], n=d.data.filter(x=>x.on!==false).length; return L(FS_ACC[h],d.ic||"document","latte",d.title,`${n} on · ${d.data.length-n} off`,d.data.map(x=>DSR.set(h,x)),`Open ${d.title.toLowerCase().replace("faqs","the FAQs")}`); }
+  return null; }
+
+/* ---------- one record ---------- */
+const dsKv=l=>`<ul class="ds-q">${l.map(([a,b])=>`<li><small>${esc(a)}</small><b>${esc(b)}</b></li>`).join("")}</ul>`;
+function dsOne(h,D){ let m; const P=(perm,o)=>({perm,one:1,...o});
+  if((m=h.match(/^campaign-(.+?)(?:-overview)?$/))&&cmpById(m[1])){ const c=cmpById(m[1]), x=DSR.camp(c), b=dfBr(c), rev=dfRev().filter(r=>r.camp===c.id), late=dfLate().filter(r=>r.camp===c.id), left=Math.max(0,c.total-c.del-rev.length);
+    return P("camp",{ic:"cmp-cal",l:b.name,img:x.img,t:c.en.t,sub:c.status==="Published"?`Day ${c.day} · ${c.noUpd>=10?`no update for ${c.noUpd} days`:"running"}`:c.status,to:[`campaign-${c.id}`,"Open the campaign"],acts:x.acts,cap:"Videos",body:(()=>{ const r=[["Delivered",c.del,"brand"],["Waiting for review",rev.length,"amber"],["Still to come",left,"rest"]]; return drBar(r,"Videos","tall")+`<ul class="dr-l">${r.map(y=>drRow(y[0],y[1],c.total,y[2])).join("")}</ul>`; })(),f:[["Account manager",c.am],["Started",c.created||"—"],["Concepts",fmt(cmpConcepts(c).length||c.concepts||0)]],
+      more:[["camp","Videos to review",rev.map(DSR.vid)],["cr","Late creators",late.map(DSR.late)],["conc","Concepts",cncAll().filter(k=>k.camp===c.id&&k.status==="Published").map(DSR.conc)]]}); }
+  if((m=h.match(/^video-review-(\d+)$/))&&dfRev().includes(dfOf(m[1]))){ const r=dfOf(m[1]), c=dfCr(r), k=dfK(r), x=DSR.vid(r); return P("camp",{ic:"square-play",l:"Video to review",img:x.img,play:c.name,t:c.name,sub:`${k.en} · ${dfBr(dfC(r)).name}`,acts:x.acts,to:["video-review-"+r.n,"Open the full review"],cap:"About this video",body:dsKv([["Campaign",dfC(r).en.t],["Concept",k.en],["Video",`${r.v} of ${r.of}`]]),f:[["Uploaded",admDate(r.ts,true)],["Waiting",r.w?lxN(r.w,"day"):"Since today"],["Account manager",r.am]],more:[["cr","The creator",[DSR.cre(c)]],["camp","Next to review",dsRev(D).filter(y=>y!==r).slice(0,3).map(DSR.vid)]]}); }
+  if((m=h.match(/^profile-(.+)$/))&&dfCr({c:m[1]})){ const c=dfCr({c:m[1]}), late=dfLate().filter(r=>r.c===c.id); return P("cr",{ic:"users",l:"Creator",img:c.face?A("face-"+c.face):A("ugc-"+((c.ugc||[])[0]||"serum")),t:c.name,sub:`Tier ${c.tier} · ${c.city}`,acts:dsMay.cr()?[["Send a WhatsApp message","msg:"+c.id]]:[],to:["profile-"+c.id,"Open the full profile"],cap:"How they work",body:dsKv([["Concepts done",fmt(c.concepts||0)],["Approval rate",(c.approval||0)+"%"],["Active warnings",fmt(c.warn||0)]]),f:[["Status",c.status],["Niche",c.niche||"—"],["Joined",c.joined||"—"]],more:[["cr","Late right now",late.map(DSR.late)],["cr","Their videos",(c.ugc||[]).slice(0,3).map((u,i)=>({img:A("ugc-"+u),n:`Sample video ${i+1}`,s:c.niche||"Video"}))]]}); }
+  if((m=h.match(/^brand-(.+)$/))&&OB_BRANDS.some(b=>b.id===m[1])){ const b=OB_BRANDS.find(y=>y.id===m[1]), l=cmpAll().filter(c=>c.brandId===b.id&&!c.deleted), run=l.filter(c=>c.status==="Published"), n=s=>l.filter(c=>c.status===s).length, r=[["Active",run.length,"brand"],["Completed",n("Completed"),"teal"],["Draft",n("Draft"),"rest"],["Canceled",n("Canceled"),"grey"]]; return P("brand",{ic:"shop",l:"Brand",lg:br2Logo(b),img:A("ugc-"+(((l[0]||{}).media||[])[0]||"yoga")),t:b.name,sub:b.ind||b.cat||"",acts:dsCan(BC+"Campaigns/Create")?[["New campaign","go:"+br2NewCmpHash(b)]]:[],to:["brand-"+b.id,"Open the brand"],cap:"Campaigns",body:drBar(r,"Campaigns","tall")+`<ul class="dr-l">${r.map(y=>drRow(y[0],y[1],l.length,y[2])).join("")}</ul>`,f:[["Contact",b.contact||"—"],["Joined",b.added||"—"],["Branches",fmt((b.branches||[]).length)]],more:[["camp","Running campaigns",run.slice(0,6).map(DSR.camp)]]}); }
+  if((m=h.match(/^concept-(.+)$/))&&cncOf(m[1])){ const k=cncOf(m[1]), x=DSR.conc(k), c=cmpById(k.camp), w=cncReqAll().filter(r=>r.concept===k.id&&r.st==="Applicant"); return P("conc",{ic:"cmp-cal",l:"Concept",img:x.img,t:k.en,sub:x.s,acts:dsMay.conc()&&k.status==="Published"?[[k.active?"Stop applications":"Open applications","cact:"+k.id]]:[],to:["concept-"+k.id,"Open the concept"],cap:"Creators",body:(()=>{ const r=[["Joined",k.att,"brand"],["Free slots",Math.max(0,k.slots-k.att),"rest"]]; return drBar(r,"Creators","tall")+`<ul class="dr-l">${r.map(y=>drRow(y[0],y[1],k.slots,y[2])).join("")}</ul><p class="ds-p">${esc(k.den)}</p>`; })(),f:[["Type",k.type],["Video length",`${k.min}–${k.max} seconds`],["Tiers",k.tiers.join(", ")],["Applications",k.active?"Open":"Closed"]],more:[["apps","Applications to answer",w.map(DSR.app)],["camp","Campaign",c?[DSR.camp(c)]:[]]]}); }
+  if((m=h.match(/^dsr-(\d+)$/))){ const r=R.find(y=>y.id===+m[1]&&y.status==="Pending"); if(!r) return null; const c=rc(r), x=DSR.sreq(r), ev=r.ev||{i:[]}; return P("sreq",{ic:"shield-tick",l:"Status request",img:A(c.face?"face-"+c.face:"ugc-candle"),t:x.n,sub:r.reason,acts:x.acts,to:["status-requests","Open the requests page"],cap:ev.t||"Why",body:`<ul class="ds-li">${ev.i.map(t=>`<li>${esc(t)}</li>`).join("")||`<li>${esc(r.reason)}</li>`}</ul>${r.msg?`<p class="ds-p"><b>Message to the creator</b>${esc(r.msg)}</p>`:""}`,f:[["Raised by",r.by],["On",r.at],["Auto-approves",r.left]],more:[["cr","The creator",c.id?[DSR.cre(c)]:[]]]}); }
+  if((m=h.match(/^dsa-(.+)$/))){ const r=cncReqOf(m[1]); if(!r||!cncCanDecide(r)) return null; const c=cncCr(r.c), k=cncOf(r.concept)||{}, x=DSR.app(r); return P("apps",{ic:"clipboard-check",l:"Application",img:A(c.face?"face-"+c.face:"ugc-"+((c.ugc||[])[0]||"lipstick")),t:c.name,sub:k.en||"",acts:[...(dsMay.app()&&r.st==="Applicant"?[["Keep as backup","abk:"+r.id]]:[]),...x.acts],to:["concept-requests","Open the applications page"],cap:"Their answers",body:(r.ans||[]).length?dsKv(r.ans):`<p class="ds-p">This concept has no questions.</p>`,f:[["Applied",r.ago||r.at],["Tier",String(c.tier||"—")],["Free slots",k.slots?`${Math.max(0,k.slots-k.att)} of ${k.slots}`:"—"]],more:[["conc","Concept",k.id?[DSR.conc(k)]:[]],["cr","The creator",dfCr({c:r.c})?[DSR.cre(dfCr({c:r.c}))]:[]]]}); }
+  if((m=h.match(/^creator-list-(.+)$/))&&OB_LISTREQ.some(y=>y.id===m[1])){ const q=OB_LISTREQ.find(y=>y.id===m[1]), x=DSR.list(q), r=[["Found",q.got,"brand"],["Missing",Math.max(0,q.need-q.got),"rest"]]; return P("camp",{ic:"clipboard-check",l:"Creator list request",img:A("ugc-latte"),t:q.name,sub:`${q.st} · due ${q.due}`,acts:x.acts,to:["creator-list-"+q.id,"Open the request"],cap:"Creators found",body:drBar(r,"Creators","tall")+`<ul class="dr-l">${r.map(y=>drRow(y[0],y[1],q.need,y[2])).join("")}</ul>${q.note?`<p class="ds-p">${esc(q.note)}</p>`:""}`,f:[["Asked by",q.by],["Tier",q.tier],["Category",q.cat],["Location",q.loc]],more:[]}); }
+  if((m=h.match(/^deletion-(.+)$/))&&OB_DELREQ.some(y=>y.id===m[1])){ const q=OB_DELREQ.find(y=>y.id===m[1]); return P("del",{ic:"user-remove",l:"Account deletion request",img:A("ugc-candle"),t:q.name,sub:q.st,acts:dsMay.del()?[["Delete request","reqdel:"+q.id]]:[],to:["deletion-"+q.id,"Open the request"],cap:"Why they want to leave",body:`<ul class="ds-li">${q.why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,f:[["Requested",admDate(q.ts,true)],["Removed for good",admDate(q.perm)],["Phone",q.phone]],more:[]}); }
+  if((m=h.match(/^admin-(.+)$/))&&OB_ADMINS.some(y=>y.id===m[1])){ const q=OB_ADMINS.find(y=>y.id===m[1]); return P("adm",{ic:"people",l:"Team member",img:A(admFace(q.name,1)?"face-"+admFace(q.name,1):"ugc-acai"),t:q.name,sub:(q.roles||[]).join(", ")||"No role yet",acts:!q.me&&q.st==="Active"&&dsCan("Core/User sessions/Sign out anyone")?[["Sign out everywhere","signout:"+q.id]]:[],to:["admin-"+q.id,"Open the profile"],cap:"Account",body:dsKv([["Email",q.email],["Status",q.st],["Campaigns they manage",fmt(dfPub().filter(c=>c.am===q.name).length)]]),f:[["Last seen",admSeen(q)],["Added",q.created]],more:[["camp","Campaigns they manage",dfPub().filter(c=>c.am===q.name).slice(0,3).map(DSR.camp)]]}); }
+  if((m=h.match(/^activity-(\d+)$/))&&ADM_LOGS.some(y=>y.n===+m[1])){ const q=ADM_LOGS.find(y=>y.n===+m[1]); return P("act",{ic:"activity",l:q.ev,img:A(admFace(q.who)?"face-"+admFace(q.who):"ugc-latte"),t:q.who,sub:`${q.s1}${q.s2?` · ${q.s2}`:""}`,acts:[],to:["activity-"+q.n,"Open the full entry"],cap:"What changed",body:q.ch.length?`<ul class="ds-q">${q.ch.map(([a,x,y])=>`<li><small>${esc(a)}</small><b><s>${esc(x)}</s>${I("arrow-right")}${esc(y)}</b></li>`).join("")}</ul>`:`<p class="ds-p">Nothing was edited. This entry only records “${esc(q.ev.toLowerCase())}”.</p>`,f:[["When",admDate(q.ts,true)],["Role",q.kind],["Device",q.br]],more:[["act",`More from ${q.who}`,ADM_LOGS.filter(y=>y!==q&&y.who===q.who).slice(0,4).map(DSR.log)]]}); }
+  for(const k in SET) if((m=h.match(new RegExp(`^${SET[k].one}-(\\d+)$`)))&&FS_ACC[k]){ const d=SET[k], q=d.data.find(y=>y.id===m[1]); if(!q) return null; return P(FS_ACC[k],{ic:d.ic||"document",l:d.One,img:A("ugc-latte"),t:q.name,sub:q.on===false?"Off now":"On now",acts:!q.fixed&&dsCan(FS_ACC[k]+"/Edit")?[[q.on===false?"Turn on":"Turn off",`set:${k}|${q.id}`]]:[],to:[h,"Open it"],cap:"What people read",body:`<p class="ds-p">${esc(dsTxt(q.ans||q.desc||q.name))}</p>`,f:[["Arabic name",q.ar||"—"],["Last change",q.up?admDate(q.up):"—"],["By",q.by||"—"]],more:[]}); }
+  return null; }
+
+/* ---------- the sheet ---------- */
+const dsPerm=k=>/\//.test(k)?dsCan(k+"/View"):dfCan(k);
+function dsGrid(l,lim){ const a=l.slice(0,lim||l.length); return `<ul class="ds-g${a[0].img?"":a.some(x=>(x.acts||[]).length||x.sw)?" flat one":" flat"}">${a.map(dsItem).join("")}</ul>${a.length<l.length?`<p class="ds-more"><button type="button" class="sb s sm" data-dsa="more">Show ${Math.min(12,l.length-a.length)} more</button><small>${a.length} of ${fmt(l.length)}</small></p>`:""}`; }
+const dsSec=([k,t,l])=>dsPerm(k)&&l.length?`<section class="ds-m dr"><h3>${esc(t)}</h3>${dsGrid(l)}</section>`:"";
+function dsHtml(v){ const D=dfData(); let H, B="";
+  if(v.n){ const o=DS[v.n], k=DR_K[v.n](D), rows=o.rows?o.rows(D):null, t=rows?dfSum(rows,r=>r[1]):0, cap=typeof o.cap==="function"?o.cap(D):o.cap, L=o.l(D), go=x=>x&&dfCan(x[0])?x:null;
+    H={ic:k[3],l:k[0],big:k[1],sub:k[2],img:A("ugc-"+o.im),to:go(o.to)&&[o.to[1].slice(1),o.to[2]],two:go(o.two)};
+    B=dsBody(cap,`${o.ch?o.ch(D):""}${rows?`${drBar(rows,cap,o.ch?"":"tall")}<ul class="dr-l">${rows.map(r=>drRow(r[0],r[1],t,r[2],r[3]&&r[1]&&dfCan(r[3][0])?r[3][1]:"",r[4])).join("")}</ul>`:""}`,o.f(D))+(dfCan(L.k)?`<section class="ds-m dr"><h3>${L.t}</h3>${L.l.length?dsGrid(L.l):drNone("Nothing here right now.")}</section>`:""); }
+  else { const L=dsList(v.h,v.need,D), o=L||dsOne(v.h,D); if(!o||!dsPerm(o.perm)) return "";
+    if(L){ H={ic:L.ic,l:L.t,big:fmt(L.items.length),sub:L.sub,img:A("ugc-"+L.im),to:[v.h,L.to],all:L.all}; B=`<section class="ds-m dr lst">${L.items.length?dsGrid(L.items,v.lim||12):`<div class="ds-0"><i>${I("circle-check")}</i><b>Nothing left here</b><span>You’re all caught up.</span></div>`}</section>`; }
+    else { H={...o}; B=(DSV.note&&o.acts.some(a=>a[1]===DSV.note)?`<div class="ds-nt">${dsNote(DSV.note)}</div>`:"")+dsBody(o.cap,o.body,o.f)+o.more.map(dsSec).join(""); } }
+  const acts=(H.acts||[]).slice().reverse(), pri=acts.find(a=>a[2]==="p")||acts.find(a=>/^(am|late):/.test(a[1])), bt=([l,a,t,done])=>`<button type="button" class="${a===(pri||[])[1]?"p":"s"}" data-dsa="${esc(a)}"${done?" disabled":""}>${done?I("check")+done:l}</button>`, all=H.all&&(H.all[1].every(a=>DSV.done.has(a))?`<button type="button" class="p" disabled>${I("check")}All nudged</button>`:`<button type="button" class="p" data-dsa="all:${H.all[1].join(",")}">${I("bell")}${H.all[0]}</button>`);
+  return `<div class="ds db3"><div class="ds-top">${DSV.st.length>1?`<button type="button" class="ds-x" data-dsa="back" aria-label="Back">${I("arrow-right")}</button>`:"<i></i>"}<button type="button" class="ds-x" data-dsa="close" aria-label="Close">${I("x")}</button></div>
+  <header class="ds-h"><img src="${H.img}" alt="">${H.play?`<button type="button" class="ds-play" data-toast="Video preview plays here" aria-label="Play ${esc(H.play)}’s video">${I("circle-play")}</button>`:""}<div><p>${H.lg||I(H.ic)}${esc(H.l)}</p><h2 id="xdT" tabindex="-1"${H.big?` aria-label="${esc(`${H.l}: ${String(H.big).replace(/<[^>]+>/g,"")}`)}"`:` class="nm"`}>${H.big||esc(H.t)}</h2><span>${v.n?H.sub:esc(H.sub)}</span>
+  <div class="ds-a">${all||""}${acts.map(bt).join("")}${H.to?`<a class="${acts.length||all?"s":"p"}" href="#${H.to[0]}">${H.to[1]}${I("chevron-right")}</a>`:""}${H.two?`<a class="s" href="${H.two[1]}" data-dsg="${H.two[1].slice(1)}">${H.two[2]}</a>`:""}</div></div></header>${B}<p class="db2-sample">Sample data for design review.</p></div>`; }
+const dsBody=(cap,body,f)=>`<div class="ds-b dr"><section><h3>${esc(cap)}</h3>${body}</section><dl class="ds-f">${f.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`;
+
+/* toasts belong to the page; while the sheet is open they sit inside it, so they show and Undo works */
+const dsToast=on=>{ const t=$("#toast"); if(t&&t.parentNode!==(on?M:document.body)) (on?M:document.body).append(t); };
+const dsModal=xModal;
+xModal=function(cls,html){ if(cls!=="xdsdlg"&&DSV.st.length) dsEnd(); return dsModal(cls,html); };
+function dsPaint(keep){ let h=""; while(DSV.st.length&&!(h=dsHtml(DSV.st[DSV.st.length-1]))){ DSV.st.pop(); keep=false; } /* an answered request leaves the list, so its own page closes */
+  if(!h){ dsShut(); return; }
+  const a=document.activeElement, sel=M.contains(a)&&a.dataset?(a.dataset.dsa?`[data-dsa="${a.dataset.dsa}"]`:a.dataset.dst?`[data-dst="${a.dataset.dst}"]`:a.dataset.dsg?`a[data-dsg="${a.dataset.dsg}"]`:a.id==="dsN"?"#dsN":""):"", v=DSV.st[DSV.st.length-1], y=keep?M.scrollTop:v.y||0;
+  dsToast(false); xModal("xdsdlg",h); dsToast(true); document.body.classList.add("ds-on"); M.scrollTop=y; const f=keep&&sel&&M.querySelector(sel+":not(:disabled)"); (f||M.querySelector("h2")).focus({preventScroll:true}); if(f&&f.id==="dsN") f.setSelectionRange(f.value.length,f.value.length); }
+function dsGo(v,from){ const cur=DSV.st[DSV.st.length-1]; if(cur) cur.y=M.scrollTop; else DSV.from=from||""; DSV.note=null; DSV.txt=""; DSV.st.push(v); dsPaint(); }
+function dsEnd(){ DSV.st=[]; DSV.note=null; DSV.txt=""; document.body.classList.remove("ds-on"); dsToast(false); }
+function dsShut(){ const f=DSV.from; dsEnd(); if(M.open) M.close(); const b=f&&document.querySelector(f); b&&b.focus({preventScroll:true}); }
+M.addEventListener("close",()=>{ if(DSV.st.length&&!M.open) dsShut(); });
+addEventListener("hashchange",()=>{ if(DSV.st.length){ DSV.from=""; dsShut(); } });
+/* whatever changes the data redraws the page; the sheet follows, Undo included */
+const dsRender=render; render=function(){ const r=dsRender.apply(this,arguments); if(DSV.st.length&&M.open) dsPaint(true); return r; };
+
+/* ---------- quick actions: the same code the pages use ---------- */
+function dsDo(a,txt){ const i=a.indexOf(":"), k=i<0?a:a.slice(0,i), id=i<0?"":a.slice(i+1);
+  if(k==="close"){ dsShut(); return; }
+  if(k==="back"){ DSV.st.pop(); DSV.note=null; dsPaint(); return; }
+  if(k==="more"){ const v=DSV.st[DSV.st.length-1]; v.lim=(v.lim||12)+12; dsPaint(true); return; }
+  if(k==="nonote"){ const n=DSV.note; DSV.note=null; DSV.txt=""; dsPaint(true); M.querySelector(`[data-dsa="${n}"]`)?.focus(); return; }
+  if(k==="go"){ location.hash=id; return; }
+  if(DS_NOTE[k]&&txt===undefined){ DSV.note=a; DSV.txt=""; DSV.bad=false; dsPaint(true); const n=$("#dsN"); n.focus({preventScroll:true}); n.scrollIntoView({block:"center"}); return; }
+  if(k==="ok"||k==="chg") dfDecide(k,dfOf(id),txt||"");
+  else if(k==="sok"||k==="sno"){ ui.rcm=txt||""; srDecide(+id,k==="sok"); ui.rcm=""; }
+  else if(k==="aok") cncAccept([id]); else if(k==="abk") cncBackup([id]);
+  else if(k==="ano"){ const r=cncReqOf(id); r.st="Admin rejected"; r.link="—"; r.comment=txt; render(true); yToast("ok",`${cncCr(r.c).name} rejected`,"They see your comment in the app.","Undo",()=>{ r.st="Applicant"; delete r.comment; render(true); }); }
+  else if(k==="late"){ DSV.done.add(a); DF_X.late.act("nudge",id); dsPaint(true); }
+  else if(k==="am"){ const c=cmpById(id); DSV.done.add(a); yToast("ok",`${c.am} was nudged`,`A reminder about “${c.en.t}” is sent.`); dsPaint(true); }
+  else if(k==="all"){ const l=id.split(",").filter(x=>!DSV.done.has(x)), late=l[0].startsWith("late"); l.forEach(x=>DSV.done.add(x)); yToast("ok",`${lxN(l.length,late?"creator":"account manager")} ${l.length===1?"was":"were"} nudged`,late?"The reminder is sent in the app.":"Each one gets a reminder about the campaign."); dsPaint(true); }
+  else if(k==="pub") cmpPublish(cmpById(id)); else if(k==="addc"){ DSV.from=""; dsShut(); cmpAddConcept(id); }
+  else if(k==="cact"){ const c=cncOf(id); c.active=!c.active; render(true); yToast("ok",c.active?"Applications are open":"Applications are stopped",`“${c.en}”`,"Undo",()=>{ c.active=!c.active; render(true); }); }
+  else if(k==="msg") yToast("ok","Message sent",`${dfCr({c:id}).name} gets it on WhatsApp.`);
+  else if(k==="set"){ const [r,x]=id.split("|"); dsSet(r,x,SET[r].data.find(y=>y.id===x).on===false); }
+  else if(["start","listsent","signout","reqdel"].includes(k)){ admDo(k,id); render(true); } }
+const dsSet=(r,id,on)=>{ const d=SET[r]; setOn(d,d.data.filter(y=>y.id===id),on); if(DSV.st.length&&M.open) dsPaint(true); };
+M.addEventListener("click",e=>{ if(!DSV.st.length) return; if(e.target===M){ dsShut(); return; }
+  const b=e.target.closest("[data-dsa]"), a=e.target.closest("a[href]"); if(b){ if(!b.disabled) dsDo(b.dataset.dsa); return; }
+  if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){ const h=a.getAttribute("href").slice(1); if(a.closest(".ds-a")&&!a.dataset.dsg){ DSV.from=""; dsShut(); return; } const v={h}; if(dsHtml(v)){ e.preventDefault(); dsGo(v); } } });
+M.addEventListener("input",e=>{ if(e.target.id==="dsN"){ DSV.txt=e.target.value; if(DSV.bad&&DSV.txt.trim()){ DSV.bad=false; e.target.removeAttribute("aria-invalid"); $("#dsNe")?.remove(); } } });
+M.addEventListener("change",e=>{ const t=e.target.dataset.dst; if(t){ const [r,id]=t.split("|"); dsSet(r,id,e.target.checked); } });
+M.addEventListener("submit",e=>{ const a=e.target.dataset.dsn; if(!a) return; e.preventDefault(); const t=DSV.txt.trim(); if(!t){ DSV.bad=true; dsPaint(true); $("#dsN").focus(); return; } DSV.note=null; DSV.txt=""; dsDo(a,t); });
+/* the dashboard: main cards and every link */
+document.addEventListener("click",e=>{ if(e.composedPath().includes(M)) return; const b=e.target.closest("[data-ds]"); if(b){ dsGo({n:b.dataset.ds},`[data-ds="${b.dataset.ds}"]`); return; }
+  const a=e.target.closest("#view .dr a[href^='#']"); if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button) return; const h=a.getAttribute("href").slice(1), v={h,need:a.dataset.dsNeed||""}; if(dsHtml(v)){ e.preventDefault(); dsGo(v,`#view .dr a[href="#${h}"]${v.need?`[data-ds-need="${v.need}"]`:""}`); } });
 
 /* ---------- Theme ---------- */
 const isDark=()=>THEME.now()==="dark";

@@ -44,16 +44,19 @@ const drTip=s=>` data-tip="${esc(s)}"`;
 /* one bar split in parts: [label, value, colour] */
 const drBar=(segs,lab,cls)=>{ const t=dfSum(segs,s=>s[1]); return `<div class="dr-bar ${cls||""}" role="img" aria-label="${esc(lab+": "+segs.map(s=>s[1]+" "+s[0]).join(", "))}">${t?segs.map(s=>s[1]?`<i class="${s[2]}" style="flex-grow:${s[1]}"${drTip(`${s[0]} · ${fmt(s[1])} · ${dfPc(s[1],t)}%`)}></i>`:"").join(""):`<i class="track"></i>`}</div>`; };
 /* charts, each for one kind of data. segs = [label, value, colour]
-   ring: parts of one whole · gauge: a rate · cols: steps in order (hi = the one this card is about) · dots: a small count, one dot each · scale: an average on the delivery days */
+   ring: parts of one whole · gauge: a rate · cols: steps in order (hi = the one this card is about) · line: how a count moved over time · scale: an average on the delivery days */
 const drAria=(lab,segs)=>` role="img" aria-label="${esc(lab+": "+segs.map(s=>fmt(s[1])+" "+s[0]).join(", "))}"`;
 const drArc=(segs,len,d)=>{ const t=dfSum(segs,s=>s[1]), on=segs.filter(s=>s[1]), g=on.length>1?len*.012:0; let at=0; return `<path class="track" d="${d}"/>`+(t?on.map(s=>{ const w=s[1]/t*len, x=`<path class="${s[2]}" d="${d}" stroke-dasharray="${Math.max(w-g,len*.012).toFixed(2)} ${len*2}" stroke-dashoffset="${(-at).toFixed(2)}"${drTip(`${s[0]} · ${fmt(s[1])} · ${dfPc(s[1],t)||"<1"}%`)}/>`; at+=w; return x; }).join(""):""); };
 const drRing=(segs,lab,mid="",cls="")=>`<div class="dr-ring ${cls}"${drAria(lab,segs)}><svg viewBox="0 0 100 100">${drArc(segs,263.9,"M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84")}</svg>${mid?`<span>${mid}</span>`:""}</div>`;
 const drGauge=(segs,lab)=>`<div class="dr-gauge"${drAria(lab,segs)}><svg viewBox="0 0 100 56">${drArc(segs,131.95,"M8 50a42 42 0 0 1 84 0")}</svg></div>`;
 const drCols=(segs,lab,hi)=>{ const m=Math.max(1,...segs.map(s=>s[1])); return `<div class="dr-mc"${drAria(lab,segs)}>${segs.map((s,i)=>`<i class="${!s[1]||hi&&!hi.includes(i)?"rest":s[2]}" style="height:${s[1]?Math.max(5,s[1]/m*100):2}%"${drTip(`${s[0]} · ${fmt(s[1])}`)}></i>`).join("")}</div>`; };
-const drDots=(segs,lab)=>{ const t=dfSum(segs,s=>s[1]); return !t||t>80?drRing(segs,lab):`<div class="dr-dots${t<=12?" big":""}"${drAria(lab,segs)}>${segs.map(s=>`<i class="${s[2]}"${drTip(`${s[0]} · ${fmt(s[1])}`)}></i>`.repeat(s[1])).join("")}</div>`; };
+/* trend: [label, value] over time, the last point marked; big = with a scale and month names */
+const drLine=(pts,lab,big)=>{ const W=big?480:100, H=big?120:56, m=Math.max(1,...pts.map(p=>p[1])), n=pts.length-1, x=i=>+(4+i/n*(W-8)).toFixed(1), y=v=>+(H-4-v/m*(H-10)).toFixed(1), l=pts.map((p,i)=>`${x(i)} ${y(p[1])}`).join("L"), last=pts[n];
+  return `<div class="dr-line${big?" lg":""}" role="img" aria-label="${esc(`${lab}: from ${pts[0][1]} on ${pts[0][0]} to ${last[1]} on ${last[0]}`)}"><svg viewBox="0 0 ${W} ${H}"><path class="ar" d="M${x(0)} ${H}L${l}L${x(n)} ${H}Z"/><path class="ln" d="M${l}"/><circle cx="${x(n)}" cy="${y(last[1])}" r="4"/>${big?pts.map((p,i)=>`<rect x="${x(i)-W/n/2}" y="0" width="${W/n}" height="${H}"${drTip(`${p[0]} · ${p[1]}`)}/>`).join(""):""}</svg>${big?`<p>${pts.filter((p,i)=>i%3===0).map(p=>`<span>${p[0]}</span>`).join("")}</p>`:""}</div>`; };
 const drScale=D=>{ const S=dfStage(), z=[["Bonus",rules.bT,"brand",S.b],["Neutral",rules.nT-rules.bT,"teal",S.n],["Deduction",rules.dT-rules.nT,"amber",S.d],["Warning",1,"red2",S.w]], m=rules.dT+1, x=Math.min(99,Math.max(1,(D.avg-.5)/m*100)); return `<div class="dr-scale" role="img" aria-label="${esc(`${drN1(D.avg)} days on average, on a scale of ${z.map(v=>v[0]+" "+v[3]).join(", ")}`)}">${D.avg?`<b style="left:${x}%"></b>`:""}<div>${z.map(v=>`<i class="${v[2]}" style="flex-grow:${v[1]}"${drTip(`${v[0]} · ${v[3]}`)}></i>`).join("")}</div><p><span>Day 1</span><span>${m}+</span></p></div>`; };
 const drSteps=D=>[["Not started",D.ns,"rest"],["AM review",D.rev,"amber"],["Client review",D.cl,"aqua"],["Approved",D.ap,"teal"],["Delivered",D.del,"brand"]];
 const drStages=D=>[["Bonus",D.bon,"brand"],["Neutral",D.neu,"teal"],["Deduction",D.ded,"amber"],["Warning",D.warn,"red2"]];
+const drStg=D=>{ const S=dfStage(), st=[["Bonus",D.bon,"brand",S.b],["Neutral",D.neu,"teal",S.n],["Deduction",D.ded,"amber",S.d,"-deduction"],["Warning",D.warn,"red2",S.w,"-warning"]]; return `<ul class="dr-stg">${st.map(s=>{ const m=Math.max(1,...st.map(v=>v[1])), x=`<b>${fmt(s[1])}</b><i class="${s[1]?s[2]:"track"}" style="height:${s[1]?Math.max(4,Math.round(s[1]/m*72)):2}px"></i><span>${s[0]}<small>${s[3]}</small></span>`; return `<li>${s[4]&&s[1]&&dfCan("cr")?`<a href="#late-creators${s[4]}">${x}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul>`; };
 /* people: one figure each, a bar when there are too many to count */
 const drFolk=(l,n,m)=>m>12?drHB(l,n,m):`<li><div><span class="n">${l}</span><span class="fk" aria-hidden="true">${I("user").repeat(n)}</span><b>${fmt(n)}</b></div></li>`;
 const drStars=n=>`<span class="dr-stars" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="--f:${Math.round(Math.min(1,Math.max(0,n-i))*100)}%"></i>`).join("")}</span>`;
@@ -69,11 +72,10 @@ const drNone=t=>`<p class="dr-none">${t}</p>`;
 /* ---------- the sections ---------- */
 const DR_T={vid:"Videos & delivery",stuck:"Stuck campaigns",camp:"Campaigns",conc:"Concepts",cre:"Creators & tiers",brand:"Brands",team:"Team & roles",mon:"Campaigns started",am:"Videos left per AM",act:"Latest activity",why:"Why accounts are deleted"};
 const DR_S={
-  vid(D){ const S=dfStage(), T=D.need, c=dfCan("camp"), L=[["Not started",D.ns,"rest","Creators are filming"],["AM review",D.rev,"amber","Waiting for the AM"],["Client review",D.cl,"aqua","Accepted by the AM"],["Approved",D.ap,"teal","Approved by the client"],["Delivered",D.del,"brand","Done"]];
-    const st=[["Bonus",D.bon,"brand",S.b],["Neutral",D.neu,"teal",S.n],["Deduction",D.ded,"amber",S.d,"-deduction"],["Warning",D.warn,"red2",S.w,"-warning"]];
+  vid(D){ const T=D.need, c=dfCan("camp"), L=[["Not started",D.ns,"rest","Creators are filming"],["AM review",D.rev,"amber","Waiting for the AM"],["Client review",D.cl,"aqua","Accepted by the AM"],["Approved",D.ap,"teal","Approved by the client"],["Delivered",D.del,"brand","Done"]];
     return drC("vid","Videos &amp; delivery",`${fmt(T)} videos needed in active campaigns`,dfL("camp","#campaigns","View campaigns"),`${drBar(L,"Videos by status","tall")}
     <ol class="dr-steps">${L.map((s,i)=>`<li${i===1&&s[1]?' class="w"':""}><span class="h"><i class="${s[2]}"></i>${s[0]}</span><strong>${fmt(s[1])}</strong><span>${dfPc(s[1],T)}% · ${s[3]}</span>${i===1&&s[1]&&c?`<a class="dr-go" href="#videos-to-review">Review videos${I("chevron-right")}</a>`:""}</li>`).join("")}</ol>
-    <div class="dr-2"><div><h3 class="dr-h3">Creators by delivery stage <span>${fmt(D.run)} working now · ${drLk("cr","#late-creators",`${D.late} late`)}</span></h3><ul class="dr-stg">${st.map(s=>{ const m=Math.max(1,...st.map(v=>v[1])), x=`<b>${fmt(s[1])}</b><i class="${s[1]?s[2]:"track"}" style="height:${s[1]?Math.max(4,Math.round(s[1]/m*72)):2}px"></i><span>${s[0]}<small>${s[3]}</small></span>`; return `<li>${s[4]&&s[1]&&dfCan("cr")?`<a href="#late-creators${s[4]}">${x}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></div>
+    <div class="dr-2"><div><h3 class="dr-h3">Creators by delivery stage <span>${fmt(D.run)} working now · ${drLk("cr","#late-creators",`${D.late} late`)}</span></h3>${drStg(D)}</div>
     ${drPer(D,[[`${drN1(D.avg)} days`,"Average delivery time"],[D.ont+"%","Delivered on time",`${D.on} of ${D.deliv}`]])}</div>`,1); },
   stuck(D){ const c=dfCan("camp"), me=drMe(), mine=x=>me.f==="am"&&x.am===me.name;
     return drC("stuck","Stuck campaigns","No update for 10 days or more",dfL("camp","#campaigns-stuck","View all"),D.stuck.length?`<table class="dr-tb"><thead><tr>${["Campaign","Type","Account manager","Running","Videos delivered","Late creators","Last update"].map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${D.stuck.slice(0,5).map(x=>{ const b=dfBr(x), t=`${esc(b.name)} · ${esc(x.en.t)}`; return `<tr class="${c?"go":""}"><td><div class="n">${br2Logo(b)}<div>${c?`<a href="#campaign-${x.id}-overview">${t}</a>`:`<b>${t}</b>`}<small>#${x.num}</small></div></div></td><td data-l="Type">${esc(x.type)}</td><td data-l="AM">${esc(x.am)}${mine(x)?` <em class="dr-you">You</em>`:""}</td><td data-l="Running">${lxN(x.day,"day")}</td><td data-l="Videos delivered"><span class="m"><span>${x.del} of ${x.total}</span><span class="tr"><i class="brand" style="width:${dfPc(x.del,x.total)}%"></i></span></span></td><td data-l="Late creators">${x.lateN||0}</td><td data-l="Last update"><span class="dr-ago">${I("clock")}${x.noUpd} days ago</span></td></tr>`; }).join("")}</tbody></table>`:drNone("No stuck campaigns. Every active campaign had an update in the last 10 days."),1); },
@@ -94,11 +96,11 @@ const DR_S={
 
 /* ---------- what each role sees first ---------- */
 const DR_K={ /* the four main cards: label, value, line under it, icon, section it opens, chart that fits the number */
-  act:D=>["Active campaigns",fmt(D.act),`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,"video-square","camp",drDots([["Moving",D.act-D.stuck.length,"brand"],["Stuck",D.stuck.length,"amber"]],"Active campaigns")],
+  act:D=>["Active campaigns",fmt(D.act),`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,"video-square","camp",drLine(D.actTr,"Active campaigns, last 6 months")],
   del:D=>["Videos delivered",fmt(D.del),`of ${fmt(D.need)} videos needed`,"square-play","vid",drRing([["Delivered",D.del,"brand"],["Still to go",D.need-D.del,"rest"]],"Videos delivered",dfPc(D.del,D.need)+"%")],
   ont:D=>["Delivered on time",D.ont+"%",`${D.on} of ${D.deliv} ${D.inP}`,"circle-check","vid",drGauge([["On time",D.on,"brand"],["Late",D.deliv-D.on,"rest"]],"Delivered on time")],
   run:D=>["Creators working now",fmt(D.run),`${D.run-D.late} in time · ${D.late} late`,"users","vid",drCols(drStages(D),"Creators by delivery stage")],
-  late:D=>["Late creators",fmt(D.late),`${D.ded} Deduction · ${D.warn} Warning`,"clock","vid",drDots(D.late?drStages(D).slice(2):[["In time",D.run,"rest"]],"Late creators")],
+  late:D=>["Late creators",fmt(D.late),`${D.ded} Deduction · ${D.warn} Warning`,"clock","vid",drRing(drStages(D).slice(2),"Late creators")],
   rev:D=>["Waiting for AM review",fmt(D.rev),`of ${fmt(D.need)} videos`,"clipboard-check","vid",drCols(drSteps(D),"Videos by status",[1])],
   cl:D=>["With the client",fmt(D.cl),"videos waiting for an answer","message-question","vid",drCols(drSteps(D).map(s=>s[0]==="Client review"?[s[0],s[1],"teal"]:s),"Videos by status",[2])],
   avg:D=>["Average delivery",`${drN1(D.avg)}<small> days</small>`,`${fmt(D.deliv)} deliveries ${D.inP}`,"calendar","vid",drScale(D)],
@@ -106,9 +108,9 @@ const DR_K={ /* the four main cards: label, value, line under it, icon, section 
   pub:D=>["Published concepts",fmt(D.ks[1][1]),`of ${fmt(D.kn)} · ${D.ks[0][1]} in draft`,"lamp","conc",drRing([["Published",D.ks[1][1],"brand"],["Draft",D.ks[0][1],"amber"],["Finished",D.ks[2][1]+D.ks[3][1],"rest"]],"Concepts",dfPc(D.ks[1][1],D.kn)+"%")],
   acc:D=>["Accepted creators",fmt(D.accN),`of ${fmt(D.crN)} · ${fmt(D.sign)} joined ${D.inP}`,"users","cre",drRing([["Accepted",D.accN,"brand"],["Others",D.crN-D.accN,"rest"]],"Creators",dfPc(D.accN,D.crN)+"%")],
   mv:D=>["Moved up a tier",fmt(D.mv),`${D.inP} · ${fmt(D.tier[1][1]+D.tier[2][1])} in Tier 2 or 3`,"crown","cre",drCols(D.tier.map(([t,n])=>["Tier "+t,n,"brand"]),"Accepted creators by tier",[1,2])],
-  brRun:D=>["Active brands",fmt(D.brRun),`of ${D.brN} brands`,"shop","brand",drDots([["Active",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]],"Brands")],
-  brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",drRing([["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]],"Brands",dfPc(D.brRet,D.brN)+"%")],
-  brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",drDots([["New",D.brNew,"teal"],["Others",D.brN-D.brNew,"rest"]],"Brands")],
+  brRun:D=>["Active brands",fmt(D.brRun),`of ${D.brN} brands`,"shop","brand",drRing([["Active",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]],"Brands",dfPc(D.brRun,D.brN)+"%")],
+  brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",drGauge([["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]],"Brands")],
+  brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",drLine(D.brTr,"All brands, last 6 months")],
   bon:D=>["Creators in Bonus",fmt(D.bon),`of ${fmt(D.run)} working now`,"star","vid",drCols(drStages(D),"Creators by delivery stage",[0])] };
 /* rows = what follows the first row, which is always "Needs you" beside Videos & delivery */
 const DR_V={
@@ -126,7 +128,7 @@ const DR_V={
     say:D=>[`<b>${fmt(D.rev)}</b> videos are waiting for a review.`]},
   fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
     say:D=>[`<b>${lxN(D.done,"campaign")}</b> completed ${D.inP}, and <b>${fmt(D.del)}</b> videos are delivered.`]},
-  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
+  con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"See what’s live and switch items on or off",
     say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
 function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
@@ -139,14 +141,14 @@ function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_
 const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
-  const q=V.need.map(k=>N[k]).filter(Boolean);
-  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map(k=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><span class="v"><strong>${x[1]}</strong>${x[5]}</span><span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
-  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
+  const q=V.need.map(k=>{ const x=N[k]&&[...N[k]]; if(x) x[8]=k; return x; }).filter(Boolean);
+  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map(k=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k" data-ds="${k}" aria-haspopup="dialog" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Open the details`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}</span><span class="v"><strong>${x[1]}</strong>${x[5]}</span><span class="sub">${x[2]}</span></button>`; }).join("")}</div>`,
+  todo:`<section class="db2-card dr-todo${q.length<3?" few":""}" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Open one to see it and act on it"}</p></header><ul>${q.map(([k,n,t,h,ic,u,mine,wait,key])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}" data-ds-need="${key}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
   const D=dfData(), V=DR_V[me.f], top=drHero(D,me), hi=greetHi()+(me.first?", "+esc(me.first):"");
-  const head=sHead(hi,top.say,(ADM.as?"":droleChip())+db2Trigger());
+  const head=sHead(hi,top.say,db2Trigger()).replace(/<h1>.*?<\/h1>/,h=>`<div class="dr-hi">${h}${ADM.as?"":droleChip()}</div>`);
   return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
   <div class="dr-first">${top.todo}${DR_S.vid(D)}</div>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
@@ -158,10 +160,10 @@ function drNoDash(me){ const back=ui.drole&&!ADM.as?`<div class="dr-back">${drol
 routes.overview=routes.dashboard=drView;
 
 /* ---------- events ---------- */
-document.addEventListener("click",e=>{ const t=e.target.closest("[data-drole],[data-drolemap],[data-dr-jump],[data-dr-sort],[data-dr-mine],[data-dr-wait]"); if(!t) return; const d=t.dataset;
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-drole],[data-drolemap],[data-dr-sort],[data-dr-mine],[data-dr-wait]"); if(!t) return; const d=t.dataset;
   if(d.drole){ drGo(d.drole); setTimeout(()=>$(".ydrb")?.focus(),0); return; }
   if(d.drolemap!==undefined){ ui.pop=null; render(); droleMap(); return; }
   if(d.drSort!==undefined){ DF.asc=!DF.asc; render(true); $("[data-dr-sort]")?.focus(); return; }
   if(d.drMine){ BR2.tab[d.drMine]=d.drMine==="late"?"All late":"All"; BR2.flt[d.drMine]=drMe().name; return; }
   if(d.drWait!==undefined){ BR2.tab.vrev="Waiting 3+ days"; BR2.flt.vrev="Any"; return; }
-  const s=$("#dr-"+d.drJump); if(s){ scrollTo({top:s.getBoundingClientRect().top+scrollY-$(".top").offsetHeight-12,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); s.focus({preventScroll:true}); } });
+});

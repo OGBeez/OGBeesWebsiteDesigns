@@ -203,3 +203,6 @@ button.br2nm{appearance:none;background:none;border:0;padding:0;margin:0;font-fa
 .avc.i0{background:var(--brand-soft);color:var(--brand-text)}.avc.i1{background:var(--amber-soft);color:var(--amber)}.avc.i2{background:var(--blue-soft);color:var(--blue)}.avc.i3{background:var(--green-soft);color:var(--green-text)}.avc.i4{background:var(--red-soft);color:var(--red)}
 .cnc-av.ini.avc{border:0}img.adm-av{object-fit:cover}.adm-av.tm{border-radius:10px}
 .cmp-am img,.cmp-am .cmp-ini{border-radius:8px}.cmp-cam .cmp-am img,.cmp-cam .cmp-am .cmp-ini{border-radius:6px}
+/* initials: a solid colour, so the tile stands out from the card behind it (light and dark) */
+:is(.cav,.dav,.pfav .big,.av .q,.avc).i0{background:var(--brand-text);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i1{background:var(--amber);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i2{background:var(--blue);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i3{background:var(--green-text);color:var(--surface)}:is(.cav,.dav,.pfav .big,.av .q,.avc).i4{background:var(--red);color:var(--surface)}
+.yini{background:var(--amber);color:var(--surface)}

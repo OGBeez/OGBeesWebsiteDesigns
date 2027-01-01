@@ -43,8 +43,11 @@ function dfData(){
   const span=(p.e.getFullYear()-p.s.getFullYear())*12+p.e.getMonth()-p.s.getMonth()+1, mo=[]; for(let i=Math.min(12,Math.max(6,span))-1;i>=0;i--){ const d=db2D(p.e.getFullYear(),p.e.getMonth()-i,1), m=d.getFullYear()*100+d.getMonth()+1, l=all.filter(c=>(c.ts/100|0)===m); mo.push({name:DB2_MON[d.getMonth()],m,v:l.length,u:l.filter(c=>c.type==="UGC").length}); }
   const six=all.filter(c=>mo.some(m=>m.m===(c.ts/100|0))), brs=empty?[]:OB_BRANDS, inP=b=>{ const t=new Date(b.added); return t>=p.s&&t<=db2D(p.e.getFullYear(),p.e.getMonth(),p.e.getDate()+1); };
   const team=empty?[]:OB_ADMINS.filter(a=>a.st!=="Deleted"), dn=all.filter(c=>c.status==="Completed");
+  /* every two weeks for 6 months: campaigns running, and brands on board */
+  const dt=t=>Date.UTC(t/10000|0,(t/100|0)%100-1,t%100), now=dt(20261214), pts=f=>[...Array(13)].map((_,i)=>{ const d=now-(12-i)*14*864e5, x=new Date(d); return [`${x.getUTCDate()} ${DB2_MON[x.getUTCMonth()]}`,empty?0:f(d,i===12)]; });
+  const actTr=pts((d,l)=>l?pub.length:all.filter(c=>{ const s=dt(c.ts); return s<=d&&(c.status==="Published"||c.status==="Completed"&&s+(c.doneDays||c.day)*864e5>d); }).length), brTr=pts((d,l)=>l?brs.length:brs.filter(b=>new Date(b.added)<=d).length);
   const am={}; pub.forEach(c=>{ am[c.am]=(am[c.am]||0)+c.total-c.del; });
-  return {empty,p,z,inP:DB3_IN[p.k]||"in this period",need,del,rev:rev.length,cl,ap,ns,act:pub.length,stuck,late:late.length,ded,warn,bon,neu:ok-bon,run:run.size,runT:[1,2,3].map(t=>[...run].filter(id=>cncCr(id).tier===t).length),
+  return {empty,p,z,actTr,brTr,inP:DB3_IN[p.k]||"in this period",need,del,rev:rev.length,cl,ap,ns,act:pub.length,stuck,late:late.length,ded,warn,bon,neu:ok-bon,run:run.size,runT:[1,2,3].map(t=>[...run].filter(id=>cncCr(id).tier===t).length),
     deliv,on,ont,avg:B.vid.avg,done:P(4,"cp"),doneAll:dn.length,dur:dn.length?Math.round(dfSum(dn,c=>c.doneDays||c.day)/dn.length):0,
     apps:[rqOf("Admin approved"),rqOf("Applicant"),rqOf("Admin rejected")],ks:["Draft","Published","Completed","Canceled"].map(s=>[s,ksOf(s)]),kn:ks.length,kP:[P(6,"kd"),P(14,"kp"),P(4,"kc"),P(2,"kx")],per:nc.length?nc.length/new Set(nc.map(k=>k.camp)).size:0,vids:dfSum(nc,k=>k.slots),ncN:nc.length,all:all.length,
     crN:cr.length,cr:[["Accepted",acc.length,"brand"],["In review",crOf("In review"),"amber"],["Incomplete",crOf("Incomplete"),"rest"],["Suspended",crOf("Suspended"),"grey"]],accN:acc.length,tier:[1,2,3].map(t=>[t,acc.filter(c=>c.tier===t).length]),sign:B.cr.sign,mv:B.cr.up,rate:B.cr.rate,
@@ -69,11 +72,11 @@ function dfRevSheet(r){ const c=dfCr(r), k=dfK(r), cp=dfC(r);
     <dl class="cnc-kv sm"><div><dt>Video status</dt><dd class="cnc-am">Waiting for AM review</dd></div><div><dt>Campaign</dt><dd><a class="cnc-lk" href="#campaign-${cp.id}">${esc(cp.en.t)}</a></dd></div><div><dt>Account manager</dt><dd>${esc(r.am)}</dd></div><div><dt>Uploaded</dt><dd>${admDate(r.ts,true)}</dd></div></dl>
     <label class="cnc-fl" for="dfNote"><span>Note To The Creator (Needed To Request Changes)</span><input id="dfNote" class="cnc-in" placeholder="e.g. Please show the label for 2 seconds at the start" autocomplete="off"></label>`,
     foot:`<button type="button" class="btn sec" data-toast="Downloading ${esc(c.name)}’s video">Download</button><button type="button" class="btn sec" data-df-rev="chg:${r.n}">Request Changes</button><button type="button" class="btn pri" data-df-rev="ok:${r.n}">${I("plus")}Accept Video</button>`}; }
-function dfDecide(a,r){ const c=dfCr(r), k=dfK(r), cp=dfC(r), note=$("#dfNote");
+function dfDecide(a,r,txt){ /* txt: decided from the dashboard sheet, with the note it was given */ const c=dfCr(r), k=dfK(r), cp=dfC(r), note=txt===undefined?$("#dfNote"):{value:txt};
   if(a==="chg"&&!note.value.trim()){ note.setAttribute("aria-invalid","true"); note.focus(); toast("Write a note so the creator knows what to change"); return; }
   const back=[r.t&&r.t.video,k.vid&&k.vid.rev,cp.review,DF.client]; r.done=true; cp.review=Math.max(0,cp.review-1); if(k.vid) k.vid.rev=Math.max(0,k.vid.rev-1);
   if(a==="ok"){ DF.client++; if(r.t) r.t.video="Accepted"; } else if(r.t){ r.t.video="Changes requested"; r.t.note=note.value; }
-  admClose(); yToast("ok",a==="ok"?"Video accepted":"Changes requested",a==="ok"?`${c.name}’s video goes to the client for review.`:`${c.name} sees your note in the app.`,"Undo",()=>{ r.done=false; if(r.t) r.t.video=back[0]; if(k.vid) k.vid.rev=back[1]; cp.review=back[2]; DF.client=back[3]; render(true); }); }
+  if(txt===undefined) admClose(); else render(true); yToast("ok",a==="ok"?"Video accepted":"Changes requested",a==="ok"?`${c.name}’s video goes to the client for review.`:`${c.name} sees your note in the app.`,"Undo",()=>{ r.done=false; if(r.t) r.t.video=back[0]; if(k.vid) k.vid.rev=back[1]; cp.review=back[2]; DF.client=back[3]; render(true); }); }
 
 /* ---------- N3 · late creators ---------- */
 function dfLateList(){ const s="late", all=dfLate(), t=BR2.tab[s], S=dfStage(), tD="Deduction · "+S.d, tW="Warning · "+S.w, cp=lxF(s,"camp"), ty=lxF(s,"tier"), f=r=>ADM_NOW-(r.day-1)*ADM_DAY;
