@@ -90,9 +90,9 @@ function dfLateList(){ const s="late", all=dfLate(), t=BR2.tab[s], S=dfStage(), 
 
 /* Send Warning (OGBEES-157): one creator at a time, the note is required and goes to the creator word for word */
 const DF_WMAX=300;
-function dfWarnSend(r,note){ const c=dfCr(r), k=cncOf(r.k); prWarn(c,"Missed delivery deadline",note,r.k); if(k&&k.act) k.act.unshift([c.name,"was sent a warning","Just now"]); render(true); yToast("ok",`Warning sent to ${c.name}`,`They now have ${lxN(c.warn,"warning")} and see your note in the app.`); }
+function dfWarnSend(r,note){ const c=dfCr(r), k=cncOf(r.k); prWarn(c,r.why||"Missed delivery deadline",note,r.k); const t=k&&k.team.find(x=>x.c===c.id); if(t) tcaLog(t,"Warning sent",note); if(k&&k.act) k.act.unshift([c.name,"was sent a warning","Just now"]); render(true); yToast("ok",`Warning sent to ${c.name}`,`They now have ${lxN(c.warn,"warning")} and see your note in the app.`); }
 function dfWarnDlg(r){ const c=dfCr(r);
-  lcDlg({title:`Send a warning to ${esc(c.name)}?`,sub:`${esc(dfK(r).en)} · day ${r.day} · ${lxN(c.warn||0,"warning")} so far`,
+  lcDlg({title:`Send a warning to ${esc(c.name)}?`,sub:`${esc(dfK(r).en)}${r.day?` · day ${r.day}`:""} · ${lxN(c.warn||0,"warning")} so far`,
     body:lcTa("note","Note to the creator","",1,"e.g. Your video is late. Please upload it today.").replace("<textarea ",`<textarea maxlength="${DF_WMAX}" `).replace('<em class="ylerr" hidden></em>',`<small class="df-ct">0 / ${DF_WMAX}</small>`)+lcInfo("They get it as a notification, with your note word for word."),
     foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="submit" class="btn pri" value="ok" disabled>Send Warning</button>`});
   const f=$("#ylf"), t=f.elements.note, b=f.querySelector("[type=submit]"); t.oninput=()=>{ b.disabled=!t.value.trim(); $(".df-ct",M).textContent=`${t.value.length} / ${DF_WMAX}`; };
