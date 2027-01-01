@@ -2998,11 +2998,11 @@ function ccard(c){
       <div class="cact"><button class="btn pri sm vp" data-profile="${c.id}">${I("user")}View Profile</button><button class="ib2" data-act="tier" data-id="${c.id}" aria-label="Change tier for ${nm}" data-tip="Change tier">${I("crown")}</button><div class="rmw"><button class="ib2" data-rowmenu="${c.id}" data-tip="More actions" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${ui.pop==="row-"+c.id}">${I("ellipsis")}</button>${ui.pop==="row-"+c.id?rowMenu(c):""}</div></div>
     </div></article>`;
 }
-/* #creators-tier-N, opened from a card in Tier settings: the same list, already filtered to that tier */
+/* #creators-tier-N(-accepted: from the dashboard, which counts accepted creators only), opened from a card in Tier settings: the same list, already filtered to that tier */
 let crTierH=null;
-function crTier(h){ const m=/^creators-tier-([1-3])$/.exec(h), now=location.hash.slice(1)===h; if(!m){ if(now) crTierH=null; return null; }
-  if(now&&crTierH!==h){ crTierH=h; Object.assign(ui,{tab:"All",att:null,q:"",ft:["Tier "+m[1]],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any"},ftFrom:m[1]}); ui.sel.clear(); } return {r:"creators"}; }
-const tierSubt=()=>{ const n=ui.ftFrom, t=tiers[n-1]; return n&&t&&ui.ft.length===1&&ui.ft[0]==="Tier "+n?`Tier ${n} · ${t.min}–${t.max} concepts · EGP ${fmt(t.price)} per concept — opened from Tier settings.`:""; };
+function crTier(h){ const m=/^creators-tier-([1-3])(-accepted)?$/.exec(h), now=location.hash.slice(1)===h; if(!m){ if(now) crTierH=null; return null; }
+  if(now&&crTierH!==h){ crTierH=h; Object.assign(ui,{tab:"All",att:null,q:"",ft:["Tier "+m[1]],fs:m[2]?["Active"]:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{social:"Any",eng:"Any",del:"Any"},ftFrom:m[1]}); ui.sel.clear(); } return {r:"creators"}; }
+const tierSubt=()=>{ const n=ui.ftFrom, t=tiers[n-1]; return n&&t&&ui.ft.length===1&&ui.ft[0]==="Tier "+n?`Tier ${n} · ${t.min}–${t.max} concepts · EGP ${fmt(t.price)} per concept${/-accepted$/.test(location.hash)?"":" — opened from Tier settings."}`:""; };
 function vCreators(){
   const tabs=[["All","All creators"],["In review","In review"],["Top performers","Top performers"],["Inactive","Inactive"],["Suspended","Suspended"]].map(([k,t])=>[k,t,tabCount(k)]);
   const all=creatorRows(), rows=pgSlice("creators",all,JSON.stringify([ui.tab,ui.q,ui.ft,ui.fs,ui.fi,ui.fd,ui.country,ui.fx,ui.csort,ui.att])), n=ui.sel.size;
@@ -3178,7 +3178,6 @@ const RATE={mariam:4.9,yara:4.8,nour:4.7,salma:4.6,mona:4.5,lina:4.1,hany:5.0}, 
 })();
 
 function vOverview(){
-  if(ui.drole) return vOverviewRole();
   const pend=R.filter(r=>r.status==="Pending"&&!r.mine);
   const perf=C.filter(c=>c.name&&c.status!=="Incomplete"&&c.approval!=null).sort((a,b)=>b.earn-a.earn);
   const seg=ui.oseg||"All active";
@@ -3682,7 +3681,7 @@ function vProfile(){
 const routes={overview:vOverview,profile:vProfile,creators:vCreators,"status-requests":vRequests,"tier-settings":vTiers,"bonus-deductions":vBonus,"account-settings":vAccount,notifications:vNotifs,feedback:vFeedback,notfound:v404};
 /* Module hooks: modules/*.js push parsers into MODROUTES (h => {r,open} | null) and map sub-routes to a sidebar item in MODNAV */
 const MODROUTES=[crTier], MODNAV={};
-function parse(){ let h=location.hash.slice(1); ui.b2=/^profile-.*-dlv$/.test(h); if(ui.b2) h=h.slice(0,-4); for(const f of MODROUTES){ const m=f(h); if(m) return {open:null,...m}; } const pm=h.match(/^profile-([a-z0-9]+)(?:-as-(incomplete|review|rejected|approved|active|suspended|inactive))?(?:-(overview|videos|projects|payouts|history))?(?:-cw([1-6]))?$/); if(pm&&cOf(pm[1])){ if(pm[2]){ ui.pst=pm[2]; ui.pstId=pm[1]; } else if(ui.pstId!==pm[1]||!pm[3]){ ui.pst=null; ui.pstId=null; } pm.splice(2,1); if(pm[3]){ ui.cwN=+pm[3]; ui.cwPid=pm[1]; } else if(ui.cwPid!==pm[1]||!pm[2]){ ui.cwN=null; ui.cwPid=null; } return {r:"profile",open:null,pid:pm[1],ptab:pm[2]||null}; } const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:(typeof lastList!=="undefined"&&lastList)||"creators",open:m[1]}; const om=h.match(/^overview-(finance|campaigns)$/); if(om){ ui.drole=om[1]; return {r:"overview",open:null}; } if(h==="overview") ui.drole=null;
+function parse(){ let h=location.hash.slice(1); ui.b2=/^profile-.*-dlv$/.test(h); if(ui.b2) h=h.slice(0,-4); for(const f of MODROUTES){ const m=f(h); if(m) return {open:null,...m}; } const pm=h.match(/^profile-([a-z0-9]+)(?:-as-(incomplete|review|rejected|approved|active|suspended|inactive))?(?:-(overview|videos|projects|payouts|history))?(?:-cw([1-6]))?$/); if(pm&&cOf(pm[1])){ if(pm[2]){ ui.pst=pm[2]; ui.pstId=pm[1]; } else if(ui.pstId!==pm[1]||!pm[3]){ ui.pst=null; ui.pstId=null; } pm.splice(2,1); if(pm[3]){ ui.cwN=+pm[3]; ui.cwPid=pm[1]; } else if(ui.cwPid!==pm[1]||!pm[2]){ ui.cwN=null; ui.cwPid=null; } return {r:"profile",open:null,pid:pm[1],ptab:pm[2]||null}; } const m=h.match(/^creator-([a-z0-9]+)$/); if(m&&cOf(m[1])) return {r:(typeof lastList!=="undefined"&&lastList)||"creators",open:m[1]}; 
   const sm=h.match(/^creators-(loading|empty|error)$/); ui.cstate=sm?sm[1]:(h==="creators"&&ui.cstate==="loading"?"loading":null); if(sm) return {r:"creators",open:null};
   if(h==="status-requests-empty"){ ui.rcaught=true; return {r:"status-requests",open:null}; } if(h==="status-requests") ui.rcaught=false;
   if(h==="tier-settings-viewonly"){ ui.tro=true; return {r:"tier-settings",open:null}; } if(h==="tier-settings") ui.tro=false;
@@ -4241,61 +4240,7 @@ setTimeout(()=>{ const h=location.hash.slice(1); if(h==="session-warning"||h==="
 /* Sample data for design review only. */
 
 /* ---- 02 · Dashboard by role ---- */
-const DROLES={super:{l:"Super admin",n:"Gamal",full:"Gamal Admin",face:"gamal"},finance:{l:"Finance",n:"Salma",full:"Salma Hussein",role:"Finance & payments",ini:"SH"},campaigns:{l:"Campaign manager",n:"Karim",full:"Karim Samir",role:"Campaign manager",ini:"KS"}};
-/* Sample: the sidebar and account card follow the "Viewing as" role */
-function roleShell(){ const r=ui.drole, b=$(".usr"); document.body.dataset.role=r||""; if(!b) return; const d=r?DROLES[r]:null;
-  if(!roleShell.orig) roleShell.orig=b.innerHTML; if(!d){ if(b.dataset.rs){ b.innerHTML=roleShell.orig; delete b.dataset.rs; b.setAttribute("aria-label","Account: Gamal Admin, Super admin"); } return; }
-  b.innerHTML=`<span class="yav yini yusr">${d.ini}</span><span class="l"><b>${d.full}</b><small>${d.role}</small></span>${I("chevron-down")}`; b.dataset.rs=r; b.setAttribute("aria-label",`Account: ${d.full}, ${d.role} (sample)`); }
 const greetHi=()=>{ const h=new Date().getHours(); return h<12?"Good morning":h<18?"Good afternoon":"Good evening"; };
-function droleChip(){ const r=ui.drole||"super", open=ui.pop==="drole";
-  return `<div class="ydr"><button class="ydrb" data-pop="drole" aria-haspopup="menu" aria-expanded="${open}">${I("key")}Viewing as ${DROLES[r].l}${I("chevron-down")}</button>${open?`<div class="pop ydrp" role="menu"><span class="ydrh">Preview the dashboard as</span>${Object.entries({super:"Super admin",finance:"Finance & payments",campaigns:"Campaigns & concepts"}).map(([k,l])=>`<button role="menuitemradio" aria-checked="${k===r}" data-drole="${k}">${l}</button>`).join("")}<span class="ydrd"></span><button role="menuitem" data-drolemap>${I("info-circle")}How dashboards work with roles</button></div>`:""}</div>`; }
-const yk=(l,ic,v,chip,ck,sub)=>`<div class="kpi ykpi"><span class="h">${l}<span class="ic">${I(ic)}</span></span><div class="kn"><b>${v}</b></div><span class="d"><span class="chip ${ck}">${chip}</span>${sub}</span></div>`;
-function vOverviewRole(){ const r=ui.drole;
-  if(r==="finance"){
-    const wk=[["W44",60,18],["W45",80,30],["W46",70,14],["W47",100,26],["W48",90,10],["W49",120,12]];
-    const MP=[["Omar Khalil","EGP 4,200",null,"OK"],["Rana Tarek","EGP 3,600","yara","RT"],["Ziad Hegazy","EGP 2,900","hany","ZH"]];
-    return `<div class="ph"><h1 class="greet">${greetHi()}, ${DROLES.finance.n} 👋<small>Payouts, bonuses and deductions at a glance.</small>${droleChip()}</h1>
-      ${dd("orange","This month",["This week","Last month","This quarter"],0,"This month")}<button class="btn sec" data-toast="Payouts exported as CSV">${I("download")}<span class="lbl">Export Payouts</span></button></div>
-    <div class="kpis">${yk("Next payout run","wallet","EGP 184,200","Dec 15","amber","62 creators")}${yk("Paid this month","dollar-circle","EGP 312,480","+8%","green","vs last month")}${yk("Bonuses paid","circle-check","EGP 21,500","43 concepts","green","delivered early")}${yk("Deductions","info-circle","EGP 6,000","12 concepts","red","late")}</div>
-    <div class="ov"><div class="ymain">
-      <section class="pc"><div class="panel-h yph"><div><h2>Payout run · Dec 15</h2><small>EGP 184,200 to 62 creators</small></div><button class="btn pri" data-toast="Payout review opens here">Review Payouts</button></div>
-        <div class="ypr"><div class="ypbar" role="img" aria-label="Ready to pay 48 creators, on hold 9, missing payout method 5"><i class="g" style="flex:143"></i><i class="a" style="flex:26"></i><i class="r" style="flex:15"></i></div>
-        <div class="yplg"><span><i class="g"></i>Ready to pay <b>48 · EGP 143K</b></span><span><i class="a"></i>On hold <b>9 · EGP 26K</b></span><span><i class="r"></i>Missing payout method <b>5 · EGP 15K</b></span></div></div></section>
-      <section class="pc"><div class="panel-h yph"><div><h2>Bonuses vs deductions</h2><small>Last 6 weeks</small></div></div>
-        <div class="ybvd" role="img" aria-label="Bonuses are higher than deductions every week, W44 to W49">${wk.map(([w,b,d])=>`<div class="ybw"><div class="ybs"><i class="b" style="height:${b}px" data-tip="Bonuses ${w}"></i><i class="d" style="height:${d}px" data-tip="Deductions ${w}"></i></div><span>${w}</span></div>`).join("")}</div></section></div>
-      <div class="side2">
-        <section class="pc"><div class="panel-h yph"><div><h2>Missing payout method</h2><small>Can’t be paid until they add one</small></div><span class="ycnt r">5</span></div>
-          <div class="ylst">${MP.map(([n,a,f,i])=>`<div class="yli">${f?`<img class="yav" src="${A("face-"+f)}" alt="">`:`<span class="yav yini avc i${nHue(n)}">${i}</span>`}<b>${n}</b><span class="sp"></span><b>${a}</b></div>`).join("")}<button class="sb s sm yrem" data-toast="WhatsApp reminder sent to 5 creators">Remind On WhatsApp</button></div></section>
-        <section class="pc"><div class="panel-h yph"><div><h2>On hold</h2><small>Linked to suspensions or disputes</small></div></div>
-          <div class="ylst">${[["Salma Fathy","Suspension pending"],["Hany Mostafa","Brand dispute · Glowy"]].map(([n,w])=>`<div class="yli yhold">${I("clock")}<b>${n}</b><span class="sp"></span><small>${w}</small></div>`).join("")}</div></section>
-      </div></div>
-    <p class="note">Sample data for design review.</p>`;
-  }
-  const PIPE=[["Brief sent",14],["Script",18],["Filming",16],["Brand review",11],["Changes requested",5,1],["Approved this week",22]];
-  const DUE=[["Night repair cream","Glowy · Mariam Adel","mariam","Due tomorrow","a"],["Burger reveal","Buffalo Burger · Yara Youssef","yara","Overdue 1 day","r"],["Gift set unboxing","Glowy · Nour Hassan","nour","Due Dec 12","n"]];
-  const REQ=[["Starbucks EG","Winter drinks · 4 concepts","latte"],["Zooba","Ramadan menu · 6 concepts","burger"],["Cottonil","Back to school · 3 concepts","jeans"]];
-  return `<div class="ph"><h1 class="greet">${greetHi()}, ${DROLES.campaigns.n} 👋<small>What’s in production and what needs a push.</small>${droleChip()}</h1>
-    ${dd("orange","This month",["This week","Last month","This quarter"],0,"This month")}<button class="btn pri" data-toast="New campaign opens in the Campaigns module">${I("video-square")}<span class="lbl">New Campaign</span></button></div>
-  <div class="kpis">${yk("Active campaigns","video-square","18","+3","green","this month")}${yk("Concepts in production","lamp","64","22","amber","due this week")}${yk("Waiting for brand review","clipboard-check","11","4","amber","over 48h")}${yk("Overdue concepts","info-circle","5","−2","red","vs last week")}</div>
-  <div class="ov"><div class="ymain">
-    <section class="pc"><div class="panel-h yph"><div><h2>Concept pipeline</h2><small>All active campaigns</small></div><button class="ylk" data-toast="Concept board opens in the Concepts module">View board</button></div>
-      <div class="ypipe">${PIPE.map(([l,n,w])=>`<div class="ypr2"><span>${l}</span><span class="ypt"><i class="${w?"w":""}" style="width:${n/22*100}%"></i></span><b>${n}</b></div>`).join("")}</div></section>
-    <section class="pc"><div class="panel-h yph"><div><h2>Due this week</h2><small>Concepts at risk first</small></div><button class="ylk" data-toast="Concepts list opens in the Concepts module">View all 22</button></div>
-      <div class="ylst">${DUE.map(([t,m,f,d,k])=>`<div class="yli ydue"><img class="yav" src="${A("face-"+f)}" alt=""><span class="ytx"><b>${t}</b><small>${m}</small></span><span class="sp"></span>${sbg(d,k,1)}</div>`).join("")}</div></section></div>
-    <div class="side2">
-      <section class="pc"><div class="panel-h yph"><div><h2>Concept requests</h2><small>New briefs from brands</small></div><span class="ynew">7 new</span></div>
-        <div class="ylst">${REQ.map(([b,m,u])=>`<div class="yli"><img class="ylogo" src="${A("ugc-"+u)}" alt=""><span class="ytx"><b>${b}</b><small>${m}</small></span></div>`).join("")}</div></section>
-      <section class="pc"><div class="panel-h yph"><div><h2>Creator availability</h2><small>Active creators with no project</small></div></div>
-        <div class="ylst yav2">${[["Beauty",42],["Food",35],["Fashion",21],["Tech",9]].map(([n,v])=>`<div class="yli"><span>${n}</span><span class="sp"></span><b>${v} free</b></div>`).join("")}</div></section>
-    </div></div>
-  <p class="note">Sample data for design review.</p>`;
-}
-function droleMap(){ const W=[["KPI: creators",1,0,1,1],["KPI: concepts delivered",1,0,1,1],["KPI: approval rate",1,0,1,1],["KPI: payouts due",1,1,0,0],["Needs your approval",1,0,0,1],["Creator performance",1,0,1,1],["Next payout run",1,1,0,0],["Creators by tier",1,0,0,1],["Payout run breakdown",1,1,0,0],["Bonuses vs deductions",1,1,0,0],["Missing payout method",1,1,0,0],["Concept pipeline",1,0,1,0],["Due this week",1,0,1,0],["Concept requests",1,0,1,0],["Creator availability",1,0,1,1]];
-  xModal("yrdlg",`<div>${xHead("key","How dashboards work with roles","Each widget is tied to a permission. A role sees the widgets its permissions allow, so new roles (e.g. “Brand success”) get a dashboard automatically. Super admin sees everything.")}
-  <div class="xdb"><div class="yrt" role="table" aria-label="Dashboard widgets by role"><div class="yrr h" role="row"><span role="columnheader">Widget</span>${["Super admin","Finance & payments","Campaigns & concepts","Creator ops (example)"].map(x=>`<span role="columnheader">${x}</span>`).join("")}</div>
-  ${W.map(([n,...v])=>`<div class="yrr" role="row"><span role="cell">${n}</span>${v.map(x=>`<span role="cell">${x?`<span class="yok" aria-label="Shown">${I("circle-check")}</span>`:`<span class="yno" aria-label="Hidden">—</span>`}</span>`).join("")}</div>`).join("")}</div></div>
-  <div class="xdf"><small>Roles come from Administration · Roles &amp; permissions.</small><span class="sp"></span><button type="button" class="sb p" data-mclose>Got it</button></div></div>`); }
-
 /* ---- 05 · Add & edit creator (dialog) ---- */
 const SOCC=[["A","Upper"],["B","Upper middle"],["C","Middle"]], ENGL=["Beginner","Intermediate","Advanced","Fluent","Native"];
 let CF=null;
@@ -4426,9 +4371,7 @@ addEventListener("online",()=>{ if(ui.offline){ ui.offline=null; render(); yToas
 document.addEventListener("click",e=>{ const s=e.target.closest("[data-ystate]"); if(s){ if(s.dataset.ystate==="retry"){ history.replaceState(null,"","#creators"); ui.cstate="loading"; render(); setTimeout(()=>{ ui.cstate=null; render(); },700); }
     else if(s.dataset.ystate==="online"){ if(navigator.onLine===false){ yToast("err","Still offline","Check your connection and try again.","Retry",()=>s.click()); } else { ui.offline=null; render(); yToast("ok","Back online","Your changes will sync now."); } } return; }
   const fb=e.target.closest("[data-yfb]"); if(fb){ const [k,t,b,a]=fb.dataset.yfb.split("|"); yToast(k,t,b,a,()=>toast(a+" (sample)"),a==="Undo"?10:0); return; }
-  if(e.target.closest("[data-ycmdk]")){ cmdkOpen(); return; }
-  const dr=e.target.closest("[data-drole]"); if(dr){ ui.drole=dr.dataset.drole==="super"?null:dr.dataset.drole; ui.pop=null; history.replaceState(null,"","#overview"+(ui.drole?"-"+ui.drole:"")); render(); $(".ydrb")?.focus(); return; }
-  if(e.target.closest("[data-drolemap]")){ ui.pop=null; render(); droleMap(); return; } });
+  if(e.target.closest("[data-ycmdk]")){ cmdkOpen(); return; } });
 
 /* ---- 14 · Global search ⌘K (palette) ---- */
 const GOTO=[["Overview","Dashboard","#overview","house"],["Creators","Creators","#creators","users"],["Status requests","Creators","#status-requests","clipboard-check"],["Tier settings","Settings","#tier-settings","crown"],["Performance records","Creators","#performance-records","document"],["Bonus & deductions","Settings","#bonus-deductions","dollar-circle"],["Notifications","Account","#notifications","bell"],["Account settings","Account","#account-settings","settings"]];
