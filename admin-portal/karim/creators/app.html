@@ -460,7 +460,13 @@ aside.drawer{position:fixed;z-index:51;top:16px;right:16px;bottom:16px;left:auto
 .dcard .mini th:last-child,.dcard .mini td:last-child{padding-right:0;text-align:right;width:30%}
 .dcard .mini tr:last-child td{border-bottom:0}
 .dthumbs.d3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:560px){.dtabs2{margin:0 -20px;padding:6px 20px 0;gap:18px}}
+.dtabs2 .dtx{display:none;position:sticky;right:-24px;margin-right:-12px;padding:0 4px 4px 8px;align-items:center;background:var(--surface)}
+.d-stuck .dtabs2 .dtx{display:flex}
+.dtabs2 .dtx button{width:32px;height:32px;padding:0;margin:0;justify-content:center;border:0;border-radius:50%;color:var(--t2)}
+.dtabs2 .dtx button:hover{background:var(--hover);color:var(--t1)}
+.dtabs2 .dtx .ic{width:18px;height:18px}
+.dscroll.dj{container-type:size}.dscroll.dj .dpanel{min-height:calc(100cqh - 64px)}
+@media (max-width:560px){.dtabs2 .dtx{right:-20px}.dtabs2{margin:0 -20px;padding:6px 20px 0;gap:18px}}
 /* Card refresh (Insense reference): video tiles, platform badges, even stats, strong primary action */
 .cgrid{grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px}
 .cc{padding:8px 8px 12px;border-radius:20px;transition:box-shadow .18s,border-color .18s}
@@ -3065,7 +3071,7 @@ function rowMenu(c,inl){
   const g=t=>`<div class="mg" role="presentation">${t}</div>`;
   return `<div class="pop r mnu${inl?" dpop":" fx"}" ${inl?"":'id="rowPop" '}role="menu" aria-label="Actions for ${nm}">
   ${g("Open")}
-  ${inl===1?it("user","Open full profile",`data-profile="${c.id}"`):""}${!inl?it("user","View profile",`data-profile="${c.id}"`):""}
+  ${inl===1?it("user","Open full profile",`data-profile="${c.id}"`):""}${!inl?it("user","View profile",`data-go="Overview" ${id}`):""}
   ${it("square-play",pg?"Videos":"Content",pg?`data-pgo="videos" ${id}`:`data-go="Content" ${id}`,c.concepts?`${c.concepts} concepts`:"None yet",{off:!c.concepts})}
   ${it("wallet","Payouts",pg?`data-pgo="payouts" ${id}`:`data-go="Payouts" ${id}`,c.earn?egp(c.earn):"None yet",{off:!c.concepts})}
   ${it("clock",pg?"History":"Activity history",pg?`data-pgo="history" ${id}`:`data-go="Activity" ${id}`)}
@@ -3111,7 +3117,7 @@ function drawer(){
   const projects=c.concepts?`<div class="dkv">${[["Autumn skincare drop","Glowly","Approved"],["Ramadan iftar set","Bean & Co.","In review"],["Holiday unboxing","Nova Tech","Applied"]].map(([pj,b,st])=>`<div><span style="color:var(--t1)">${pj}<small style="display:block;color:var(--t3)">${b}</small></span><b><span class="chip ${st==="Approved"?"green":st==="In review"?"amber":"grey"}">${st}</span></b></div>`).join("")}</div>`:`<div class="empty" style="padding:16px 0">No projects yet</div>`;
   return `<div class="scrim" data-close></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="${nm}">
-   <div class="dscroll">
+   <div class="dscroll${ui.dj===c.id?" dj":""}">
     ${crCover(c,"data-close","Close profile")}
     <div class="dc">
       ${crName(c,`<div class="dbtns"><button class="sq" data-toast="WhatsApp template sent to ${esc(c.phone)}" aria-label="Message ${nm}" data-tip="Message">${I("whatsapp")}</button>
@@ -3121,7 +3127,7 @@ function drawer(){
       ${nt?`<div class="dnt"><span class="prog"><span class="b"><i style="width:${Math.min(100,nt.have/nt.need*100)}%"></i></span></span><span><b>${nt.have} / ${nt.need}</b> concepts to Tier ${c.tier+1}</span></div>`:""}
       ${chips.length||SOC[c.id]?`<div class="dchips">${chips.map(x=>`<span>${esc(x)}</span>`).join("")}${Object.keys(SOC[c.id]||{}).map(k=>`<a class="schip" href="${SOCU[k](SOC[c.id][k])}" target="_blank" rel="noopener noreferrer" data-ext data-tip="Open on ${SOCN[k]}"><span class="pfb ${k}">${GLYPH[k]}</span>@${SOC[c.id][k]}${I("chevron-right")}</a>`).join("")}</div>`:""}
       <button class="btn out vpf" data-profile="${c.id}">Open Full Profile</button>
-      <div class="dtabs2" role="tablist" aria-label="Profile sections">${[["Overview",""],["Content",c.concepts],["Projects",""],["Payouts",""],["Activity",""]].map(([t,n])=>`<button role="tab" data-dtab="${t}" aria-selected="${ui.dtab===t||(ui.dtab==="Warnings"&&t==="Overview")}">${t}${n!==""?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>
+      <div class="dtabs2" role="tablist" aria-label="Profile sections">${[["Overview",""],["Content",c.concepts],["Projects",""],["Payouts",""],["Activity",""]].map(([t,n])=>`<button role="tab" data-dtab="${t}" aria-selected="${ui.dtab===t||(ui.dtab==="Warnings"&&t==="Overview")}">${t}${n!==""?`<span class="n">${n}</span>`:""}</button>`).join("")}<span class="dtx"><button type="button" data-close aria-label="Close profile">${I("x")}</button></span></div>
       <div class="dpanel">${ui.dtab==="Overview"?`
         <div class="dcard"><h3>Creator info</h3>${info}</div>
         <div class="drh"><h3>Recent content</h3>${c.ugc.length?`<button data-dtab="Content">View all ${c.concepts} ${I("chevron-right")}</button>`:""}</div>
@@ -3784,18 +3790,29 @@ function authContact(sent){
   M.querySelector("[data-csend]").onclick=()=>{ AU.email=M.querySelector("#ac-email").value; M.close(); authContact(true); };
   M.querySelectorAll("[data-mclose]").forEach(b=>b.onclick=()=>M.close());
 }
+/* open a creator sheet at a section: the tabs sit at the top with the chosen one selected */
+function dJump(smooth){ const s=$("#drawerRoot .dscroll"), n=s&&s.querySelector(".dpanel"), t=s&&s.querySelector(".dtabs2"); if(!t) return;
+  const top=s.scrollTop+n.getBoundingClientRect().top-s.getBoundingClientRect().top-t.offsetHeight-parseFloat(getComputedStyle(n).marginTop||0)-(parseFloat(getComputedStyle(n.parentElement).rowGap)||0);
+  s.scrollTo({top,behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"});
+  dTab(); }
+/* narrow sheets: keep the chosen tab clear of the close button */
+function dTab(){ const t=$("#drawerRoot .dtabs2"), b=t&&t.querySelector("[aria-selected=true]"); if(!b) return; const x=t.querySelector(".dtx").getBoundingClientRect(), T=t.getBoundingClientRect(), B=b.getBoundingClientRect(), end=(x.width?x.left:T.right)-8;
+  if(B.right>end) t.scrollLeft+=B.right-end; else if(B.left<T.left+20) t.scrollLeft-=T.left+20-B.left; }
+/* once the cover's close button is scrolled away, the tab row shows one */
+function dStuck(){ const s=$("#drawerRoot .dscroll"); const on=!!s&&s.scrollTop>60; if(on!==document.body.classList.contains("d-stuck")){ document.body.classList.toggle("d-stuck",on); if(on) dTab(); } }
+document.addEventListener("scroll",e=>{ if(e.target.matches?.("#drawerRoot .dscroll")) dStuck(); },{capture:true,passive:true});
 function render(keep){ if(fsHold()) return;
   if(authRender()) return;
   if(ui.mdraft&&ui.pop!==ui.mdraft.key) ui.mdraft=null;
   if(typeof hideTip==="function") hideTip();
-  const {r,open,pid,ptab}=parse(); if(ui.open!==open){ ui.dtab="Overview"; ui.dvf=ui.dpf=ui.daf=ui.dwf=null; ui.dvlim=6; } ui.open=open; if(r!=="status-requests"){ ui.rrev=null; ui.rpast=null; ui.raise=null; } if(r!=="profile"){ ui.cw=null; ui.dlv=null; ui.sd2=null; }
-  if(r==="profile"){ if(ui.pid!==pid){ ui.pid=pid; ui.cw=null; ui.dlv=null; ui.sd2=null; ui.vsort="new"; ui.ptab=ptab||"overview"; ui.vf="All"; ui.hf="All"; ui.vlimit=12; } else if(ptab) ui.ptab=ptab; } else ui.pid=null; if(open&&ui.nextTab){ ui.dtab=ui.nextTab; ui.nextTab=null; }
+  const {r,open,pid,ptab}=parse(); if(ui.open!==open){ ui.dtab="Overview"; ui.dvf=ui.dpf=ui.daf=ui.dwf=null; ui.dvlim=6; ui.dj=null; } ui.open=open; if(r!=="status-requests"){ ui.rrev=null; ui.rpast=null; ui.raise=null; } if(r!=="profile"){ ui.cw=null; ui.dlv=null; ui.sd2=null; }
+  if(r==="profile"){ if(ui.pid!==pid){ ui.pid=pid; ui.cw=null; ui.dlv=null; ui.sd2=null; ui.vsort="new"; ui.ptab=ptab||"overview"; ui.vf="All"; ui.hf="All"; ui.vlimit=12; } else if(ptab) ui.ptab=ptab; } else ui.pid=null; const jump=open&&ui.nextTab&&ui.nextTab!=="Overview"; if(open&&ui.nextTab){ ui.dtab=ui.nextTab; ui.nextTab=null; if(jump) ui.dj=open; }
   const a=document.activeElement, fid=a&&(a.id||(a.dataset&&a.dataset.tier!==undefined?`t-${a.dataset.tier}-${a.dataset.k}`:a.dataset&&a.dataset.rule?"r-"+a.dataset.rule:"")), pos=a&&a.selectionStart;
   roleShell(); patch($("#view"),offBar()+(r==="creators"&&ui.cstate?vCreatorsState(ui.cstate):routes[r]()));
   $$(".ri[data-r]").forEach(n=>n.dataset.r===(r==="profile"?"creators":MODNAV[r]||r)?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
   const pend=R.filter(x=>x.status==="Pending"&&!x.mine).length; $("#bdReq").textContent=pend; $("#bdReq").hidden=!pend;
   const dsc=$(".dscroll"), keepTop=dsc&&render.lastOpen===open?dsc.scrollTop:0; render.lastOpen=open; if(!open) ui.dsec={};
-  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; document.body.style.overflow=open||ui.rrev||ui.rpast||ui.raise||ui.cw||ui.dlv||ui.sd2||ui.sum?"hidden":"";
+  patch($("#drawerRoot"),drawer()); if($(".dscroll")) $(".dscroll").scrollTop=keepTop; if(jump) dJump(); dStuck(); document.body.style.overflow=open||ui.rrev||ui.rpast||ui.raise||ui.cw||ui.dlv||ui.sd2||ui.sum?"hidden":"";
   const sa=$("#selAll"); if(sa){ const ids=$$("[data-sel]").map(x=>x.dataset.sel); const n=ids.filter(id=>ui.sel.has(id)).length; sa.checked=n>0&&n===ids.length; sa.indeterminate=n>0&&n<ids.length; }
   icons();
   const rp=$("#rowPop"); if(rp){
@@ -3842,7 +3859,7 @@ document.addEventListener("click",e=>{
   if(d.vf){ ui.vf=d.vf; ui.vlimit=12; render(); return; }
   if(d.hf){ ui.hf=d.hf; render(); return; }
   if(d.vmore!==undefined){ ui.vlimit+=12; render(); return; }
-  if(d.go){ ui.pop=null; if(ui.open===d.id){ ui.dtab=d.go; render(); } else { ui.nextTab=d.go; location.hash="creator-"+d.id; } return; }
+  if(d.go){ ui.pop=null; if(ui.open===d.id){ ui.dtab=d.go; ui.dj=d.id; render(); dJump(true); } else { ui.nextTab=d.go; location.hash="creator-"+d.id; } return; }
   if(d.copy!==undefined){ ui.pop=null; render(); const done=()=>toast("Phone number copied"); try{ navigator.clipboard.writeText(d.copy).then(done,()=>toast(d.copy+" (copy it manually)")); }catch(err){ toast(d.copy+" (copy it manually)"); } return; }
   if(d.clearf!==undefined){ Object.assign(ui,{q:"",ft:[],fs:[],fi:[],fd:null,mdraft:null,country:"Any",fx:{...FX0}}); ui.pop=null; render(); return; }
   if(d.dmore!==undefined){ e.stopPropagation(); ui.pop=ui.pop==="dmore"?null:"dmore"; render(); if(ui.pop) $(".dpop button:not([disabled])")?.focus({preventScroll:true}); return; }
@@ -3876,7 +3893,7 @@ document.addEventListener("click",e=>{
   else if(d.open){ ui.pop=null; location.hash="creator-"+d.open; }
   else if(d.close!==undefined){ location.hash=listBack(); }
   else if(d.oseg){ ui.oseg=d.oseg; render(); }
-  else if(d.dtab){ ui.dtab=d.dtab; render(); }
+  else if(d.dtab){ ui.dtab=d.dtab; render(); dTab(); }
   else if(d.rtab){ ui.rtab=d.rtab; ui.ratt=null; render(); }
   else if(d.ratt){ ui.ratt=ui.ratt===d.ratt?null:d.ratt; ui.rtab="Pending"; render(); }
   else if(d.approve){ srDecide(+d.approve,true); }
