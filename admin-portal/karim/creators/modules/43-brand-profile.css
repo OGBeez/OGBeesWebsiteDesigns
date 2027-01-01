@@ -1,0 +1,12 @@
+/* 43 · Brands list and profile */
+.br2chip>.ic{width:14px;height:14px}
+.bp-ind{left:0;right:auto;min-width:208px}.bp-ind button>i{width:16px;flex:none}.bp-ind button .ic{color:var(--brand-text)}
+.br2page .skps,.bp-k .skps{margin:0}
+button.br2lk,button.br2more{border:0;background:none;padding:0;font-family:inherit;cursor:pointer}
+.br2more{display:inline-flex;align-items:center;gap:6px}.br2more:hover{text-decoration:underline}.br2more .ic{width:14px;height:14px}
+.lx-rw{display:flex;flex-direction:column;gap:8px}
+.lx-rw button{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--t1);font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-align:left}
+.lx-rw button:hover{background:var(--hover)}.lx-rw button[aria-checked=true]{border-color:var(--brand-text);background:var(--brand-soft)}
+.lx-rw i{width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none}.lx-rw i .ic{width:12px;height:12px;display:none}
+.lx-rw [aria-checked=true] i{background:var(--pri-bg);border-color:var(--pri-bg);color:var(--pri-fg)}.lx-rw [aria-checked=true] i .ic{display:block}
+#view .br2t td .br2who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

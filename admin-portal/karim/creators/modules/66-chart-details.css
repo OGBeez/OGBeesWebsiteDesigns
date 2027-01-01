@@ -1,0 +1,14 @@
+/* details box of a chart part: value first, then its share and what it means */
+#tip.ct{box-sizing:border-box;min-width:144px;max-width:240px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--t2);font-size:13px;line-height:20px;font-weight:400;box-shadow:0 8px 24px rgba(16,24,40,.18);transition:none}
+#tip.ct::after{display:none}#tip.ct>*{display:block}#tip.ct i{flex:none;width:10px;height:10px;border-radius:3px}
+#tip.ct .l{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--t2)}#tip.ct b{margin:2px 0;font-size:20px;line-height:28px;font-weight:700;color:var(--t1)}#tip.ct b small{font-size:13px;font-weight:500;color:var(--t2)}
+#tip.ct .n{margin-top:6px;padding-top:6px;border-top:1px solid var(--line-on-head);font-size:12px;line-height:18px;color:var(--t3)}
+#tip.ct .r{display:flex;align-items:center;gap:8px}#tip.ct .r em{flex:1;font-style:normal}#tip.ct .r strong{font-weight:600;color:var(--t1)}
+/* the hovered part stays, the others step back; its legend row answers */
+.dr-bar i,.dr-mc span,.dr-stg li i,.dr-cols>div,.dr-scale i,.dr-ring path,.dr-gauge path{transition:opacity .12s}
+.dr-bar.ct-lit [data-ct]:not(.ct-hot),.ct-lit:is(.dr-mc,.dr-scale>div,svg)>[data-ct]:not(.ct-hot),.dr-ring.ct-lit [data-ct]:not(.ct-hot),.dr-stg.ct-lit li:not(.ct-hot) i,.dr-cols.ct-lit>div:not(.ct-hot) i{opacity:.35}
+.dr :is(.dr-l,.dr-steps) li.ct-hot{border-radius:8px;background:var(--hover);box-shadow:0 0 0 4px var(--hover)}
+.dr-mc span{flex:1;height:100%;display:flex;align-items:flex-end}.dr-mc span i:hover{opacity:1}
+.dr .dr-line g .x{opacity:0;pointer-events:none}.dr .dr-line g path.x{stroke:var(--line-2);stroke-width:1;fill:none}.dr .dr-line g:hover .x{opacity:1}
+@media (prefers-reduced-motion:reduce){.dr-bar i,.dr-mc span,.dr-stg li i,.dr-cols>div,.dr-scale i,.dr-ring path,.dr-gauge path{transition:none}}
+.dr-tb tr.go .m[data-ct]{position:relative;z-index:1;cursor:pointer}

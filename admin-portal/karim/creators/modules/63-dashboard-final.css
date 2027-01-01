@@ -1,0 +1,12 @@
+/* 63 · Dashboard period menu and lists (df). Tokens only. */
+/* period menu, as in D.2 */
+.db2-pm{width:240px;padding:8px}.db2-pm>.db2-mi{flex-direction:column;align-items:flex-start;gap:0;min-height:40px;justify-content:center;padding:8px 12px;border-radius:8px}
+.db2-pm>.db2-mi span{flex:none;font-weight:600}.db2-pm>.db2-mi em{display:none;line-height:18px}.db2-pm>.db2-mi.on em,.db2-pm>.db2-mi.cus em{display:block}
+.db2-pm>.db2-mi .ic,.db2-pm>.db2-sep{display:none}.db2-pm>.db2-mi.on{background:var(--brand-soft)}
+/* dashboard lists: no Columns and no cards switch in Figma */
+.adm-pk .br2vt{display:none}
+@media (min-width:1000px){#view .adm-pk .br2srch{flex:0 1 310px}}
+
+/* Creators table: the "Late · Day 11" chip may use the cell padding */
+#view .ctab td.dl{overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}
+.df-ct{display:block;margin-top:4px;font-size:12px;line-height:18px;text-align:right;color:var(--t3)}

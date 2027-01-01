@@ -1,0 +1,31 @@
+.tca-l{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;font-size:14px;line-height:20px;color:var(--t2)}
+.tca-l h3{margin:0;font-size:14px;font-weight:600;color:var(--t1)}.tca-l p{margin:0}
+.tca-l ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-height:200px;overflow:auto}
+.tca-l b{display:block;font-weight:600;color:var(--t1)}.tca-l small{font-size:13px;color:var(--t3)}
+.tca-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:400px){.tca-2{grid-template-columns:1fr}}
+.tca-tl{font-size:14px;line-height:20px;color:var(--t1)}.tca-tl b{font-weight:600}.tca-tl small{font-size:13px}
+.ctab .rs-on{display:block;margin-top:4px;font-size:12px;line-height:16px;font-weight:500;color:var(--red)}
+.tcm-l{list-style:none;margin:0;padding:0}
+.tcm-l li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.tcm-l li:first-child{border-top:0;padding-top:0}.tcm-l li:last-child{padding-bottom:0}
+.tcm-l .who{min-width:0}.tcm-l .nm{min-width:0}
+.tcm-n{display:block;max-width:100%;padding:0;border:0;background:none;color:var(--t1);font:inherit;font-size:14px;line-height:20px;font-weight:600;text-align:start;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcm-l li:hover .tcm-n{text-decoration:underline}
+.tcm-n:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px;border-radius:4px}
+.tcm-s{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex:none;max-width:60%}
+@media (max-width:600px){.tcm-l li{flex-direction:column;align-items:stretch;gap:8px}.tcm-s{max-width:none;justify-content:flex-start;padding-inline-start:52px}}
+/* creator summary above the timeline, and the delivery address inside it */
+.tca-sum{display:flex;flex-direction:column;gap:16px}
+.tca-sum .who{display:flex;align-items:center;gap:12px}.tca-sum .nm{flex:1;min-width:0}
+.tca-sum .nm b{display:block;font-size:16px;line-height:24px;font-weight:600;color:var(--t1);overflow-wrap:anywhere}.tca-sum .nm small{display:block;font-size:13px;line-height:20px;color:var(--t3)}
+.tca-st{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex:none;max-width:45%}
+.tca-sum .tca-pf{width:100%;justify-content:center}
+.cnc-sheet .tca-sum .cnc-kv.sm .tca-ph{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 12px}
+.tca-ad{display:flex;flex-direction:column;align-items:flex-start;margin-top:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;font-size:13px;line-height:20px;color:var(--t2);overflow-wrap:anywhere}
+.tca-ad b{color:var(--t1)}
+.tca-cp{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0;border:0;background:none;color:var(--t1);font:inherit;font-size:13px;line-height:20px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tca-ad .tca-cp{margin-top:8px}.tca-cp .ic{width:16px;height:16px}
+.tca-cp:hover{text-decoration:underline;text-underline-offset:3px}.tca-cp.on{color:var(--green-text)}
+.tca-cp:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px;border-radius:4px}
+.cnc-sheet .tca-sum .cnc-kv.sm .tca-da{display:flex;flex-direction:column;align-items:flex-end}.tca-da .tca-cp{margin-top:4px}
