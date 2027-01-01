@@ -5041,7 +5041,8 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 /* 64 · Dashboard for every role (dr). Tokens only. */
 .df-hd .s9h{align-items:center}.df-hd .db2-pw{margin:0;align-self:center}.df-hd .ydr{display:flex;margin:0}
 /* the role button has the same size as the period filter */
-:is(.df-hd,.dr-back) .ydrb{box-sizing:border-box;height:38px;min-height:0;padding:0 14px;gap:8px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500}:is(.df-hd,.dr-back) .ydrb .ic{width:16px;height:16px}
+/* small role button, with a larger area to tap */
+.df-hd .ydrb{position:relative}.df-hd .ydrb::after{content:"";position:absolute;inset:-8px 0}
 .dr-pop{min-width:300px;max-height:calc(100vh - 150px);overflow:auto}.dr-pop button{min-height:34px;padding-block:6px;white-space:nowrap}.dr-pop button small{margin-left:auto;font-size:12px;color:var(--t3)}
 #rail [hidden]{display:none}
 .dr{--dr-gap:16px}.db2.dr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--dr-gap)}
@@ -5059,7 +5060,7 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 /* what needs you, on the right of Videos & delivery; above it when there is no room */
 /* two equal halves, so its edges line up with the third and fourth main card */
 /* the role sits next to the name */
-.dr-hi>h1{flex:0 1 auto;width:auto}.dr-hi .ydr{flex:none;margin:0}.dr-hi{display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:4px 16px}.dr-hi .ydrp{top:44px;left:0;right:auto}
+.dr-hi>h1{flex:0 1 auto;width:auto}.dr-hi .ydr{flex:none;margin:0}.dr-hi{display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:4px 16px}.dr-hi .ydrp{top:32px;left:0;right:auto}
 /* Needs you: right of Videos & delivery, its right edge on the last main card. With few items it is one line above it */
 .dr-first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,384px);gap:var(--dr-gap)}.dr-first>.dr-todo{grid-column:2;grid-row:1}.dr-first>.dr-c{grid-column:1;grid-row:1}
 .dr-first.line{grid-template-columns:minmax(0,1fr)}.dr-first.line>*{grid-column:1;grid-row:auto}.dr .line .dr-todo ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -5071,7 +5072,9 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-todo a:hover{border-color:var(--line-2);background:var(--hover)}.dr .dr-todo a:focus-visible{border-radius:12px}
 .dr-todo i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--head);color:var(--t2)}.dr-todo i.w{background:var(--amber-soft);color:var(--amber)}.dr-todo i .ic{width:20px;height:20px}
 .dr-todo b{min-width:24px;font-size:18px;line-height:24px;font-weight:700;color:var(--t1)}.dr-todo span{flex:1;min-width:0}.dr-todo a>.ic{flex:none;width:16px;height:16px;color:var(--t3)}
-/* charts; colours come from the shared .brand, .teal, .aqua, .amber, .red2, .rest and .track */
+/* charts use the pagination green instead of the very dark brand green */
+.dr.dr .brand,.ds .dr .brand,.ds .brand{background:var(--green-deep);stroke:var(--green-deep)}
+/* charts; other colours come from the shared .brand, .teal, .aqua, .amber, .red2, .rest and .track */
 .dr svg path{fill:none;stroke-width:12}.dr svg path:hover{stroke-width:15}
 .dr-ring{position:relative;flex:none;width:72px;height:72px}.dr-ring svg,.dr-gauge svg{display:block;width:100%;height:100%;overflow:visible}
 .dr-ring>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:600;text-align:center;color:var(--t1);pointer-events:none}
@@ -5079,7 +5082,7 @@ a.prf-nb:hover{background:var(--hover);color:var(--t1)}.prf-nb.off{opacity:.35}
 .dr-ring.md{width:84px;height:84px}.dr-ring.md strong{font-size:22px;line-height:28px;font-weight:700}.dr .dr-ring:is(.lg,.md) path{stroke-width:11}.dr .dr-ring:is(.lg,.md) path:hover{stroke-width:13}
 .dr-gauge{flex:none;width:104px;height:58px}
 .dr-mc{flex:none;display:flex;align-items:flex-end;gap:4px;width:96px;height:64px;border-bottom:1px solid var(--line-2)}.dr-mc i{flex:1;border-radius:4px 4px 0 0}.dr-mc i:hover{opacity:.8}
-.dr-line{flex:none;width:104px}.dr-line svg{display:block;width:100%;overflow:visible}.dr svg .ar{fill:var(--brand-soft);stroke:none}.dr .dr-line .ln,.dr .dr-line .ln:hover{stroke:var(--brand-text);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.dr-line circle{fill:var(--brand-text);stroke:var(--surface);stroke-width:2}.dr-line rect{fill:transparent}
+.dr-line{flex:none;width:104px}.dr-line svg{display:block;width:100%;overflow:visible}.dr svg .ar{fill:var(--brand-soft);stroke:none}.dr .dr-line .ln,.dr .dr-line .ln:hover{stroke:var(--green-deep);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.dr-line circle{fill:var(--green-deep);stroke:var(--surface);stroke-width:2}.dr-line rect{fill:transparent}
 .dr-line.lg{width:auto}.dr-line p{display:flex;justify-content:space-between;margin:8px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
 .dr-scale{position:relative;flex:none;width:112px;padding-top:14px}.dr-scale>div{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden}.dr-scale i{flex:1 1 0}.dr-scale>b{position:absolute;top:2px;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:8px solid var(--t1);border-bottom:0}
 .dr-scale p{display:flex;justify-content:space-between;margin:4px 0 0;font-size:12px;line-height:18px;color:var(--t3)}
@@ -5277,7 +5280,9 @@ dialog.m.xdsdlg>.toast{flex-direction:row;left:50%}dialog.m.xdsdlg>.toast .ytt{f
 #view .pgr select{height:var(--sz-sm);border-radius:10px;font-size:14px;line-height:20px;font-weight:500}
 .pgr-b{display:flex;align-items:center;gap:4px;margin-left:auto}
 .pgr-b button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:var(--sz-sm);height:var(--sz-sm);padding:0 6px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--t2);text-align:center;cursor:pointer}
-.pgr-b button:hover{background:var(--hover)}/* white number; the green is a little deeper so white stays readable */.pgr-b button.on{background:color-mix(in srgb,var(--green) 60%,var(--hero));color:var(--on-brand);font-weight:600}
+.pgr-b button:hover{background:var(--hover)}/* the chart green: selected page number and the dashboard charts; a little deeper than --green so white stays readable on it */
+body{--green-deep:color-mix(in srgb,var(--green) 60%,var(--hero))}
+.pgr-b button.on{background:var(--green-deep);color:var(--on-brand);font-weight:600}
 .pgr-b button:disabled{color:var(--t4);opacity:.6;background:none;cursor:not-allowed}.pgr-b button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
 .pgr-b .ic{width:16px;height:16px}.pgr-b .prev .ic{transform:scaleX(-1)}.pgr-g{min-width:20px;text-align:center}
 .cgrid~.pgr{margin-top:16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh)}
