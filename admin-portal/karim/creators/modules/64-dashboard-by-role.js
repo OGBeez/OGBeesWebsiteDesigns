@@ -2,7 +2,7 @@
    64 · Dashboard for every role (prefix dr) · OGBEES-234, epic OGBEES-134
    One page and one set of numbers (dfData in 63). Everyone who can view the
    Dashboard sees all 8 sections for the whole company; the role only changes
-   what comes first: the headline, four numbers, the to-do list and the order
+   what comes first: the headline, four main cards, the to-do list and the order
    of the sections. Links follow the role's permissions. No money amounts.
    #dashboard · #dashboard-as-<role> (preview) · #dashboard-empty|-noaccess|…
    In each card: big numbers = right now · the grey strip = the chosen period.
@@ -69,9 +69,9 @@ const DR_S={
   conc(D){ const m=Math.max(1,...D.ks.map(k=>k[1])); return drC("conc","Concepts","By status, and the videos they need",dfL("conc","#concepts","View concepts"),`${drBig(D.kn,"concepts in total")}<ul class="dr-hb">${D.ks.map(k=>drHB(k[0],k[1],m)).join("")}</ul>
     <dl class="dr-f"><div><dd>${drN1(D.per)}</dd><dt>concepts per campaign</dt></div><div><dd>${fmt(D.vids)}</dd><dt>videos needed</dt></div><div><dd>${drN1(D.ncN?D.vids/D.ncN:0)}</dd><dt>videos per concept</dt></div></dl>${drPer(D,[[D.kP[0],"New drafts"],[D.kP[1],"Published"],[D.kP[2],"Completed"]])}`); },
   cre(D){ const can=dfCan("tier"); return drC("cre","Creators &amp; tiers","Who is on OGBees and what tier they are in",dfL("cr","#creators","View creators"),`<div class="dr-2 cre"><div>${drBig(D.crN,"creators in total")}<ul class="dr-l">${D.cr.map(s=>drRow(s[0],s[1],D.crN,s[2])).join("")}</ul><dl class="dr-f two"><div><dd>${fmt(D.run)}</dd><dt>in a running campaign</dt></div><div><dd>${db2N(D.rate)}<small> / 5</small></dd><dt>average AM rating</dt></div></dl></div>
-    <div><table class="dr-tt"><caption>Accepted creators by tier</caption><thead><tr><th scope="col">Tier</th><th scope="col">Accepted creators</th><th scope="col">Working now</th></tr></thead><tbody>${D.tier.map(([t,n],i)=>`<tr><th scope="row"><div>${db2Medal(t)}<span>${can?`<a class="dr-in" href="#creators-tier-${t}-accepted">Tier ${t}</a>`:`Tier ${t}`}<small>${tiers[i].min}–${tiers[i].max} concepts</small></span></div></th><td><span class="m"><b>${fmt(n)}</b><span class="tr"><i class="brand" style="width:${dfPc(n,D.accN)}%"></i></span><em>${n&&!dfPc(n,D.accN)?"<1":dfPc(n,D.accN)}%</em></span></td><td>${fmt(D.runT[i])}</td></tr>`).join("")}</tbody></table>${drPer(D,[[fmt(D.sign),"New sign-ups"],[D.mv,"Moved up a tier"]])}</div></div>`,1); },
+    <div><table class="dr-tt"><caption>Accepted creators by tier</caption><thead><tr><th scope="col">Tier</th><th scope="col">Accepted creators</th><th scope="col">Working now</th></tr></thead><tbody>${D.tier.map(([t,n],i)=>`<tr><th scope="row"><div>${db2Medal(t)}<span>${can?`<a class="dr-in" href="#creators-tier-${t}-accepted">Tier ${t}</a>`:`Tier ${t}`}<small>${tiers[i].min}–${tiers[i].max} concepts</small></span></div></th><td><span class="m"><b>${fmt(n)}</b><span class="tr"><i class="brand" style="width:${dfPc(n,D.accN)}%"></i></span><em>${n&&!dfPc(n,D.accN)?"<1":dfPc(n,D.accN)}%</em></span></td><td>${fmt(D.runT[i])}</td></tr>`).join("")}</tbody></table></div></div>${drPer(D,[[fmt(D.sign),"New sign-ups"],[D.mv,"Moved up a tier"]])}`,1); },
   brand(D){ return drC("brand","Brands","Who OGBees works with",dfL("brand","#brands","View brands"),`${drBig(D.brN,"brands in total")}${drBar([["With a running campaign",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]],"Brands")}<ul class="dr-l">${drRow("Active",D.brRun,D.brN,"brand","","with a running campaign")}${drRow("Agencies",D.brAg,D.brN,"none")}${drRow("Returning",D.brRet,D.brN,"none","","2 campaigns or more")}</ul>${drPer(D,[[D.brNew,"New brands"]])}`); },
-  team(D){ const m=Math.max(1,...D.roles.map(r=>r[1])), cty=SET.countries?SET.countries.data.filter(x=>x.on).length:0, L=`${D.lists} open`; return drC("team","Team &amp; roles","Everyone who can sign in to the portal",dfL("adm","#admins","View team"),`${drBig(D.team,"team members")}<ul class="dr-hb">${D.roles.map(r=>drHB(esc(r[0]),r[1],m)).join("")||drHB("Admin",0,1)}</ul>
+  team(D){ const m=Math.max(1,...D.roles.map(r=>r[1])), cty=SET.countries?SET.countries.data.filter(x=>x.on).length:0, L=`${D.lists} open`; return drC("team","Team &amp; roles","Everyone who can sign in to the portal",dfL("adm","#admins","View team"),`${drBig(D.team,"team members")}<ul class="dr-hb wide">${D.roles.map(r=>drHB(esc(r[0]),r[1],m)).join("")||drHB("Admin",0,1)}</ul>
     <ul class="dr-l sep">${drRow("Creator list requests",L,undefined,"none",D.lists&&!dfPerm()?"#creator-lists"+(D.due?"-due":""):"",`${D.due} due this week`)}${drRow("Countries",D.empty?0:cty,undefined,"none",dfCan("adm")&&(!dfPerm()||dfPerm().has("Catalog/Countries/View"))?"#countries":"","live in the app")}</ul>`); },
   mon(D){ const M=D.tr.months, m=Math.max(1,...M.map(x=>x.v)), h=v=>Math.round(v/m*132); return drC("mon","Campaigns started",`Each month, by type · last ${M.length} months`,dfL("camp","#campaigns","View campaigns"),`<ul class="dr-key">${D.type.map(t=>`<li><i class="${t[2]}"></i>${t[0]} <b>${fmt(t[1])}</b> <em>${dfPc(t[1],D.six)}%</em></li>`).join("")}</ul><div class="dr-cols" role="img" aria-label="${esc("Campaigns started: "+M.map(x=>`${x.name} ${x.v}, ${x.u} UGC and ${x.v-x.u} Activation`).join("; "))}">${M.map((x,i)=>`<div${drTip(`${x.name} · ${x.v} started · ${x.u} UGC · ${x.v-x.u} Activation`)}><b>${x.v}</b>${x.v-x.u?`<i class="teal" style="height:${h(x.v-x.u)}px"></i>`:""}${x.u?`<i class="brand" style="height:${h(x.u)}px"></i>`:""}${x.v?"":`<i class="track" style="height:2px"></i>`}<span>${x.name}${i===M.length-1&&D.tr.inProg?" so far":""}</span></div>`).join("")}</div>`); },
   am(D){ const m=Math.max(1,...D.am.map(x=>x[1])), me=drMe(); return drC("am","Videos left per account manager",`${fmt(D.need-D.del)} videos still to deliver in active campaigns`,"",D.am.length?`<ul class="dr-hb wide">${D.am.map(x=>drHB(esc(x[0])+(me.f==="am"&&x[0]===me.name?` <em class="dr-you">You</em>`:""),x[1],m)).join("")}</ul>`:drNone("No videos left to deliver.")); },
@@ -80,29 +80,40 @@ const DR_S={
 };
 
 /* ---------- what each role sees first ---------- */
-const DR_K={ /* label, value, line under it */
-  act:D=>["Active campaigns",fmt(D.act),`${D.stuck.length} stuck`], del:D=>["Videos delivered",fmt(D.del),`of ${fmt(D.need)} · ${dfPc(D.del,D.need)}%`], ont:D=>["Delivered on time",D.ont+"%",`${D.on} of ${D.deliv} ${D.inP}`],
-  run:D=>["Creators working now",fmt(D.run),`${D.late} late`], late:D=>["Late creators",fmt(D.late),`of ${fmt(D.run)} working now`], rev:D=>["Waiting for AM review",fmt(D.rev),`of ${fmt(D.need)} videos`], cl:D=>["With the client",fmt(D.cl),"waiting for an answer"],
-  avg:D=>["Average delivery",`${drN1(D.avg)}<small> days</small>`,D.inP], done:D=>["Completed",fmt(D.done),`${D.done===1?"campaign":"campaigns"} ${D.inP}`], pub:D=>["Published concepts",fmt(D.ks[1][1]),`${D.ks[0][1]} still in draft`],
-  acc:D=>["Accepted creators",fmt(D.accN),`${fmt(D.sign)} joined ${D.inP}`], mv:D=>["Moved up a tier",fmt(D.mv),D.inP], brRun:D=>["Active brands",fmt(D.brRun),`of ${D.brN} brands`], brRet:D=>["Returning brands",fmt(D.brRet),"2 campaigns or more"], brNew:D=>["New brands",fmt(D.brNew),D.inP],
-  bon:D=>["Creators in Bonus",fmt(D.bon),`${dfStage().b}, right now`], ded:D=>["Late creators",fmt(D.late),`${D.ded} Deduction · ${D.warn} Warning`] };
+const DR_K={ /* the four main cards: label, value, line under it, icon, section it opens, bar parts */
+  act:D=>["Active campaigns",fmt(D.act),`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,"video-square","camp",[["Moving",D.act-D.stuck.length,"brand"],["Stuck",D.stuck.length,"amber"]]],
+  del:D=>["Videos delivered",fmt(D.del),`of ${fmt(D.need)} · ${dfPc(D.del,D.need)}%`,"square-play","vid",[["Delivered",D.del,"brand"],["Still to go",D.need-D.del,"rest"]]],
+  ont:D=>["Delivered on time",D.ont+"%",`${D.on} of ${D.deliv} ${D.inP}`,"circle-check","vid",[["On time",D.on,"brand"],["Late",D.deliv-D.on,"rest"]]],
+  run:D=>["Creators working now",fmt(D.run),`${D.run-D.late} in time · ${D.late} late`,"users","cre",[["In time",D.run-D.late,"brand"],["Late",D.late,"amber"]]],
+  late:D=>["Late creators",fmt(D.late),`${D.ded} Deduction · ${D.warn} Warning`,"clock","vid",[["Deduction",D.ded,"amber"],["Warning",D.warn,"red2"],["In time",D.run-D.late,"rest"]]],
+  rev:D=>["Waiting for AM review",fmt(D.rev),`of ${fmt(D.need)} videos`,"clipboard-check","vid",[["AM review",D.rev,"amber"],["Other videos",D.need-D.rev,"rest"]]],
+  cl:D=>["With the client",fmt(D.cl),"videos waiting for an answer","message-question","vid",[["Client review",D.cl,"brand"],["Other videos",D.need-D.cl,"rest"]]],
+  avg:D=>["Average delivery",`${drN1(D.avg)}<small> days</small>`,`${fmt(D.deliv)} deliveries ${D.inP}`,"calendar","vid",[["On time",D.on,"brand"],["Late",D.deliv-D.on,"amber"]]],
+  done:D=>["Completed campaigns",fmt(D.done),`${D.inP} · ${lxN(D.dur,"day")} on average`,"circle-check","camp",[["Completed",D.done,"brand"],["Still running",D.act,"rest"]]],
+  pub:D=>["Published concepts",fmt(D.ks[1][1]),`of ${fmt(D.kn)} · ${D.ks[0][1]} in draft`,"lamp","conc",[["Published",D.ks[1][1],"brand"],["Draft",D.ks[0][1],"amber"],["Finished",D.ks[2][1]+D.ks[3][1],"rest"]]],
+  acc:D=>["Accepted creators",fmt(D.accN),`${fmt(D.sign)} joined ${D.inP}`,"users","cre",D.tier.map(([t,n],i)=>["Tier "+t,n,["brand","teal","aqua"][i]])],
+  mv:D=>["Moved up a tier",fmt(D.mv),`of ${fmt(D.accN)} accepted creators`,"crown","cre",[["Moved up",D.mv,"brand"],["Others",D.accN-D.mv,"rest"]]],
+  brRun:D=>["Active brands",fmt(D.brRun),`of ${D.brN} brands`,"shop","brand",[["Active",D.brRun,"brand"],["Nothing running",D.brN-D.brRun,"rest"]]],
+  brRet:D=>["Returning brands",fmt(D.brRet),"with 2 campaigns or more","heart","brand",[["Returning",D.brRet,"brand"],["Others",D.brN-D.brRet,"rest"]]],
+  brNew:D=>["New brands",fmt(D.brNew),`joined ${D.inP}`,"box","brand",[["New",D.brNew,"brand"],["Others",D.brN-D.brNew,"rest"]]],
+  bon:D=>["Creators in Bonus",fmt(D.bon),`of ${fmt(D.run)} working now`,"star","vid",[["Bonus",D.bon,"brand"],["Others",D.run-D.bon,"rest"]]] };
 const DR_V={
   all:{k:["act","del","ont","run"],rows:[["vid"],["stuck"],["camp","brand"],["conc","team"],["cre"],["mon","am"],["act","why"]],need:["stuck","rev","apps","late","sreq"],
-    say:D=>[`<b>${D.act-D.stuck.length} of ${D.act}</b> active campaigns are moving. <b>${D.stuck.length}</b> ${D.stuck.length===1?"is":"are"} stuck.`,`${fmt(D.rev)} videos are waiting for a review, and ${lxN(D.late,"creator")} ${drIs(D.late)} late.`]},
+    say:D=>[`<b>${D.act-D.stuck.length} of ${D.act}</b> active campaigns are moving. <b>${D.stuck.length}</b> ${D.stuck.length===1?"is":"are"} stuck.`]},
   am:{k:["rev","late","ont","act"],rows:[["vid"],["stuck"],["am","mon"],["cre"],["camp","brand"],["conc","team"],["act","why"]],need:["myrev","mystuck","mylate","apps","sreq"],
-    say:(D,m)=>{ const n=(D.am.find(x=>x[0]===m.name)||[0,0])[1]; return [`You have <b>${lxN(n,"video")}</b> left to deliver. <b>${m.rev.length}</b> ${m.rev.length===1?"waits":"wait"} for your review.`,"Your own work is in the list. The numbers are for the whole company."]; }},
+    say:(D,m)=>{ const n=(D.am.find(x=>x[0]===m.name)||[0,0])[1]; return [`You have <b>${lxN(n,"video")}</b> left to deliver. <b>${m.rev.length}</b> ${m.rev.length===1?"waits":"wait"} for your review.`,"The numbers are for the whole company."]; }},
   camp:{k:["act","pub","done","del"],rows:[["camp","brand"],["stuck"],["conc","team"],["vid"],["mon","am"],["cre"],["act","why"]],need:["stuck","apps","draft","rev","late"],
-    say:D=>[`<b>${D.act}</b> campaigns are running with <b>${fmt(D.ks[1][1])}</b> published concepts.`,`${lxN(D.stuck.length,"campaign")} ${D.stuck.length===1?"needs":"need"} a push, and ${fmt(D.apps[1])} creators wait for an answer.`]},
+    say:D=>[`<b>${D.act}</b> campaigns are running with <b>${fmt(D.ks[1][1])}</b> published concepts.`]},
   cre:{k:["run","late","acc","mv"],rows:[["cre"],["vid"],["why","act"],["stuck"],["camp","brand"],["conc","team"],["mon","am"]],need:["sreq","ded","warn","del"],
-    say:D=>[`<b>${fmt(D.run)}</b> creators are working now. <b>${D.late}</b> ${drIs(D.late)} late.`,`${fmt(D.sign)} creators joined ${D.inP}, and ${D.mv} moved up a tier.`]},
+    say:D=>[`<b>${fmt(D.run)}</b> creators are working now. <b>${D.late}</b> ${drIs(D.late)} late.`]},
   brand:{k:["brRun","brRet","brNew","act"],rows:[["brand","camp"],["stuck"],["mon","am"],["conc","team"],["vid"],["cre"],["act","why"]],need:["idle","brNew"],
-    say:D=>[`<b>${D.brRun} of ${D.brN}</b> brands have a running campaign.`,`${lxN(D.brRet,"brand")} came back for a second campaign, and ${D.brNew} joined ${D.inP}.`]},
+    say:D=>[`<b>${D.brRun} of ${D.brN}</b> brands have a running campaign.`]},
   vid:{k:["rev","cl","del","avg"],rows:[["vid"],["stuck"],["am","mon"],["cre"],["conc","team"],["camp","brand"],["act","why"]],need:["rev","rev3","stuck"],
-    say:D=>[`<b>${fmt(D.rev)}</b> videos are waiting for a review.`,`${fmt(D.cl)} more are with the client, and ${fmt(D.del)} of ${fmt(D.need)} are delivered.`]},
-  fin:{k:["done","del","bon","ded"],rows:[["camp","brand"],["vid"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
-    say:D=>[`<b>${lxN(D.done,"campaign")}</b> completed ${D.inP}, and <b>${fmt(D.del)}</b> videos are delivered.`,`${lxN(D.ded,"creator")} ${drIs(D.ded)} in Deduction and ${D.warn} in Warning. Counts only, no amounts.`]},
+    say:D=>[`<b>${fmt(D.rev)}</b> videos are waiting for a review.`]},
+  fin:{k:["done","del","bon","late"],rows:[["camp","brand"],["vid"],["stuck"],["cre"],["mon","am"],["conc","team"],["act","why"]],need:["ded","warn","stuck"],
+    say:D=>[`<b>${lxN(D.done,"campaign")}</b> completed ${D.inP}, and <b>${fmt(D.del)}</b> videos are delivered.`]},
   con:{k:["acc","act","del","ont"],rows:[["cre"],["why","act"],["camp","brand"],["vid"],["stuck"],["conc","team"],["mon","am"]],need:["faqs","static-pages","leave-reasons","governance-tags"],title:"Your pages",sub:"Go straight to what you edit",
-    say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`,`${fmt(D.sign)} creators joined ${D.inP}.`]} };
+    say:D=>[`<b>${fmt(D.accN)}</b> creators and <b>${D.act}</b> active campaigns are on OGBees today.`]} };
 /* to-do rows: permission, count, text, link, icon, urgent, list to filter by my name */
 function drNeed(D,m){ const S=dfStage(), set=k=>{ const d=SET[k]; return d&&[FS_ACC[k],d.data.filter(x=>x.on!==false).length,d.title,"#"+k,d.ic||"document"]; }, one=m.stuck[0];
   return {stuck:["camp",D.stuck.length,`${D.stuck.length===1?"campaign is":"campaigns are"} stuck`,"#campaigns-stuck","warning-2",1], rev:["camp",D.rev,`${D.rev===1?"video":"videos"} to review`,"#videos-to-review","square-play"], rev3:["camp",dfRev().filter(r=>r.w>=3).length,"videos waiting 3 days or more","#videos-to-review","clock",1,"","wait"],
@@ -115,14 +126,14 @@ const drOpen=k=>/\//.test(k)?!dfPerm()||dfPerm().has(k+"/View"):dfCan(k);
 
 function drHero(D,me){ const V=DR_V[me.f], by=f=>D.empty?[]:f.filter(x=>x.am===me.name), m={name:me.name,rev:by(dfRev()),late:by(dfLate()),stuck:by(D.stuck)}, N=drNeed(D,m), [a,b]=D.empty?["Nothing is running yet.","The numbers fill in as soon as the first campaign starts."]:V.say(D,m);
   const q=V.need.map(k=>N[k]).filter(Boolean);
-  return `<div class="dr-hero"><section class="dr-say" aria-label="Summary"><p class="big">${a}</p><p class="sub">${b}</p><dl>${V.k.map(k=>{ const x=DR_K[k](D); return `<div><dt>${x[0]}</dt><dd>${x[1]}</dd><dd class="sub">${x[2]}</dd></div>`; }).join("")}</dl></section>
-  <section class="db2-card dr-todo" aria-labelledby="dr-h-todo"><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each line opens the right list"}</p><ul>${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section></div>`; }
+  return {say:b?`${a} ${b}`:a,html:`<div class="dr-kpis" role="group" aria-label="Main numbers">${V.k.map((k,i)=>{ const x=DR_K[k](D); return `<button type="button" class="dr-k${i?"":" lead"}" data-dr-jump="${x[4]}" aria-label="${esc(`${x[0]}: ${x[1].replace(/<[^>]+>/g,"")}, ${x[2]}. Go to ${DR_T[x[4]]}`)}"><span class="h"><i>${I(x[3])}</i>${x[0]}${I("chevron-down")}</span><strong>${x[1]}</strong>${drBar(x[5],x[0])}<span class="sub">${x[2]}</span></button>`; }).join("")}</div>
+  <section class="db2-card dr-todo" aria-labelledby="dr-h-todo"><header><h2 id="dr-h-todo">${V.title||"Needs you"}</h2><p>${V.sub||"Each one opens the right list"}</p></header><ul style="--n:${q.length}">${q.map(([k,n,t,h,ic,u,mine,wait])=>{ const w=u&&n, x=`<i class="${w?"w":""}">${I(ic)}</i><b>${fmt(n)}</b><span>${t}</span>`; return `<li>${drOpen(k)?`<a href="${h}"${mine?` data-dr-mine="${mine}"`:""}${wait?" data-dr-wait":""}>${x}${I("chevron-right")}</a>`:`<div>${x}</div>`}</li>`; }).join("")}</ul></section>`}; }
 
 function drView(){ const me=drMe(); db2Preset(db2Hash().startsWith("dashboard-as-")?"dashboard":db2Hash()); db2Shell(); db3Shell();
   if(!me.can) return drNoDash(me);
-  const D=dfData(), V=DR_V[me.f], all=V.rows.flat(), hi=greetHi()+(me.first?", "+esc(me.first):"");
-  const head=sHead(hi,`${me.role==="Super admin"||ui.drole||ADM.as?"Dashboard · ":""}${esc(me.role)} view`,(ADM.as?"":droleChip())+db2Trigger());
-  return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${drHero(D,me)}
+  const D=dfData(), V=DR_V[me.f], top=drHero(D,me), all=V.rows.flat(), hi=greetHi()+(me.first?", "+esc(me.first):"");
+  const head=sHead(hi,top.say,(ADM.as?"":droleChip())+db2Trigger());
+  return `<div class="df-hd">${head}</div><div class="db2 db3 p24 dr">${top.html}
   <nav class="dr-nav" aria-label="Dashboard sections"><div>${all.map(k=>`<button type="button" data-dr-jump="${k}">${DR_N[k]}</button>`).join("")}</div></nav>
   ${V.rows.map(r=>r.length>1?`<div class="dr-g">${r.map(k=>DR_S[k](D)).join("")}</div>`:DR_S[r[0]](D)).join("")}<p class="db2-sample">Sample data for design review.</p></div>`; }
 /* a role without the Dashboard: it isn't in the menu and its link doesn't open */
@@ -142,4 +153,4 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-drole],[d
   const s=$("#dr-"+d.drJump); if(s){ scrollTo({top:s.getBoundingClientRect().top+scrollY-$(".top").offsetHeight-$(".dr-nav").offsetHeight-12,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); s.focus({preventScroll:true}); } });
 /* the section you are reading is marked in the jump bar */
 let drTick=0; addEventListener("scroll",()=>{ if(drTick||!$(".dr-nav")) return; drTick=requestAnimationFrame(()=>{ drTick=0; const y=$(".dr-nav")?.getBoundingClientRect().bottom+40; let on=""; $$(".dr-c").forEach(s=>{ const r=s.getBoundingClientRect(); if(r.top<=y&&r.bottom>y&&!on) on=s.id.slice(3); });
-  $$("[data-dr-jump]").forEach(b=>{ const o=b.dataset.drJump===on; if(o===b.hasAttribute("aria-current")) return; o?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"); if(o){ const p=b.parentElement; p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.offsetWidth/2}); } }); }); },{passive:true});
+  $$(".dr-nav [data-dr-jump]").forEach(b=>{ const o=b.dataset.drJump===on; if(o===b.hasAttribute("aria-current")) return; o?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"); if(o){ const p=b.parentElement; p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.offsetWidth/2}); } }); }); },{passive:true});
