@@ -65,7 +65,7 @@ whOf=function(c){ const L=[], W=PRF_L.filter(r=>r.c===c.id&&r.t==="W").sort((a,b
     Object.defineProperty(x,"st",{get:()=>({Voided:"Removed"})[prfSt(r)]||prfSt(r),set:v=>{ if(v==="Removed"&&!r.void) r.void={by:ME,ts:ADM_NOW,why:""}; }}); Object.defineProperty(x,"left",{get:()=>prfLive(r)?`Expires ${prfD(prfExp(r))} · ${lxN(Math.ceil((prfExp(r)-ADM_NOW)/ADM_DAY),"day")} left`:r.void?`Removed ${prfD(r.void.ts)}`:`Expired ${prfD(prfExp(r))}`}); L.push(x); });
   return L; };
 /* a warning added from a creator page, a row menu or in bulk is saved here too */
-function prWarn(c,why,note){ const q=cncReqAll().find(r=>r.c===c.id&&r.st==="Admin approved"); prfAdd({t:"W",c:c.id,k:q?q.concept:null,ts:ADM_NOW,by:ME,why,note:note||"",amt:0}); c.warn=prfActive(c.id); }
+function prWarn(c,why,note,k){ /* k: the concept it is about */ const q=cncReqAll().find(r=>r.c===c.id&&r.st==="Admin approved"); prfAdd({t:"W",c:c.id,k:k||(q?q.concept:null),ts:ADM_NOW,by:ME,why,note:note||"",amt:0}); c.warn=prfActive(c.id); }
 
 /* ---------- routing ---------- */
 const prfOf=n=>PRF_L.find(r=>r.n===+n);

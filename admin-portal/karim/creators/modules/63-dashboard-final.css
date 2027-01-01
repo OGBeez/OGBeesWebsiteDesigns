@@ -9,3 +9,4 @@
 
 /* Creators table: the "Late · Day 11" chip may use the cell padding */
 #view .ctab td.dl{overflow:visible;text-overflow:clip;padding-left:4px;padding-right:4px}
+.df-ct{display:block;margin-top:4px;font-size:12px;line-height:18px;text-align:right;color:var(--t3)}

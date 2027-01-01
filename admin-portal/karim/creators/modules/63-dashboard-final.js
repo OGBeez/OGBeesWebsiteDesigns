@@ -83,16 +83,26 @@ function dfDecide(a,r,txt){ /* txt: decided from the dashboard sheet, with the n
 function dfLateList(){ const s="late", all=dfLate(), t=BR2.tab[s], S=dfStage(), tD="Deduction · "+S.d, tW="Warning · "+S.w, cp=lxF(s,"camp"), ty=lxF(s,"tier"), f=r=>ADM_NOW-(r.day-1)*ADM_DAY;
   const rows=all.filter(r=>(t===tD?!dfWarn(r):t===tW?dfWarn(r):true)&&(BR2.flt[s]==="Any"||r.am===BR2.flt[s])&&(cp==="Any"||dfC(r).en.t===cp)&&(ty==="Any"||"Tier "+dfCr(r).tier===ty)&&admFind(s,`${dfCr(r).name} ${dfK(r).en} ${dfC(r).en.t} ${dfBr(dfC(r)).name}`));
   const cols=[{k:"c",l:"Creator",w:250,s:r=>dfCr(r).name,f:r=>admWho(dfCr(r).name,"","#profile-"+r.c).replace("<small></small>",`<small>${dfSub(r)}</small>`)},{k:"k",l:"Concept · campaign",w:270,s:r=>dfK(r).en,f:dfCell},{k:"s",l:"Stage",w:130,s:r=>r.day,f:r=>dfWarn(r)?admPill("Warning","r"):admPill("Deduction","a")},{k:"d",l:"Day",w:90,s:r=>r.day,f:r=>"Day "+r.day},{k:"w",l:"Delivery window",w:150,s:f,f:r=>`<span class="adm-nw">Started ${admDate(f(r)).replace(/ \d{4}$/,"")}</span><small>${r.up?`${r.up} of ${r.of} uploaded`:"No video yet"}</small>`},
-    {k:"act",l:"",f:(r,i,n)=>lxRow(s,r.n,["View creator profile","go:profile-"+r.c],["Edit creator","cedit:"+r.c],[["Nudge creator","adm:nudge-"+r.n],["Open campaign","go:campaign-"+r.camp],["View creator profile","go:profile-"+r.c]],i,n)}];
+    {k:"act",l:"",f:(r,i,n)=>lxRow(s,r.n,["View creator profile","go:profile-"+r.c],["Edit creator","cedit:"+r.c],[["Send warning","adm:warn-"+r.n],["Open campaign","go:campaign-"+r.camp],["View creator profile","go:profile-"+r.c]],i,n)}];
   const uq=g=>[...new Set(all.map(g))].sort();
-  return admList({s,rows,cols,head:br2Head("Late creators",`Creators in Deduction (${S.d}) or Warning (${S.w}) right now. Nudge them or open the campaign.`,""),tabs:br2Tabs(s,[["All late",all.length],[tD,all.filter(r=>!dfWarn(r)).length],[tW,all.filter(dfWarn).length]],"Stage"),ph:"Search creator or campaign",chips:[],pick:[["Campaign",cp],["AM",BR2.flt[s]]],flt:"Account manager",fopts:uq(r=>r.am),more:[{id:"camp",l:"Campaign",any:"All campaigns",sel:1,opts:uq(r=>dfC(r).en.t)},{id:"tier",l:"Tier",opts:["Tier 1","Tier 2","Tier 3"]}],
+  return admList({s,rows,cols,head:br2Head("Late creators",`Creators in Deduction (${S.d}) or Warning (${S.w}) right now. Send a warning or open the campaign.`,""),tabs:br2Tabs(s,[["All late",all.length],[tD,all.filter(r=>!dfWarn(r)).length],[tW,all.filter(dfWarn).length]],"Stage"),ph:"Search creator or campaign",chips:[],pick:[["Campaign",cp],["AM",BR2.flt[s]]],flt:"Account manager",fopts:uq(r=>r.am),more:[{id:"camp",l:"Campaign",any:"All campaigns",sel:1,opts:uq(r=>dfC(r).en.t)},{id:"tier",l:"Tier",opts:["Tier 1","Tier 2","Tier 3"]}],
     none:all.length?admEmptyQ(s,"creator matches","Try the creator’s name or the campaign."):br2Empty(I("circle-check"),"","No late creators","Everyone is inside their delivery window.",""),row:r=>`data-br2-row="#campaign-${r.camp}"`,card:()=>"",note:"these creators are made up. The number matches the dashboard."}); }
 
+/* Send Warning (OGBEES-157): one creator at a time, the note is required and goes to the creator word for word */
+const DF_WMAX=300;
+function dfWarnSend(r,note){ const c=dfCr(r), k=cncOf(r.k); prWarn(c,"Missed delivery deadline",note,r.k); if(k&&k.act) k.act.unshift([c.name,"was sent a warning","Just now"]); render(true); yToast("ok",`Warning sent to ${c.name}`,`They now have ${lxN(c.warn,"warning")} and see your note in the app.`); }
+function dfWarnDlg(r){ const c=dfCr(r);
+  lcDlg({title:`Send a warning to ${esc(c.name)}?`,sub:`${esc(dfK(r).en)} · day ${r.day} · ${lxN(c.warn||0,"warning")} so far`,
+    body:lcTa("note","Note to the creator","",1,"e.g. Your video is late. Please upload it today.").replace("<textarea ",`<textarea maxlength="${DF_WMAX}" `).replace('<em class="ylerr" hidden></em>',`<small class="df-ct">0 / ${DF_WMAX}</small>`)+lcInfo("They get it as a notification, with your note word for word."),
+    foot:`<button type="button" class="btn sec" data-mclose>Cancel</button><button type="submit" class="btn pri" value="ok" disabled>Send Warning</button>`});
+  const f=$("#ylf"), t=f.elements.note, b=f.querySelector("[type=submit]"); t.oninput=()=>{ b.disabled=!t.value.trim(); $(".df-ct",M).textContent=`${t.value.length} / ${DF_WMAX}`; };
+  f.onsubmit=e=>{ e.preventDefault(); const v=t.value.trim(); if(!v||b.disabled) return; b.disabled=true; M.close(); dfWarnSend(r,v); }; t.focus(); }
+
 /* ---------- routing ---------- */
-const DF_X={vrev:{list:dfRevList,sheet:p=>dfRevSheet(dfOf(p.id))},late:{list:dfLateList,act:(a,n)=>{ const r=DF_LATE.find(x=>x.n===+n); if(r) yToast("ok",`${dfCr(r).name} was nudged`,`A reminder about “${dfK(r).en}” is sent in the app.`); }}};
+const DF_X={vrev:{list:dfRevList,sheet:p=>dfRevSheet(dfOf(p.id))},late:{list:dfLateList,act:(a,n)=>{ const r=DF_LATE.find(x=>x.n===+n); if(r) dfWarnDlg(r); }}};
 ADM_X.push(h=>{ let m; if(h==="videos-to-review") return {r:h,k:"vrev",g:"campaigns",x:DF_X.vrev};
   if((m=h.match(/^video-review-(\d+)$/))&&dfOf(m[1])&&dfRev().includes(dfOf(m[1]))) return {r:"videos-to-review",k:"vrev",g:"campaigns",x:DF_X.vrev,id:+m[1],sheet:true};
   if((m=h.match(/^late-creators(-deduction|-warning)?$/))) return {r:"late-creators",k:"late",g:"creators",x:DF_X.late,st:m[1]}; return null; });
 MODNAV["videos-to-review"]="campaigns"; MODNAV["late-creators"]="creators"; routes["videos-to-review"]=routes["late-creators"]=admView;
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-df-rev]"); if(b){ const [a,n]=b.dataset.dfRev.split(":"); dfDecide(a,dfOf(n)); } });
-LX_MI.unshift([/^Nudge/,"bell"],[/^Review video/,"circle-play"],[/^Open campaign/,"eye"]);
+LX_MI.unshift([/^Send warning/,"warning-2"],[/^Review video/,"circle-play"],[/^Open campaign/,"eye"]);
