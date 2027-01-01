@@ -237,7 +237,7 @@ function cncSheet(){ const s=CNC.sheet; if(!s) return "";
      <label class="cnc-fl" for="cncNote"><span>Note To The Creator (Needed To Request Changes)</span><input id="cncNote" class="cnc-in" value="${esc(t.note!=null?t.note:"Please show the label for 2 seconds at the start.")}"></label>`;
     foot=`<button type="button" class="btn sec" data-toast="Downloading ${esc(c.name)}’s video">Download</button><button type="button" class="btn sec" data-cnc-vchg${wait?"":" disabled"}>Request Changes</button><button type="button" class="btn pri" data-cnc-vacc${wait?"":" disabled"}>${I("plus")}Accept Video</button>`; }
   return `<div class="cnc-scrim" data-cnc-shclose></div><aside class="cnc-sheet" role="dialog" aria-modal="true" aria-labelledby="cncShT">${cr?`<div class="dscroll">${crCover(cr,"data-cnc-shclose","Close")}${h}<div class="cnc-shb">${body}</div></div>`:`<header class="cnc-shh">${h}<button type="button" class="cnc-x" data-cnc-shclose aria-label="Close">${I("x")}</button></header><div class="cnc-shb">${body}</div>`}<footer class="cnc-shf">${foot}</footer></aside>`; }
-function cncOpenSheet(s,from){ CNC.sheet=s; CNC.shRet=from||document.activeElement; render(); cncAfter(()=>$("#cncShT")?.focus()); }
+function cncOpenSheet(s,from){ const t=$("#toast"); if(t) t.hidden=true; /* an older message must not cover the sheet's buttons */ CNC.sheet=s; CNC.shRet=from||document.activeElement; render(); cncAfter(()=>$("#cncShT")?.focus()); }
 function cncCloseSheet(keepFocus){ const s=CNC.sheet; if(!s) return; CNC.sheet=null; const h=location.hash.slice(1);
   if(h.endsWith("-answers")) cncSettle(h.replace(/-answers$/,"")); else if(h.endsWith("-video")) cncSettle(h.replace(/-video$/,""));
   render(); if(!keepFocus){ const r=typeof CNC.shRet==="string"?$(CNC.shRet):CNC.shRet; if(r&&document.contains(r)) r.focus({preventScroll:true}); } }
@@ -300,7 +300,7 @@ function cncPageHead(k,o){ const cp=cncCamp(k.camp), br=cncBrand(cp.brand);
   return `<nav class="cnc-crumb" aria-label="Breadcrumb"><a href="#campaigns">Campaigns &amp; concepts</a>${I("chevron-right")}<a href="#campaign-${esc(cp.id)}">${esc(cp.name)}</a>${I("chevron-right")}<span aria-current="page">${o.trk?"Tracking":esc(k.en)}</span></nav>
   <section class="cnc-card cnc-hd"><div class="cnc-hdr">${cncLogo(cp.brand)}<div class="cnc-hdt"><h1>${esc(k.en)} ${cncSt(k.status)}${typeTag(k.type)}</h1>
    <p>${o.trk?`Concept tracking · #${k.no} · ${cncCampLink(k.camp)} (<a class="cnc-lk" href="#brand-${esc(br.id)}">${esc(br.name)}</a>)`:`Concept #${k.no} · ${cncCampLink(k.camp)} (<a class="cnc-lk" href="#brand-${esc(br.id)}">${esc(br.name)}</a>) · ${k.type}${/gift/i.test(k.products)?", gifted":""} · ${cncPl(k.slots,"video")} · ${k.min}–${k.max} sec`}</p></div>
-   <div class="cnc-hda">${o.trk?`<a class="btn sec" href="#campaign-${esc(cp.id)}">${I("pencil")}View Campaign</a><a class="btn sec" href="#concept-${k.id}">View Concept</a>`:`<button type="button" class="btn sec" data-toast="Editing “${esc(k.en)}” opens the same 6 steps">${I("pencil")}Edit</button><a class="btn pri" href="#concept-${k.id}-tracking">${I("circle-check")}Concept Tracking</a>`}
+   <div class="cnc-hda">${o.trk?`<a class="btn sec" href="#campaign-${esc(cp.id)}">${I("pencil")}View Campaign</a><a class="btn sec" href="#concept-${k.id}">View Concept</a>`:`<button type="button" class="btn sec" data-toast="Editing “${esc(k.en)}” opens the same 6 steps">${I("pencil")}Edit</button><button type="button" class="btn pri" data-ctk="${k.id}" aria-haspopup="dialog">${I("circle-check")}Concept Tracking</button>`}
    <button type="button" class="cnc-more-b" data-cnc-menu="p:${k.id}" aria-haspopup="menu" aria-expanded="${CNC.pop==="p:"+k.id}" aria-label="More actions for ${esc(k.en)}">${I("ellipsis")}</button></div></div>
    ${cncAttnBar(o.attn)}${o.tabs||""}</section>`; }
 function cncPageMenu(k){ const it=(ic,t,a,h,o={})=>`<button role="menuitem" type="button"${o.d?' class="d"':""} ${a}${o.off?" disabled":""}>${I(ic)}<span class="mi">${t}</span>${h?`<em class="mx">${h}</em>`:""}</button>`, live=k.status!=="Canceled"&&k.status!=="Completed";
@@ -349,12 +349,12 @@ function vCncPage(){
   const appl=`<section class="cnc-card cnc-sec">${cncSecH("Applications",`${cncWaiting(k)} waiting`,`<a class="cnc-more" href="#concept-requests" data-cnc-qc="${k.id}">Open in Concept requests${I("chevron-right")}</a>`)}${reqs.length?`<div class="cnc-tw in"><table class="cnc-t cnc-tr">${cncReqHead({nosel:1,noconcept:1})}<tbody>${reqs.map(r=>cncReqRow(r,{nosel:1,noconcept:1})).join("")}</tbody></table></div>`:cncEmpty("clock","No applications on this page",k.wBase?`${cncPl(k.wBase,"application")} waiting in Concept requests.`:"Share the apply link to get applications.",`<button type="button" class="btn sec" data-cnc-copy="https://ogbees.app/apply/${k.id}">Copy Apply Link</button>`)}</section>`;
   const body={overview:`<div class="cnc-2">${vids}${budget}</div>${team}${brief}${sets}${act}`,creators:team,brief:brief+sets,payout:`<div class="cnc-2">${budget}${vids}</div>`,applyform:cncApplyForm(k),applications:appl,activity:act}[tab];
   const pop=CNC.pop==="p:"+k.id, rp=(CNC.pop||"").startsWith("r:")&&cncReqOf(CNC.pop.slice(2));
-  return `${cncPageHead(k,{attn:cncAttn(k),tabs})}${body}${pop?cncPageMenu(k):""}${rp?cncReqMenu(rp):""}${cncSheet()}`;
+  return `${cncPageHead(k,{attn:cncAttn(k),tabs})}${body}${pop?cncPageMenu(k):""}${rp?cncReqMenu(rp):""}${typeof ctkHtml==="function"?ctkHtml(k):""}${cncSheet()}`;
 }
 
 /* ======================= 24 · Concept tracking ======================= */
-function vCncTrack(k,h,sx){
-  cncOnce(h,()=>{ CNC.pop=null; CNC.sheet=null; const ld=k.team.find(t=>t.video&&t.video!=="Not submitted")||k.team[0];
+function vCncTrack(k,h,sx){ const inPop=sx==="popup"; /* the popup (69) uses the same sections */
+  if(!inPop) cncOnce(h,()=>{ CNC.pop=null; CNC.sheet=null; const ld=k.team.find(t=>t.video&&t.video!=="Not submitted")||k.team[0];
     if(sx==="tracking-video"&&ld){ CNC.sheet={k:"vid",cid:k.id,c:ld.c}; cncAfter(()=>$("#cncShT")?.focus()); } if(sx==="tracking-setdate") cncAfter(()=>cncDlg("setdate",k.id)); });
   const T=k.trk||{kind:"product",window:"—",expected:"—",item:k.products,problems:0}, team=k.team, pop=CNC.pop==="p:"+k.id;
   const tr=r=>`<div class="cnc-tw in"><table class="cnc-t ${r.cls||""}"><thead><tr>${r.h.map((x,i)=>`<th${r.hc&&r.hc[i]?` class="${r.hc[i]}"`:""}>${x}</th>`).join("")}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map((x,i)=>`<td${r.hc&&r.hc[i]?` class="${r.hc[i]}"`:""}>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -379,6 +379,7 @@ function vCncTrack(k,h,sx){
     body=`<section class="cnc-card cnc-sec">${cncSecH("At a glance")}${cncKV([["Scheduled",`${sch} of ${team.length} creators`],["Attended",String(att)],["Needs attention",na?`${na} — no confirmation yet`:"Nothing right now",na?"cnc-am":"cnc-gr"]])}</section>
      <section class="cnc-card cnc-sec">${cncSecH("Available appointments",sub,cncAct("Add appointment",`data-cnc-appt="${k.id}"`))}${tr({h:["Branch","Date","Time","Slots",'<span class="cnc-vh">Edit</span>'],hc:["","","h2","",""],rows:T.slots.map(s=>[esc(s[0]),esc(s[1]),esc(s[2]),esc(s[3]),`<button type="button" class="cnc-lk" data-toast="Edit ${esc(s[0])} · ${esc(s[1])}">Edit</button>`])})}</section>
      <section class="cnc-card cnc-sec">${cncSecH("Creators’ appointments",sub)}${tr({h:["Creator","Branch","Date &amp; time","Will attend","Arrival"],hc:["","h2","","",""],rows:team.map(t=>[who(t),t.branch||"—",t.at||"Not booked yet",t.attend?cncSt(t.attend):"—",t.arrival?cncPill(t.arrival,"g"):"—"])})}</section>`; }
+  if(inPop) return {attn,body};
   return `${cncPageHead(k,{trk:1,attn})}${body}${pop?cncPageMenu(k):""}${cncSheet()}`;
 }
 

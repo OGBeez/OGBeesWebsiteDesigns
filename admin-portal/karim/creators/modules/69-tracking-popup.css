@@ -1,0 +1,10 @@
+/* 69 · Concept tracking popup. Tokens only. */
+body:has(.ctk){overflow:hidden}
+.ctk-w{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:40px 24px;background:var(--scrim)}
+.ctk{width:100%;max-width:1040px;max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain;border-radius:20px;background:var(--surface);box-shadow:var(--sh-pop)}
+@media (prefers-reduced-motion:no-preference){.ctk.in{animation:dsIn .24s ease-out}}
+.ctk-b{display:flex;flex-direction:column;gap:20px;padding:24px 32px 32px}.ctk-b>*{margin:0;flex:none}
+.ctk .cnc-hdt h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:24px;line-height:32px;font-weight:600;color:var(--t1);outline:0}
+.ctk .cnc-card{border-radius:16px;box-shadow:none}
+:is(.ctk a,.ctk button):focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+@media (max-width:640px){.ctk-w{padding:8px}.ctk{max-height:calc(100dvh - 16px)}.ctk .ds-top{padding-left:20px}.ctk-b{gap:16px;padding:16px}.ctk .cnc-hdt h2{font-size:20px;line-height:28px}.ctk .cnc-hdr>.btn{width:100%}}
