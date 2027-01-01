@@ -20,7 +20,6 @@ Meetings are on hold and left out. The same gaps are marked on the FigJam board:
 | Branch appointments: real add and edit form, delete, missed visit, no free slot, asks for another time | 261 / 114, 187, 195 | Branch tracking |
 | Promo codes: one shared code or one each, typed by the admin; "Request new code"; "Force start" | 261 / 116, 212 | Service tracking |
 | Set or update the delivery window; "Not received" | 261 / 112 | Product tracking |
-| The delivery address the creator gave when applying, in their timeline, with a copy button | 261 / 112, 150 | Product tracking |
 | Brief: one shared file or one file for each creator, with upload; brief section for branch visits | 261 / 111, 164 | Concept tracking |
 
 ## 2. Missing fields, columns and lists
