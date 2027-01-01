@@ -119,7 +119,7 @@ const cncLE=n=>fmt(n)+" LE";
 const cncAv=(c,sz)=>c.face?`<img class="cnc-av${sz?" "+sz:""}" src="${A("face-"+c.face)}" alt="">`:`<span class="cnc-av ini avc i${nHue(c.name)}${sz?" "+sz:""}" aria-hidden="true">${esc((c.name||"?").split(" ").map(x=>x[0]).join("").slice(0,2))}</span>`;
 const cncWho=(c,sub,o={})=>`<div class="cnc-who">${o.noav?"":cncAv(c)}<div>${o.ans?`<button type="button" class="cnc-nm" data-cnc-ans="${o.ans}" aria-haspopup="dialog" aria-label="${esc(c.name)}, open form answers">${esc(c.name)}</button>`:`<a class="cnc-nm" href="#profile-${esc(c.id)}">${esc(c.name)}</a>`}<small${o.warn?' class="w"':""}>${sub}</small></div></div>`;
 const cncPill=(t,k)=>`<span class="ylpill sm ${k}"><i></i>${esc(t)}</span>`;
-const CNC_ST={Published:"cnc-b",Draft:"n",Completed:"g",Canceled:"r",Running:"cnc-b",Done:"g",Sent:"g","Not sent":"n",Applicant:"n","Admin approved":"g",Backup:"a","Admin rejected":"r","Cancelled by creator":"n",Accepted:"g","In review":"a","Not submitted":"n","Changes requested":"r",Yes:"g","No answer":"a"};
+const CNC_ST={Published:"g",Draft:"n",Completed:"cnc-b",Canceled:"r",Running:"cnc-b",Done:"g",Sent:"g","Not sent":"n",Applicant:"n","Admin approved":"g",Backup:"a","Admin rejected":"r","Cancelled by creator":"n",Accepted:"g","In review":"a","Not submitted":"n","Changes requested":"r",Yes:"g","No answer":"a"};
 const cncSt=t=>cncPill(t,CNC_ST[t]||"n");
 const cncTiers=a=>a.length?"Tier "+a.slice().sort().join(", "):"—";
 const cncTierRange=a=>{ const s=a.slice().sort(); return s.length>1&&s[s.length-1]-s[0]===s.length-1?`Tier ${s[0]}–${s[s.length-1]}`:cncTiers(s); };
