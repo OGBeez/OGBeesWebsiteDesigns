@@ -17,7 +17,7 @@ const dsNudge=(a,l)=>[l||"Nudge",a,"s",DSV.done.has(a)?"Nudged":""];
 /* ---------- one record as a card (with a photo) or a row ---------- */
 const DSR={
   camp:c=>({go:`campaign-${c.id}-overview`,lg:br2Logo(dfBr(c)),n:c.en.t,s:dfBr(c).name,b:c.status==="Published"&&c.noUpd>=10?["a",`Stuck ${c.noUpd} days`]:c.status==="Draft"?["n","Draft"]:null,p:c.status==="Draft"?null:[c.del,c.total,"videos delivered"],
-    acts:!dsMay.camp()?[]:c.status==="Draft"?[cmpConcepts(c).some(k=>k.status==="Published")?["Publish","pub:"+c.id,"p"]:["Add a concept","addc:"+c.id]]:c.status==="Published"&&c.noUpd>=10?[dsNudge("am:"+c.id,"Nudge "+esc(c.am.split(" ")[0]))]:[]}),
+    acts:!dsMay.camp()?[]:c.status==="Draft"?[cmpConcepts(c).some(k=>k.status==="Published")?["Publish","pub:"+c.id,"p"]:["Add a concept","addc:"+c.id]]:[]}),
   vid:r=>({go:"video-review-"+r.n,img:A("ugc-"+((dfCr(r).ugc||[])[0]||"serum")),av:avatar(dfCr(r)),n:dfCr(r).name,s:dfC(r).en.t,b:[r.w>=3?"a":"n",r.w?`Waiting ${lxN(r.w,"day")}`:"Today"],acts:dsMay.vid()?[["Ask for changes","chg:"+r.n],["Accept","ok:"+r.n,"p"]]:[]}),
   late:r=>({go:"profile-"+r.c,av:avatar(dfCr(r)),n:dfCr(r).name,s:`${dfC(r).en.t} · ${r.up?`${r.up} of ${r.of} uploaded`:"no video yet"}`,b:[dfWarn(r)?"r":"a","Day "+r.day],acts:dsMay.cr()?[dsNudge("late:"+r.n)]:[]}),
   cre:c=>({go:"profile-"+c.id,av:avatar(c),n:c.name,s:c.city,b:["n","Tier "+c.tier]}),
@@ -69,8 +69,8 @@ DS.late={...DS.run,to:["cr","#late-creators","See late creators"],two:null}; DS.
 
 /* ---------- lists behind the links and the “Needs you” items ---------- */
 function dsList(h,need,D){ const me=drMe().name, E=D.empty, mine=l=>/^my/.test(need||"")?l.filter(x=>x.am===me):l, L=(perm,ic,t,sub,items,to,all)=>({perm,ic,t,sub,items,to,all}), cs=E?[]:cmpAll().filter(c=>!c.deleted), S=dfStage(); let m;
-  const camps=(t,sub,l,to,all)=>L("camp","cmp-cal",t,sub,l.map(DSR.camp),to,all);
-  if(h==="campaigns-stuck"){ const l=mine(E?[]:D.stuck); return camps("Stuck campaigns","No update for 10 days or more",l,"Open all stuck campaigns",dsMay.camp()&&l.length>1&&[`Nudge all ${l.length} account managers`,l.map(c=>"am:"+c.id)]); }
+  const camps=(t,sub,l,to)=>L("camp","cmp-cal",t,sub,l.map(DSR.camp),to);
+  if(h==="campaigns-stuck"){ const l=mine(E?[]:D.stuck); return camps("Stuck campaigns","No update for 10 days or more",l,"Open all stuck campaigns"); }
   if(h==="campaigns-draft") return camps("Draft campaigns","A campaign goes live once one of its concepts is published",cs.filter(c=>c.status==="Draft"),"Open all drafts");
   if(h==="campaigns") return camps("Active campaigns",`${D.act-D.stuck.length} moving · ${D.stuck.length} stuck`,[...D.stuck,...(E?[]:dfPub()).filter(c=>c.noUpd<10).sort((a,b)=>b.ts-a.ts)],"Open the campaigns page");
   if(m=h.match(/^late-creators(-deduction|-warning)?$/)){ const l=mine(dsLate(D)).filter(r=>!m[1]||dfWarn(r)===(m[1]==="-warning")); return L("cr","clock",m[1]?`Creators in ${m[1]==="-warning"?"Warning":"Deduction"}`:"Late creators",m[1]?(m[1]==="-warning"?S.w:S.d)+" of their delivery window":`Deduction is ${S.d}, Warning is ${S.w}`,l.map(DSR.late),"Open the late creators page",dsMay.cr()&&l.length>1&&[`Nudge all ${l.length}`,l.map(r=>"late:"+r.n)]); }
@@ -108,7 +108,7 @@ function dsOne(h,D){ let m; const P=(perm,o)=>({perm,one:1,...o});
 
 /* ---------- the sheet ---------- */
 const dsPerm=k=>/\//.test(k)?dsCan(k+"/View"):dfCan(k);
-function dsGrid(l,lim){ const a=l.slice(0,lim||l.length); return `<ul class="ds-g${a[0].img?"":a.some(x=>(x.acts||[]).length||x.sw)?" flat one":" flat"}">${a.map(dsItem).join("")}</ul>${a.length<l.length?`<p class="ds-more"><button type="button" class="sb s sm" data-dsa="more">Show ${Math.min(12,l.length-a.length)} more</button><small>${a.length} of ${fmt(l.length)}</small></p>`:""}`; }
+function dsGrid(l,lim){ const a=l.slice(0,lim||l.length); return `<ul class="ds-g${a[0].img?"":a.some(x=>(x.acts||[]).length||x.sw||x.p&&x.b)?" flat one":" flat"}">${a.map(dsItem).join("")}</ul>${a.length<l.length?`<p class="ds-more"><button type="button" class="sb s sm" data-dsa="more">Show ${Math.min(12,l.length-a.length)} more</button><small>${a.length} of ${fmt(l.length)}</small></p>`:""}`; }
 const dsSec=([k,t,l])=>dsPerm(k)&&l.length?`<section class="ds-m dr"><h3>${esc(t)}</h3>${dsGrid(l)}</section>`:"";
 function dsHtml(v){ const D=dfData(); let H, B="";
   if(v.n){ const o=DS[v.n], k=DR_K[v.n](D), rows=o.rows?o.rows(D):null, t=rows?dfSum(rows,r=>r[1]):0, cap=typeof o.cap==="function"?o.cap(D):o.cap, L=o.l(D), go=x=>x&&dfCan(x[0])?x:null;
@@ -117,7 +117,7 @@ function dsHtml(v){ const D=dfData(); let H, B="";
   else { const L=dsList(v.h,v.need,D), o=L||dsOne(v.h,D); if(!o||!dsPerm(o.perm)) return "";
     if(L){ H={ic:L.ic,l:L.t,big:fmt(L.items.length),sub:L.sub,to:[v.h,L.to],all:L.all}; B=`<section class="ds-m dr lst">${L.items.length?dsGrid(L.items,v.lim||12):`<div class="ds-0"><i>${I("circle-check")}</i><b>Nothing left here</b><span>You’re all caught up.</span></div>`}</section>`; }
     else { H={...o}; B=(DSV.note&&o.acts.some(a=>a[1]===DSV.note)?`<div class="ds-nt">${dsNote(DSV.note)}</div>`:"")+(o.play?dsVid(o):dsBody(o.cap,o.body,o.f))+o.more.map(dsSec).join(""); } }
-  const acts=(H.acts||[]).slice().reverse(), pri=acts.find(a=>a[2]==="p")||acts.find(a=>/^(am|late):/.test(a[1])), bt=([l,a,t,done])=>`<button type="button" class="btn ${a===(pri||[])[1]?"pri":"sec"} sm" data-dsa="${esc(a)}"${done?" disabled":""}>${done?I("check")+done:l}</button>`, all=H.all&&(H.all[1].every(a=>DSV.done.has(a))?`<button type="button" class="btn pri sm" disabled>${I("check")}All nudged</button>`:`<button type="button" class="btn pri sm" data-dsa="all:${H.all[1].join(",")}">${I("bell")}${H.all[0]}</button>`);
+  const acts=(H.acts||[]).slice().reverse(), pri=acts.find(a=>a[2]==="p")||acts.find(a=>/^late:/.test(a[1])), bt=([l,a,t,done])=>`<button type="button" class="btn ${a===(pri||[])[1]?"pri":"sec"} sm" data-dsa="${esc(a)}"${done?" disabled":""}>${done?I("check")+done:l}</button>`, all=H.all&&(H.all[1].every(a=>DSV.done.has(a))?`<button type="button" class="btn pri sm" disabled>${I("check")}All nudged</button>`:`<button type="button" class="btn pri sm" data-dsa="all:${H.all[1].join(",")}">${I("bell")}${H.all[0]}</button>`);
   const lead=H.lg||H.av||"";
   return `<div class="ds db3"><div class="ds-top">${DSV.st.length>1?`<button type="button" class="ds-x" data-dsa="back" aria-label="Back">${I("arrow-right")}</button>`:""}<p>${I(H.ic)}${esc(H.l)}</p><button type="button" class="ds-x" data-dsa="close" aria-label="Close">${I("x")}</button></div>
   <header class="ds-h">${lead?`<span class="ld">${lead}</span>`:""}<div class="ti"><h2 id="xdT" tabindex="-1"${H.big?` aria-label="${esc(`${H.l}: ${String(H.big).replace(/<[^>]+>/g,"")}`)}"`:` class="nm"`}>${H.big||esc(H.t)}</h2><span>${v.n?H.sub:esc(H.sub)}</span></div>
@@ -155,8 +155,7 @@ function dsDo(a,txt){ const i=a.indexOf(":"), k=i<0?a:a.slice(0,i), id=i<0?"":a.
   else if(k==="aok") cncAccept([id]); else if(k==="abk") cncBackup([id]);
   else if(k==="ano"){ const r=cncReqOf(id); r.st="Admin rejected"; r.link="—"; r.comment=txt; render(true); yToast("ok",`${cncCr(r.c).name} rejected`,"They see your comment in the app.","Undo",()=>{ r.st="Applicant"; delete r.comment; render(true); }); }
   else if(k==="late"){ DSV.done.add(a); DF_X.late.act("nudge",id); dsPaint(true); }
-  else if(k==="am"){ const c=cmpById(id); DSV.done.add(a); yToast("ok",`${c.am} was nudged`,`A reminder about “${c.en.t}” is sent.`); dsPaint(true); }
-  else if(k==="all"){ const l=id.split(",").filter(x=>!DSV.done.has(x)), late=l[0].startsWith("late"); l.forEach(x=>DSV.done.add(x)); yToast("ok",`${lxN(l.length,late?"creator":"account manager")} ${l.length===1?"was":"were"} nudged`,late?"The reminder is sent in the app.":"Each one gets a reminder about the campaign."); dsPaint(true); }
+  else if(k==="all"){ const l=id.split(",").filter(x=>!DSV.done.has(x)); l.forEach(x=>DSV.done.add(x)); yToast("ok",`${lxN(l.length,"creator")} ${l.length===1?"was":"were"} nudged`,"The reminder is sent in the app."); dsPaint(true); }
   else if(k==="pub") cmpPublish(cmpById(id)); else if(k==="addc"){ DSV.from=""; dsShut(); cmpAddConcept(id); }
   else if(k==="cact"){ const c=cncOf(id); c.active=!c.active; render(true); yToast("ok",c.active?"Applications are open":"Applications are stopped",`“${c.en}”`,"Undo",()=>{ c.active=!c.active; render(true); }); }
   else if(k==="msg") yToast("ok","Message sent",`${dfCr({c:id}).name} gets it on WhatsApp.`);
